@@ -504,16 +504,22 @@ body.selon{padding-bottom:84px}
 .chapbtn.sel{background:transparent}
 .chapbtn.sel .cn{color:var(--ink);font-weight:700}
 .chapbtn .cb.on{background:var(--teal);border-color:var(--teal);color:#fff}
-.section.doc{grid-column:1 / -1;align-items:stretch;background:var(--card);border:1px solid rgba(0,0,0,.05);
-  border-radius:20px;box-shadow:0 8px 22px rgba(20,20,25,.07);padding:16px 18px 8px}
-.section.doc .name{font-size:17px;font-weight:800;color:var(--ink);text-align:start}
-.section.doc .ar{font-size:12.5px;color:var(--muted);text-align:start;margin-bottom:2px}
-.docparts{display:block;margin:6px 0 0}
-.docparts .drow{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:13.5px}
-.docparts .drow:first-child{border-top:0}
-.docparts .dn{color:var(--muted);font-weight:600}
-.docparts .dv{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
-.section.doc .count{display:none}
+/* one calm card per group: title and count on one line, then plain rows under hairlines */
+.section.doc,.section.patho{grid-column:1/-1;flex-direction:column;align-items:stretch;gap:0;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 8px 22px rgba(20,20,25,.07);padding:15px 18px 4px;text-align:start}
+.section.doc .dhead,.section.patho .dhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%}
+.section.doc .dhead .name,.section.patho .dhead .name{font-size:17px;font-weight:800;color:var(--ink);text-align:start;line-height:1.35}
+.section.patho .dhead .name{color:#9f1c12}
+.section.patho .dhead .badge-important{margin-inline-start:8px;font-size:11px;padding:1px 8px}
+.section.doc .dhead .count,.section.patho .dhead .count{margin:0;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.section.doc .ar,.section.patho .ar{font-size:12.5px;line-height:1.5;color:var(--muted);text-align:start;margin:1px 0 0}
+.docparts{display:block;width:100%;margin:10px 0 0}
+.docparts .drow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+  min-height:44px;margin:0;padding:0;background:none;border:0;border-top:1px solid var(--line);
+  border-radius:0;font-size:14px;cursor:default;transform:none}
+.docparts .dn{color:var(--ink);font-weight:600;font-size:14px}
+.docparts .dv{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;font-size:14px}
 .timerpill.icn{width:36px;min-width:36px;padding:0;justify-content:center;font-size:17px;font-weight:800;color:var(--teal-d);border-color:var(--line)}
 .yearchip{display:flex;width:max-content;align-items:center;gap:7px;margin-top:12px;margin-bottom:4px;padding:7px 12px;border-radius:999px;border:1px solid var(--teal);background:var(--teal-soft);color:var(--teal-d);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .yearchip i{font-style:normal;font-weight:600;color:var(--muted);font-size:12px}
@@ -1378,9 +1384,11 @@ function renderHome(){
       var lbl = (sx.id === 'yasser' && k === 'explain') ? 'Explain Why' : kindInfo(k).label;
       return '<span class="drow"><span class="dn">' + esc(lbl) + '</span><span class="dv">' + ar(n) + '</span></span>';
     }).join('');
-    html += '<button class="section primary doc" data-act="open-doctor" data-src="' + sx.id + '"><span class="name">' + esc(sx.label) + '</span>' +
-      '<span class="ar">' + esc(sx.note) + '</span><span class="docparts">' + parts + '</span>' +
-      '<span class="count">' + ar(own.length) + ' cards' + '</span></button>';
+    html += '<button class="section primary doc" data-act="open-doctor" data-src="' + sx.id + '">' +
+      '<span class="dhead"><span class="name">' + esc(sx.label) + '</span>' +
+      '<span class="count">' + ar(own.length) + ' cards</span></span>' +
+      '<span class="ar">' + esc(sx.note) + '</span>' +
+      '<span class="docparts">' + parts + '</span></button>';
   });
   var mcqN = (window.MCQ_COUNT ? window.MCQ_COUNT(state.year) : 0);
   if(mcqN || state.year === 'y2'){
@@ -1389,8 +1397,10 @@ function renderHome(){
       '<span class="count">' + (mcqN ? ar(mcqN) + ' questions' : 'no questions yet') + '</span></button>';
   }
   var sp = statsFor(cards, 'patho'), kp = kindInfo('patho');
-  if(sectionInYear('patho')) html += '<button class="section patho" data-act="open" data-kind="patho"><span class="ptop"><span class="name">' + kp.label + '</span><span class="badge-important">Important</span></span>' +
-    '<span class="ar">' + kp.ar + ' - by chapter</span><span class="count">' + ar(sp.total) + ' cards' + (sp.hard ? ' · ' + ar(sp.hard) + ' hard' : '') + '</span></button>';
+  if(sectionInYear('patho')) html += '<button class="section patho" data-act="open" data-kind="patho">' +
+    '<span class="dhead"><span class="name">' + kp.label + '<span class="badge-important">Important</span></span>' +
+    '<span class="count">' + ar(sp.total) + ' cards' + (sp.hard ? ' · ' + ar(sp.hard) + ' hard' : '') + '</span></span>' +
+    '<span class="ar">' + kp.ar + ' - by chapter</span></button>';
   html += '</div><p class="muted" style="margin-top:12px">Inside every card the "reminder" button opens the other part of the same drug (MOA ↔ Uses).</p>' +
     (yearReview.length ? '<button class="section mistakes" data-act="open" data-kind="review"><span class="ptop"><span class="name">My mistakes</span><span class="badge-mistake">' + ar(yearReview.length) + '</span></span>' +
       '<span class="ar">What you got wrong - review it and clear each one once you know it</span></button>' : '') +
