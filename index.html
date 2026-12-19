@@ -2422,9 +2422,12 @@ view.addEventListener('click', function(ev){
   if(act === 'undo'){ undoStep(); return; }
   if(act === 'acc'){ state.acc = !state.acc; render(); return; }
   if(act === 'pick-src'){
+    /* narrowing to a doctor must rebuild the round, not leave an empty one behind */
+    var wasRound = state.view === 'kind';
     state.src = el.getAttribute('data-src') || '';
-    state.sel = []; state.acc = false; state.queue = []; state.total = 0;
-    state.pendingKind = state.kind; state.view = 'kind';
+    state.sel = []; state.acc = false; state.pendingKind = state.kind;
+    if(wasRound){ startRound(roundCards()); state.view = 'kind'; }
+    else { state.queue = []; state.total = 0; state.view = 'setup'; }
     render(); return;
   }
   if(act === 'pick-psrc'){
