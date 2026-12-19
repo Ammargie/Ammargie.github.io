@@ -432,6 +432,14 @@ p{margin:0 0 10px}
 .examline .el-what{font-weight:700;color:var(--ink)}
 .examline .el-in{color:var(--muted);margin-left:auto}
 .examline.next2{padding:5px 10px;font-size:12px;background:transparent;border-style:dashed;opacity:.9}
+.dangerbox{margin:22px 0 2px;padding:14px 14px 12px;border:1.5px solid var(--red);border-radius:14px;background:rgba(156,52,43,.07)}
+[data-theme="dark"] .dangerbox{background:rgba(221,133,124,.10)}
+.dangerbox .dq{margin:0 0 6px;font-size:17px;font-weight:900;color:var(--red);text-align:right}
+.dangerbox .dm{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.btn.danger{background:var(--red);border-color:var(--red);color:#fff;font-weight:900}
+[data-theme="dark"] .btn.danger{background:#b4453a;border-color:#c2503f;color:#fff}
+[data-theme="light"] .btn.danger{background:#9c342b;border-color:#9c342b;color:#fff}
+.btn.danger:active{transform:scale(.985)}
 .examline.next2 .el-lab{color:var(--muted)}
 .chaprow .contlab{display:inline-block;margin-left:8px;font-size:10.5px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:var(--teal)}
 .cprog{display:block;width:100%;height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin:4px 0 2px}
@@ -1519,22 +1527,11 @@ function applyRoute(){
     window.__restoring = false;
   }
 }
-/* the reset only runs when he has typed the word MARO himself */
-document.addEventListener('input', function(ev){
-  var f = ev.target;
-  if(!f || f.id !== 'resetWord') return;
-  var go = document.getElementById('resetGo');
-  if(!go) return;
-  var ok = String(f.value || '').trim().toUpperCase() === 'MARO';
-  go.disabled = !ok;
-  go.style.opacity = ok ? '1' : '.5';
-});
+/* the reset runs from the red confirmation box and nowhere else */
 document.addEventListener('click', function(ev){
   var b = ev.target && ev.target.closest ? ev.target.closest('[data-act="reset-progress-yes"]') : null;
   if(!b) return;
   ev.preventDefault(); ev.stopPropagation();
-  var f = document.getElementById('resetWord');
-  if(!f || String(f.value || '').trim().toUpperCase() !== 'MARO'){ toast('Type MARO to confirm.'); return; }
   resetProgress();
 }, true);
 window.addEventListener('popstate', function(){
@@ -2591,12 +2588,13 @@ view.addEventListener('click', function(ev){
       '<h3 style="margin:0 0 8px">Reset your progress?</h3>' +
       '<p class="muted" style="margin:0 0 4px">Every mark goes back to zero: what you knew, what you forgot, the numbers you skipped, the bars under each book and where you had got to in each book.</p>' +
       '<p class="muted" style="margin:0 0 10px">The cards and the books themselves are not touched - nothing is deleted.</p>' +
-      '<label class="muted" style="display:block;margin:10px 0 6px;font-size:13px">Type MARO to confirm</label>' +
-      '<input id="resetWord" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" ' +
-      'style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:var(--ink);font:inherit;letter-spacing:2px" ' +
-      'placeholder="MARO">' +
-      '<div class="row two" style="margin-top:10px"><button class="btn secondary" data-act="close-modal">Keep my progress</button>' +
-      '<button class="btn primary" id="resetGo" data-act="reset-progress-yes" disabled style="opacity:.5">Reset it</button></div></div></div>';
+      '<div class="dangerbox">' +
+        '<p class="dq" dir="rtl" lang="ar">\u0645\u062a\u0623\u0643\u062f \u0625\u0646\u0643 \u0639\u0627\u064a\u0632 \u062a\u0635\u0641\u0651\u0631 \u0643\u0644 \u062d\u0627\u062c\u0629\u061f</p>' +
+        '<p class="dm">This cannot be undone - your marks, the numbers you skipped and where you got to all go back to zero.</p>' +
+        '<div class="row two" style="margin-top:14px">' +
+          '<button class="btn secondary" data-act="close-modal">Cancel</button>' +
+          '<button class="btn danger" data-act="reset-progress-yes">Yes, reset</button>' +
+        '</div></div></div></div>';
     modal.hidden = false;
     return;
   }
