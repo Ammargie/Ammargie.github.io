@@ -2079,3 +2079,709 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "hypocalcemia (vitamin D deficiency, rickets, osteomalacia, renal disease); topical in psoriasis; secondary hyperparathyroidism due to renal failure"
  }
 ]);
+
+window.PHARM = (window.PHARM || []).concat([
+ {
+  "id": "mm-bdzs",
+  "name": "BDZs",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.4",
+  "img": "pages/m/cn/p-02.webp",
+  "moa": "GABA-A potentiation",
+  "uses": "generalised anxiety disorder, short-term relief; panic disorder (clonazepam, alprazolam); social anxiety; PTSD (limited evidence); insomnia, short- term 2–4 weeks"
+ },
+ {
+  "id": "mm-temazepam",
+  "name": "Temazepam",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.4",
+  "img": "pages/m/cn/p-02.webp",
+  "moa": "α1-mediated sedation",
+  "uses": "insomnia, maintenance"
+ },
+ {
+  "id": "mm-triazolam",
+  "name": "Triazolam",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.4",
+  "img": "pages/m/cn/p-02.webp",
+  "uses": "insomnia, onset"
+ },
+ {
+  "id": "mm-diazepam",
+  "name": "Diazepam",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.4",
+  "img": "pages/m/cn/p-02.webp",
+  "moa": "GABA-A potentiation",
+  "uses": "status epilepticus (IV); acute seizures at home (rectal); alcohol withdrawal; acute muscle spasm, tetanus, spasticity; anaesthesia premedication (oral)"
+ },
+ {
+  "id": "mm-lorazepam",
+  "name": "Lorazepam",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.4",
+  "img": "pages/m/cn/p-02.webp",
+  "uses": "status epilepticus (IV or IM, first-line); alcohol withdrawal in liver disease"
+ },
+ {
+  "id": "mm-chlordiazepoxide",
+  "name": "Chlordiazepoxide",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.4",
+  "img": "pages/m/cn/p-02.webp",
+  "uses": "alcohol withdrawal"
+ },
+ {
+  "id": "mm-midazolam",
+  "name": "Midazolam",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.4",
+  "img": "pages/m/cn/p-02.webp",
+  "moa": "sedation + anterograde amnesia",
+  "uses": "procedural sedation (endoscopy, cardiac catheterization, surgery); acute seizures at home (nasal); anaesthesia premedication (oral); co- induction (IV)"
+ },
+ {
+  "id": "mm-clonazepam-oxazepam",
+  "name": "Clonazepam Oxazepam",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.4",
+  "img": "pages/m/cn/p-02.webp",
+  "moa": "GABA-A potentiation",
+  "uses": "panic disorder; absence and myoclonic seizures alcohol withdrawal in liver disease"
+ },
+ {
+  "id": "mm-flumazenil",
+  "name": "Flumazenil",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.7",
+  "img": "pages/m/cn/p-02.webp",
+  "moa": "BDZ-site antagonist",
+  "uses": "BDZ overdose"
+ },
+ {
+  "id": "mm-z-drugs-zolpidem-zaleplon-eszopiclone",
+  "name": "Z-drugs: zolpidem, zaleplon, eszopiclone",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.8",
+  "img": "pages/m/cn/p-03.webp",
+  "moa": "α1-selective GABA-A",
+  "uses": "insomnia"
+ },
+ {
+  "id": "mm-barbiturates",
+  "name": "Barbiturates",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.8",
+  "img": "pages/m/cn/p-03.webp",
+  "moa": "↑ duration of Cl⁻ opening",
+  "uses": "seizures; anaesthesia"
+ },
+ {
+  "id": "mm-ramelteon",
+  "name": "Ramelteon",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.8",
+  "img": "pages/m/cn/p-03.webp",
+  "moa": "MT1/MT2 agonist",
+  "uses": "sleep-onset insomnia; circadian rhythm disorders"
+ },
+ {
+  "id": "mm-suvorexant-lemborexant",
+  "name": "Suvorexant, lemborexant",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.8",
+  "img": "pages/m/cn/p-03.webp",
+  "moa": "orexin receptor block",
+  "uses": "sleep-onset and sleep-maintenance insomnia"
+ },
+ {
+  "id": "mm-buspirone",
+  "name": "Buspirone",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.8",
+  "img": "pages/m/cn/p-03.webp",
+  "moa": "5-HT1A partial agonist",
+  "uses": "chronic anxiety; not for PRN use, acute anxiety or alcohol withdrawal"
+ },
+ {
+  "id": "mm-zolpidem",
+  "name": "Zolpidem",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.9",
+  "img": "pages/m/cn/p-03.webp",
+  "moa": "α1-selective, short",
+  "uses": "sleep-onset insomnia; extended release for maintenance"
+ },
+ {
+  "id": "mm-zaleplon",
+  "name": "Zaleplon",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.9",
+  "img": "pages/m/cn/p-03.webp",
+  "moa": "α1-selective, very short",
+  "uses": "sleep-onset insomnia; may be taken mid-night if ≥4 h remain in bed"
+ },
+ {
+  "id": "mm-eszopiclone",
+  "name": "Eszopiclone",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.9",
+  "img": "pages/m/cn/p-03.webp",
+  "moa": "α1-selective, longer",
+  "uses": "onset and maintenance insomnia; approved up to 6 months"
+ },
+ {
+  "id": "mm-phenobarbital",
+  "name": "Phenobarbital",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.9",
+  "img": "pages/m/cn/p-03.webp",
+  "moa": "long-acting barbiturate",
+  "uses": "tonic-clonic and partial seizures; neonatal seizures"
+ },
+ {
+  "id": "mm-thiopental-methohexital",
+  "name": "Thiopental, methohexital",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.9",
+  "img": "pages/m/cn/p-03.webp",
+  "moa": "ultra-short IV barbiturate",
+  "uses": "IV induction of anaesthesia (largely replaced by propofol)"
+ },
+ {
+  "id": "mm-pentobarbital",
+  "name": "Pentobarbital",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.9",
+  "img": "pages/m/cn/p-03.webp",
+  "moa": "short/intermediate barbiturate",
+  "uses": "refractory status epilepticus"
+ },
+ {
+  "id": "mm-suvorexant-lemborexant-2",
+  "name": "Suvorexant Lemborexant",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.9",
+  "img": "pages/m/cn/p-03.webp",
+  "moa": "dual orexin antagonist",
+  "uses": "insomnia"
+ },
+ {
+  "id": "mm-ramelteon-2",
+  "name": "Ramelteon",
+  "src": "moussa",
+  "sec": "Sedative & Hypnotic",
+  "book": "book p.9",
+  "img": "pages/m/cn/p-03.webp",
+  "moa": "MT1/MT2 agonist",
+  "uses": "insomnia in patients with an abuse history"
+ },
+ {
+  "id": "mm-na-channel-blockers-phenytoin-carbamazep",
+  "name": "Na ⁺ channel blockers: phenytoin, carbamazepine, lamotrigine, lacosamide, oxcarbazepine, zonisamide, eslicarbazepine",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.11",
+  "img": "pages/m/cn/p-05.webp",
+  "moa": "block Na⁺ channels",
+  "uses": "focal and generalized tonic-clonic seizures"
+ },
+ {
+  "id": "mm-t-type-ca-blockers-ethosuximide-valproat",
+  "name": "T-type Ca² ⁺ blockers: ethosuximide, valproate",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.11",
+  "img": "pages/m/cn/p-05.webp",
+  "moa": "block T-type Ca²⁺",
+  "uses": "absence seizures"
+ },
+ {
+  "id": "mm-2-ligands-gabapentin-pregabalin",
+  "name": "α2δ ligands: gabapentin, pregabalin",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.11",
+  "img": "pages/m/cn/p-05.webp",
+  "moa": "block α2δ Ca²⁺",
+  "uses": "focal seizures; neuropathic pain"
+ },
+ {
+  "id": "mm-gaba-a-modulators-bdzs-phenobarbital-gan",
+  "name": "GABA-A modulators: BDZs, phenobarbital, ganaxolone",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.11",
+  "img": "pages/m/cn/p-05.webp",
+  "moa": "potentiate GABA-A",
+  "uses": "seizures; status epilepticus"
+ },
+ {
+  "id": "mm-gaba-availability-vigabatrin-tiagabine",
+  "name": "GABA availability: vigabatrin, tiagabine",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.11",
+  "img": "pages/m/cn/p-05.webp",
+  "moa": "raise synaptic GABA",
+  "uses": "focal seizures, as adjuncts"
+ },
+ {
+  "id": "mm-glutamate-reduction-perampanel-levetirac",
+  "name": "Glutamate reduction: perampanel, levetiracetam",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.11",
+  "img": "pages/m/cn/p-05.webp",
+  "moa": "AMPA block / SV2A",
+  "uses": "focal and generalized seizures"
+ },
+ {
+  "id": "mm-phenytoin",
+  "name": "Phenytoin",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.12",
+  "img": "pages/m/cn/p-05.webp",
+  "moa": "Na⁺ channel block",
+  "uses": "focal seizures; generalized tonic-clonic seizures; status epilepticus (IV)"
+ },
+ {
+  "id": "mm-fosphenytoin",
+  "name": "Fosphenytoin",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.12",
+  "img": "pages/m/cn/p-05.webp",
+  "moa": "phenytoin prodrug",
+  "uses": "status epilepticus (IV)"
+ },
+ {
+  "id": "mm-carbamazepine",
+  "name": "Carbamazepine",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.13",
+  "img": "pages/m/cn/p-05.webp",
+  "moa": "Na⁺ channel block",
+  "uses": "focal and focal-to-bilateral tonic-clonic seizures, first-line; trigeminal neuralgia, first choice; bipolar disorder, mood stabilizer"
+ },
+ {
+  "id": "mm-oxcarbazepine-eslicarbazepine",
+  "name": "Oxcarbazepine, eslicarbazepine",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.14",
+  "img": "pages/m/cn/p-05.webp",
+  "moa": "Na⁺ channel block",
+  "uses": "focal seizures; generalized tonic-clonic seizures"
+ },
+ {
+  "id": "mm-phenobarbital-2",
+  "name": "Phenobarbital",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.15",
+  "img": "pages/m/cn/p-06.webp",
+  "moa": "GABA-A modulation",
+  "uses": "focal and generalized tonic-clonic seizures; status epilepticus (IV)"
+ },
+ {
+  "id": "mm-valproate-divalproex",
+  "name": "Valproate (divalproex)",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.17",
+  "img": "pages/m/cn/p-06.webp",
+  "moa": "↑GABA, Na⁺ and T-type block",
+  "uses": "tonic-clonic, absence, myoclonic, atonic and focal seizures; juvenile myoclonic epilepsy, drug of choice; bipolar mood stabilizer; migraine prophylaxis"
+ },
+ {
+  "id": "mm-ethosuximide",
+  "name": "Ethosuximide",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.19",
+  "img": "pages/m/cn/p-06.webp",
+  "moa": "T-type Ca²⁺ block",
+  "uses": "absence seizures, drug of choice (childhood absence epilepsy)"
+ },
+ {
+  "id": "mm-diazepam-lorazepam",
+  "name": "Diazepam, lorazepam",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.19",
+  "img": "pages/m/cn/p-06.webp",
+  "uses": "acute seizures and status epilepticus (IV, rectal or intranasal)"
+ },
+ {
+  "id": "mm-clonazepam",
+  "name": "Clonazepam",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.19",
+  "img": "pages/m/cn/p-06.webp",
+  "moa": "GABA-A potentiation",
+  "uses": "long-term absence, myoclonic and atonic seizures"
+ },
+ {
+  "id": "mm-midazolam-2",
+  "name": "Midazolam",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.19",
+  "img": "pages/m/cn/p-06.webp",
+  "uses": "acute seizures (IV, intranasal, buccal or IM); seizure clusters at home (nasal spray)"
+ },
+ {
+  "id": "mm-lamotrigine",
+  "name": "Lamotrigine",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.20",
+  "img": "pages/m/cn/p-06.webp",
+  "moa": "Na⁺ channel block",
+  "uses": "focal, generalized tonic-clonic and absence seizures; bipolar disorder"
+ },
+ {
+  "id": "mm-levetiracetam",
+  "name": "Levetiracetam",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.21",
+  "img": "pages/m/cn/p-07.webp",
+  "moa": "SV2A binding",
+  "uses": "focal, juvenile myoclonic and generalized tonic- clonic seizures; status epilepticus (IV)"
+ },
+ {
+  "id": "mm-brivaracetam",
+  "name": "Brivaracetam",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.21",
+  "img": "pages/m/cn/p-07.webp",
+  "moa": "SV2A, higher affinity",
+  "uses": "focal seizures"
+ },
+ {
+  "id": "mm-gabapentin",
+  "name": "Gabapentin",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.22",
+  "img": "pages/m/cn/p-07.webp",
+  "moa": "α2δ ligand",
+  "uses": "focal seizures; neuropathic pain (diabetic neuropathy, postherpetic neuralgia, first- line); anxiety disorders; fibromyalgia"
+ },
+ {
+  "id": "mm-topiramate",
+  "name": "Topiramate",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.23",
+  "img": "pages/m/cn/p-07.webp",
+  "moa": "Na⁺, GABA-A, AMPA, carbonic anhydrase",
+  "uses": "focal and primary generalized seizures; migraine prophylaxis; obesity with phentermine"
+ },
+ {
+  "id": "mm-vigabatrin",
+  "name": "Vigabatrin",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.25",
+  "img": "pages/m/cn/p-07.webp",
+  "moa": "irreversible GABA transaminase block",
+  "uses": "focal seizures refractory to other drugs"
+ },
+ {
+  "id": "mm-tiagabine",
+  "name": "Tiagabine",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.25",
+  "img": "pages/m/cn/p-07.webp",
+  "moa": "GAT-1 reuptake block",
+  "uses": "adjunctive focal seizures; off-label in bipolar disorder and anxiety"
+ },
+ {
+  "id": "mm-zonisamide",
+  "name": "Zonisamide",
+  "src": "moussa",
+  "sec": "Anti-Seizure Drugs",
+  "book": "book p.25",
+  "img": "pages/m/cn/p-07.webp",
+  "moa": "Na⁺ + T-type block",
+  "uses": "adjunctive focal and myoclonic seizures; off-label in migraine and Parkinson disease"
+ },
+ {
+  "id": "mm-dantrolene",
+  "name": "Dantrolene",
+  "src": "moussa",
+  "sec": "General Anesthetics",
+  "book": "book p.28",
+  "img": "pages/m/cn/p-09.webp",
+  "moa": "↓ RyR1 Ca²⁺ release",
+  "uses": "malignant hyperthermia"
+ },
+ {
+  "id": "mm-nitrous-oxide",
+  "name": "Nitrous oxide",
+  "src": "moussa",
+  "sec": "General Anesthetics",
+  "book": "book p.29",
+  "img": "pages/m/cn/p-09.webp",
+  "moa": "weak anaesthetic, analgesic",
+  "uses": "dental operations; labour analgesia"
+ },
+ {
+  "id": "mm-halothane",
+  "name": "Halothane",
+  "src": "moussa",
+  "sec": "General Anesthetics",
+  "book": "book p.29",
+  "img": "pages/m/cn/p-09.webp",
+  "moa": "volatile, bronchodilator",
+  "uses": "bronchial asthma; controlled hypotension for a bloodless field in plastic surgery"
+ },
+ {
+  "id": "mm-isoflurane",
+  "name": "Isoflurane",
+  "src": "moussa",
+  "sec": "General Anesthetics",
+  "book": "book p.29",
+  "img": "pages/m/cn/p-09.webp",
+  "moa": "volatile, pungent",
+  "uses": "maintenance of anaesthesia"
+ },
+ {
+  "id": "mm-sevoflurane",
+  "name": "Sevoflurane",
+  "src": "moussa",
+  "sec": "General Anesthetics",
+  "book": "book p.29",
+  "img": "pages/m/cn/p-09.webp",
+  "moa": "volatile, pleasant",
+  "uses": "induction and maintenance in children"
+ },
+ {
+  "id": "mm-midazolam-diazepam-lorazepam-thiopental-",
+  "name": "Midazolam, diazepam, lorazepam Thiopental, methohexital",
+  "src": "moussa",
+  "sec": "General Anesthetics",
+  "book": "book p.30",
+  "img": "pages/m/cn/p-09.webp",
+  "moa": "GABA-A potentiation",
+  "uses": "premedication; co-induction; continuous infusion (midazolam) specific indications only; largely replaced by propofol"
+ },
+ {
+  "id": "mm-propofol",
+  "name": "Propofol",
+  "src": "moussa",
+  "sec": "General Anesthetics",
+  "book": "book p.31",
+  "img": "pages/m/cn/p-10.webp",
+  "moa": "GABA-A potentiation",
+  "uses": "induction of anaesthesia, the most widely used agent; TIVA maintenance; sedation for procedures; ICU sedation; laryngeal mask insertion"
+ },
+ {
+  "id": "mm-ketamine",
+  "name": "Ketamine",
+  "src": "moussa",
+  "sec": "General Anesthetics",
+  "book": "book p.31",
+  "img": "pages/m/cn/p-10.webp",
+  "moa": "NMDA block",
+  "uses": "induction; analgesia; bronchospasm and asthma"
+ },
+ {
+  "id": "mm-etomidate",
+  "name": "Etomidate",
+  "src": "moussa",
+  "sec": "General Anesthetics",
+  "book": "book p.32",
+  "img": "pages/m/cn/p-10.webp",
+  "moa": "GABA-A potentiation",
+  "uses": "drug of choice in the haemodynamically compromised patient"
+ },
+ {
+  "id": "mm-dexmedetomidine",
+  "name": "Dexmedetomidine",
+  "src": "moussa",
+  "sec": "General Anesthetics",
+  "book": "book p.32",
+  "img": "pages/m/cn/p-10.webp",
+  "moa": "α2 agonist",
+  "uses": "ICU sedation of intubated patients, short-term; adjunct to general anaesthesia; awake fibreoptic intubation; sedation for regional anaesthesia"
+ },
+ {
+  "id": "mm-opioids",
+  "name": "Opioids",
+  "src": "moussa",
+  "sec": "General Anesthetics",
+  "book": "book p.32",
+  "img": "pages/m/cn/p-10.webp",
+  "moa": "analgesia, no amnesia alone",
+  "uses": "intraoperative analgesia; postoperative pain, as part of balanced anaesthesia"
+ },
+ {
+  "id": "mm-esters-cocaine-procaine-tetracaine-benzo",
+  "name": "Esters: cocaine, procaine, tetracaine, benzocaine",
+  "src": "moussa",
+  "sec": "Local Anesthetic Drugs",
+  "book": "book p.33",
+  "img": "pages/m/cn/p-12.webp",
+  "uses": "topical anaesthesia; spinal anaesthesia"
+ },
+ {
+  "id": "mm-amides-lidocaine-bupivacaine-ropivacaine",
+  "name": "Amides: lidocaine, bupivacaine, ropivacaine, mepivacaine, prilocaine, articaine",
+  "src": "moussa",
+  "sec": "Local Anesthetic Drugs",
+  "book": "book p.33",
+  "img": "pages/m/cn/p-12.webp",
+  "moa": "Na⁺ channel block",
+  "uses": "infiltration; nerve block; neuraxial block"
+ },
+ {
+  "id": "mm-local-anaesthetics",
+  "name": "Local anaesthetics",
+  "src": "moussa",
+  "sec": "Local Anesthetic Drugs",
+  "book": "book p.34",
+  "img": "pages/m/cn/p-12.webp",
+  "moa": "Na⁺ channel block, use- dependent",
+  "uses": "block conduction in all excitable tissue"
+ },
+ {
+  "id": "mm-epinephrine",
+  "name": "Epinephrine",
+  "src": "moussa",
+  "sec": "Local Anesthetic Drugs",
+  "book": "book p.34",
+  "img": "pages/m/cn/p-12.webp",
+  "moa": "vasoconstrictor, ↓ absorption",
+  "uses": "prolongs the block (lidocaine 1–2 h to 2–4 h); lowers the risk of systemic toxicity"
+ },
+ {
+  "id": "mm-diazepam-midazolam",
+  "name": "Diazepam, midazolam",
+  "src": "moussa",
+  "sec": "Local Anesthetic Drugs",
+  "book": "book p.36",
+  "img": "pages/m/cn/p-12.webp",
+  "moa": "GABA-A potentiation",
+  "uses": "LA-induced seizures, first-line"
+ },
+ {
+  "id": "mm-lipid-emulsion-20",
+  "name": "Lipid emulsion, 20%",
+  "src": "moussa",
+  "sec": "Local Anesthetic Drugs",
+  "book": "book p.36",
+  "img": "pages/m/cn/p-12.webp",
+  "moa": "lipid sink",
+  "uses": "LA cardiac arrest (lipid resuscitation)"
+ },
+ {
+  "id": "mm-lidocaine",
+  "name": "Lidocaine",
+  "src": "moussa",
+  "sec": "Local Anesthetic Drugs",
+  "book": "book p.37",
+  "img": "pages/m/cn/p-13.webp",
+  "moa": "Na⁺ channel block",
+  "uses": "all blocks; spinal anaesthesia"
+ },
+ {
+  "id": "mm-bupivacaine",
+  "name": "Bupivacaine",
+  "src": "moussa",
+  "sec": "Local Anesthetic Drugs",
+  "book": "book p.37",
+  "img": "pages/m/cn/p-13.webp",
+  "moa": "Na⁺ block, long-acting",
+  "uses": "epidural and peripheral infusions; labour analgesia; spinal anaesthesia, drug of choice"
+ },
+ {
+  "id": "mm-levobupivacaine",
+  "name": "Levobupivacaine",
+  "src": "moussa",
+  "sec": "Local Anesthetic Drugs",
+  "book": "book p.37",
+  "img": "pages/m/cn/p-13.webp",
+  "moa": "less cardiotoxic",
+  "uses": "the same uses as bupivacaine"
+ },
+ {
+  "id": "mm-ropivacaine",
+  "name": "Ropivacaine",
+  "src": "moussa",
+  "sec": "Local Anesthetic Drugs",
+  "book": "book p.37",
+  "img": "pages/m/cn/p-13.webp",
+  "uses": "regional anaesthesia"
+ },
+ {
+  "id": "mm-prilocaine",
+  "name": "Prilocaine",
+  "src": "moussa",
+  "sec": "Local Anesthetic Drugs",
+  "book": "book p.37",
+  "img": "pages/m/cn/p-13.webp",
+  "moa": "lowest systemic toxicity",
+  "uses": "infiltration"
+ },
+ {
+  "id": "mm-articaine",
+  "name": "Articaine",
+  "src": "moussa",
+  "sec": "Local Anesthetic Drugs",
+  "book": "book p.37",
+  "img": "pages/m/cn/p-13.webp",
+  "moa": "amide with ester chain",
+  "uses": "dental anaesthesia"
+ },
+ {
+  "id": "mm-cocaine",
+  "name": "Cocaine",
+  "src": "moussa",
+  "sec": "Local Anesthetic Drugs",
+  "book": "book p.38",
+  "img": "pages/m/cn/p-13.webp",
+  "moa": "Na⁺ block + vasoconstriction",
+  "uses": "topical only, for ear, nose and throat procedures where vasoconstriction reduces bleeding"
+ },
+ {
+  "id": "mm-benzocaine",
+  "name": "Benzocaine",
+  "src": "moussa",
+  "sec": "Local Anesthetic Drugs",
+  "book": "book p.38",
+  "img": "pages/m/cn/p-13.webp",
+  "moa": "surface Na⁺ block",
+  "uses": "topical mucosal anaesthesia, over the counter"
+ }
+]);
