@@ -838,10 +838,11 @@ function groupChoicesHTML(){
   if(!window.MARO_EXAMS) return '';
   var cur = window.MARO_EXAMS.group();
   return '<div class="ysel">' + window.MARO_EXAMS.groups.map(function(g){
-    var n = window.MARO_EXAMS.list(g).filter(function(x){ return x.kind !== 'theory'; }).length;
+    var own = window.MARO_EXAMS.list(g).filter(function(x){ return x.kind === 'practical'; });
+    var txt = own.map(function(x){ var p = x.date.split('-'); return (+p[2]) + '/' + (+p[1]); }).join(' \u00b7 ');
     return '<button type="button" class="yopt' + (g === cur ? ' on' : '') + '" data-a="pick-group" data-group="' + g + '">' +
       '<span class="yname">' + (g === 'IPKA' ? 'IPKA' : 'Group ' + g) + '</span>' +
-      '<span class="ycount">' + n + ' practical sittings</span></button>';
+      '<span class="ycount">' + (txt || 'no practicals') + '</span></button>';
   }).join('') + '</div>';
 }
 function settingsHTML(){
