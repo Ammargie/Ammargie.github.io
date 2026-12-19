@@ -1151,7 +1151,7 @@ function renderKind(){
     }
     html += '<div class="row" style="margin-top:12px">' +
       '<button class="btn ' + (isHard(current.id) ? 'sel' : 'ghost') + '" data-act="toggle-hard">' + (isHard(current.id) ? 'معلّم صعب' : 'علّم صعب') + '</button>';
-    if(current.comps.length){
+    if(current.comps.length && state.flipped){
       html += '<button class="btn secondary" data-act="reminder"><span class="blab">' + BULB_ICON +
         '<span>' + current.comps.map(function(c){ return kindInfo(c.kind).label; }).join(' & ') + '</span></span></button>';
     }
