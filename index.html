@@ -162,6 +162,17 @@ p{margin:0 0 10px}
 .dialog .box .lab{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--teal-d);margin-bottom:4px}
 .dialog .box .block p{margin:0;font-size:15.5px;line-height:1.7}
 .chapwrap{display:block;margin:8px 0 4px}
+.timerpill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);border-radius:999px;padding:6px 11px;font:600 13px/1 inherit;cursor:pointer;font-variant-numeric:tabular-nums}
+.timerpill.run{border-color:var(--teal);color:var(--teal);background:var(--teal-soft)}
+.timerpill .tx{font-size:12px;opacity:.55}
+.soundbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.snd{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;
+  font:600 13px/1 inherit;cursor:pointer}
+.snd.on{border-color:var(--teal);background:var(--teal);color:var(--on-teal)}
+.sndvol{flex:1;min-width:80px;accent-color:var(--teal);height:22px}
+.sndico{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px}
 .subjcard{transition:opacity .18s ease,filter .18s ease}
 .subjcard.dim{opacity:.45;filter:saturate(.55)}
 .subjcard.crisp{opacity:1;filter:none}
@@ -177,9 +188,9 @@ p{margin:0 0 10px}
 .subjrows{display:block}
 .chapbtn{position:relative;display:flex;align-items:center;gap:7px;width:100%;min-height:42px;font-family:inherit;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 1px;cursor:pointer;color:inherit;text-align:start;transition:background .12s ease}
 .subjcard .chapbtn:first-child{border-top:0}
-.chapbtn .cc{order:3;font-size:12px;font-weight:800;color:var(--ink);background:transparent;border-radius:0;padding:0;flex:none;margin-left:auto;font-variant-numeric:tabular-nums}
-.chapbtn .cn{order:2;flex:1;min-width:0;font-size:12px;font-weight:600;color:var(--muted);direction:ltr;text-align:left;unicode-bidi:isolate;letter-spacing:.1px;line-height:1.3;overflow-wrap:break-word;hyphens:auto}
-.chapbtn .cn.ar{direction:rtl;text-align:right;font-size:13px}
+.chapbtn .cc{order:3;font-size:12.5px;font-weight:900;color:var(--ink);background:transparent;border-radius:0;padding:0;flex:none;margin-left:auto;font-variant-numeric:tabular-nums}
+.chapbtn .cn{order:2;flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--muted);direction:ltr;text-align:left;unicode-bidi:isolate;letter-spacing:.1px;line-height:1.3;overflow-wrap:break-word;hyphens:auto}
+.chapbtn .cn.ar{direction:rtl;text-align:left;font-size:13px}
 .chapbtn.done .cn{opacity:.7}
 .dtick{color:var(--green);font-weight:900;font-size:13px;margin-inline-start:6px}
 .drow.done{border-color:var(--green)}
@@ -340,7 +351,7 @@ body.selon{padding-bottom:84px}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg>
     </button>
     <span class="brand">عمار / MARO</span>
-    <span class="tctl"><button class="btn ghost" id="themeBtn" type="button" aria-label="Theme">ليلي</button></span><span class="muted" id="topnote"></span>
+    <span class="tctl"><button class="timerpill" id="focusBtn" type="button" aria-label="Focus timer" title="Focus timer — tap to start">⏱ <span id="focusT">Focus</span></button><button class="btn ghost" id="themeBtn" type="button" aria-label="Theme">ليلي</button></span><span class="muted" id="topnote"></span>
   </div>
   <div id="view"></div>
 </div>
@@ -633,6 +644,8 @@ function chapterRows(list, cnt, sel){
   list.forEach(function(c){ if(c.chapter && c.src) srcOf[c.chapter] = c.src; });
   function lab(ch){
     var t = chapterLabel(ch), src = srcOf[ch];
+    /* the card title already names the book, so drop a repeated book prefix from the row */
+    t = t.replace(/^(ANTIMICROBIAL|ENDOCRINE|CNS|CHEMOTHERAPY)\s*·\s*/i, '');
     if(state.src) return t;
     return (src && srcLabel(src)) ? t + ' · ' + srcLabel(src) : t;
   }
@@ -1095,7 +1108,7 @@ function renderKind(){
       (state.acc ? '<div class="accbox"><div class="row" style="margin-bottom:8px">' +
         '<button class="btn ' + (isDone(dkey) ? 'sel' : 'ghost') + '" data-act="toggle-done">' + (isDone(dkey) ? '✓ Done' : 'Mark done') + '</button>' +
         '<button class="btn ghost" data-act="restart">From the start</button></div>' + grpRow + '</div>' : '') +
-      '<div class="progress"><span style="width:' + pct + '%"></span></div>';
+      '<div class="progress"><span style="width:' + pct + '%"></span></div>' + soundBar();
     var kk = kindInfo(current.kind);
     if(state.flipped){
       html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
@@ -1142,6 +1155,7 @@ function renderKind(){
   if(!current) html += addPanel();
   view.innerHTML = html;
   bindSwipe();
+  bindSound();
   prefetchThumbs();
   if(current && current.id !== lastCardId){
     lastCardId = current.id;
@@ -1280,6 +1294,142 @@ function swipeHints(){
   var right = '<svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.8 6.8"/></svg>';
   return '<span class="shint shint-l" aria-hidden="true">' + left + '</span>' +
          '<span class="shint shint-r" aria-hidden="true">' + right + '</span>';
+}
+/* ---------- study sounds + focus timer ---------- */
+var SOUNDS = [['waves','Waves'],['sea','Sea'],['fire','Fire']];
+var snd = {cur:null, el:null, vol:null, muted:false};
+function soundBar(){
+  var on = snd.cur;
+  var h = '<div class="soundbar">';
+  for(var i = 0; i < SOUNDS.length; i++){
+    var k = SOUNDS[i][0];
+    h += '<button type="button" class="snd' + (on === k ? ' on' : '') + '" data-snd="' + k + '">' + SOUNDS[i][1] + '</button>';
+  }
+  h += '<input class="sndvol" id="sndvol" type="range" min="0" max="100" step="1" value="' + (snd.vol == null ? 55 : snd.vol) + '" aria-label="Volume">';
+  h += '<button type="button" class="sndico" id="sndmute" aria-label="Mute">' + (snd.muted ? '🔇' : '🔊') + '</button>';
+  return h + '</div>';
+}
+function sndApply(){
+  if(!snd.el) return;
+  snd.el.volume = (snd.muted ? 0 : (snd.vol == null ? 55 : snd.vol) / 100);
+}
+function sndStop(){
+  if(snd.el){ try{ snd.el.pause(); }catch(e){} }
+  snd.el = null; snd.cur = null;
+  store.set('maro.sound.v1', {name:null, vol:snd.vol, muted:snd.muted});
+  paintSound();
+}
+function sndPlay(name){
+  if(snd.cur === name){ sndStop(); return; }
+  if(snd.el){ try{ snd.el.pause(); }catch(e){} }
+  var a = new Audio('audio/' + name + '.ogg');
+  a.loop = true; a.preload = 'auto';
+  snd.el = a; snd.cur = name;
+  sndApply();
+  var pr = a.play();
+  if(pr && pr.catch) pr.catch(function(){ sndStop(); });
+  store.set('maro.sound.v1', {name:name, vol:snd.vol, muted:snd.muted});
+  paintSound();
+}
+function paintSound(){
+  var bs = document.querySelectorAll('[data-snd]');
+  for(var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i].getAttribute('data-snd') === snd.cur);
+  var m = document.getElementById('sndmute');
+  if(m) m.textContent = snd.muted ? '🔇' : '🔊';
+  var v = document.getElementById('sndvol');
+  if(v && snd.vol != null) v.value = String(snd.vol);
+}
+function bindSound(){
+  var bar = document.querySelector('.soundbar');
+  if(!bar || bar.dataset.bound) return;
+  bar.dataset.bound = '1';
+  bar.addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-snd]');
+    if(b){ sndPlay(b.getAttribute('data-snd')); return; }
+    if(ev.target.closest('#sndmute')){
+      snd.muted = !snd.muted; sndApply();
+      store.set('maro.sound.v1', {name:snd.cur, vol:snd.vol, muted:snd.muted});
+      paintSound();
+    }
+  });
+  bar.addEventListener('input', function(ev){
+    if(ev.target.id !== 'sndvol') return;
+    snd.vol = parseInt(ev.target.value, 10) || 0;
+    if(snd.vol > 0) snd.muted = false;
+    sndApply(); paintSound();
+    store.set('maro.sound.v1', {name:snd.cur, vol:snd.vol, muted:snd.muted});
+  });
+  paintSound();
+}
+var focus = {acc:0, start:0, running:false, tick:null};
+var BASE_TITLE = document.title;
+function fmtMs(ms){
+  var t = Math.floor(ms / 1000), h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), ss = t % 60;
+  function p(n){ return (n < 10 ? '0' : '') + n; }
+  return (h ? h + ':' + p(m) : p(m)) + ':' + p(ss);
+}
+function focusElapsed(){ return focus.acc + (focus.running ? (Date.now() - focus.start) : 0); }
+function focusPaint(){
+  var t = document.getElementById('focusT'), b = document.getElementById('focusBtn');
+  if(!t) return;
+  var e = focusElapsed();
+  if(!focus.running && e === 0){
+    t.textContent = 'Focus';
+    if(b){ b.classList.remove('run'); b.title = 'Focus timer — tap to start'; }
+    if(document.title !== BASE_TITLE) document.title = BASE_TITLE;
+    return;
+  }
+  t.textContent = fmtMs(e) + (focus.running ? '' : ' ⏸');
+  if(b){ b.classList.toggle('run', focus.running); b.title = focus.running ? 'Focus timer — tap to pause' : 'Focus timer — tap to resume'; }
+  document.title = fmtMs(e) + ' · ' + BASE_TITLE;
+}
+function focusSave(){
+  store.set('maro.focus.v1', {acc:focus.acc, start:focus.start, running:focus.running});
+}
+function focusStart(){
+  if(focus.running) return;
+  focus.running = true; focus.start = Date.now();
+  focusSave(); focusPaint();
+  if(focus.tick) clearInterval(focus.tick);
+  focus.tick = setInterval(focusPaint, 500);
+}
+function focusPause(){
+  if(!focus.running) return;
+  focus.acc = focusElapsed(); focus.running = false;
+  focusSave(); focusPaint();
+  if(focus.tick){ clearInterval(focus.tick); focus.tick = null; }
+}
+function focusToggle(){ focus.running ? focusPause() : focusStart(); }
+function focusReset(){
+  focus.acc = 0; focus.running = false; focus.start = 0;
+  if(focus.tick){ clearInterval(focus.tick); focus.tick = null; }
+  focusSave(); focusPaint();
+}
+function focusInit(){
+  var st = store.get('maro.focus.v1', null);
+  if(st && typeof st === 'object'){
+    focus.acc = st.acc || 0; focus.start = st.start || 0; focus.running = !!st.running;
+  }
+  if(focus.running){
+    if(!focus.start || focus.start > Date.now()){ focus.acc = focus.acc || 0; focus.running = false; }
+    else { focus.tick = setInterval(focusPaint, 500); }
+  }
+  var b = document.getElementById('focusBtn');
+  if(b){
+    b.addEventListener('click', function(ev){
+      if(ev.target.closest('#focusX')){ focusReset(); return; }
+      focusToggle();
+    });
+    b.addEventListener('contextmenu', function(ev){ ev.preventDefault(); focusReset(); });
+  }
+  focusPaint();
+}
+function sndLoad(){
+  var v = store.get('maro.sound.v1', null);
+  if(v && typeof v === 'object'){
+    if(typeof v.vol === 'number') snd.vol = v.vol;
+    snd.muted = !!v.muted;
+  }
 }
 function bindSwipe(){
   var card = view.querySelector('[data-act="flip"]');
@@ -1732,6 +1882,8 @@ document.querySelector('.hbtn').addEventListener('click', function(){
   render();
 });
 paintLangBtn();
+sndLoad();
+focusInit();
 render();
 })();
 </script>
