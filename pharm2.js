@@ -3053,8 +3053,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.51",
   "img": "pages/m/cn/p-19.webp",
-  "moa": "D2 blockade",
-  "uses": "Schizophrenia; bipolar disorder; psychotic depression; dementia-related psychosis; drug-induced psychosis"
+  "moa": "Dopaminergic pathways of clinical relevance: 1. Mesolimbic-mesocortical (ventral tegmentum → limbic system + neocortex): blockade here = ANTIPSYCHOTIC EFFECT (↓ positive symptoms). 2. Nigrostriatal (substantia nigra → caudate/putamen): blockade here = EXTRAPYRAMIDAL SIDE EFFECTS (EPS). 3. Tuberoinfundibular (arcuate nucleus → pituitary portal): dopamine normally inhibits prolactin; blockade = HYPERPROLACTINEMIA — galactorrhea, amenorrhea, sexual dysfunction & osteoporosis. 4. Medullary-periventricular: motor nucleus of vagus.",
+  "uses": "Antipsychotic drugs reduce psychotic symptoms across many conditions: schizophrenia, bipolar disorder, psychotic depression, dementia-related psychosis, drug-induced psychosis."
  },
  {
   "id": "mm-chlorpromazine-thioridazine",
@@ -3063,7 +3063,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.51",
   "img": "pages/m/cn/p-19.webp",
-  "moa": "Low-potency D2 blocker"
+  "moa": "Chlorpromazine (aliphatic phenothiazine): low potency, high sedation, high weight gain. Thioridazine (piperidine phenothiazine): less EPS, more anticholinergic.",
+  "uses": "Schizophrenia and other psychotic disorders. Chlorpromazine also causes photosensitivity, blue-gray skin discoloration and corneal/lens deposits with prolonged high doses; it is among the most sedating and the most hypotensive (α1 blockade)."
  },
  {
   "id": "mm-perphenazine",
@@ -3072,8 +3073,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.51",
   "img": "pages/m/cn/p-19.webp",
-  "moa": "High-potency D2 blocker",
-  "uses": "Psychosis"
+  "moa": "Piperazine phenothiazine: high potency, high EPS, less sedation.",
+  "uses": "Schizophrenia and other psychotic disorders."
  },
  {
   "id": "mm-molindone",
@@ -3082,7 +3083,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.51",
   "img": "pages/m/cn/p-19.webp",
-  "moa": "D2 blocker"
+  "moa": "First-generation antipsychotic (others group): high potency, low autonomic effects.",
+  "uses": "Schizophrenia and other psychotic disorders."
  },
  {
   "id": "mm-clozapine",
@@ -3091,8 +3093,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.52",
   "img": "pages/m/cn/p-19.webp",
-  "moa": "Low D2 / high 5-HT2A block",
-  "uses": "Schizophrenia"
+  "moa": "Second-generation antipsychotic prototype (discovered 1959): low D2/high 5-HT2A ratio = hallmark of atypicality.",
+  "uses": "Most widely used type now; lower EPS. AGANULOCYTOSIS 1–2% risk, potentially fatal — absolute neutrophil count monitoring is mandatory: weekly ×6 months → biweekly ×6 months → monthly. Myocarditis, potentially fatal, especially in the first 4 weeks (monitor CRP, troponin & eosinophil count). Most epileptogenic (dose-dependent). Rapid and severe relapse on discontinuation — NEVER stop abruptly unless emergency."
  },
  {
   "id": "mm-olanzapine-quetiapine",
@@ -3101,8 +3103,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.52",
   "img": "pages/m/cn/p-19.webp",
-  "moa": "5-HT2A + D2 blockade",
-  "uses": "Schizophrenia: positive and negative symptoms"
+  "moa": "Second-generation antipsychotics: low D2/high 5-HT2A ratio.",
+  "uses": "Olanzapine: mania. Quetiapine: bipolar depression and mania. Both are among the most sedating and carry the greatest metabolic risk — weight gain and diabetes, especially olanzapine and clozapine (H1, M, 5-HT2C blockade); monitoring of BMI, fasting glucose and lipids is required."
  },
  {
   "id": "mm-aripiprazole",
@@ -3111,8 +3113,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.52",
   "img": "pages/m/cn/p-19.webp",
-  "moa": "Partial D2 agonist",
-  "uses": "Schizophrenia; mania"
+  "moa": "Partial D2 agonist + 5-HT2A antagonist: functional antagonism at high dopamine, functional agonism at low dopamine.",
+  "uses": "Schizophrenia and bipolar disorder. Minimal prolactin elevation; least sedating group."
  },
  {
   "id": "mm-brexpiprazole",
@@ -3121,7 +3123,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.52",
   "img": "pages/m/cn/p-19.webp",
-  "uses": "Schizophrenia"
+  "uses": "Schizophrenia and adjunctive treatment of depression.",
+  "moa": "Partial D2 agonist + 5-HT2A antagonist: functional antagonism at high dopamine, functional agonism at low dopamine."
  },
  {
   "id": "mm-cariprazine",
@@ -3130,8 +3133,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.52",
   "img": "pages/m/cn/p-19.webp",
-  "moa": "D3 partial agonist",
-  "uses": "Schizophrenia; negative symptoms"
+  "moa": "D3 partial agonist selectivity. D3 selectivity may improve negative symptoms.",
+  "uses": "Schizophrenia and bipolar mania."
  },
  {
   "id": "mm-lithium",
@@ -3140,8 +3143,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.56",
   "img": "pages/m/cn/p-20.webp",
-  "moa": "Inositol depletion",
-  "uses": "Bipolar disorder: mania and maintenance"
+  "moa": "Not fully understood. (1) Inhibits inositol monophosphatase → ↓ phosphoinositide second messenger cycle (blocks IP3 recycling to inositol). (2) Inhibits glycogen synthase kinase-3 (GSK-3β). (3) Inhibits adenylyl cyclase → ↓ cAMP production. (4) Modulates Na⁺/K⁺-ATPase.",
+  "uses": "Bipolar disorder (mania and maintenance); bipolar depression; augmentation of antidepressants; cluster headaches."
  },
  {
   "id": "mm-valproate-divalproex-2",
@@ -3150,7 +3153,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.56",
   "img": "pages/m/cn/p-20.webp",
-  "uses": "Acute mania"
+  "uses": "Bipolar disorder: effective for acute mania.",
+  "moa": "Multiple: ↑ brain GABA, blocks sustained Na+ channel firing, blocks T-type Ca+2 channels."
  },
  {
   "id": "mm-carbamazepine-2",
@@ -3159,7 +3163,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.56",
   "img": "pages/m/cn/p-20.webp",
-  "uses": "Acute mania; maintenance"
+  "uses": "Bipolar disorder: acute mania and maintenance.",
+  "moa": "Blocks voltage-gated Na+ channels in sustained high-frequency firing neurons (use-dependent block)."
  },
  {
   "id": "mm-lamotrigine-2",
@@ -3168,7 +3173,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.56",
   "img": "pages/m/cn/p-20.webp",
-  "uses": "Maintenance of bipolar depression; reduces depressive relapse; NOT effective for acute mania"
+  "uses": "Bipolar disorder: maintenance of bipolar depression; reduces depressive relapse; NOT effective for acute mania.",
+  "moa": "Na+ channel blocker (use-dependent); may also reduce presynaptic glutamate release."
  },
  {
   "id": "mm-quetiapine",
@@ -3177,8 +3183,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.56",
   "img": "pages/m/cn/p-20.webp",
-  "moa": "5-HT2A + D2 blockade",
-  "uses": "Bipolar depression; mania"
+  "moa": "Second-generation antipsychotic: low D2/high 5-HT2A ratio.",
+  "uses": "Bipolar depression and mania. Among the most sedating antipsychotics."
  },
  {
   "id": "mm-olanzapine",
@@ -3187,8 +3193,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.56",
   "img": "pages/m/cn/p-20.webp",
-  "moa": "LITHIUM",
-  "uses": "Mania"
+  "moa": "Second-generation antipsychotic: low D2/high 5-HT2A ratio.",
+  "uses": "Bipolar mania. Highest metabolic risk with clozapine — weight gain and diabetes (H1, M, 5-HT2C blockade); monitoring required."
  },
  {
   "id": "mm-lithium-2",
@@ -3197,8 +3203,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antipsychotics",
   "book": "book p.57",
   "img": "pages/m/cn/p-20.webp",
-  "moa": "Inhibits inositol monophosphatase LITHIUM — ADVERSE EFFECTS LITHIUM — INTERACTIONS",
-  "uses": "Bipolar disorder (mania and maintenance); bipolar depression; augmentation of antidepressants; cluster headaches p.58 p.59"
+  "moa": "Inhibits inositol monophosphatase, GSK-3β and adenylyl cyclase; modulates Na⁺/K⁺-ATPase.",
+  "uses": "Pharmacokinetics: complete oral absorption, no protein binding, distributes in total body water, eliminated exclusively renally (filtered and ~80% reabsorbed in the proximal tubule, like Na); measure the serum level 12 hours after the last dose (trough); renal clearance parallels creatinine clearance. Adverse effects: fine tremor (propranolol helps), polyuria/polydipsia (nephrogenic DI → amiloride or thiazide + ↓ dose), cognitive dulling, weight gain, GI distress; goiter and hypothyroidism 10–20% (monitor TSH, treat with levothyroxine, no need to stop lithium); T-wave flattening/inversion (benign); Ebstein anomaly (avoid in the 1st trimester if possible)."
  },
  {
   "id": "mm-ssris-fluoxetine-citalopram-escitalopram",
