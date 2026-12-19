@@ -1058,11 +1058,13 @@ function shortWhen(t){
   return wd + ' ' + dt.getDate() + ' ' + m + ' \u00b7 ' + hh + ':' + (mm < 10 ? '0' + mm : mm) + ' ' + ap;
 }
 function targetHTML(){
-  var list = examTargets(1).concat(targetsOf());
+  /* the home shows the exam countdown and nothing else: an older target saved on the
+     device or the account is not drawn here any more */
+  var list = examTargets(1);
   if(!list.length){
-    return '<div class="target" id="targetbox"><div class="thead"><span class="tk">Your next target</span>' +
+    return '<div class="target en" id="targetbox"><div class="thead"><span class="tk">Next exam</span>' +
       '<button class="btn ghost tbtn" type="button" data-b="tgt-settings">Settings</button></div>' +
-      '<p class="muted" style="margin:8px 0 0">No target set yet. Set one in Settings and its countdown lives here.</p></div>';
+      '<p class="muted" style="margin:8px 0 0">No exam ahead in the schedule.</p></div>';
   }
   return '<div id="targetbox">' + list.map(function(t, i){ return targetCard(t, i === 0); }).join('') +
     (list[0] && list[0].exam ? examSoonHTML() : '') + '</div>';
@@ -1096,8 +1098,6 @@ function decorate(){
     '<span class="cnote">' + (cidx < TIERS.length - 1 ? (pr.pct + '% of the year · ' + toNext + ' cards to ' + esc(TIERS[cidx + 1].name)) : 'Every card known. The summit.') + '</span>' +
     '</div>';
   h += targetHTML();
-  var g = goalProgress(goal);
-  if(g) h += goalLine(goal);
   h += '<div class="totals">' +
     statCell('known', t.known, 'cards known') +
     statCell('answers', t.answers, 'answers') +
