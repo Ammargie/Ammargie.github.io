@@ -1605,7 +1605,6 @@ function renderDoctor(){
   });
   html += '</div><div class="row" style="margin-top:10px">' +
     '<button class="btn secondary" data-act="open" data-kind="all">Study all three together</button></div></div>';
-  html += drugsPanel(cards);
   view.innerHTML = html;
   document.getElementById('topnote').textContent = ar(hardCards().length) + ' cards marked hard';
 }
@@ -2319,15 +2318,7 @@ view.addEventListener('click', function(ev){
     state.view = 'setup';
     render(); return;
   }
-  if(act === 'open-drug'){
-    state.drug = el.getAttribute('data-drug') || '';
-    state.pendingKind = 'all';
-    state.kind = 'all';
-    state.onlyHard = false;
-    state.sel = [];
-    state.view = 'setup';
-    render(); return;
-  }
+  if(act === 'open-drug'){ return; }   /* no drug screens any more: books and their questions only */
   if(act === 'all-drugs'){
     state.drug = '';
     state.view = 'home';
@@ -2533,7 +2524,7 @@ function showReminderPart(card, comp){
     '<span class="kick">' + esc(kindInfo(comp.kind).label) + '</span><h3 class="en">' + esc(card.name || card.chapter || '') + '</h3>' +
     '<div class="block"><span class="lab">' + esc(partLabel(comp.kind)) + '</span><p>' + esc(comp.text) + '</p></div>' +
     '<div class="row" style="margin-top:16px">' +
-    (card.drug ? '<button class="btn primary" data-act="open-drug" data-drug="' + esc(card.drug) + '">Study ' + esc(card.drug) + '</button>' : '') +
+    
     '<button class="btn secondary" data-act="close-modal">Close</button></div></div></div>';
   modal.innerHTML = html;
   modal.hidden = false;
@@ -2546,7 +2537,7 @@ function showReminder(card){
     html += '<div class="block"><span class="lab">' + esc(partLabel(c.kind)) + '</span><p>' + esc(c.text) + '</p></div>';
   });
   html += '<div class="row" style="margin-top:16px">' +
-    (card.drug ? '<button class="btn primary" data-act="open-drug" data-drug="' + esc(card.drug) + '">Study ' + esc(card.drug) + '</button>' : '') +
+    
     '<button class="btn secondary" data-act="close-modal">Close</button></div></div></div>';
   modal.innerHTML = html;
   modal.hidden = false;
