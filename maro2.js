@@ -1154,7 +1154,8 @@ MARO.render = function(){
 readLocal();
 readGoal();
 applyPrefs();
-setTimeout(showMoti, 700);
+/* the verse no longer opens on him: it waits to be asked for (the MARO mark in the header) */
+window.MARO_SHOW_VERSE = showMoti;
 /* the header avatar follows the theme, so paint the topbar once the theme is settled */
 setTimeout(function(){ try{ if(document.getElementById('acctBtn')) MARO.render(); }catch(e){} }, 60);
 })();
