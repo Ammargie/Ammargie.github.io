@@ -1037,6 +1037,9 @@ function chapterRows(fullList, cnt, sel){
   cnt = chapterCounts(list);
   window.__chapCounts = cnt;
   window.__chapAll = list.length;
+  if(state.sel && state.sel.length){
+    state.sel = state.sel.filter(function(k){ return (cnt[k] || 0) > 0; });
+  }
   var chapters = [];
   list.forEach(function(c){ if(c.chapter && chapters.indexOf(c.chapter) < 0) chapters.push(c.chapter); });
   chapters.sort(sectionSort);
@@ -1482,7 +1485,7 @@ function renderHome(){
     '<span><b>Add me</b><i>Send me a friend request on the site</i></span></button>' +
     '</div></div>';
 
-  html += statsPanel(yCards) + addPanel(yCards);
+  html += statsPanel(yCards);
   view.innerHTML = html;
   updateSelUI();
   document.getElementById('topnote').textContent = ar(yCards.filter(function(c){ return isHard(c.id); }).length) + ' cards marked hard';
@@ -1760,10 +1763,9 @@ function renderKind(){
     if(state.note) html += '<p class="muted" style="margin-top:8px">' + esc(state.note) + '</p>';
   } else {
     html += '<div class="panel"><p><b>' + (state.onlyHard ? 'No cards marked hard' : 'No cards in this section') + '</b></p>' +
-      '<p class="muted">' + (state.onlyHard ? 'Mark the hard cards while you revise and you will find them here.' : 'Go back to the sections, or add a card below.') + '</p>' +
+      '<p class="muted">' + (state.onlyHard ? 'Mark the hard cards while you revise and you will find them here.' : 'Go back to the sections and pick what you want to study.') + '</p>' +
       '<div class="row"><button class="btn secondary" data-act="home">All sections</button></div></div>';
   }
-  if(!current) html += addPanel();
   view.innerHTML = html;
   bindSwipe();
   bindSound();
@@ -2255,7 +2257,8 @@ view.addEventListener('click', function(ev){
       var yi = selList().indexOf(yv);
       if(yi > -1) state.sel.splice(yi, 1); else state.sel.push(yv);
     }
-    render(); return;
+    /* stay exactly where he is: no re-render, no jump to the top */
+    updateSelUI(); return;
   }
   if(act === 'pick-show'){
     state.show = el.getAttribute('data-show') || 'all';
@@ -2276,7 +2279,7 @@ view.addEventListener('click', function(ev){
     state.sel = every
       ? pickedNow.filter(function(ch){ return pool.indexOf(ch) < 0; })
       : pickedNow.concat(pool.filter(function(ch){ return pickedNow.indexOf(ch) < 0; }));
-    render(); return;
+    updateSelUI(); return;
   }
   if(act === 'sel-all'){
     state.sel = chaptersOf(state.pendingKind && state.view === 'setup'

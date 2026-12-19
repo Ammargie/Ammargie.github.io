@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diabetes Mellitus · Dr. Moussa · MARO</title>
+<meta name="theme-color" content="#0f6b62">
+<link rel="icon" href="icons/maro-192.png">
+<style>
+:root{
+  --cream:#fbf7ec; --card:#fffdf8; --ink:#16272a; --muted:#6d7c7a; --line:#e6ddc6;
+  --teal:#0f6b62; --teal-soft:#e7f1ef; --gold:#b08a24; --gold-soft:#f3e7c6; --gold-line:#d9c48b;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 64px}
+a{color:var(--teal)}
+
+/* top band */
+.band{background:var(--teal);color:#fff;border-bottom:3px solid var(--gold)}
+.bandin{max-width:1080px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.4px}
+.brand img{width:26px;height:26px;border-radius:7px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.brand .ar{font-size:17px;direction:rtl}
+.brand .sl{opacity:.55;margin:0 3px}
+.band .mid{flex:1;min-width:120px;text-align:center;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;opacity:.9}
+.band .who{font-size:12px;font-weight:700;letter-spacing:.6px;opacity:.95;text-align:right}
+
+/* hero */
+.hero{padding:34px 0 8px}
+.kick{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);font-weight:800}
+h1{margin:6px 0 8px;font-size:clamp(28px,5.2vw,44px);line-height:1.1;letter-spacing:-.5px}
+.lede{color:var(--muted);max-width:62ch;margin:0}
+.meta{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:700;letter-spacing:.4px;padding:6px 11px;border-radius:999px;
+  background:var(--teal-soft);color:var(--teal);border:1px solid #cfe3df}
+.pill.g{background:var(--gold-soft);color:#7c5f10;border-color:var(--gold-line)}
+
+/* section */
+.sec{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:16px;padding:18px 18px 14px;margin:18px 0;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.sechead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.num{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--gold)}
+.sechead h2{margin:0;font-size:clamp(17px,2.6vw,21px);letter-spacing:.2px;line-height:1.25}
+.book{margin-left:auto;font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--teal);
+  background:var(--teal-soft);border:1px solid #cfe3df;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start;margin-top:14px}
+@media (max-width:760px){.body{grid-template-columns:minmax(0,1fr)}}
+
+.row{position:relative;padding:0 0 14px 18px}
+.row+.row{border-top:1px dashed var(--line);padding-top:14px}
+.row::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.drug{margin:0 0 6px;font-size:16px;font-weight:800;color:var(--teal);line-height:1.35}
+.kv{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;margin:3px 0}
+.kv .k{font-size:10.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.kv .v{font-size:15.5px;line-height:1.5}
+@media (max-width:520px){.kv{grid-template-columns:1fr;gap:1px}.kv .k{padding-top:0}}
+
+figure{margin:0}
+.pimg{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:#fff;cursor:zoom-in;box-shadow:0 2px 8px rgba(22,39,42,.06)}
+.pimg img{display:block;width:100%;height:auto}
+.pcap{display:block;font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--muted);text-align:center;padding:7px 4px 0}
+
+.more{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.more .lab{font-size:10.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted)}
+.more span.t{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:#fffdf7}
+.more span.t b{color:var(--teal);font-weight:800}
+
+.mnem{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.mnem .mk{font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#7c5f10;
+  background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:4px 10px}
+.mnem .letters{font-size:16px;font-weight:800;letter-spacing:2px;color:var(--gold)}
+.mnem .note{font-size:11.5px;color:var(--muted)}
+
+footer.end{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:12px;color:var(--muted)}
+footer.end img{width:22px;height:22px;border-radius:6px;display:block}
+footer.end .r{margin-left:auto;font-weight:700;letter-spacing:.5px}
+
+/* zoom */
+#zoom{position:fixed;inset:0;background:rgba(12,24,26,.92);display:none;z-index:99;padding:14px;
+  align-items:center;justify-content:center;flex-direction:column;gap:10px}
+#zoom.on{display:flex}
+#zoom img{max-width:100%;max-height:calc(100% - 58px);border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#zoom .zbar{display:flex;align-items:center;gap:12px;color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px}
+#zoom .zbar button{font:inherit;color:#0b1a1c;background:var(--gold-soft);border:0;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer}
+
+@media (max-width:620px){
+  .bandin{padding:10px 14px;gap:6px}
+  .band .mid{display:none}
+  .band .who{font-size:10.5px;letter-spacing:.3px;text-align:left;flex:1 1 100%;order:3}
+  .brand{flex:1}
+  h1{font-size:30px}
+}
+@media print{
+  @page{size:A4;margin:13mm 12mm}
+  body{background:#fff;font-size:11pt}
+  .band{background:var(--teal) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{padding:0;max-width:none}
+  .hero{padding:14px 0 4px}
+  .sec{break-inside:avoid;page-break-inside:avoid;box-shadow:none;margin:10px 0;padding:12px 12px 10px}
+  .body{grid-template-columns:minmax(0,1fr) 88mm;gap:12px}
+  .pimg{cursor:default;box-shadow:none}
+  #zoom{display:none !important}
+  .kv .v{font-size:10.5pt}
+  .drug{font-size:11.5pt}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="band"><div class="bandin">
+  <span class="brand"><img src="icons/maro-gold-180.png" alt=""><span class="ar" dir="rtl" lang="ar">عمار</span><span class="sl">/</span>MARO</span>
+  <span class="mid">Dr. Moussa · VIP Academy</span>
+  <span class="who">Important practical team · KASR ALAINY 198</span>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="kick">Endocrine book · Dr. Moussa</div>
+    <h1>Diabetes Mellitus</h1>
+    <p class="lede">The chapter as the book writes it: every drug class with its mechanism and uses, the book page beside it, and our letter fingerprint under each section.</p>
+    <div class="meta">
+      <span class="pill">11 sections</span>
+      <span class="pill">12 drugs</span>
+      <span class="pill">book p.1–23</span>
+      <span class="pill g">MARO fingerprint on every section</span>
+    </div>
+  </div>
+
+  <section class="sec" id="s01"><div class="sechead"><span class="num">01</span><h2>Insulin</h2><span class="book">book p.2</span></div><div class="body"><div class="txt"><div class="row"><p class="drug">Insulin</p><div class="kv"><span class="k">Mechanism</span><span class="v">tyrosine kinase receptor → GLUT-4 translocation</span></div><div class="kv"><span class="k">Uses</span><span class="v">all cases of insulin-dependent (type 1) DM; type 2 DM temporarily during stress (infection, operation, pregnancy); type 2 DM permanently after failure of diet + exercise + oral hypoglycemics, in renal impairment, post-DKA; emergency treatment of DKA & non-ketotic hyperosmolar coma; hyperkalemia due to renal failure</span></div></div><div class="more"><span class="lab">Further in the book</span><span class="t">Forms & routes of insulin administration <b>· p.3</b></span><span class="t">Types of insulin — onset, peak & duration <b>· p.4</b></span><span class="t">Mixing rule, premixed insulins & delivery systems <b>· p.5</b></span><span class="t">Regimens of insulin therapy & side effects <b>· p.6</b></span><span class="t">Side effects of insulin <b>· p.7</b></span></div></div><figure><button class="pimg" data-page="book p.2" data-full="pages/m/en/p-02.webp" type="button" aria-label="Open the whole book page book p.2"><img src="pages/m/en/s-01.webp" alt="The part of the book page for this section" loading="lazy" decoding="async"></button><span class="pcap">book p.2 · tap for the whole page</span></figure></div><div class="mnem"><span class="mk">MARO fingerprint</span><span class="letters">T · G</span><span class="note">our letters, taken from the book’s own words</span></div></section>
+<section class="sec" id="s02"><div class="sechead"><span class="num">02</span><h2>Sulfonylureas</h2><span class="book">book p.8</span></div><div class="body"><div class="txt"><div class="row"><p class="drug">Sulfonylureas — tolbutamide, acetohexamide, chlorpropamide, glimepiride, gliclazide, glibenclamide, glipizide</p><div class="kv"><span class="k">Mechanism</span><span class="v">block β-cell K-ATP channels → insulin release</span></div><div class="kv"><span class="k">Uses</span><span class="v">type 2 DM after failure of diet regulation & exercise — non-obese patients, no stress, no major organ disease, no history of DKA; needs ~30% functional β-cells, ineffective in type 1</span></div></div><div class="more"><span class="lab">Further in the book</span><span class="t">Sulfonylurea preparations <b>· p.9</b></span><span class="t">Sulfonylurea adverse effects & interactions <b>· p.10</b></span></div></div><figure><button class="pimg" data-page="book p.8" data-full="pages/m/en/p-02.webp" type="button" aria-label="Open the whole book page book p.8"><img src="pages/m/en/s-02.webp" alt="The part of the book page for this section" loading="lazy" decoding="async"></button><span class="pcap">book p.8 · tap for the whole page</span></figure></div><div class="mnem"><span class="mk">MARO fingerprint</span><span class="letters">B · I</span><span class="note">our letters, taken from the book’s own words</span></div></section>
+<section class="sec" id="s03"><div class="sechead"><span class="num">03</span><h2>Other Secretagogues & Metformin</h2><span class="book">book p.11–12</span></div><div class="body"><div class="txt"><div class="row"><p class="drug">Repaglinide, mitiglinide, nateglinide</p><div class="kv"><span class="k">Mechanism</span><span class="v">regulate β-cell K-ATP channels → insulin release</span></div><div class="kv"><span class="k">Uses</span><span class="v">controlling postprandial glucose excursions</span></div></div><div class="row"><p class="drug">Metformin</p><div class="kv"><span class="k">Mechanism</span><span class="v">activates AMPK → ↓ hepatic gluconeogenesis</span></div><div class="kv"><span class="k">Uses</span><span class="v">type 2 DM: first-line at diagnosis, particularly overweight/obese — alone or with other oral antidiabetics and/or insulin; ovulation induction in polycystic ovary syndrome (PCOS)</span></div></div></div><figure><button class="pimg" data-page="book p.11–12" data-full="pages/m/en/p-02.webp" type="button" aria-label="Open the whole book page book p.11–12"><img src="pages/m/en/s-03.webp" alt="The part of the book page for this section" loading="lazy" decoding="async"></button><span class="pcap">book p.11–12 · tap for the whole page</span></figure></div><div class="mnem"><span class="mk">MARO fingerprint</span><span class="letters">K · A</span><span class="note">our letters, taken from the book’s own words</span></div></section>
+<section class="sec" id="s04"><div class="sechead"><span class="num">04</span><h2>Thiazolidinediones</h2><span class="book">book p.13</span></div><div class="body"><div class="txt"><div class="row"><p class="drug">Pioglitazone</p><div class="kv"><span class="k">Mechanism</span><span class="v">PPAR-γ agonist → GLUT-1/GLUT-4, lipoprotein lipase</span></div><div class="kv"><span class="k">Uses</span><span class="v">type 2 DM (insulin sensitizer); non-diabetic insulin-resistant patients after stroke/TIA — ↓ neointimal proliferation after coronary stenting, reduces subsequent stroke/MI risk</span></div></div></div><figure><button class="pimg" data-page="book p.13" data-full="pages/m/en/p-03.webp" type="button" aria-label="Open the whole book page book p.13"><img src="pages/m/en/s-04.webp" alt="The part of the book page for this section" loading="lazy" decoding="async"></button><span class="pcap">book p.13 · tap for the whole page</span></figure></div><div class="mnem"><span class="mk">MARO fingerprint</span><span class="letters">P · G · L</span><span class="note">our letters, taken from the book’s own words</span></div></section>
+<section class="sec" id="s05"><div class="sechead"><span class="num">05</span><h2>α-Glucosidase Inhibitors</h2><span class="book">book p.14</span></div><div class="body"><div class="txt"><div class="row"><p class="drug">Acarbose, miglitol</p><div class="kv"><span class="k">Mechanism</span><span class="v">inhibit intestinal α-glucosidase → ↓ starch digestion</span></div><div class="kv"><span class="k">Uses</span><span class="v">type 2 DM: alone or with a sulfonylurea or metformin</span></div></div></div><figure><button class="pimg" data-page="book p.14" data-full="pages/m/en/p-03.webp" type="button" aria-label="Open the whole book page book p.14"><img src="pages/m/en/s-05.webp" alt="The part of the book page for this section" loading="lazy" decoding="async"></button><span class="pcap">book p.14 · tap for the whole page</span></figure></div><div class="mnem"><span class="mk">MARO fingerprint</span><span class="letters">I · D</span><span class="note">our letters, taken from the book’s own words</span></div></section>
+<section class="sec" id="s06"><div class="sechead"><span class="num">06</span><h2>GLP-1 Receptor Agonists</h2><span class="book">book p.15–16</span></div><div class="body"><div class="txt"><div class="row"><p class="drug">Exenatide, liraglutide, dulaglutide, semaglutide (SC &amp; oral)</p><div class="kv"><span class="k">Mechanism</span><span class="v">GLP-1 receptor agonist: ↑ glucose-dependent insulin, ↓ glucagon, ↓ gastric emptying, ↓ appetite</span></div><div class="kv"><span class="k">Uses</span><span class="v">type 2 DM; obesity — liraglutide and semaglutide are approved for weight loss</span></div></div><div class="more"><span class="lab">Further in the book</span><span class="t">GLP-1 agonist adverse effects <b>· p.17</b></span></div></div><figure><button class="pimg" data-page="book p.15–16" data-full="pages/m/en/p-03.webp" type="button" aria-label="Open the whole book page book p.15–16"><img src="pages/m/en/s-06.webp" alt="The part of the book page for this section" loading="lazy" decoding="async"></button><span class="pcap">book p.15–16 · tap for the whole page</span></figure></div><div class="mnem"><span class="mk">MARO fingerprint</span><span class="letters">I · G · E · A</span><span class="note">our letters, taken from the book’s own words</span></div></section>
+<section class="sec" id="s07"><div class="sechead"><span class="num">07</span><h2>Dual GIP/GLP-1 Agonist & DPP-4 Inhibitors</h2><span class="book">book p.18</span></div><div class="body"><div class="txt"><div class="row"><p class="drug">Tirzepatide</p><div class="kv"><span class="k">Mechanism</span><span class="v">dual GIP/GLP-1 receptor agonist</span></div><div class="kv"><span class="k">Uses</span><span class="v">type 2 DM; obesity (average weight loss 6.2–12.9 kg)</span></div></div><div class="row"><p class="drug">DPP-4 inhibitors (gliptins) — sitagliptin, linagliptin, alogliptin, vildagliptin, saxagliptin</p><div class="kv"><span class="k">Mechanism</span><span class="v">block DPP-4 → ↑ endogenous GLP-1 and GIP</span></div><div class="kv"><span class="k">Uses</span><span class="v">type 2 DM</span></div></div><div class="more"><span class="lab">Further in the book</span><span class="t">DPP-4 inhibitors — individual agents & adverse effects <b>· p.19</b></span></div></div><figure><button class="pimg" data-page="book p.18" data-full="pages/m/en/p-03.webp" type="button" aria-label="Open the whole book page book p.18"><img src="pages/m/en/s-07.webp" alt="The part of the book page for this section" loading="lazy" decoding="async"></button><span class="pcap">book p.18 · tap for the whole page</span></figure></div><div class="mnem"><span class="mk">MARO fingerprint</span><span class="letters">D · B</span><span class="note">our letters, taken from the book’s own words</span></div></section>
+<section class="sec" id="s08"><div class="sechead"><span class="num">08</span><h2>Amylin Analogue</h2><span class="book">book p.20</span></div><div class="body"><div class="txt"><div class="row"><p class="drug">Pramlintide</p><div class="kv"><span class="k">Mechanism</span><span class="v">amylin analogue: ↓ glucagon, ↓ gastric emptying, ↓ appetite</span></div><div class="kv"><span class="k">Uses</span><span class="v">T1DM and insulin-treated T2DM (SC before meals); most useful in T1DM with postprandial hyperglycemia</span></div></div></div><figure><button class="pimg" data-page="book p.20" data-full="pages/m/en/p-04.webp" type="button" aria-label="Open the whole book page book p.20"><img src="pages/m/en/s-08.webp" alt="The part of the book page for this section" loading="lazy" decoding="async"></button><span class="pcap">book p.20 · tap for the whole page</span></figure></div><div class="mnem"><span class="mk">MARO fingerprint</span><span class="letters">G · E · A</span><span class="note">our letters, taken from the book’s own words</span></div></section>
+<section class="sec" id="s09"><div class="sechead"><span class="num">09</span><h2>SGLT2 Inhibitors</h2><span class="book">book p.21</span></div><div class="body"><div class="txt"><div class="row"><p class="drug">Canagliflozin, dapagliflozin, empagliflozin, ertugliflozin</p><div class="kv"><span class="k">Mechanism</span><span class="v">block SGLT2 → glycosuria</span></div><div class="kv"><span class="k">Uses</span><span class="v">type 2 DM — recommended early, alongside or after metformin, and in established CVD, heart failure or CKD regardless of HbA1c</span></div></div></div><figure><button class="pimg" data-page="book p.21" data-full="pages/m/en/p-04.webp" type="button" aria-label="Open the whole book page book p.21"><img src="pages/m/en/s-09.webp" alt="The part of the book page for this section" loading="lazy" decoding="async"></button><span class="pcap">book p.21 · tap for the whole page</span></figure></div><div class="mnem"><span class="mk">MARO fingerprint</span><span class="letters">B · G</span><span class="note">our letters, taken from the book’s own words</span></div></section>
+<section class="sec" id="s10"><div class="sechead"><span class="num">10</span><h2>Teplizumab</h2><span class="book">book p.22</span></div><div class="body"><div class="txt"><div class="row"><p class="drug">Teplizumab</p><div class="kv"><span class="k">Mechanism</span><span class="v">anti-CD3 monoclonal antibody → modulates autoreactive T cells</span></div><div class="kv"><span class="k">Uses</span><span class="v">delays progression to clinical T1DM in high-risk pre-T1DM individuals (stage 2, with autoantibodies &amp; dysglycemia); NOT a treatment for established T1DM</span></div></div></div><figure><button class="pimg" data-page="book p.22" data-full="pages/m/en/p-04.webp" type="button" aria-label="Open the whole book page book p.22"><img src="pages/m/en/s-10.webp" alt="The part of the book page for this section" loading="lazy" decoding="async"></button><span class="pcap">book p.22 · tap for the whole page</span></figure></div><div class="mnem"><span class="mk">MARO fingerprint</span><span class="letters">A · M</span><span class="note">our letters, taken from the book’s own words</span></div></section>
+<section class="sec" id="s11"><div class="sechead"><span class="num">11</span><h2>Glucagon</h2><span class="book">book p.23</span></div><div class="body"><div class="txt"><div class="row"><p class="drug">Glucagon</p><div class="kv"><span class="k">Mechanism</span><span class="v">—</span></div><div class="kv"><span class="k">Uses</span><span class="v">emergency treatment of severe hypoglycemia when the patient is unconscious, or unable to take oral glucose and IV glucose is unavailable; IV glucagon for ERCP (relaxes the sphincter of Oddi); beta-blocker overdose (positive inotropic/chronotropic)</span></div></div></div><figure><button class="pimg" data-page="book p.23" data-full="pages/m/en/p-04.webp" type="button" aria-label="Open the whole book page book p.23"><img src="pages/m/en/s-11.webp" alt="The part of the book page for this section" loading="lazy" decoding="async"></button><span class="pcap">book p.23 · tap for the whole page</span></figure></div><div class="mnem"><span class="mk">MARO fingerprint</span><span class="letters">H · E · B</span><span class="note">our letters, taken from the book’s own words</span></div></section>
+
+  <footer class="end">
+    <img src="icons/maro-gold-180.png" alt="">
+    <span>Diabetes Mellitus · Dr. Moussa · Endocrine book</span>
+    <span class="r">عمار / MARO</span>
+  </footer>
+</div>
+
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Book page">
+  <img id="zimg" alt="Book page">
+  <div class="zbar"><span id="zlab">Book page</span><button type="button" id="zclose">Close</button></div>
+</div>
+<script>
+(function(){
+  var z=document.getElementById('zoom'), zi=document.getElementById('zimg'), zl=document.getElementById('zlab');
+  document.addEventListener('click', function(e){
+    var b=e.target.closest?e.target.closest('.pimg'):null;
+    if(b){ zi.src=b.getAttribute('data-full')||b.querySelector('img').getAttribute('src'); zl.textContent='Book page · '+b.getAttribute('data-page'); z.classList.add('on'); return; }
+    if(e.target.id==='zclose'||e.target===z){ z.classList.remove('on'); zi.removeAttribute('src'); }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ z.classList.remove('on'); } });
+})();
+</script>
+</body>
+</html>
