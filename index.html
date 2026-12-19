@@ -39,7 +39,11 @@ h2{font-size:20px;margin:0 0 4px;font-weight:700}
 p{margin:0 0 10px}
 .muted{color:var(--muted);font-size:15px}
 .fact{display:inline-block;background:var(--teal-soft);color:var(--teal-d);font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px;margin-bottom:10px}
-.topbar{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:6px}
+.topbar{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:6px}
+.topbar .brand{margin-inline-end:auto}
+.tctl{display:flex;align-items:center;gap:8px}
+#topnote{white-space:nowrap;font-size:12px;line-height:1.2}
+@media (max-width:560px){#topnote{flex-basis:100%;text-align:start;margin-top:-2px}}
 .brand{font-weight:900;font-size:15px;color:var(--teal-d);letter-spacing:.3px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin:20px 0;box-shadow:var(--shadow)}
 .panel>h2{display:flex;align-items:center;gap:8px}
@@ -264,7 +268,7 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 <div class="wrap">
   <div class="topbar noprint">
     <span class="brand">عمار / MARO</span>
-    <span style="display:flex;align-items:center;gap:8px"><button class="btn ghost" id="langBtn" type="button" aria-label="Language">EN</button><button class="btn ghost" id="themeBtn" type="button" aria-label="تبديل الوضع">ليلي</button><span class="muted" id="topnote"></span></span>
+    <span class="tctl"><button class="btn ghost" id="langBtn" type="button" aria-label="Language">EN</button><button class="btn ghost" id="themeBtn" type="button" aria-label="تبديل الوضع">ليلي</button></span><span class="muted" id="topnote"></span>
   </div>
   <div id="view"></div>
 </div>
