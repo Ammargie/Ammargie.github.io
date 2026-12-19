@@ -47,8 +47,12 @@ function savePrefs(silent){
   applyPrefs();
   if(!silent) push();
 }
+var lastTheme = null;
 function applyPrefs(){
-  if(MARO.theme) MARO.theme(prefs.theme === 'light' ? 'light' : 'dark');
+  var want = prefs.theme === 'light' ? 'light' : 'dark';
+  if(MARO.theme) MARO.theme(want);
+  if(lastTheme !== null && lastTheme !== want){ setTimeout(function(){ try{ MARO.render(); }catch(e){} }, 0); }
+  lastTheme = want;
   var f = Math.max(90, Math.min(140, +prefs.font || 100));
   try{ document.body.style.zoom = (f === 100 ? '' : (f / 100)); }catch(e){}
   var b = byId('themeBtn');
@@ -125,7 +129,25 @@ var css = ''
 + '.rladder .row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);font-size:13.5px;font-weight:800}'
 + '.rladder .row.on{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-d)}'
 + '.rladder .row .n{margin-inline-start:auto;font-size:12px;color:var(--muted);font-weight:800}'
++ '.glist{display:flex;flex-direction:column;gap:8px;margin-top:4px}'
++ '.gitem{border:1px solid var(--line);border-radius:14px;background:var(--card-2);overflow:hidden}'
++ '.ghead{display:flex;align-items:center;gap:8px;padding:11px 12px}'
++ '.gchev{width:26px;height:26px;border:0;background:none;color:var(--muted);font-size:17px;font-weight:900;cursor:pointer;line-height:1}'
++ '.gname{flex:1;min-width:0;border:0;background:none;font-family:inherit;color:inherit;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:2px}'
++ '.gname b{font-size:14px;font-weight:800}'
++ '.gname span{font-size:11.5px;color:var(--muted);font-weight:700}'
++ '.gbox{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--teal-d);font-size:14px;font-weight:900;cursor:pointer;flex:0 0 auto}'
++ '.gbox.on{background:var(--teal-soft);border-color:var(--teal)}'
++ '.gbox.some{border-color:var(--teal)}'
++ '.gchaps{display:flex;flex-direction:column;border-top:1px solid var(--line)}'
++ '.gchap{display:flex;align-items:center;gap:9px;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:none;font-family:inherit;color:inherit;font-size:13px;font-weight:700;text-align:start;cursor:pointer}'
++ '.gchap:last-child{border-bottom:0}'
++ '.gchap .cb{width:18px;height:18px;border-radius:5px;border:1px solid var(--line);background:var(--card);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;color:var(--teal-d);flex:0 0 auto}'
++ '.gchap .cb.on{background:var(--teal-soft);border-color:var(--teal)}'
++ '.gchap .cn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
++ '.gchap .cc{font-size:11.5px;color:var(--muted);font-weight:800}'
 + '.goalcard{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);margin:0 0 14px}'
++ '.goalcard .st{display:flex;flex-direction:column;gap:2px}'
 + '.goalcard .gt{font-size:12px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}'
 + '.goalcard .gv{font-size:15px;font-weight:900}'
 + '.setrow{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}'
@@ -330,13 +352,12 @@ function loadBoard(){
     box.innerHTML = '<p class="muted">The board is not open yet. It appears once the site has enough accounts in this year.</p>';
   });
 }
+var openGroups = {};
 function goalsView(){
   var cards = yearCards();
-  var srcs = {};
-  cards.forEach(function(c){ var s = c.src || 'moussa'; (srcs[s] = srcs[s] || {})[c.chapter || ''] = 1; });
   var g = goal || { src: '', chaps: [], target: 0 };
   var src = g.src || '';
-  var chaps = Object.keys(srcs[src] || {}).filter(Boolean).sort();
+  var groups = (window.MARO_CHAPTER_GROUPS && src) ? window.MARO_CHAPTER_GROUPS(src) : [];
   var h = '<h1>Goals</h1>';
   h += '<div class="panel"><h2>Set a goal</h2>' +
     '<p class="muted">Pick the doctor you are solving from, the chapters you will solve, and the number you are aiming for. Progress is measured against the goal, not against the whole site.</p>' +
@@ -345,10 +366,29 @@ function goalsView(){
     (window.SOURCES || []).map(function(s){ return '<option value="' + esc(s.id) + '"' + (s.id === src ? ' selected' : '') + '>' + esc(s.label) + '</option>'; }).join('') +
     '</select>';
   if(src){
-    h += '<label class="field">Chapters</label><div class="row" style="flex-wrap:wrap;gap:6px">' +
-      chaps.map(function(ch){
-        var on = (g.chaps || []).indexOf(ch) > -1;
-        return '<button type="button" class="btn ' + (on ? 'sel' : 'ghost') + '" data-b="g-chap" data-ch="' + esc(ch) + '" style="min-height:34px;padding:6px 10px;font-size:12.5px">' + esc(ch) + '</button>';
+    var picked = g.chaps || [];
+    h += '<label class="field">Chapters</label><div class="glist">' +
+      groups.map(function(gr, gi){
+        var total = 0;
+        gr.chaps.forEach(function(ch){ total += cards.filter(function(c){ return c.chapter === ch; }).length; });
+        var have = gr.chaps.filter(function(ch){ return picked.indexOf(ch) > -1; }).length;
+        var open = !!openGroups[gr.name];
+        var all = have === gr.chaps.length;
+        return '<div class="gitem' + (open ? ' open' : '') + '">' +
+          '<div class="ghead">' +
+            '<button type="button" class="gchev" data-b="g-open" data-g="' + esc(gr.name) + '" aria-label="Open ' + esc(gr.name) + '">' + (open ? '\u2304' : '\u203A') + '</button>' +
+            '<button type="button" class="gname" data-b="g-open" data-g="' + esc(gr.name) + '"><b>' + esc(gr.name) + '</b>' +
+              '<span>' + gr.chaps.length + (gr.chaps.length === 1 ? ' chapter' : ' chapters') + ' · ' + total + ' cards</span></button>' +
+            '<button type="button" class="gbox' + (all ? ' on' : '') + (have && !all ? ' some' : '') + '" data-b="g-all" data-g="' + esc(gr.name) + '" aria-label="Select all ' + esc(gr.name) + '">' + (all ? '\u2713' : (have ? '\u2013' : '')) + '</button>' +
+          '</div>' +
+          (open ? '<div class="gchaps">' + gr.chaps.map(function(ch){
+            var on = picked.indexOf(ch) > -1;
+            var n = cards.filter(function(c){ return c.chapter === ch; }).length;
+            return '<button type="button" class="gchap' + (on ? ' on' : '') + '" data-b="g-chap" data-ch="' + esc(ch) + '">' +
+              '<span class="cb' + (on ? ' on' : '') + '">' + (on ? '\u2713' : '') + '</span>' +
+              '<span class="cn">' + esc(ch) + '</span><span class="cc">' + n + '</span></button>';
+          }).join('') + '</div>' : '') +
+        '</div>';
       }).join('') + '</div>';
     var n = cards.filter(function(c){ return (c.src || 'moussa') === src && (g.chaps || []).indexOf(c.chapter) > -1; }).length;
     h += '<label class="field" for="g-target">Target (cards)</label><input class="inp" id="g-target" type="number" min="1" value="' + (g.target || n || '') + '">' +
@@ -433,6 +473,20 @@ document.addEventListener('click', function(ev){
     MARO.render();
     return;
   }
+  if(b === 'g-open'){ var gn = el.getAttribute('data-g'); openGroups[gn] = !openGroups[gn]; MARO.render(); return; }
+  if(b === 'g-all'){
+    var gname = el.getAttribute('data-g');
+    var grp = (window.MARO_CHAPTER_GROUPS && goal && goal.src) ? window.MARO_CHAPTER_GROUPS(goal.src).filter(function(x){ return x.name === gname; })[0] : null;
+    if(!grp) return;
+    var cur = (goal.chaps || []).slice();
+    var every = grp.chaps.every(function(ch){ return cur.indexOf(ch) > -1; });
+    if(every) cur = cur.filter(function(ch){ return grp.chaps.indexOf(ch) < 0; });
+    else grp.chaps.forEach(function(ch){ if(cur.indexOf(ch) < 0) cur.push(ch); });
+    goal = { src: goal.src, chaps: cur, target: goal.target || 0 };
+    saveGoal(true);
+    MARO.render();
+    return;
+  }
   if(b === 'g-clear'){ goal = null; saveGoal(); MARO.render(); return; }
 }, true);
 
@@ -485,4 +539,6 @@ function decorate(){
 readLocal();
 readGoal();
 applyPrefs();
+/* the header avatar follows the theme, so paint the topbar once the theme is settled */
+setTimeout(function(){ try{ if(document.getElementById('acctBtn')) MARO.render(); }catch(e){} }, 60);
 })();

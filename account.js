@@ -21,7 +21,10 @@ function byId(id){ return document.getElementById(id); }
 function toast(m){ try{ MARO.toast(m); }catch(e){} }
 function go(v){ MARO.state.view = v; MARO.render(); }
 function avSrc(a){
-  if(a === 'mephoto') return 'icons/maro-192.png';
+  if(a === 'mephoto'){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    return 'icons/avatar-engraved-' + (dark ? 'dark' : 'light') + '.png';
+  }
   if(window.AVATAR) return window.AVATAR.uri(a);
   return 'avatars/' + (AVATARS.indexOf(a) > -1 ? a : 'a1') + '.png';
 }

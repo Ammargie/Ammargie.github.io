@@ -70,7 +70,7 @@ p{margin:0 0 10px}
 .topbar .brand{flex:0 0 auto}
 .topbar .brand>span{white-space:nowrap}
 @media (max-width:430px){
-  .bname{display:none}
+  .bname{display:inline}
   .topbar{gap:4px 5px}
   .tctl{gap:4px}
   .hbtn{width:34px;height:34px;flex:0 0 34px}
@@ -96,6 +96,8 @@ p{margin:0 0 10px}
 .sndpop .soundbar{margin:0;flex-wrap:nowrap}
 .wrap{position:relative}
 .timerpill.restart[hidden]{display:none}
+.brand .arname{font-family:'Noto Naskh Arabic','Noto Sans Arabic','Geeza Pro','Cairo',system-ui,sans-serif;direction:rtl;unicode-bidi:isolate;letter-spacing:0}
+.brand .bslash{opacity:.55}
 .brandmark.bm-dark{display:none}
 [data-theme="dark"] .brandmark.bm-light{display:none}
 [data-theme="dark"] .brandmark.bm-dark{display:block;box-shadow:0 0 0 1px rgba(214,178,92,.38)}
@@ -602,7 +604,7 @@ body.selon{padding-bottom:84px}
     <button class="hbtn" type="button" data-act="home" aria-label="Home" title="Home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg>
     </button>
-    <span class="brand"><img class="brandmark bm-light" src="icons/maro-gold-180.png" alt="" width="22" height="22" decoding="async"><img class="brandmark bm-dark" src="icons/maro-180.png" alt="" width="22" height="22" decoding="async"><span><span class="bname">Ammar / </span>MARO</span></span><button class="sndbtn" id="sndBtn" type="button" aria-label="Sounds" title="Sounds">♪</button>
+    <span class="brand"><img class="brandmark bm-light" src="icons/maro-gold-180.png" alt="" width="22" height="22" decoding="async"><img class="brandmark bm-dark" src="icons/maro-180.png" alt="" width="22" height="22" decoding="async"><span><span class="bname arname" dir="rtl" lang="ar">عمار</span><span class="bslash"> / </span>MARO</span></span><button class="sndbtn" id="sndBtn" type="button" aria-label="Sounds" title="Sounds">♪</button>
     <span class="tctl"><button class="timerpill" id="focusBtn" type="button" aria-label="Focus timer" title="Focus timer — tap to start">⏱ <span id="focusT">Focus</span></button><button class="timerpill icn" id="focusRestart" type="button" aria-label="Start the focus over" title="Start over">↺</button><button class="btn ghost" id="themeBtn" type="button" aria-label="Theme">Dark</button></span><span class="muted" id="topnote"></span>
   </div>
   <div id="sndPop" class="sndpop" hidden></div>
@@ -1258,6 +1260,21 @@ function cardInYear(c){
   return sectionInYear(cardSection(c));
 }
 window.MARO_YEAR_CARDS = function(){ return allCards().filter(cardInYear); };
+/* the chapters of one doctor, grouped the same way the selection screen groups them */
+window.MARO_CHAPTER_GROUPS = function(src){
+  var groups = {}, order = [];
+  allCards().forEach(function(c){
+    if(!cardInYear(c)) return;
+    if((c.src || 'moussa') !== src) return;
+    if(!c.chapter) return;
+    var book = '';
+    if(c.img){ var m = /pages\/m\/([a-z]+)\//.exec(c.img); if(m) book = m[1]; }
+    var name = subjectOf(c.chapter, book, c);
+    if(!groups[name]){ groups[name] = []; order.push(name); }
+    if(groups[name].indexOf(c.chapter) < 0) groups[name].push(c.chapter);
+  });
+  return order.map(function(n){ return { name: n, chaps: groups[n].sort() }; });
+};
 function yearModules(){ var y = currentYear(); return (y.modules || []); }
 function sectionInYear(sec){
   var mods = yearModules();
