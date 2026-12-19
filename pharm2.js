@@ -566,8 +566,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Azoles — Choice by Infection",
   "book": "book p.66",
   "img": "pages/m/am/p-23.webp",
-  "moa": "inhibit fungal cytochrome P450 enzymes → reduced ergosterol synthesis → disruption of membrane integrity",
-  "uses": "topical forms (shampoo, cream): seborrheic dermatitis; pityriasis versicolor"
+  "moa": "Potent nonselective inhibitor of adrenal and gonadal steroid synthesis (blocks cholesterol side-chain cleavage, P450c17, C17,20-lyase, 3β-HSD, P450c11).",
+  "uses": "ACTH-independent Cushing's syndrome. Hepatotoxicity is the key adverse effect."
  },
  {
   "id": "mm-voriconazole",
@@ -1463,8 +1463,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Thyroid Hormones",
   "book": "book p.24",
   "img": "pages/m/en/p-06.webp",
-  "moa": "nuclear TR → transcription MYXEDEMA COMA",
-  "uses": "replacement in hypothyroidism (L-T4 is the drug of choice); TSH suppression in thyroid cancer and nontoxic goiter"
+  "moa": "Free T4/T3 enter cells via active transporters. Intracellular T4 is deiodinated to T3. T3 enters the nucleus → binds nuclear receptor (TR) → unliganded receptor + corepressors suppress transcription; T3 binding → TR heterodimerizes with RXR → displaces corepressors → coactivators bind → transcription activated (e.g., Na⁺/K⁺-ATPase). Delayed onset (hours to days).",
+  "uses": "Therapeutic uses: (1) Replacement in hypothyroidism (L-T4 preferred). (2) TSH suppression in thyroid cancer and nontoxic goiter. (3) Pregnancy: increase L-T4 dose by 25–30% — a practical tip is to take one extra dose of the current tablet twice weekly as soon as pregnancy is confirmed. Separate prenatal vitamins/calcium from L-T4 by ≥4 hours."
  },
  {
   "id": "mm-iv-levothyroxine",
@@ -1473,8 +1473,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Myxedema Coma",
   "book": "book p.27",
   "img": "pages/m/en/p-06.webp",
-  "moa": "thyroid hormone replacement (IV — poor gut absorption) active thyroid hormone",
-  "uses": "myxedema coma: loading dose, then daily"
+  "moa": "IV levothyroxine: loading dose 300–400 mcg, then 50–100 mcg daily (all IV — poor gut absorption).",
+  "uses": "Myxedema coma: end-stage untreated hypothyroidism — medical emergency. Features: progressive weakness, stupor, hypothermia, hypoventilation, hypoglycemia, shock. Manage in ICU (may require intubation)."
  },
  {
   "id": "mm-hydrocortisone-iv",
@@ -1483,8 +1483,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Myxedema Coma",
   "book": "book p.27",
   "img": "pages/m/en/p-06.webp",
-  "moa": "corticosteroid cover THIOAMIDES",
-  "uses": "myxedema coma — more cardiotoxic, lower doses in the elderly and cardiac patients only if associated adrenal or pituitary insufficiency is present"
+  "moa": "Hydrocortisone IV — only if associated adrenal or pituitary insufficiency is present.",
+  "uses": "Myxedema coma: hydrocortisone cover before thyroid hormone when adrenal or pituitary insufficiency is present."
  },
  {
   "id": "mm-carbimazole-prodrug-of-methimazole-methi",
@@ -1493,8 +1493,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Thioamides",
   "book": "book p.28",
   "img": "pages/m/en/p-06.webp",
-  "moa": "inhibit TPO → block iodine organification; PTU also blocks T4 → T3 IODIDES & RADIOACTIVE IODINE",
-  "uses": "principal therapy for hyperthyroidism — adjuvant to 131 I, preparation for thyroidectomy, thyroid storm (PTU preferred); pregnancy: PTU in the 1st trimester, methimazole in the 2nd & 3rd"
+  "moa": "Primary action: inhibit thyroid peroxidase (TPO)-catalysed reactions → block iodine organification. Secondary action: block coupling of iodotyrosines (MIT, DIT). Do NOT block iodide uptake. PTU unique effect: ALSO inhibits peripheral deiodination of T4→T3 (methimazole does NOT). Onset is SLOW → synthesis (not release) is affected → requires 3–4 weeks until existing T4 stores depleted.",
+  "uses": "Principal therapy for hyperthyroidism: 1. Adjuvant to ¹³¹I 2. Preparation for thyroidectomy 3. Thyroid storm (PTU preferred, also blocks T4→T3 conversion). Pregnancy: Methimazole is avoided in the 1st trimester (risk of methimazole-associated embryopathy). PTU preferred in 1st trimester (more protein-bound → less placental transfer). Switch to methimazole in 2nd & 3rd trimesters (PTU carries risk of hepatic failure with prolonged use). Both cross the placenta (FDA Pregnancy Category D); both appear safe in breast milk."
  },
  {
   "id": "mm-iodides-lugol-s-iodine-potassium-iodide",
@@ -1503,8 +1503,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Iodides & Radioactive Iodine",
   "book": "book p.30",
   "img": "pages/m/en/p-06.webp",
-  "moa": "inhibit organification & hormone release; ↓ gland size and vascularity",
-  "uses": "preoperative preparation for thyroidectomy (↓ vascularity); thyroid storm — given one hour after a thioamide; prophylaxis in iodine-deficient (endemic goiter) areas"
+  "moa": "Multiple actions: 1- inhibits organification 2- inhibits hormone release from thyroglobulin proteolysis; 3- Decrease gland size and vascularity. Rapid onset: improvement in thyrotoxic symptoms within 2–7 days. Jod-Basedow phenomenon: iodides can INDUCE hyperthyroidism in susceptible patients (e.g., multinodular goiter). Wolff-Chaikoff effect: high iodide can transiently INHIBIT thyroid hormone synthesis; susceptible patients may develop hypothyroidism.",
+  "uses": "Uses: 1. Preoperative preparation for thyroidectomy (↓ vascularity). 2. Thyroid storm: valuable adjunct, give ONE HOUR AFTER a thioamide (Always). 3. Prophylaxis in iodine-deficient (endemic goiter) areas. Escape phenomenon: if iodide given alone, the gland escapes the block in 2–8 weeks → severe thyrotoxic exacerbation. Pregnancy: avoid chronic use — placental passage risks fetal goiter. Adverse effects (iodism): metallic taste, salivary pain, excessive salivation, rhinorrhoea, sore throat, cough, diarrhea; allergic reactions (angioedema, rash, fever)."
  },
  {
   "id": "mm-radioactive-iodine-131-i",
@@ -1513,8 +1513,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Iodides & Radioactive Iodine",
   "book": "book p.30",
   "img": "pages/m/en/p-06.webp",
-  "moa": "beta rays → destroy thyroid parenchyma",
-  "uses": "hyperthyroidism in adults >45; patients unfit for surgery; recurrence after medical or surgical treatment; thyroid cancer"
+  "moa": "Only isotope used for treatment; oral solution as sodium ¹³¹I; rapidly absorbed and concentrated by thyroid; emits beta rays (effective half-life 5 days) → destroys thyroid parenchyma.",
+  "uses": "Indications: Hyperthyroidism in adults >45 years; Patients unfit for surgery; Recurrence after medical or surgical treatment; Thyroid cancer. Advantages: Easy oral administration; Effective; low cost; Painless. >50 years experience; No evidence of radiation-induced genetic damage, leukemia, or neoplasia."
  },
  {
   "id": "mm-propranolol-beta-blockers-without-isa",
@@ -1523,8 +1523,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Beta-Blockers & Anion Inhibitors",
   "book": "book p.31",
   "img": "pages/m/en/p-07.webp",
-  "moa": "β -blockade; at >160 mg/day also ↓ peripheral storm — not monotherapy T4 → T3 by ~20% block NIS-mediated iodide transport",
-  "uses": "adjunctive therapy in hyperthyroidism and thyroid"
+  "moa": "Beta-blockers must lack intrinsic sympathomimetic activity (ISA). Propranolol (nonselective) is the classic agent, but selective agents without ISA (metoprolol, atenolol) are also used. Propranolol: at doses >160 mg/day also inhibits peripheral T4→T3 conversion by ~20%.",
+  "uses": "Used as adjunctive therapy only — NOT monotherapy. Control tachycardia, tremors, nervousness."
  },
  {
   "id": "mm-anion-inhibitors-perchlorate-pertechneta",
@@ -1533,7 +1533,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Beta-Blockers & Anion Inhibitors",
   "book": "book p.31",
   "img": "pages/m/en/p-07.webp",
-  "uses": "iodide-induced hyperthyroidism (e.g. from amiodarone)"
+  "uses": "Potassium perchlorate is used for iodide-induced hyperthyroidism (e.g., from amiodarone) but rarely used due to risk of aplastic anemia.",
+  "moa": "Monovalent anions (perchlorate, pertechnetate, thiocyanate) competitively inhibit NIS-mediated iodide transport."
  },
  {
   "id": "mm-glucocorticoids-cortisol-hydrocortisone-",
@@ -1542,8 +1543,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Glucocorticoids",
   "book": "book p.32–39",
   "img": "pages/m/en/p-09.webp",
-  "moa": "genomic: cytoplasmic GR → GRE transcription; non-GRE: GR complexes AP-1 and NF- κ B → anti- inflammatory and immunosuppressive effects; non-genomic: rapid ACTH feedback, permissive effects",
-  "uses": "replacement: primary Addison’s (both gluco- and mineralocorticoid), secondary Addison’s (↓ ACTH — glucocorticoid only); fetal lung maturation before 34 weeks; anti-inflammatory — encephalitis, cerebral edema & raised ICP, rheumatic carditis, chronic active hepatitis, nephritis & nephrotic syndrome, arthritis (rheumatic, rheumatoid, gouty, osteoarthritis), bursitis, tenosynovitis; allergic — angioedema, bee stings, contact dermatitis, drug reactions, allergic rhinitis, serum sickness, urticaria, atopic dermatitis, pemphigus, psoriasis, acute uveitis, allergic conjunctivitis, choroiditis, optic neuritis, bronchial asthma; immunosuppressive — SLE, scleroderma, mixed connective tissue disease, polymyositis, rheumatoid arthritis, temporal arteritis, hemolytic & aplastic anemia, thrombocytopenia, ITP, ulcerative colitis, IBD, multiple sclerosis, organ transplant rejection; lymphoid suppression — lymphoma, leukemia, multiple myeloma; ACTH suppression in adrenogenital syndrome; hypertrophic scars & keloid; shock & stress — ARDS, sepsis, COVID-19; hypervitaminosis D & hypercalcemia; high-dose dexamethasone for emesis from chemotherapy/anaesthesia, prenatal RDS prevention, sarcoidosis, mountain sickness"
+  "moa": "Genomic (main) mechanism: cortisol is lipid-soluble → diffuses into cell → binds cytoplasmic glucocorticoid receptor (GR). GR inactive state: bound to chaperone heat-shock proteins (hsp90 ×2, hsp40, hsp70, FKBP5). Hormone binding → conformational change → GR dissociates from hsps → dimerizes → translocates to nucleus → binds glucocorticoid response elements (GREs) in target-gene promoters. Non-GRE actions: ligand-bound GR complexes with AP1 and NF-κB, modulating other promoters; central to anti-inflammatory and immunosuppressive effects; ~10–20% of all cellular genes are glucocorticoid-regulated. Non-genomic (rapid): Pituitary ACTH feedback within minutes; Proposed mechanisms include G-protein-coupled membrane receptors. Permissive effects: normal vascular and bronchial smooth-muscle responses to catecholamines require baseline cortisol; Lipolytic responses to catecholamines, ACTH, and GH are blunted without glucocorticoids.",
+  "uses": "A) Replacement Therapy: physiological doses ⇨ minimal adverse effects. a- Primary Addison’s: Replace BOTH Gluco- & Mineralo-corticoid activities. b- Secondary Addison’s (⇩ ACTH): Replace ONLY Glucocorticoid activity. B) Fetal lung maturation: Maternal glucocorticoids before anticipated delivery before 34 weeks gestation reduce neonatal respiratory distress syndrome. Regimen: betamethasone 12 mg IM, then 12 mg 18–24 hours later. Betamethasone preferred: lower maternal protein binding + less placental metabolism → greater transplacental transfer. C) Supplementary & Suppressive therapy: 1) Anti-Inflammatory diseases: a. Encephalitis, cerebral edema & Intra-cranial pressure; cerebral edema post-surgery (large-dose dexamethasone). b. Rheumatic carditis. c. Chronic active hepatitis; subacute hepatic necrosis. d. Nephritis & nephritic syndrome; nephrotic syndrome. e. Arthritis: Rheumatic, Rheumatoid, Gouty & Osteoarthritis; bursitis, tenosynovitis. 2) Allergic diseases: in the skin, eye & bronchial asthma — angioedema, bee stings, contact dermatitis, drug reactions, allergic rhinitis, serum sickness, urticaria, atopic dermatitis, lichen simplex chronicus, mycosis fungoides, pemphigus, psoriasis, seborrheic dermatitis; acute uveitis, allergic conjunctivitis, choroiditis, optic neuritis; asthma. 3) Immunosuppressive in: a) Auto-immune disease: polyarthritis & SLE, scleroderma, mixed connective tissue disease, polymyositis, rheumatoid arthritis, temporal arteritis; hemolytic & aplastic anemia, thrombocytopenia, allergic purpura, ITP; ulcerative colitis, IBD, nontropical sprue; multiple sclerosis. b) Suppress tissue & organ rejection: prevention/treatment of rejection. 4) Suppress lymphoid tissues ⇨ Treat lymphoma & leukemia; leukemia, lymphoma, multiple myeloma. 5) Suppress A.C.T.H. in adreno-genetal syndrome. 6) Suppress hypertrophic scars & keloid formation. 7) Shock & Stress conditions: ARDS (moderate-dose), sepsis, COVID-19. 8) Hypervitaminosis D & Hypercalcemia. 9) Others: high-dose dexamethasone reduces emesis from chemotherapy/general anaesthesia; prenatal RDS prevention, sarcoidosis; mountain sickness."
  },
  {
   "id": "mm-dexamethasone",
@@ -1552,7 +1553,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Steroid Preparations",
   "book": "book p.37",
   "img": "pages/m/en/p-10.webp",
-  "uses": "when salt retention must be avoided; large-dose dexamethasone for cerebral edema"
+  "uses": "Suitable when salt retention must be avoided; crosses the placenta fully and is used intentionally for fetal lung maturation.",
+  "moa": "Betamethasone & dexamethasone: The most potent. Requires smallest doses to achieve anti-inflammatory effects. Dexamethasone: No mineralocorticoid action at all. Suitable when salt retention must be avoided."
  },
  {
   "id": "mm-prednisone",
@@ -1561,8 +1563,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Steroid Preparations",
   "book": "book p.37",
   "img": "pages/m/en/p-10.webp",
-  "moa": "most potent; no mineralocorticoid action at all most potent; crosses the fetal lung maturation — preferred: lower maternal placenta fully glucocorticoid — not converted to prednisolone in the fetal liver particularly strong topical potency",
-  "uses": "protein binding, less placental metabolism the preferred systemic glucocorticoid in pregnancy"
+  "moa": "Prednisone is the preferred systemic glucocorticoid in pregnancy: not converted to prednisolone in the fetal liver, limiting fetal exposure.",
+  "uses": "Preferred systemic glucocorticoid in pregnancy. Synthetic corticosteroids are much stronger anti-inflammatory agents than the natural hormone hydrocortisone, and they lose mineralocorticoid (salt-retaining) activity as potency increases."
  },
  {
   "id": "mm-triamcinolone",
@@ -1571,7 +1573,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Steroid Preparations",
   "book": "book p.37",
   "img": "pages/m/en/p-10.webp",
-  "uses": "topical use"
+  "uses": "Topical use, where strong topical potency is needed.",
+  "moa": "Triamcinolone shows particularly strong topical potency."
  },
  {
   "id": "mm-fludrocortisone",
@@ -1580,8 +1583,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Mineralocorticoids & Adrenal Androgens",
   "book": "book p.40",
   "img": "pages/m/en/p-10.webp",
-  "moa": "potent synthetic steroid with both glucocorticoid and mineralocorticoid activity — most widely used mineralocorticoid",
-  "uses": "adrenocortical insufficiency with mineralocorticoid deficiency (salt retention)"
+  "moa": "Potent synthetic steroid with: both glucocorticoid and mineralocorticoid activity. Most widely used mineralocorticoid.",
+  "uses": "Adrenocortical insufficiency with mineralocorticoid deficiency."
  },
  {
   "id": "mm-hydrocortisone-fludrocortisone",
@@ -1591,7 +1594,7 @@ window.PHARM = (window.PHARM || []).concat([
   "book": "book p.41",
   "img": "pages/m/en/p-11.webp",
   "moa": "glucocorticoid + mineralocorticoid replacement glucocorticoid replacement",
-  "uses": "chronic primary adrenal insufficiency (Addison’s) — increase the dose during stress"
+  "uses": "Chronic primary adrenal insufficiency (Addison's disease): Oral hydrocortisone 20–30 mg/day + fludrocortisone. Increase dose during stress."
  },
  {
   "id": "mm-parenteral-hydrocortisone-sodium-succina",
@@ -1601,7 +1604,7 @@ window.PHARM = (window.PHARM || []).concat([
   "book": "book p.41",
   "img": "pages/m/en/p-11.webp",
   "moa": "glucocorticoid + mineralocorticoid replacement mineralocorticoid receptor antagonists (steroidal; finerenone non-steroidal)",
-  "uses": "acute adrenal insufficiency — until stable, then gradual taper to maintenance congenital adrenal hyperplasia: acute crisis IV, then maintenance; maternal dexamethasone in pregnancy prevents female fetal genital ambiguity primary aldosteronism"
+  "uses": "Acute adrenal insufficiency: Parenteral hydrocortisone (sodium succinate or phosphate) 100 mg IV q 8 hrs until stable. Gradual taper to maintenance within ~5 days."
  },
  {
   "id": "mm-dexamethasone-overnight-suppression",
@@ -1610,8 +1613,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Treatment of Adrenal Disorders",
   "book": "book p.41",
   "img": "pages/m/en/p-11.webp",
-  "moa": "suppresses ACTH → ↓ cortisol",
-  "uses": "Cushing’s screening (dexamethasone suppression test)"
+  "moa": "1 mg dexamethasone PO at 11 PM → 8 AM cortisol normally <2 mcg/dL.",
+  "uses": "Cushing's screening (dexamethasone suppression test): Cushing's syndrome usually >5 mcg/dL. Unreliable in some cases."
  },
  {
   "id": "mm-pasireotide",
@@ -1620,7 +1623,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Adrenostatics — Cushing’s Syndrome",
   "book": "book p.42",
   "img": "pages/m/en/p-12.webp",
-  "uses": "ACTH-dependent Cushing’s (corticotroph adenoma); acromegaly"
+  "uses": "ACTH-dependent Cushing's (Cushing's disease); also used in acromegaly.",
+  "moa": "Somatostatin analogue → inhibits ACTH/GH secretion → reduces cortisol in ACTH-producing pituitary tumors."
  },
  {
   "id": "mm-cabergoline-bromocriptine-cyproheptadine",
@@ -1629,8 +1633,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Adrenostatics — Cushing’s Syndrome",
   "book": "book p.42",
   "img": "pages/m/en/p-12.webp",
-  "moa": "somatostatin analogue → inhibits ACTH/GH secretion dopamine D2 agonist → off-label ACTH inhibition H1 / anti-serotonin → suppresses ACTH release",
-  "uses": "ACTH from corticotroph tumours ACTH-dependent Cushing’s"
+  "moa": "Cabergoline: dopamine D2 agonist — off-label ACTH inhibition from corticotroph tumors; bromocriptine can also be used. Cyproheptadine: H1/anti-serotonin → suppresses ACTH release.",
+  "uses": "ACTH-dependent Cushing's (Cushing's disease) from corticotroph tumors."
  },
  {
   "id": "mm-ketoconazole",
@@ -1639,8 +1643,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Adrenostatics — Cushing’s Syndrome",
   "book": "book p.42",
   "img": "pages/m/en/p-12.webp",
-  "moa": "nonselective inhibitor of adrenal and gonadal steroid synthesis",
-  "uses": "ACTH-independent Cushing’s syndrome"
+  "moa": "Potent nonselective inhibitor of adrenal and gonadal steroid synthesis (blocks cholesterol side-chain cleavage, P450c17, C17,20-lyase, 3β-HSD, P450c11).",
+  "uses": "ACTH-independent Cushing's syndrome. Hepatotoxicity is the key adverse effect."
  },
  {
   "id": "mm-metyrapone",
@@ -1649,7 +1653,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Adrenostatics — Cushing’s Syndrome",
   "book": "book p.42",
   "img": "pages/m/en/p-12.webp",
-  "uses": "Cushing’s syndrome — the only adrenal-inhibiting drug that can be given in pregnancy"
+  "uses": "Cushing's syndrome — the only adrenal-inhibiting drug that can be given to pregnant women with Cushing's syndrome.",
+  "moa": "Inhibits 11β-hydroxylase → ↓ cortisol and corticosterone. ↑ ACTH → ↑ 11-deoxycortisol (basis of diagnostic test)."
  },
  {
   "id": "mm-mitotane",
@@ -1658,7 +1663,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Adrenostatics — Cushing’s Syndrome",
   "book": "book p.42",
   "img": "pages/m/en/p-12.webp",
-  "uses": "adrenal carcinoma (~1/3 show tumour reduction)"
+  "uses": "Adrenal carcinoma — ~1/3 of adrenal carcinoma patients show tumor reduction.",
+  "moa": "DDT-related insecticide derivative; nonselectively cytotoxic to adrenal cortex (more so in dogs)."
  },
  {
   "id": "mm-etomidate",
@@ -1667,8 +1673,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Adrenostatics — Cushing’s Syndrome",
   "book": "book p.42",
   "img": "pages/m/en/p-12.webp",
-  "moa": "inhibits 11 β -hydroxylase → ↓ cortisol and corticosterone DDT-related, nonselectively cytotoxic to the adrenal cortex inhibits adrenal steroidogenesis at 11 β - hydroxylase even at subhypnotic doses blocks cholesterol → pregnenolone (first step of steroidogenesis) blocks 17 α -hydroxylase (P450c17) and 17,20- lyase",
-  "uses": "acute severe Cushing’s — the ONLY parenteral medication"
+  "moa": "Anaesthetic induction agent; inhibits adrenal steroidogenesis at 11β-hydroxylase even at subhypnotic doses.",
+  "uses": "Acute severe Cushing's syndrome — the ONLY parenteral medication for it."
  },
  {
   "id": "mm-aminoglutethimide",
@@ -1677,7 +1683,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Adrenostatics — Cushing’s Syndrome",
   "book": "book p.42",
   "img": "pages/m/en/p-12.webp",
-  "uses": "adrenocortical cancer unresponsive to mitotane, with metyrapone or ketoconazole"
+  "uses": "Adrenocortical cancer unresponsive to mitotane, combined with metyrapone or ketoconazole.",
+  "moa": "Blocks cholesterol → pregnenolone (first step of steroidogenesis) → reduces all active steroids."
  },
  {
   "id": "mm-abiraterone",
@@ -1686,7 +1693,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Adrenostatics — Cushing’s Syndrome",
   "book": "book p.42",
   "img": "pages/m/en/p-12.webp",
-  "uses": "refractory prostate cancer"
+  "uses": "Refractory prostate cancer.",
+  "moa": "Blocks 17α-hydroxylase (P450c17) and 17,20-lyase → ↓ cortisol and gonadal steroids."
  },
  {
   "id": "mm-trilostane",
@@ -1695,8 +1703,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Adrenostatics — Cushing’s Syndrome",
   "book": "book p.42",
   "img": "pages/m/en/p-12.webp",
-  "moa": "3 β -17-HSD inhibitor",
-  "uses": "Cushing’s syndrome (comparable to aminoglutethimide)"
+  "moa": "3β-17-HSD inhibitor; comparable to aminoglutethimide.",
+  "uses": "Cushing's syndrome, comparable to aminoglutethimide."
  },
  {
   "id": "mm-mifepristone-ru",
@@ -1705,8 +1713,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Adrenostatics — Cushing’s Syndrome",
   "book": "book p.42",
   "img": "pages/m/en/p-12.webp",
-  "moa": "glucocorticoid receptor antagonist (also antiprogestin)",
-  "uses": "inoperable Cushing’s from ectopic ACTH or adrenal carcinoma — reverses the cushingoid phenotype"
+  "moa": "Glucocorticoid receptor antagonist (also antiprogestin).",
+  "uses": "Inoperable Cushing's from ectopic ACTH or adrenal carcinoma; reverses cushingoid phenotype; improves glucose tolerance and blood pressure."
  },
  {
   "id": "mm-estrogens-estradiol-ethinyl-estradiol-me",
@@ -2606,8 +2614,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "General Anesthetics",
   "book": "book p.32",
   "img": "pages/m/cn/p-10.webp",
-  "moa": "GABA-A potentiation",
-  "uses": "drug of choice in the haemodynamically compromised patient"
+  "moa": "Anaesthetic induction agent; inhibits adrenal steroidogenesis at 11β-hydroxylase even at subhypnotic doses.",
+  "uses": "Acute severe Cushing's syndrome — the ONLY parenteral medication for it."
  },
  {
   "id": "mm-dexmedetomidine",
