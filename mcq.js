@@ -19,6 +19,39 @@ window.MCQ = window.MCQ || [];
   }
   function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
   var notes = load(LS.notes), hls = load(LS.hl), marked = load(LS.mark), levels = load(LS.level), tries = load(LS.tries);
+  /* the class numbers, straight from the mcq_stats view. nothing shows below CLASS_MIN attempts. */
+  var CLASS_MIN = 5;
+  var classStats = {}, classAsked = {};
+  function sb(){ return (window.MARO_ACCOUNTS && window.MARO_ACCOUNTS.client) ? window.MARO_ACCOUNTS.client() : null; }
+  function signedIn(){ return !!(window.MARO_ACCOUNTS && window.MARO_ACCOUNTS.me && window.MARO_ACCOUNTS.me()); }
+  function loadClassStats(){
+    var c = sb();
+    if(!c || !signedIn()) return;
+    var ids = list(window.MARO_YEAR ? window.MARO_YEAR() : 'y3').map(function(q){ return q.id; })
+      .filter(function(id){ return !classAsked[id]; });
+    if(!ids.length) return;
+    ids.forEach(function(id){ classAsked[id] = 1; });
+    c.from('mcq_stats').select('question_id,attempts,first_right').in('question_id', ids).then(function(r){
+      if(r && r.data){ r.data.forEach(function(x){ classStats[x.question_id] = { attempts: +x.attempts || 0, right: +x.first_right || 0 }; }); }
+      try{ MARO.render(); }catch(e){}
+    }, function(){});
+  }
+  function recordAttempt(q, right){
+    var c = sb();
+    if(!c || !signedIn() || !q) return;
+    var me = window.MARO_ACCOUNTS.me();
+    var uid = me && me.user ? me.user.id : null;
+    if(!uid) return;
+    var prev = tries[q.id] || {};
+    var row = { user_id: uid, question_id: q.id, first_try: (prev.first ? prev.first === 'right' : !!right), tries: (+prev.n || 0), updated_at: new Date().toISOString() };
+    var local = classStats[q.id] || { attempts: 0, right: 0 };
+    c.from('mcq_attempts').upsert(row, { onConflict: 'user_id,question_id' }).then(function(r){
+      if(r && !r.error){
+        classStats[q.id] = { attempts: local.attempts + 1, right: local.right + (row.first_try ? 1 : 0) };
+        try{ MARO.render(); }catch(e){}
+      }
+    }, function(){});
+  }
 
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
@@ -66,6 +99,7 @@ window.MCQ = window.MCQ || [];
   }
 
   function render(state){
+    loadClassStats();
     var qs = list(state.year);
     if(st.notesView) return notesHTML(qs);
     var q = qs[Math.min(st.i, qs.length - 1)];
@@ -108,27 +142,25 @@ window.MCQ = window.MCQ || [];
            '<span class="mcqk">' + o.k + '</span><span class="mcqt">' + esc(o.t) + '</span></button>';
     });
     h += '</div>';
-    /* difficulty (his own, or the file's) and the first-try figure, only from real attempts */
-    var lv = q.level || levels[q.id] || '';
+    /* difficulty comes from the class real attempts, never from him, and nothing shows
+       until a question has CLASS_MIN attempts behind it */
     var tr = tries[q.id] || null;
-    var lvName = { easy: 'Easy', medium: 'Medium', hard: 'Hard' }[lv] || '';
+    var cs = classStats[q.id] || null;
     h += '<div class="mcqstats">';
-    h += '<button class="mcqpill lvl' + (lv ? ' ' + lv : '') + '" data-act="mcq-level">' +
-         '<span class="mcqdot"></span>' + (lvName || 'Level: from the class') + '</button>';
+    if(cs && cs.attempts >= CLASS_MIN){
+      var pct = Math.round(cs.right * 100 / cs.attempts);
+      var lv = pct >= 80 ? 'easy' : (pct >= 50 ? 'medium' : 'hard');
+      var lvName = { easy: 'Easy', medium: 'Medium', hard: 'Hard' }[lv];
+      h += '<span class="mcqpill lvl ' + lv + '" title="From the class real attempts">' +
+           '<span class="mcqdot"></span>' + lvName + '<i>' + arNum(pct) + '% first try</i></span>';
+    }
     if(tr && tr.n){
       var right = tr.first === 'right';
-      h += '<span class="mcqpill try' + (right ? ' ok' : ' bad') + '" title="From the class real attempts">' +
+      h += '<span class="mcqpill try' + (right ? ' ok' : ' bad') + '" title="Your own attempts">' +
            (right ? '✓ right first try' : '✕ missed first try') +
            '<i>' + arNum(tr.n) + (tr.n === 1 ? ' try' : ' tries') + '</i></span>';
     }
     h += '</div>';
-    if(st.levelOpen){
-      h += '<div class="mcqlvlrow">' +
-        ['easy', 'medium', 'hard'].map(function(k){
-          return '<button class="mcqtool' + (lv === k ? ' on' : '') + '" data-act="mcq-level-set" data-lv="' + k + '">' + ({ easy: 'Easy', medium: 'Medium', hard: 'Hard' })[k] + '</button>';
-        }).join('') +
-        '<button class="mcqtool" data-act="mcq-level-clear">Delete</button></div>';
-    }
     if(st.submitted){
       h += '<div class="mcqans"><div class="mcqright">Correct answer: <b>' + q.correct + '</b> — ' +
         esc((q.options.filter(function(o){ return o.k === q.correct; })[0] || {}).t || '') + '</div>' +
@@ -193,19 +225,14 @@ window.MCQ = window.MCQ || [];
           t.n = (t.n || 0) + 1;
           tries[q.id] = t;
           save(LS.tries, tries);
+          recordAttempt(q, st.picked === q.correct);
         }
         MARO.render();
       }
       return true;
     }
     if(a === 'mcq-mark'){ if(q){ marked[q.id] = !marked[q.id]; if(!marked[q.id]) delete marked[q.id]; save(LS.mark, marked); MARO.render(); } return true; }
-    if(a === 'mcq-level'){ st.levelOpen = !st.levelOpen; MARO.render(); return true; }
-    if(a === 'mcq-level-set'){
-      var lv = el.getAttribute('data-lv');
-      if(q && lv){ levels[q.id] = lv; save(LS.level, levels); }
-      st.levelOpen = false; MARO.render(); return true;
-    }
-    if(a === 'mcq-level-clear'){ if(q){ delete levels[q.id]; save(LS.level, levels); } st.levelOpen = false; MARO.render(); return true; }
+    if(a === 'mcq-mark'){ if(q){ marked[q.id] = !marked[q.id]; if(!marked[q.id]) delete marked[q.id]; save(LS.mark, marked); MARO.render(); } return true; }
     if(a === 'mcq-tools'){
       /* keep whatever he had selected: opening the sheet re-draws the page and would drop it */
       var se = document.getElementById('mcqstem');
