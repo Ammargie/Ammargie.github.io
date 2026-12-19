@@ -201,8 +201,12 @@ p{margin:0 0 10px}
 .progbar{width:74px;height:5px;border-radius:99px;background:var(--track);overflow:hidden}
 .progbar span{display:block;height:100%;background:var(--teal);border-radius:99px}
 .progwrap .ppct{font-size:10.5px;font-weight:800;color:var(--hint);font-variant-numeric:tabular-nums}
+.starsec{margin:0 0 12px;background:var(--card);border:1px solid var(--teal);box-shadow:0 8px 22px rgba(138,106,18,.12)}
+.starsec .name{color:var(--teal-d)}
+.card .answer{white-space:pre-line}
 .chaplist{margin:6px 0 2px}
 .chaplist .idx{display:none}
+.chevsp{width:16px;flex:none}
 /* --- arrangement A: soft chapter cards that open into their sections --- */
 .chaplist.cards .chaphead{padding:6px 2px 12px;border-bottom:0}
 .chaplist.cards .chapitem{border:1px solid var(--line);background:var(--card);border-radius:18px;
@@ -449,6 +453,7 @@ body.selon{padding-bottom:84px}
 <script src="pharm2.js"></script>
 <script src="patho-hl.js"></script>
 <script src="patho.js"></script>
+<script src="tarek.js"></script>
 <script src="avatars.js"></script>
 <script src="i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -517,7 +522,8 @@ var KINDS = [
   {kind:'moa', label:'MOA', ar:'طريقة العمل', prompt:'إزاي بيشتغل؟'},
   {kind:'uses', label:'Uses', ar:'الاستخدامات', prompt:'بيستخدم في إيه؟'},
   {kind:'explain', label:'Explain', ar:'اشرح', prompt:'اشرح'},
-  {kind:'patho', label:'PATHO', ar:'باثولوجي', prompt:'اشرح', important:true}
+  {kind:'patho', label:'PATHO', ar:'باثولوجي', prompt:'اشرح', important:true},
+  {kind:'tarek', label:'Repeated Questions', ar:'أسئلة متكررة', prompt:'Answer', star:true}
 ];
 var BULB_ICON = '<svg class="bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .9 1.6l.1.6h5.2l.1-.6c.1-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z"/></svg>';
 var ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.55-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.73 2.65 4.2 3.71.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>';
@@ -674,6 +680,15 @@ function updateSelUI(){
     }
   }
 }
+function tarekEntry(kind){
+  if(kind !== 'patho') return '';
+  var tk = ofKind(allCards(), 'tarek');
+  if(!tk.length) return '';
+  return '<button class="section primary starsec" data-act="open" data-kind="tarek">' +
+    '<span class="ptop"><span class="name">\u2605 Repeated Questions</span><span class="badge-important">new</span></span>' +
+    '<span class="ar">Dr. Tarek \u00b7 systemic pathology \u00b7 by system</span>' +
+    '<span class="count">' + ar(tk.length) + ' questions</span></button>';
+}
 function selBar(){
   var n = selList().length;
   return '<div style="margin:16px 0 4px">' +
@@ -701,6 +716,7 @@ function chapRow(val, text, count, isSel, doneKey){
 }
 function subjectOf(ch, book, card){
   var t = String(ch || '');
+  if(state.kind === 'tarek' || state.pendingKind === 'tarek') return t || 'Repeated Questions';
   if(state.kind === 'patho') return 'Pathology';
   if(book === 'am') return 'Antimicrobial';
   if(book === 'en') return 'Endocrine';
@@ -792,10 +808,11 @@ function chapterRows(fullList, cnt, sel){
     var knownN = 0;
     list.forEach(function(c){ if(chs.indexOf(c.chapter) > -1 && status[c.id] === 'known') knownN++; });
     var pct = total ? Math.round(knownN * 100 / total) : 0;
-    html += '<div class="chapitem' + (open[name] ? ' open' : '') + '">' +
+    var flat = (chs.length === 1 && chs[0] === name);
+    html += '<div class="chapitem' + (open[name] ? ' open' : '') + (flat ? ' flat' : '') + '">' +
       '<div class="chaphead-row">' +
       '<span class="idx">' + (ni + 1 < 10 ? '0' : '') + (ni + 1) + '</span>' +
-      '<button class="chev" data-act="toggle-chap" data-chap="' + esc(name) + '" aria-label="Expand ' + esc(name) + '">›</button>' +
+      (flat ? '<span class="chevsp"></span>' : '<button class="chev" data-act="toggle-chap" data-chap="' + esc(name) + '" aria-label="Expand ' + esc(name) + '">›</button>') +
       '<button class="chname-wrap" data-act="toggle-chap" data-chap="' + esc(name) + '">' +
       '<span class="ct">' + esc(name) + '</span>' +
       '<span class="cn2">' + ar(total) + ' cards</span></button>' +
@@ -851,6 +868,10 @@ function allCardsRaw(){
       out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps, drug:d.name, img:(d.img || ''), book:(d.book || ''), gloss:(d[k.kind + '_g'] || ''), lang:'en',
         chapter:(d.sec ? d.sec : (k.kind === 'explain' ? 'كيمو' : '')), chapterFull:(d.sec ? d.sec : (k.kind === 'explain' ? 'كيمو — الأدوية الستة' : '')), src:(d.src || 'moussa')});
     });
+  });
+  (window.TAREK || []).forEach(function(e){
+    out.push({id:e.id, kind:'tarek', name:e.q, prompt:'Answer', answer:e.a, comps:[],
+      chapter:e.ch || '', chapterFull:e.ch || '', lang:'en', gloss:'', img:e.img || '', page:e.page, src:'patho', grp:'tarek'});
   });
   PATHO.forEach(function(e){
     out.push({id:e.id, kind:'patho', name:e.q, prompt:'اشرح', answer:e.a, comps:[],
@@ -1125,7 +1146,7 @@ function renderSetup(){
   }
   var chips = '';
   if(chapters.length){
-    var lab = (kind === 'patho' || kind === 'explain' || kind === 'moa' || kind === 'uses' || /SECTION/.test(chapters[0] || '')) ? 'الفصل' : 'السنة';
+    var lab = (kind === 'patho' || kind === 'tarek' || kind === 'explain' || kind === 'moa' || kind === 'uses' || /SECTION/.test(chapters[0] || '')) ? 'الفصل' : 'السنة';
     var cnt = chapterCounts(list);
     window.__chapCounts = cnt; window.__chapAll = list.length;
     if(lab === 'الفصل'){
@@ -1140,7 +1161,7 @@ function renderSetup(){
   var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button><span class="chip" id="cntchip">' + ar(list.length) + ' كارت</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
     (state.drug ? '<div class="row" style="margin:-2px 0 8px"><button class="btn ghost" data-act="all-drugs">كل الأدوية</button></div>' : '') +
-    '<p class="muted">اختار طريقة المذاكرة قبل ما تبدأ.</p>' + srcRow2 + impRow + chips + (chapters.length ? selBar() : '') +
+    '<p class="muted">اختار طريقة المذاكرة قبل ما تبدأ.</p>' + srcRow2 + impRow + tarekEntry(kind) + chips + (chapters.length ? selBar() : '') +
     '<div class="panel"><h2>طريقة المذاكرة</h2>' +
     '<button class="modeopt ' + (state.mode === 'repeat' ? 'sel' : '') + '" data-act="mode" data-mode="repeat">' +
       '<span class="mt">كرر لحد ما أحفظ</span><span class="md">اللي تغلط فيه يرجع آخر الدور، ويفضل يرجع تاني لحد ما تعرفه. القسم ما يخلصش غير لما كل كروته تبقى معروفة.</span></button>' +
@@ -1217,6 +1238,15 @@ function renderKind(){
       '<span class="muted" style="align-self:center">' + ar(hardCount) + ' كارت معلّم صعب</span></div>';
   }
   html += srcRow + grpRow;
+  if(state.kind === 'patho' && !current){
+    var tk = ofKind(cards, 'tarek');
+    if(tk.length){
+      html += '<button class="section primary starsec" data-act="open" data-kind="tarek">' +
+        '<span class="ptop"><span class="name">\u2605 Repeated Questions</span><span class="badge-important">new</span></span>' +
+        '<span class="ar">Dr. Tarek \u00b7 systemic pathology \u00b7 by system</span>' +
+        '<span class="count">' + ar(tk.length) + ' questions</span></button>';
+    }
+  }
   var years = [];
   srcList.forEach(function(c){ if(c.chapter && years.indexOf(c.chapter) < 0) years.push(c.chapter); });
   years.sort(function(a, b){
@@ -1225,7 +1255,7 @@ function renderKind(){
     if(na) return -1; if(nb) return 1; return 0;
   });
   if((!current || state.acc) && (state.kind === 'patho' || years.length)){
-    var chipLab = (state.kind === 'patho' || state.kind === 'explain' || state.kind === 'moa' || state.kind === 'uses' || (years.length && /SECTION/.test(years[0]))) ? 'الفصل' : 'السنة';
+    var chipLab = (state.kind === 'patho' || state.kind === 'tarek' || state.kind === 'explain' || state.kind === 'moa' || state.kind === 'uses' || (years.length && /SECTION/.test(years[0]))) ? 'الفصل' : 'السنة';
     var chipAll = chipLab === 'الفصل' ? 'كل الفصول' : 'كل السنين';
     var kcnt = chapterCounts(srcList);
     window.__chapCounts = kcnt; window.__chapAll = srcList.length;
