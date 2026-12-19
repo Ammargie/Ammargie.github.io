@@ -153,3 +153,285 @@ window.PHARM = (window.PHARM || []).concat([
   "src": "yasser"
  }
 ]);
+
+/* Part 2 - CNS, chapters 2.1 - 2.5, verbatim. */
+window.PHARM = (window.PHARM || []).concat([
+ {
+  "id": "y-bdz",
+  "name": "Benzodiazepines",
+  "sec": "2.1 Sedative-Hypnotics",
+  "moa": "Bind the BDZ site on the GABA-A receptor (allosteric modulator). ↑ Frequency of Cl⁻ channel opening in response to GABA (not without GABA) → hyperpolarization → ↓ neuronal excitability. Ceiling effect; reversed by flumazenil.",
+  "uses": "Anxiety disorders; insomnia (short-term). Status epilepticus; alcohol withdrawal. Procedure sedation; muscle spasm; anesthesia premedication.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-phenobarbital",
+  "name": "Phenobarbital",
+  "sec": "2.1 Sedative-Hypnotics",
+  "moa": "Binds within the Cl⁻ channel (site distinct from BDZs) → ↑ duration of Cl⁻ channel opening; also ↓ glutamate release. High concentrations open the channel directly (GABA-independent) → no ceiling effect.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-ramelteon",
+  "name": "Ramelteon",
+  "sec": "2.1 Sedative-Hypnotics",
+  "moa": "MT1 / MT2 agonist (not a GABA-A modulator). MT1: ↓ firing of wakefulness-promoting neurons. MT2: shifts the circadian phase.",
+  "uses": "Sleep-onset insomnia. Insomnia in patients with a history of abuse (no abuse potential).",
+  "src": "yasser"
+ },
+ {
+  "id": "y-midazolam",
+  "name": "Midazolam",
+  "sec": "2.1 Sedative-Hypnotics",
+  "uses": "Procedure sedation (endoscopy, cardiac catheterization). Premedication and co-induction of anesthesia. Acute seizures / status epilepticus (IV, intranasal, buccal, IM).",
+  "src": "yasser"
+ },
+ {
+  "id": "y-carbamazepine",
+  "name": "Carbamazepine",
+  "sec": "2.2 Antiepileptic Drugs",
+  "moa": "Blocks voltage-gated Na⁺ channels in sustained high-frequency firing neurons (use-dependent block).",
+  "uses": "Focal and focal-to-bilateral tonic-clonic seizures. First choice for trigeminal neuralgia. Mood stabilizer in bipolar disorder.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-valproate",
+  "name": "Valproate",
+  "sec": "2.2 Antiepileptic Drugs",
+  "moa": "Blocks sustained Na⁺ channel firing. Blocks T-type Ca²⁺ channels. ↑ Brain GABA (may modulate GABA-T and GAD).",
+  "src": "yasser"
+ },
+ {
+  "id": "y-ethosuximide",
+  "name": "Ethosuximide",
+  "sec": "2.2 Antiepileptic Drugs",
+  "moa": "Blocks T-type Ca²⁺ channels in thalamic neurons → interrupts the 3-Hz spike-and-wave discharge of absence seizures.",
+  "uses": "Drug of choice for absence seizures (childhood absence epilepsy). Ineffective in tonic-clonic or focal seizures.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-phenytoin",
+  "name": "Phenytoin",
+  "sec": "2.2 Antiepileptic Drugs",
+  "moa": "Blocks voltage-gated Na⁺ channels (use-dependent) and stabilizes the inactive state.",
+  "uses": "Generalized tonic-clonic seizures. Focal seizures. IV in status epilepticus (as fosphenytoin).",
+  "src": "yasser"
+ },
+ {
+  "id": "y-levetiracetam",
+  "name": "Levetiracetam",
+  "sec": "2.2 Antiepileptic Drugs",
+  "moa": "Binds synaptic vesicle protein 2A (SV2A) → modulates vesicle exocytosis → ↓ neurotransmitter (glutamate) release.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-gabapentin",
+  "name": "Gabapentin",
+  "sec": "2.2 Antiepileptic Drugs",
+  "uses": "Focal seizures only. Neuropathic pain (diabetic neuropathy, postherpetic neuralgia); anxiety; fibromyalgia.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-ketamine",
+  "name": "Ketamine",
+  "sec": "2.3 General Anesthetics",
+  "moa": "Inhibits the NMDA receptor complex; also opioid and muscarinic effects. Dissociative anesthesia with significant analgesia; stimulates the sympathetic system.",
+  "uses": "Anesthesia with analgesia, especially with bronchospasm / asthma. Rapid-acting treatment of treatment-resistant depression.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-propofol",
+  "name": "Propofol",
+  "sec": "2.3 General Anesthetics",
+  "moa": "Potentiates the GABA-A receptor Cl⁻ current → hypnosis (no analgesia).",
+  "uses": "Induction of anesthesia (most widely used). Maintenance (TIVA). Procedural (MAC) sedation and ICU sedation.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-lidocaine",
+  "name": "Lidocaine",
+  "sec": "2.4 Local Anesthetics",
+  "moa": "The uncharged form penetrates the membrane → re-equilibrates to the charged form → binds the inner vestibule of the Na⁺ channel → blocks Na⁺ current. Use-dependent: pain fibers (fire at high frequency) are blocked before motor fibers.",
+  "uses": "Topical anesthesia of mucous membranes and skin. Infiltration and peripheral nerve blocks. Neuraxial (epidural, spinal) anesthesia.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-cocaine",
+  "name": "Cocaine",
+  "sec": "2.4 Local Anesthetics",
+  "moa": "Ester local anesthetic: blocks Na⁺ channels → blocks nerve conduction. Blocks catecholamine reuptake.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-ldopa",
+  "name": "L-dopa / carbidopa",
+  "sec": "2.5 Antiparkinsonian Drugs",
+  "moa": "L-dopa crosses the BBB (L-amino acid transporter) → decarboxylated to dopamine in the brain. Carbidopa inhibits peripheral dopa decarboxylase and does not cross the BBB → ↓ peripheral side effects, ↓ L-dopa dose ~75%, more L-dopa reaches the brain.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-amantadine",
+  "name": "Amantadine",
+  "sec": "2.5 Antiparkinsonian Drugs",
+  "uses": "Mild parkinsonism (adjunct). Reduces iatrogenic dyskinesias in advanced disease.",
+  "src": "yasser"
+ }
+]);
+
+/* Part 2 - CNS, chapters 2.6 - 2.11, verbatim. */
+window.PHARM = (window.PHARM || []).concat([
+ {
+  "id": "y-haloperidol",
+  "name": "Haloperidol (first-generation antipsychotics)",
+  "sec": "2.6 Antipsychotics",
+  "moa": "D2 block in mesolimbic–mesocortical pathway → antipsychotic effect. Nigrostriatal block → EPS; tuberoinfundibular block → hyperprolactinemia.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-antipsychotics",
+  "name": "Antipsychotics",
+  "sec": "2.6 Antipsychotics",
+  "uses": "Schizophrenia; bipolar disorder. Psychotic depression, dementia-related and drug-induced psychosis.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-tca",
+  "name": "TCAs (e.g. amitriptyline)",
+  "sec": "2.7 Antidepressants",
+  "moa": "Inhibit SERT and NET → ↑ serotonin and noradrenaline. Block muscarinic, H1 and α1 receptors (side effects).",
+  "uses": "Second / third-line for major depression. Neuropathic pain (low doses); OCD (clomipramine); enuresis.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-fluoxetine",
+  "name": "Fluoxetine (SSRIs)",
+  "sec": "2.7 Antidepressants",
+  "moa": "Allosterically inhibit the serotonin transporter (SERT) → ↑ synaptic serotonin.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-ssri",
+  "name": "SSRIs (e.g. fluoxetine)",
+  "sec": "2.7 Antidepressants",
+  "uses": "Major depressive disorder. Anxiety disorders, OCD, PTSD. Eating disorders (bulimia).",
+  "src": "yasser"
+ },
+ {
+  "id": "y-morphine",
+  "name": "Morphine",
+  "sec": "2.8 Opioid Analgesics",
+  "moa": "Full μ agonist; opioid receptors are Gi/o-coupled. Presynaptic: ↓ voltage-gated Ca²⁺ channels → ↓ release of glutamate and substance P. Postsynaptic: opens K⁺ channels → hyperpolarization → ↓ firing.",
+  "uses": "Acute severe pain and cancer pain. Acute pulmonary edema with myocardial ischemia. Anesthesia premedication.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-naloxone",
+  "name": "Naloxone",
+  "sec": "2.8 Opioid Analgesics",
+  "moa": "Pure opioid antagonist (μ > δ > κ) → reverses all opioid effects within 1–3 min IV. t½ 1–2 h → re-dosing required.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-naltrexone",
+  "name": "Naltrexone",
+  "sec": "2.8 Opioid Analgesics",
+  "moa": "Pure opioid antagonist; oral or monthly depot → blocks opioid effects.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-codeine",
+  "name": "Codeine",
+  "sec": "2.8 Opioid Analgesics",
+  "uses": "Antitussive (15 mg). Mild to moderate pain (30–60 mg).",
+  "src": "yasser"
+ },
+ {
+  "id": "y-fentanyl",
+  "name": "Fentanyl",
+  "sec": "2.8 Opioid Analgesics",
+  "uses": "Anesthesia and procedural sedation. Chronic cancer pain (transdermal patch). Breakthrough cancer pain (buccal lozenge).",
+  "src": "yasser"
+ },
+ {
+  "id": "y-methadone",
+  "name": "Methadone",
+  "sec": "2.8 Opioid Analgesics",
+  "uses": "Opioid use disorder: oral once-daily supervised maintenance. Neuropathic and difficult-to-treat cancer pain.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-narc-antag",
+  "name": "Narcotic antagonists (naloxone, naltrexone)",
+  "sec": "2.8 Opioid Analgesics",
+  "uses": "Naloxone: reversal of opioid overdose (also neonatal respiratory depression). Naltrexone: maintenance in opioid use disorder and alcohol dependence.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-aspirin",
+  "name": "Aspirin (acetylsalicylic acid)",
+  "sec": "2.9 NSAIDs and Paracetamol",
+  "moa": "Irreversible inhibition of COX-1, COX-2 and COX-3 by covalent acetylation → ↓ PGs and TXA₂. Platelet effect lasts 7–10 days (platelets lack nuclei).",
+  "uses": "Analgesic and antipyretic (headache, toothache, myalgia, common cold). Rheumatic fever and rheumatoid arthritis. Antiplatelet (75–150 mg/day): prophylaxis against MI, stroke, TIA.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-paracetamol",
+  "name": "Paracetamol",
+  "sec": "2.9 NSAIDs and Paracetamol",
+  "moa": "Selective COX-3 inhibitor in the CNS → central analgesia and antipyresis. Almost no peripheral action → no anti-inflammatory or antiplatelet effect.",
+  "uses": "Antipyretic / analgesic for mild-to-moderate pain. When aspirin is contraindicated: allergy, asthma, children with viral illness, peptic ulcer, gout.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-colchicine",
+  "name": "Colchicine",
+  "sec": "2.10 Drugs Used in Gout",
+  "moa": "Binds tubulin → inhibits microtubule polymerization → ↓ PMNL migration and phagocytosis of urate crystals → ↓ lactic acid and chemotactic factors. No effect on uric acid synthesis, excretion or blood level.",
+  "uses": "Acute gout when NSAIDs and corticosteroids are contraindicated. Prophylaxis between attacks. Familial Mediterranean fever.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-allopurinol",
+  "name": "Allopurinol",
+  "sec": "2.10 Drugs Used in Gout",
+  "moa": "Metabolized by xanthine oxidase to alloxanthine; both inhibit xanthine oxidase → ↓ uric acid formation.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-methylphenidate",
+  "name": "Methylphenidate",
+  "sec": "2.11 CNS Stimulants",
+  "moa": "Blocks dopamine (DAT) and noradrenaline (NET) transporters.",
+  "uses": "ADHD. Narcolepsy.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-atomoxetine",
+  "name": "Atomoxetine",
+  "sec": "2.11 CNS Stimulants",
+  "moa": "Selective NET inhibitor only (non-stimulant); methylphenidate blocks both DAT and NET.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-methylxanthines",
+  "name": "Methylxanthines (caffeine)",
+  "sec": "2.11 CNS Stimulants",
+  "moa": "Inhibit phosphodiesterase → ↑ cAMP / cGMP. Block adenosine receptors → CNS stimulation.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-caffeine",
+  "name": "Caffeine",
+  "sec": "2.11 CNS Stimulants",
+  "uses": "Apnoea of prematurity (caffeine citrate IV). Fatigue; acute migraine (with ergotamine); headache (with analgesics).",
+  "src": "yasser"
+ },
+ {
+  "id": "y-pentoxifylline",
+  "name": "Pentoxifylline",
+  "sec": "2.11 CNS Stimulants",
+  "moa": "↑ RBC flexibility; ↓ plasma fibrinogen → ↓ blood viscosity; ↓ platelet aggregation → ↑ tissue perfusion in ischemic limbs.",
+  "uses": "Chronic occlusive arterial disease (intermittent claudication).",
+  "src": "yasser"
+ }
+]);
