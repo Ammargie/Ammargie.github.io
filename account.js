@@ -148,7 +148,7 @@ var css = ''
 /* ---------------- state ---------------- */
 var session = null;
 var profile = null;      /* {id, username, avatar, is_owner} */
-var tab = 'signup';
+var tab = 'signin';
 var pickAv = 'a1';
 var note = { text: '', kind: '' };
 var busy = false;
@@ -191,8 +191,16 @@ function paintButton(){
 }
 
 
-/* ---------------- the door: the site stays shut until you are signed in ---------------- */
+/* ---------------- signing in: optional, never in the way ---------------- */
 var GATE_KEY = 'maro.signedin.v1';
+/* nothing in the sign-in path may hang: every call ends with an answer */
+function withTimeout(p, ms){
+  return new Promise(function(res, rej){
+    var t = setTimeout(function(){ rej({ message: 'timeout' }); }, ms || 20000);
+    Promise.resolve(p).then(function(v){ clearTimeout(t); res(v); },
+                            function(e){ clearTimeout(t); rej(e); });
+  });
+}
 function gateSigned(){ try{ return localStorage.getItem(GATE_KEY) === '1'; }catch(e){ return false; } }
 function gateMark(on){ try{ if(on) localStorage.setItem(GATE_KEY, '1'); else localStorage.removeItem(GATE_KEY); }catch(e){} }
 function gateEl(){ return document.getElementById('authgate'); }
@@ -228,8 +236,9 @@ function gateShow(){
   d.innerHTML =
     '<div class="gwrap">' +
       '<div class="gbrand"><img src="icons/maro-180.png" alt="" width="34" height="34"><span>' + '\u0639\u0645\u0627\u0631' + ' / MARO</span></div>' +
+      '<button type="button" class="gclose" data-b="gt-close" aria-label="Close">\u00d7</button>' +
       '<h1 class="gtitle" id="gt-title">Sign in to MARO</h1>' +
-      '<p class="gsub">The revision cards are private. Sign in and the site opens with your own progress.</p>' +
+      '<p class="gsub">Signing in keeps your progress on your account and brings it to any phone. You can use the site without one.</p>' +
       '<div class="gtabs"><button type="button" class="gtab on" data-m="signin" data-b="gtab">Sign in</button>' +
         '<button type="button" class="gtab" data-m="signup" data-b="gtab">Create account</button></div>' +
       '<label class="field" for="gt-email">Email or username</label>' +
@@ -247,7 +256,6 @@ function gateShow(){
       (inAppBrowser() ? '<p class="gfoot gwebview">You are reading this inside another app. Open it in your own browser, or add it to your home screen, so it keeps you signed in.</p>' : '') +
     '</div>';
   document.body.appendChild(d);
-  document.documentElement.classList.add('locked');
 }
 function gateHide(){
   var g = gateEl(); if(g && g.parentNode) g.parentNode.removeChild(g);
@@ -260,7 +268,7 @@ function gateSignIn(){
   gateNote('Signing in\u2026', ''); gateBusy(true);
   var emailP;
   if(who.indexOf('@') > -1) emailP = Promise.resolve(who);
-  else emailP = sb.rpc('login_email', { uname: who, pass: pass }).then(function(r){
+  else emailP = withTimeout(sb.rpc('login_email', { uname: who, pass: pass }), 20000).then(function(r){
     if(r.error) throw r.error;
     var f = r.data; if(Array.isArray(f)) f = f[0];
     if(f && typeof f === 'object') f = f.email || null;
@@ -268,7 +276,7 @@ function gateSignIn(){
     if(f === 'BAD') throw { message: 'bad-password' };
     return f;
   });
-  emailP.then(function(email){ return sb.auth.signInWithPassword({ email: email, password: pass }); })
+  emailP.then(function(email){ return withTimeout(sb.auth.signInWithPassword({ email: email, password: pass }), 25000); })
     .then(function(r){
       if(r.error) throw r.error;
       session = r.data.session;
@@ -297,6 +305,7 @@ function gateError(e){
   if(/invalid login credentials/i.test(m) || code === 'invalid_credentials') return 'Wrong email or password.';
   if(/email not confirmed/i.test(m)) return 'This account still needs its email confirmed before it can sign in.';
   if(/failed to fetch|networkerror|load failed|network request failed/i.test(m)) return 'No connection to the account server. Check the connection and try again.';
+  if(m === 'timeout') return 'The account server did not answer. Check the connection and try again.';
   if(/rate limit|too many/i.test(m)) return 'Too many tries just now. Wait a minute and try again.';
   return m ? ('Could not sign in: ' + m) : 'Could not sign in, and the server gave no reason. Try once more.';
 }
@@ -308,7 +317,7 @@ function gateSignUp(){
   if(!email || email.indexOf('@') < 0){ gateNote('Type your email.', 'err'); gateBusy(false); return; }
   if(pass.length < 6){ gateNote('The password needs 6 characters or more.', 'err'); gateBusy(false); return; }
   gateNote('Creating the account\u2026', ''); gateBusy(true);
-  sb.auth.signUp({ email: email, password: pass }).then(function(r){
+  withTimeout(sb.auth.signUp({ email: email, password: pass }), 25000).then(function(r){
     if(r.error) throw r.error;
     if(!r.data.session) throw { message: 'needs-confirm' };
     session = r.data.session;
@@ -327,12 +336,13 @@ function gateSignUp(){
 document.addEventListener('click', function(ev){
   var t = ev.target; if(!t || !t.getAttribute) return;
   var b = t.getAttribute('data-b');
+  if(b === 'gt-close'){ gateHide(); return; }
   if(b === 'gtab'){ gateMode(t.getAttribute('data-m')); return; }
   if(b === 'gt-forgot'){
     var em = ((document.getElementById('gt-email') || {}).value || '').trim();
     if(!em || em.indexOf('@') < 0){ gateNote('Type your email first, then tap Forgot your password.', 'err'); return; }
     gateNote('Sending the reset link\u2026', '');
-    sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname }).then(function(r){
+    withTimeout(sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname }), 20000).then(function(r){
       if(r && r.error) throw r.error;
       gateNote('If an account exists for ' + em + ', a reset link is on its way. Open it, set a new password, then sign in here.', 'ok');
     }).catch(function(e){
@@ -361,26 +371,20 @@ document.addEventListener('click', function(ev){
 function boot(){
   mountButton();
   paintButton();
-  var offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
-  /* a device that has signed in before is let straight through: the site opens and the session
-     is checked behind it. Only a device with no saved session ever sees the sign-in form. */
-  if(gateSigned()){ gateHide(); } else { gateShow(); }
+  /* the site opens straight away. Signing in is optional: it saves progress to the account
+     and brings it to any phone. With no account the site works on this device as it always did. */
+  gateHide();
   sb.auth.getSession().then(function(r){
     session = (r && r.data && r.data.session) || null;
-    if(session){ gateMark(true); gateHide(); afterSignIn(); }
-    else if(offline && gateSigned()){ gateHide(); paintButton(); }
-    else if(gateSigned()){ gateHide(); paintButton(); }
-    else { gateShow(); paintButton(); }
-  }).catch(function(){
-    if(gateSigned()) gateHide(); else gateShow();
-    paintButton();
-  });
+    if(session){ gateMark(true); afterSignIn(); }
+    else { paintButton(); }
+  }).catch(function(){ paintButton(); });
   sb.auth.onAuthStateChange(function(ev, s){
     session = s || null;
     if(session){ gateMark(true); gateHide(); afterSignIn(); }
     else {
       profile = null; paintButton();
-      if(ev === 'SIGNED_OUT' && deliberateSignOut){ deliberateSignOut = false; gateMark(false); gateShow(); }
+      if(ev === 'SIGNED_OUT' && deliberateSignOut){ deliberateSignOut = false; gateMark(false); }
     }
   });
 }
@@ -744,8 +748,8 @@ function accountHTML(){
   if(!session){
     h += '<p class="muted">An account keeps your cards and stats with you on any device, and lets you add friends. Without an account the site works exactly as it is, with everything saved on this device.</p>';
     h += '<div class="panel"><div class="seg">' +
-      '<button type="button" class="' + (tab === 'signup' ? 'sel' : '') + '" data-a="tab" data-tab="signup">New account</button>' +
       '<button type="button" class="' + (tab === 'signin' ? 'sel' : '') + '" data-a="tab" data-tab="signin">Sign in</button>' +
+      '<button type="button" class="' + (tab === 'signup' ? 'sel' : '') + '" data-a="tab" data-tab="signup">New account</button>' +
       '</div>';
     h += noteHTML();
     if(tab === 'signup'){
@@ -762,7 +766,7 @@ function accountHTML(){
       h += '<label class="field" for="au-email">Email or username</label><input class="inp" id="au-email" type="text" autocomplete="username" placeholder="ammar or you@example.com" value="' + esc(draft.email) + '">' +
            '<label class="field" for="au-pass">Password</label><input class="inp" id="au-pass" type="password" autocomplete="current-password" value="' + esc(draft.pass) + '">' +
            '<div class="row" style="margin-top:14px"><button class="btn primary" data-a="signin" ' + (busy ? 'disabled' : '') + '>Sign in</button></div>' +
-           '<p class="muted" style="margin-top:10px">If you forget the password, tell me and I will send you a reset link.</p>';
+           '<button type="button" class="gforgot" data-a="forgot">Forgot your password?</button>';
     }
     h += '</div>';
     return h;
@@ -1205,6 +1209,7 @@ function errText(e){
   if(/password.*(6|length|short)/i.test(m)) return 'The password needs 6 characters or more.';
   if(/invalid email|email address .* is invalid/i.test(m)) return 'The email is not valid.';
   if(c === '23505' || /duplicate key/i.test(m)) return 'That name is taken. Choose another one.';
+  if(m === 'timeout') return 'The account server did not answer. Check the connection and try again.';
   if(/rate limit|too many/i.test(m)) return 'Too many attempts. Wait a moment and try again.';
   if(/fetch|network|Failed to fetch/i.test(m)) return 'No connection, or the server is not answering. Try again.';
   return m || 'Something went wrong. Try again.';
@@ -1254,7 +1259,7 @@ function signIn(){
   if(who.indexOf('@') > -1){
     emailP = Promise.resolve(who);
   } else {
-    emailP = sb.rpc('login_email', { uname: who, pass: pass }).then(function(r){
+    emailP = withTimeout(sb.rpc('login_email', { uname: who, pass: pass }), 20000).then(function(r){
       if(r.error) throw r.error;
       var found = r.data;
       if(Array.isArray(found)) found = found[0];
@@ -1265,7 +1270,7 @@ function signIn(){
     });
   }
   emailP.then(function(email){
-    return sb.auth.signInWithPassword({ email: email, password: pass });
+    return withTimeout(sb.auth.signInWithPassword({ email: email, password: pass }), 25000);
   }).then(function(r){
     if(r.error) throw r.error;
     busy = false;
@@ -1331,7 +1336,7 @@ function signOut(){
   sb.auth.signOut().then(function(){
     session = null; profile = null; setNote('Signed out. Your cards are still on this device.', 'ok');
     gateMark(false);
-    paintButton(); go('account'); gateShow(); gateMode('signin');
+    paintButton(); go('account');
   });
 }
 
@@ -1386,6 +1391,17 @@ document.addEventListener('click', function(ev){
   if(!el) return;
   var a = el.getAttribute('data-a');
   if(a === 'account'){ note = { text: '', kind: '' }; go('account'); return; }
+  if(a === 'forgot'){
+    var fem = ((byId('au-email') || {}).value || '').trim();
+    if(!fem || fem.indexOf('@') < 0){ setNote('Type your email first, then tap Forgot your password.', 'err'); MARO.render(); return; }
+    setNote('Sending the reset link\u2026', ''); MARO.render();
+    withTimeout(sb.auth.resetPasswordForEmail(fem, { redirectTo: location.origin + location.pathname }), 20000).then(function(r){
+      if(r && r.error) throw r.error;
+      setNote('If an account exists for ' + fem + ', a reset link is on its way. Open it, set a new password, then sign in here.', 'ok');
+      MARO.render();
+    }).catch(function(e){ setNote(errText(e), 'err'); MARO.render(); });
+    return;
+  }
   if(a === 'tab'){ tab = el.getAttribute('data-tab') || 'signup'; note = { text: '', kind: '' }; MARO.render(); return; }
   if(a === 'av-skin' || a === 'av-style' || a === 'av-colour' || a === 'av-hat'){
     if(!window.AVATAR) return;

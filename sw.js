@@ -1,5 +1,5 @@
 /* MARO offline shell: core cached on install, the rest cached as used, plus an optional full download. */
-var V = 'maro-v7';
+var V = 'maro-v9';
 var CORE = ['./', 'index.html', 'manifest.webmanifest', 'offline-list.json',
   'deck.js', 'explain2.js', 'explain3.js', 'pharm.js', 'pharm2.js', 'patho.js', 'patho-hl.js',
   'tarek.js', 'years.js', 'mcq.js', 'i18n.js', 'account.js', 'avatars.js',
@@ -41,7 +41,9 @@ self.addEventListener('fetch', function(e){
   if(req.mode === 'navigate'){
     e.respondWith(
       caches.open(V).then(function(c){
-        return fetch(req).then(function(res){
+        /* no-cache: the page is always revalidated with the server, so a new build is
+           never hidden behind the browser's own http cache. Offline it falls back below. */
+        return fetch(new Request(req.url, {cache:'no-cache'})).then(function(res){
           if(res && res.ok){ c.put('index.html', res.clone()).catch(function(){}); }
           return res;
         }).catch(function(){
@@ -58,7 +60,7 @@ self.addEventListener('fetch', function(e){
   e.respondWith(
     caches.open(V).then(function(c){
       if(isCode){
-        return fetch(req).then(function(res){
+        return fetch(new Request(req.url, {cache:'no-cache'})).then(function(res){
           if(res && res.ok && res.type === 'basic'){ var copy = res.clone(); c.put(req, copy).catch(function(){}); }
           return res;
         }).catch(function(){
@@ -85,6 +87,7 @@ self.addEventListener('fetch', function(e){
 
 self.addEventListener('message', function(e){
   var d = e.data || {};
+  if(d.type === 'skip-waiting'){ self.skipWaiting(); return; }
   if(d.type === 'prefetch-all'){ e.waitUntil(fill(d.urls || [], e.source)); }
 });
 
