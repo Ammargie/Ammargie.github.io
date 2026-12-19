@@ -938,9 +938,11 @@ function tarekEntry(kind){
 }
 function selBar(){
   var n = selList().length;
-  return '<div style="margin:16px 0 4px">' +
-    '<div style="margin-bottom:8px"><span class="muted" id="selcount">' + (n ? ar(n) + ' picked' : 'All chapters') + '</span></div>' +
-    '<button class="btn primary" data-act="start" style="width:100%;min-height:50px;font-weight:800;font-size:15px">Start</button></div>';
+  return '<div class="row selbar">' +
+    '<button class="btn ghost" data-act="sel-all">Select all</button>' +
+    '<button class="btn ghost" data-act="sel-clear">Clear</button>' +
+    '<span class="muted" style="align-self:center" id="selcount">' + (n ? ar(n) + ' picked' : 'All chapters') + '</span>' +
+    '<button class="btn primary" data-act="start" style="flex:1;min-width:110px">Start</button></div>';
 }
 function chapterCounts(list){
   var out = {};
@@ -1015,73 +1017,18 @@ function chapStyle(){
 function chapOpenSet(){ if(!state.openChaps) state.openChaps = {}; return state.openChaps; }
 function chapterRows(fullList, cnt, sel){
   var picked = sel || [];
-  var list = shownList(fullList);
-  /* the Show pills change the list, so the counts must come from the shown list too,
-     otherwise the header and the Start bar disagree with the chapters */
+  var list = fullList;
   cnt = chapterCounts(list);
   window.__chapCounts = cnt;
   window.__chapAll = list.length;
   var chapters = [];
   list.forEach(function(c){ if(c.chapter && chapters.indexOf(c.chapter) < 0) chapters.push(c.chapter); });
   chapters.sort(sectionSort);
-  var srcOf = {};
-  list.forEach(function(c){ if(c.chapter && c.src) srcOf[c.chapter] = c.src; });
-  function lab(ch){
-    var t = chapterLabel(ch), src = srcOf[ch];
-    if(state.src) return t;
-    return (src && srcLabel(src)) ? t + ' · ' + srcLabel(src) : t;
-  }
-  var bookOf = {}, cardOf = {};
-  list.forEach(function(c){
-    if(!c.chapter) return;
-    if(!cardOf[c.chapter]) cardOf[c.chapter] = c;
-    if(c.img){
-      var m = /pages\/m\/([a-z]+)\//.exec(c.img);
-      if(m) bookOf[c.chapter] = m[1];
-    }
-  });
-  var order = [], groups = {};
-  chapters.forEach(function(ch){
-    var name = subjectOf(ch, bookOf[ch], cardOf[ch]);
-    if(!groups[name]){ groups[name] = []; order.push(name); }
-    groups[name].push(ch);
-  });
-  window.__chapGroups = groups;
-  var open = chapOpenSet();
-  var html = showPills(fullList) + '<div class="chaplist ' + chapStyle() + '">' +
-    '<div class="chaphead"><span class="chaptitle">Chapters</span>' +
-    '<span class="chaplinks"><button class="lnk" data-act="sel-all">Select all</button>' +
-    '<button class="lnk" data-act="sel-clear">Clear all</button></span></div>';
-  order.forEach(function(name, ni){
-    var chs = groups[name];
-    var all = chs.every(function(ch){ return picked.indexOf(ch) > -1; });
-    var some = chs.some(function(ch){ return picked.indexOf(ch) > -1; });
-    var total = chs.reduce(function(n, ch){ return n + (cnt[ch] || 0); }, 0);
-    var knownN = 0;
-    list.forEach(function(c){ if(chs.indexOf(c.chapter) > -1 && status[c.id] === 'known') knownN++; });
-    var pct = total ? Math.round(knownN * 100 / total) : 0;
-    var flat = (chs.length === 1 && chs[0] === name);
-    html += '<div class="chapitem' + (open[name] ? ' open' : '') + (flat ? ' flat' : '') + '">' +
-      '<div class="chaphead-row">' +
-      '<span class="idx">' + (ni + 1 < 10 ? '0' : '') + (ni + 1) + '</span>' +
-      (flat ? '<span class="chevsp"></span>' : '<button class="chev" data-act="toggle-chap" data-chap="' + esc(name) + '" aria-label="Expand ' + esc(name) + '">›</button>') +
-      '<button class="chname-wrap" data-act="toggle-chap" data-chap="' + esc(name) + '">' +
-      '<span class="ct">' + esc(name) + '</span>' +
-      '<span class="cn2">' + ar(total) + ' cards</span></button>' +
-      '<span class="progwrap"><span class="progbar"><span style="width:' + pct + '%"></span></span>' +
-      '<span class="ppct">' + ar(pct) + '% known</span></span>' +
-      '<button class="chapbox' + (all ? ' on' : '') + '" data-act="pick-chap" data-chap="' + esc(name) + '" aria-pressed="' + (all ? 'true' : 'false') + '" aria-label="Pick ' + esc(name) + '">' + (all ? '✓' : (some ? '–' : '')) + '</button>' +
-      '</div><div class="chapsecs">' +
-      chs.map(function(ch){
-        var on = picked.indexOf(ch) > -1;
-        var arabic = /[\u0600-\u06FF]/.test(lab(ch));
-        return '<div class="secln"><span class="sn' + (arabic ? ' ar' : '') + '">' + esc(lab(ch)) + '</span>' +
-          '<span class="sc">' + ar(cnt[ch] || 0) + '</span>' +
-          '<button class="chapbox' + (on ? ' on' : '') + '" data-act="pick-year" data-year="' + esc(ch) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '✓' : '') + '</button></div>';
-      }).join('') + '</div></div>';
-  });
-  return html + '</div>' + selSummary(order, groups, picked, cnt);
+  return chapters.map(function(ch){
+    return chapRow(ch, chapterLabel(ch), cnt[ch] || 0, picked.indexOf(ch) > -1, null);
+  }).join('');
 }
+
 function selSummary(order, groups, picked, cnt){
   var chapters = [];
   order.forEach(function(name){ chapters = chapters.concat(groups[name]); });
@@ -1578,7 +1525,7 @@ function renderSetup(){
   var html = '<div class="bar"><button class="btn ghost" data-act="home">All sections</button><span class="chip" id="cntchip">' + ar(list.length) + ' cards</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
     (state.drug ? '<div class="row" style="margin:-2px 0 8px"><button class="btn ghost" data-act="all-drugs">All drugs</button></div>' : '') +
-    '<p class="muted">Choose how you want to study before you start.</p>' + srcRow2 + impRow + tarekEntry(kind) + chips + (chapters.length ? selBar() : '') +
+    '<p class="muted">Choose how you want to study before you start.</p>' + srcRow2 + impRow + (chapters.length ? selBar() : '') + chips +
     '<div class="panel"><h2>How to study</h2>' +
     '<button class="modeopt ' + (state.mode === 'repeat' ? 'sel' : '') + '" data-act="mode" data-mode="repeat">' +
       '<span class="mt">Repeat until I know it</span><span class="md">A card you miss goes to the end of the round and keeps coming back until you know it. The section only finishes when every card in it is known.</span></button>' +
