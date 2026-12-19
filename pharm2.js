@@ -1723,8 +1723,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Estrogens",
   "book": "book p.43–44",
   "img": "pages/m/en/p-14.webp",
-  "moa": "genomic: nuclear ER α /ER β → chromatin → RNA synthesis; non- genomic: membrane ER → G protein → NO and prostacyclin PROGESTINS",
-  "uses": "primary hypogonadism (premature ovarian failure); menopausal HRT — hot flushes, genitourinary syndrome, osteoporosis prevention (add progestogen if the uterus is intact); acne and hirsutism; dysmenorrhea and menorrhagia; endometriosis; osteoporosis prevention"
+  "moa": "Genomic: estrogens diffuse across the cell membrane → bind nuclear estrogen receptors (ERα, ERβ) → activated receptor–steroid complex interacts with nuclear chromatin → hormone-specific RNA synthesis → specific proteins. Non-genomic (rapid): Membrane ER couples to G protein → 2nd messenger cascade: estrogen-mediated coronary vasodilation via ↑ NO and prostacyclin from endothelial cells.",
+  "uses": "Clinical uses: 1. Primary hypogonadism (premature ovarian failure). 2. Menopausal HRT: Hot flushes, genitourinary syndrome, osteoporosis prevention. Add progestogen if uterus intact. 3. Acne and hirsutism: OCPs ↑ SHBG → ↓ androgen bioavailability. 4. Dysmenorrhea and menorrhagia: OCPs ↓ prostaglandins → ↓ cramps. 5. Endometriosis: continuous OCP/progestin suppresses ectopic endometrium. 6. Osteoporosis prevention: Alternative to bisphosphonates. Usually not first choice without vasomotor symptoms."
  },
  {
   "id": "mm-progesterone-natural-micronized-medroxyp",
@@ -1734,7 +1734,7 @@ window.PHARM = (window.PHARM || []).concat([
   "book": "book p.45–46",
   "img": "pages/m/en/p-14.webp",
   "moa": "derivatives 19-nortestosterone derivatives spironolactone derivative: anti- mineralocorticoid and anti-androgenic ORAL CONTRACEPTIVES",
-  "uses": "oral contraception (main use); HRT combined with estrogen to prevent endometrial hyperplasia/cancer; dysmenorrhea; amenorrhea; functional uterine bleeding; endometriosis; high-dose MPA or megestrol for grade 1–2 endometrial cancer or hyperplasia with atypia (fertility-preserving); luteal support (vaginal progesterone in IVF); preterm birth prevention (17-hydroxyprogesterone caproate in women with prior preterm birth)"
+  "uses": "Clinical uses: 1. Oral contraception (main use); 2. HRT: combined with estrogen to prevent endometrial hyperplasia/cancer. 3. Dysmenorrhea 4. Amenorrhea 5. Functional uterine bleeding 6. Endometriosis: high-dose MPA or megestrol for grade 1–2 endometrial cancer or hyperplasia with atypia (fertility-preserving). 7. Luteal support (vaginal progesterone in IVF). 8. Preterm birth prevention: (17-hydroxyprogesterone caproate IM weekly from 16–36 weeks in women with prior preterm birth history)."
  },
  {
   "id": "mm-combined-ocp-estrogen-progestin",
@@ -1743,7 +1743,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Oral Contraceptives",
   "book": "book p.46",
   "img": "pages/m/en/p-14.webp",
-  "uses": "contraception — monophasic, multiphasic, extended-cycle (84 active + 7 placebo) or continuous"
+  "uses": "Combined monophasic: Fixed estrogen + progestin × 21 days. 7 days placebo; conventional 28-day pack. Combined multiphasic: Varying doses through cycle, no clear clinical superiority. Extended-cycle: 84 active + 7 placebo (4 periods/year) or continuous (no periods); safe and effective.",
+  "moa": "1. Progestin suppresses the LH surge (primary) → prevents ovulation. 2. Estrogen suppresses FSH → prevents follicular development. 3. Progestin thickens cervical mucus → ↓ sperm penetration. 4. ↓ Endometrial receptivity. 5. ↓ tubal motility."
  },
  {
   "id": "mm-progestin-only-pill-norethindrone-levono",
@@ -1752,8 +1753,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Oral Contraceptives",
   "book": "book p.46",
   "img": "pages/m/en/p-14.webp",
-  "moa": "progestin suppresses the LH surge (primary) prevents → ovulation; estrogen suppresses FSH → prevents follicular development; progestin thickens cervical mucus → ↓ sperm penetration; ↓ endometrial receptivity; ↓ tubal motility",
-  "uses": "contraception preferred in breastfeeding, smokers >35 and thromboembolic-risk patients"
+  "moa": "Progestin suppresses the LH surge (primary) → prevents ovulation. Progestin thickens cervical mucus → ↓ sperm penetration.",
+  "uses": "Progestin-only pill (mini-pill): norethindrone or levonorgestrel daily. No pill-free interval, must be taken at the same time each day. Preferred in: breastfeeding, smokers >35, & thromboembolic-risk patients."
  },
  {
   "id": "mm-levonorgestrel",
@@ -1762,8 +1763,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Emergency Contraception",
   "book": "book p.47",
   "img": "pages/m/en/p-15.webp",
-  "moa": "primarily prevents/delays ovulation selective progesterone receptor modulator",
-  "uses": "emergency contraception within 72 h — less effective if ovulation has already occurred"
+  "moa": "Primarily prevents/delays ovulation. Less effective if ovulation has already occurred.",
+  "uses": "Emergency contraception: Levonorgestrel 1.5 mg within 72 h (or 0.75 mg × 2)."
  },
  {
   "id": "mm-ulipristal-acetate",
@@ -1772,7 +1773,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Emergency Contraception",
   "book": "book p.47",
   "img": "pages/m/en/p-15.webp",
-  "uses": "emergency contraception — more effective than levonorgestrel in obese women; NOT for regular use"
+  "uses": "Emergency contraception — More effective than levonorgestrel in obese women. NOT for regular use.",
+  "moa": "Selective progesterone receptor modulator."
  },
  {
   "id": "mm-clomiphene-citrate",
@@ -1781,8 +1783,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Selective Estrogen Receptor Modulators",
   "book": "book p.48",
   "img": "pages/m/en/p-15.webp",
-  "moa": "(SERMs) SERM: antagonist at hypothalamic ERs → removes negative feedback → ↑ GnRH → ↑ FSH/LH → ovulation SERM: ER α antagonist in ER α -positive breast cancer (adjuvant therapy 5–10 breast; agonist in bone, uterus and liver",
-  "uses": "first-line for anovulatory infertility (PCOS, hypothalamic anovulation)"
+  "moa": "SERM: antagonist at hypothalamic ERs → removes negative feedback → ↑ GnRH → ↑ FSH/LH → stimulates ovulation.",
+  "uses": "First-line for anovulatory infertility (PCOS, hypothalamic anovulation). Success: ovulation in ~80%, pregnancy in ~40%."
  },
  {
   "id": "mm-tamoxifen",
@@ -1791,7 +1793,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Selective Estrogen Receptor Modulators",
   "book": "book p.48",
   "img": "pages/m/en/p-15.webp",
-  "uses": "years)"
+  "uses": "ERα-positive breast cancer (adjuvant therapy 5–10 years, ↓ recurrence/mortality 50%).",
+  "moa": "SERM: ERα antagonist in breast, agonist in bone, uterus, liver."
  },
  {
   "id": "mm-raloxifene",
@@ -1800,8 +1803,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Selective Estrogen Receptor Modulators",
   "book": "book p.48",
   "img": "pages/m/en/p-15.webp",
-  "moa": "SERM: antagonist in breast and uterus; agonist in bone and liver ANTI-ESTROGENS",
-  "uses": "osteoporosis prevention/treatment — ↓ vertebral but NOT hip fractures"
+  "moa": "SERM: antagonist in breast and uterus; agonist in bone and liver.",
+  "uses": "Osteoporosis prevention/treatment. ↓ vertebral but NOT hip fractures."
  },
  {
   "id": "mm-aromatase-inhibitors-anastrozole-letrozo",
@@ -1810,8 +1813,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Estrogens",
   "book": "book p.49",
   "img": "pages/m/en/p-15.webp",
-  "moa": "inhibit aromatase (CYP19A1) → ↓ conversion of androgens to estrogens",
-  "uses": "ER-positive breast cancer in postmenopausal women; letrozole for ovulation induction in PCOS (now preferred over clomiphene)"
+  "moa": "Inhibit aromatase (CYP19A1) → ↓ conversion of androgens to estrogens. Non-steroidal/reversible: anastrozole, letrozole. Steroidal/irreversible: Exemestane.",
+  "uses": "ER-positive breast cancer in postmenopausal women. Letrozole now preferred over clomiphene for ovulation induction in PCOS."
  },
  {
   "id": "mm-mifepristone-ru-2",
@@ -1820,7 +1823,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antiprogestin & Antigonadotropin",
   "book": "book p.50",
   "img": "pages/m/en/p-16.webp",
-  "uses": "medical abortion (with misoprostol) up to 70 days gestation"
+  "uses": "Medical abortion: 600 mg single dose + misoprostol 36–48 h later → 95–99% complete abortion up to 70 days gestation.",
+  "moa": "Competitive progesterone receptor antagonist. Glucocorticoid receptor antagonist."
  },
  {
   "id": "mm-danazol",
@@ -1829,8 +1833,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antiprogestin & Antigonadotropin",
   "book": "book p.50",
   "img": "pages/m/en/p-16.webp",
-  "moa": "competitive progesterone receptor antagonist; also glucocorticoid receptor antagonist weak androgen with antiprogestin and antiestrogenic effects → inhibits ovarian steroid synthesis → atrophic endometrial changes",
-  "uses": "endometriosis; fibrocystic breast disease"
+  "moa": "Weak androgen with antiprogestin and antiestrogenic effects: inhibits ovarian steroid synthesis → atrophic endometrial changes.",
+  "uses": "Endometriosis; Fibrocystic breast disease."
  },
  {
   "id": "mm-testosterone-oral-buccal-transdermal-inj",
@@ -1839,8 +1843,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Androgens & Antiandrogens",
   "book": "book p.51",
   "img": "pages/m/en/p-18.webp",
-  "moa": "androgen receptor agonist",
-  "uses": "replacement therapy in primary hypogonadism (orchitis) or secondary (pituitary/hypothalamic disease); delayed puberty in males; HIV/AIDS- associated wasting BPH; male pattern baldness"
+  "moa": "Testosterone → DHT by 5α-reductase in prostate and hair follicles; skeletal muscle action does NOT require DHT.",
+  "uses": "Uses: 1. Replacement therapy in primary hypogonadism (cryptorchidism, orchitis) or secondary (pituitary/hypothalamic disease). 2. Delayed puberty in males. 3. HIV/AIDS-associated wasting."
  },
  {
   "id": "mm-dutasteride",
@@ -1849,8 +1853,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Androgens & Antiandrogens",
   "book": "book p.51",
   "img": "pages/m/en/p-18.webp",
-  "moa": "inhibits 5 α -reductase type 2 → ↓ DHT in prostate and hair follicles inhibits 5 α -reductase both type 1 and type 2 → ↓ DHT by ~90% non-steroidal androgen receptor antagonist",
-  "uses": "BPH; also used for male pattern baldness"
+  "moa": "Inhibits both type 1 and type 2 5α-reductase → ↓ DHT by ~90%.",
+  "uses": "Approved for BPH (5 mg/day); also used for male pattern baldness (1 mg/day)."
  },
  {
   "id": "mm-flutamide",
@@ -1859,7 +1863,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Androgens & Antiandrogens",
   "book": "book p.51",
   "img": "pages/m/en/p-18.webp",
-  "uses": "prostate cancer, with GnRH agonists for castration- resistant disease"
+  "uses": "Used with GnRH agonists for prostate cancer. Hepatotoxicity risk.",
+  "moa": "Non-steroidal AR antagonist."
  },
  {
   "id": "mm-enzalutamide",
@@ -1868,7 +1873,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Androgens & Antiandrogens",
   "book": "book p.51",
   "img": "pages/m/en/p-18.webp",
-  "uses": "castration-resistant prostate cancer — prevents flare"
+  "uses": "Approved for castration-resistant prostate cancer (prevents flare).",
+  "moa": "Second-generation AR antagonist; more potent."
  },
  {
   "id": "mm-cyproterone-acetate",
@@ -1877,8 +1883,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Androgens & Antiandrogens",
   "book": "book p.51",
   "img": "pages/m/en/p-18.webp",
-  "moa": "second-generation androgen receptor antagonist; more potent potent progestational and anti-androgenic mineralocorticoid antagonist with anti- androgenic properties",
-  "uses": "hirsutism, acne, precocious puberty, prostate cancer"
+  "moa": "Potent progestational + anti-androgenic.",
+  "uses": "Used in hirsutism, acne, precocious puberty, prostate cancer."
  },
  {
   "id": "mm-spironolactone",
@@ -1887,7 +1893,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Androgens & Antiandrogens",
   "book": "book p.51",
   "img": "pages/m/en/p-18.webp",
-  "uses": "hirsutism, acne, PCOS"
+  "uses": "Used for hirsutism, acne, PCOS. Hyperkalemia risk. Teratogenic in males — reliable contraception required.",
+  "moa": "Mineralocorticoid antagonist with anti-androgenic properties."
  },
  {
   "id": "mm-octreotide",
@@ -1896,8 +1903,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Somatostatin Analogues & GH Antagonist",
   "book": "book p.53",
   "img": "pages/m/en/p-20.webp",
-  "moa": "somatostatin analogue — 45× more potent than somatostatin for GH inhibition",
-  "uses": "acromegaly; carcinoid syndrome (diarrhea/flushing); gastrinoma; glucagonoma; insulinoma; VIPoma; ACTH-secreting tumours; secretory diarrhea; portal hypertension / esophageal variceal bleeding; somatostatin receptor scintigraphy acromegaly — better biochemical control than octreotide"
+  "moa": "Somatostatin (endogenous): 14-aa peptide; inhibits GH, TSH, glucagon, insulin, gastrin. t½ 1–3 min — too short for therapy. Octreotide: 45× more potent than somatostatin for GH inhibition.",
+  "uses": "Uses: 1- Acromegaly 2- Carcinoid syndrome (diarrhea/flushing) 3- Gastrinoma 4- Glucagonoma 5- Insulinoma 6- VIPoma 7- ACTH-secreting tumors 8- Secretory diarrhea 9- Portal hypertension / esophageal variceal bleeding 10- Somatostatin receptor scintigraphy for tumour localisation. Long-acting microsphere formulation: Monthly IM injection."
  },
  {
   "id": "mm-pegvisomant",
@@ -1906,8 +1913,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Somatostatin Analogues & GH Antagonist",
   "book": "book p.53",
   "img": "pages/m/en/p-20.webp",
-  "moa": "higher affinity for somatostatin receptor subtype 5 PEGylated mutant GH molecule — GH receptor 12 months antagonist: binds the receptor but blocks the conformational change needed for signalling GnRH ANALOGUES",
-  "uses": "acromegaly — normalises IGF-I in 97% of patients at"
+  "moa": "PEGylated mutant GH molecule binds GH receptor but blocks conformational change needed for signalling (GH receptor antagonist).",
+  "uses": "Acromegaly — normalises IGF-I in 97% of acromegaly patients at 12 months."
  },
  {
   "id": "mm-gnrh-agonists-leuprolide-goserelin-histr",
@@ -1916,8 +1923,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "GnRH Analogues",
   "book": "book p.54",
   "img": "pages/m/en/p-20.webp",
-  "moa": "continuous GnRH → initial flare (↑ LH/FSH days 1–10) then receptor downregulation → hypogonadotropic state competitively block GnRH receptors → immediate ↓ FSH/LH WITHOUT initial flare",
-  "uses": "prostate cancer (androgen deprivation); endometriosis (6-month course); uterine fibroids (3– 6 months preoperatively)"
+  "moa": "Pulsatile GnRH is essential for FSH and LH release. Continuous GnRH or a GnRH agonist → biphasic response: initial flare (↑ LH/FSH days 1–10) then receptor downregulation → hypogonadotropic state. Pulse frequency: Low-frequency pulses favor FSH & high-frequency favor LH. Routes: IV, SC, IM; depot forms lasting 1, 3, 6, or 12 months (yearly histrelin implant).",
+  "uses": "Uses: 1. Prostate cancer (androgen deprivation) 2. Endometriosis (6-month course; add-back low-dose estrogen + progestin after 6 months to prevent bone loss) 3. Uterine fibroids (3–6 months preoperatively)."
  },
  {
   "id": "mm-gnrh-antagonists-ganirelix-cetrorelix-de",
@@ -1926,8 +1933,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "GnRH Analogues",
   "book": "book p.54",
   "img": "pages/m/en/p-20.webp",
-  "moa": "GROWTH HORMONE",
-  "uses": "IVF (ganirelix, cetrorelix); prostate cancer (degarelix, abarelix, relugolix); endometriosis (elagolix); fibroids (relugolix)"
+  "moa": "Block GnRH receptors competitively → immediate ↓ FSH/LH WITHOUT initial flare → major advantage for prostate cancer.",
+  "uses": "Ganirelix, cetrorelix → IVF. Degarelix, abarelix → prostate cancer. Elagolix → endometriosis. Relugolix → prostate cancer/fibroids."
  },
  {
   "id": "mm-growth-hormone-somatotropin",
@@ -1937,7 +1944,7 @@ window.PHARM = (window.PHARM || []).concat([
   "book": "book p.55",
   "img": "pages/m/en/p-20.webp",
   "moa": "GH action on growth and metabolism; increases CYP450 activity (↓ levels of co- administered drugs)",
-  "uses": "GH deficiency in children (restores normal growth); GH deficiency in adults (obesity, reduced muscle mass, weakness); Turner syndrome; chronic renal insufficiency; pre-transplant; AIDS wasting; banned/unapproved: anti-aging, athletic performance"
+  "uses": "Clinical use: Deficiency in children: restores normal growth. Deficiency in adult: generalized obesity, reduced muscle mass, weakness. Some approved pediatric short stature indications: 1- GH deficiency. 2- Turner syndrome (+10–15 cm final height). 3- Chronic renal insufficiency. 4- Pre-transplant. Other adults uses: 5- AIDS wasting. Banned/unapproved uses: 6- Anti-aging (unsubstantiated; GH/IGF-I analogs shorten lifespan in animal models). 7- Athletic performance enhancement (banned by IOC)."
  },
  {
   "id": "mm-gonadotropins-menotropins-hmg-recombinan",
@@ -1946,8 +1953,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gonadotropins & Dopamine Agonists",
   "book": "book p.56",
   "img": "pages/m/en/p-21.webp",
-  "moa": "FSH/LH action; hCG acts via LH receptors dopamine D2 agonist dopamine D2 agonist POSTERIOR PITUITARY HORMONES",
-  "uses": "ovulation induction (with a GnRH agonist or antagonist; hCG trigger when follicles are ready) hyperprolactinemia — preferred over bromocriptine hyperprolactinemia — normalises prolactin and restores ovulation"
+  "moa": "Preparations: 1. Menotropins (hMG, FSH + LH 1:1, extracted from postmenopausal urine) 2. Recombinant FSH (follitropin alfa/beta — equal or better efficacy, less contamination, more expensive) 3. HCG (urinary or recombinant — acts via LH receptors).",
+  "uses": "Ovulation induction: FSH SC/IM on cycle day 2 for ~9–12 days. Combine with GnRH agonist or antagonist to prevent premature LH surge; trigger with hCG (or GnRH agonist) when follicles ready. Main risk: 1. OHSS: enlargement, hypovolemia, ascites, thromboembolism 2. Multiple pregnancy: 5–10% ovulation induction vs ~1% spontaneous. GnRH agonist trigger + progesterone for luteal support reduces OHSS risk."
  },
  {
   "id": "mm-oxytocin",
@@ -1956,7 +1963,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Posterior Pituitary Hormones",
   "book": "book p.57",
   "img": "pages/m/en/p-21.webp",
-  "uses": "induction/augmentation of labor; postpartum hemorrhage (IM); impaired milk ejection (nasal spray)"
+  "uses": "Uses: induction/augmentation of labor (IV: start 0.5–2 mU/min, increase every 30–60 min, max 20 mU/min); Postpartum hemorrhage (IM); Impaired milk ejection (nasal spray).",
+  "moa": "GPCR → phosphoinositide/Ca²⁺ pathway → contracts uterine smooth muscle; ↑ prostaglandins and leukotrienes; myoepithelial contraction → milk let-down. Oxytocin receptor density rises in second half of pregnancy → increasing sensitivity at term."
  },
  {
   "id": "mm-atosiban",
@@ -1965,7 +1973,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Posterior Pituitary Hormones",
   "book": "book p.57",
   "img": "pages/m/en/p-21.webp",
-  "uses": "tocolysis in preterm labor"
+  "uses": "Tocolysis in preterm labor.",
+  "moa": "Oxytocin receptor antagonist."
  },
  {
   "id": "mm-vasopressin-adh",
@@ -1974,8 +1983,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Posterior Pituitary Hormones",
   "book": "book p.57",
   "img": "pages/m/en/p-21.webp",
-  "moa": "GPCR → phosphoinositide/Ca 2+ uterine smooth- → muscle contraction, ↑ prostaglandins and leukotrienes; myoepithelial contraction → milk let- down oxytocin receptor antagonist V1 receptors (Gq → vasoconstriction) and V2 receptors (Gs → ↑ water permeability in collecting tubules) synthetic long-acting analog, highly V2- selective (antidiuretic:pressor ~4000:1) — minimal pressor activity V1a + V2 receptor antagonist (IV only)",
-  "uses": "esophageal variceal bleeding (infusion); diverticular bleeding; vasodilatory shock (second-line)"
+  "moa": "V1 receptors (Gq → vasoconstriction) and V2 receptors (Gs → ↑ water permeability in collecting tubules).",
+  "uses": "Major uses: esophageal variceal bleeding (infusion); diverticular bleeding; vasodilatory shock (second-line)."
  },
  {
   "id": "mm-desmopressin-ddavp",
@@ -1984,7 +1993,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Posterior Pituitary Hormones",
   "book": "book p.57",
   "img": "pages/m/en/p-21.webp",
-  "uses": "central diabetes insipidus (first choice); nocturnal enuresis; hemophilia A, von Willebrand disease and uremic coagulopathy (releases factor VIII and vWF)"
+  "uses": "First-choice for central diabetes insipidus and nocturnal enuresis. Also used for hemophilia A, von Willebrand disease, and uremic coagulopathy — releases factor VIII and von Willebrand factor via extrarenal V2 receptors.",
+  "moa": "Synthetic long-acting analog; antidiuretic:pressor ratio ~4000× vasopressin → minimal pressor activity (highly V2-selective). Routes: IV, SC, intranasal, oral, sublingual."
  },
  {
   "id": "mm-conivaptan",
@@ -1993,7 +2003,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Posterior Pituitary Hormones",
   "book": "book p.57",
   "img": "pages/m/en/p-21.webp",
-  "uses": "euvolemic/hypervolemic hyponatremia with elevated vasopressin (SIADH, heart failure, cirrhosis)"
+  "uses": "Euvolemic/hypervolemic hyponatremia with elevated vasopressin (SIADH, heart failure, cirrhosis).",
+  "moa": "Vasopressin receptor antagonist (V1a + V2, IV only)."
  },
  {
   "id": "mm-tolvaptan",
@@ -2002,8 +2013,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Posterior Pituitary Hormones",
   "book": "book p.57",
   "img": "pages/m/en/p-21.webp",
-  "moa": "V2-selective antagonist (oral)",
-  "uses": "hyponatremia with elevated vasopressin; also approved for ADPKD"
+  "moa": "V2-selective vasopressin receptor antagonist (oral).",
+  "uses": "Euvolemic/hypervolemic hyponatremia with elevated vasopressin. Also approved for ADPKD; 30-day treatment limit due to fatal hepatotoxicity risk — must be started in hospital."
  },
  {
   "id": "mm-bisphosphonates-etidronate-pamidronate-a",
@@ -2012,8 +2023,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Bisphosphonates",
   "book": "book p.59",
   "img": "pages/m/en/p-23.webp",
-  "moa": "inhibit hydroxyapatite formation/dissolution; suppress osteoclasts — ↓ formation/activation, ↑ apoptosis, inhibit the mevalonate pathway",
-  "uses": "osteoporosis — first choice"
+  "moa": "A) Inhibit hydroxyapatite formation/dissolution. B) Suppress osteoclast activity: 1. ↓ osteoclast formation/activation. 2. ↑ osteoclast apoptosis. 3. inhibit the mevalonate pathway essential for osteoclast function. Structure: Pyrophosphate analogs with a non-hydrolyzable P–C–P bond.",
+  "uses": "Osteoporosis — treatment of osteoporosis in the bisphosphonate group (alendronate; risedronate; ibandronate; zoledronate yearly). Pharmacokinetics: <10% oral absorption; food further reduces → give on empty stomach. ~50% retained in bone for months–years; rest excreted unchanged in urine; reduce dose in renal impairment."
  },
  {
   "id": "mm-teriparatide-pth-1",
@@ -2022,8 +2033,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anabolic & Antiresorptive Agents",
   "book": "book p.60",
   "img": "pages/m/en/p-23.webp",
-  "moa": "intermittent SC PTH activates osteoblasts more than osteoclasts → net bone formation synthetic PTH-related peptide (PTHrP) analog",
-  "uses": "postmenopausal osteoporosis; glucocorticoid- induced osteoporosis; reserved for patients at high fracture risk"
+  "moa": "Anabolic mechanism: Intermittent SC PTH activates osteoblasts more than osteoclasts → net bone formation. Actions: Stimulates osteoblast function; ↑ GI calcium absorption; ↑ renal Ca²⁺ reabsorption → ↑ Bone mineral density, ↑ mass, ↑ strength.",
+  "uses": "Indications: 1- Postmenopausal osteoporosis 2- Glucocorticoid-induced osteoporosis. 3- Reserved for patients at high fracture risk."
  },
  {
   "id": "mm-abaloparatide",
@@ -2032,7 +2043,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anabolic & Antiresorptive Agents",
   "book": "book p.60",
   "img": "pages/m/en/p-23.webp",
-  "uses": "reduces vertebral and non-vertebral fracture risk"
+  "uses": "Reduces vertebral and non-vertebral fracture risk.",
+  "moa": "Synthetic PTH-related peptide (PTHrP) analog."
  },
  {
   "id": "mm-denosumab",
@@ -2041,8 +2053,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anabolic & Antiresorptive Agents",
   "book": "book p.60",
   "img": "pages/m/en/p-23.webp",
-  "moa": "human mAb binding RANKL → prevents RANK activation on osteoclasts → inhibits osteoclast formation/activity",
-  "uses": "postmenopausal osteoporosis; bone metastases (prostate, breast); bone loss from hormone- deprivation therapy; usable in advanced CKD where bisphosphonates are contraindicated"
+  "moa": "Human mAb binding RANKL → prevents RANK activation on osteoclasts → inhibits osteoclast formation/activity. Dose: 60 mg SC every 6 months (osteoporosis); higher for bone metastases.",
+  "uses": "Indications: 1- Postmenopausal osteoporosis 2- Bone metastases (prostate, breast) 3- Bone loss from hormone-deprivation therapy. Renal advantage: Not cleared by the kidneys, usable in advanced CKD → bisphosphonates are contraindicated."
  },
  {
   "id": "mm-romosozumab",
@@ -2051,7 +2063,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Romosozumab, Calcitonin & Vitamin D",
   "book": "book p.61",
   "img": "pages/m/en/p-24.webp",
-  "uses": "osteoporosis — 12 months, then followed by an antiresorptive agent"
+  "uses": "Osteoporosis — 12 months, then follow with an antiresorptive agent. BLACK BOX WARNING: Romosozumab increases the risk of myocardial infarction, stroke, and cardiovascular death. Avoid in patients with a history of MI or stroke within the preceding year.",
+  "moa": "Sclerostin: osteocyte-derived; blocks wnt signalling in osteoblasts. Romosozumab inhibits sclerostin → uniquely both stimulates bone formation and inhibits resorption (dual anabolic and antiresorptive). Dose: 210 mg SC once monthly × 12 months. Follow with an antiresorptive agent."
  },
  {
   "id": "mm-calcitonin",
@@ -2060,8 +2073,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Romosozumab, Calcitonin & Vitamin D",
   "book": "book p.61",
   "img": "pages/m/en/p-24.webp",
-  "moa": "anti-sclerostin mAb: sclerostin blocks wnt signalling in osteoblasts, so inhibition uniquely stimulates bone formation AND inhibits resorption increases bone mass and reduces vertebral fractures; relieves pain active vitamin D (alfacalcidol needs hepatic activation to calcitriol)",
-  "uses": "osteoporotic fracture pain, especially after a recent vertebral fracture (SC or nasal spray)"
+  "moa": "Calcitonin increases bone mass and reduces fractures in spine.",
+  "uses": "Osteoporotic fracture pain — A special property of calcitonin is the relief of pain associated with osteoporotic fracture. Calcitonin may be beneficial in patients who have recently suffered a vertebral fracture. It is given by SC injection or nasal spray."
  },
  {
   "id": "mm-calcitriol-alfacalcidol",
@@ -2070,7 +2083,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Romosozumab, Calcitonin & Vitamin D",
   "book": "book p.61",
   "img": "pages/m/en/p-24.webp",
-  "uses": "hypocalcemia (vitamin D deficiency, rickets, osteomalacia, renal disease); topical in psoriasis; secondary hyperparathyroidism due to renal failure"
+  "uses": "Uses Of VIT. D: 1) Hypocalcemia (vit D deficiency- Rickets - Osteomalacia- in renal disease). 2) Topically → in psoriasis to decrease cellular proliferation (1, 24-OH vit D3). Close monitoring of Ca++ level in the blood is required. Alfacalcidol: used for secondary hyperpara-thyroidism due to renal failure.",
+  "moa": "Calcitriol (1, 25-dihydroxycholecalcifrol): active. Alfacalcidol (One-alpha =1α-hydroxycholecalcifrol) requires hepatic activation to produce calcitriol as the active metabolite."
  },
  {
   "id": "mm-bdzs",
