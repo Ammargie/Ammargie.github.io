@@ -2785,3 +2785,1693 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "topical mucosal anaesthesia, over the counter"
  }
 ]);
+
+window.PHARM = (window.PHARM || []).concat([
+ {
+  "id": "mm-levodopa",
+  "name": "Levodopa",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.39",
+  "img": "pages/m/cn/p-15.webp",
+  "moa": "Dopamine precursor"
+ },
+ {
+  "id": "mm-dopamine-agonists",
+  "name": "Dopamine agonists",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.39",
+  "img": "pages/m/cn/p-15.webp",
+  "moa": "Direct D2/D3 stimulation"
+ },
+ {
+  "id": "mm-mao-b-inhibitors",
+  "name": "MAO-B inhibitors",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.39",
+  "img": "pages/m/cn/p-15.webp",
+  "moa": "Block dopamine breakdown"
+ },
+ {
+  "id": "mm-comt-inhibitors",
+  "name": "COMT inhibitors",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.39",
+  "img": "pages/m/cn/p-15.webp",
+  "moa": "Block levodopa breakdown",
+  "uses": "Parkinsonism"
+ },
+ {
+  "id": "mm-antimuscarinics",
+  "name": "Antimuscarinics",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.39",
+  "img": "pages/m/cn/p-15.webp",
+  "moa": "Block muscarinic ACh"
+ },
+ {
+  "id": "mm-amantadine",
+  "name": "Amantadine",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.39",
+  "img": "pages/m/cn/p-15.webp",
+  "moa": "Block glutamate"
+ },
+ {
+  "id": "mm-istradefylline",
+  "name": "Istradefylline",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.39",
+  "img": "pages/m/cn/p-15.webp",
+  "moa": "Adenosine A2A block"
+ },
+ {
+  "id": "mm-levodopa-2",
+  "name": "Levodopa",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.40",
+  "img": "pages/m/cn/p-15.webp",
+  "moa": "Dopamine precursor, crosses BBB Peripheral decarboxylase inhibitor",
+  "uses": "Most efficacious motor therapy, especially effective for bradykinesia"
+ },
+ {
+  "id": "mm-carbidopa",
+  "name": "Carbidopa",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.40",
+  "img": "pages/m/cn/p-15.webp",
+  "uses": "Given with levodopa: blocks peripheral conversion, fewer peripheral ADRs (nausea, arrhythmias), levodopa dose ↓ ~75%, more levodopa reaches the brain"
+ },
+ {
+  "id": "mm-dopamine-agonists-2",
+  "name": "Dopamine agonists",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.43",
+  "img": "pages/m/cn/p-16.webp",
+  "moa": "Direct D2/D3 stimulation D3-preferring agonist",
+  "uses": "Parkinson disease, often used as first-line"
+ },
+ {
+  "id": "mm-pramipexole",
+  "name": "Pramipexole",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.43",
+  "img": "pages/m/cn/p-16.webp",
+  "moa": "Pure D2 agonist",
+  "uses": "Monotherapy for mild PD; adjunct in advanced disease (permits ↓ levodopa dose, smooths fluctuations)"
+ },
+ {
+  "id": "mm-ropinirole",
+  "name": "Ropinirole",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.43",
+  "img": "pages/m/cn/p-16.webp",
+  "uses": "Monotherapy for mild PD; adjunct in advanced PD; extended-release once daily available"
+ },
+ {
+  "id": "mm-rotigotine",
+  "name": "Rotigotine",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.43",
+  "img": "pages/m/cn/p-16.webp",
+  "moa": "Transdermal patch agonist",
+  "uses": "Early PD; less clear benefit in advanced disease"
+ },
+ {
+  "id": "mm-apomorphine",
+  "name": "Apomorphine",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.43",
+  "img": "pages/m/cn/p-16.webp",
+  "moa": "Injected dopamine agonist",
+  "uses": "Rescue therapy for severe off-periods; anti-emetic pre-treatment mandatory"
+ },
+ {
+  "id": "mm-mao-b-inhibitors-2",
+  "name": "MAO-B inhibitors",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.45",
+  "img": "pages/m/cn/p-16.webp",
+  "moa": "Block brain dopamine breakdown",
+  "uses": "Adjunct to levodopa (↓ wearing- off); mild monotherapy effect"
+ },
+ {
+  "id": "mm-selegiline",
+  "name": "Selegiline",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.45",
+  "img": "pages/m/cn/p-16.webp",
+  "moa": "Irreversible MAO-B inhibitor Potent MAO-B inhibitor"
+ },
+ {
+  "id": "mm-rasagiline",
+  "name": "Rasagiline",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.45",
+  "img": "pages/m/cn/p-16.webp",
+  "moa": "4- COMT INHIBITORS",
+  "uses": "Adjunct to levodopa for response fluctuations; monotherapy for early / mild PD"
+ },
+ {
+  "id": "mm-comt-inhibitors-2",
+  "name": "COMT inhibitors",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.46",
+  "img": "pages/m/cn/p-16.webp",
+  "moa": "Block levodopa breakdown",
+  "uses": "Adjunct to levodopa in response fluctuations only"
+ },
+ {
+  "id": "mm-entacapone",
+  "name": "Entacapone",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.46",
+  "img": "pages/m/cn/p-16.webp",
+  "moa": "Peripheral COMT inhibitor",
+  "uses": "Adjunct to levodopa in response fluctuations (preferred)"
+ },
+ {
+  "id": "mm-tolcapone",
+  "name": "Tolcapone",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.46",
+  "img": "pages/m/cn/p-16.webp",
+  "moa": "Central + peripheral COMT inhibitor",
+  "uses": "Adjunct to levodopa in response fluctuations"
+ },
+ {
+  "id": "mm-opicapone",
+  "name": "Opicapone",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.46",
+  "img": "pages/m/cn/p-16.webp",
+  "moa": "Long-acting COMT inhibitor",
+  "uses": "Reduces off-periods"
+ },
+ {
+  "id": "mm-stalevo",
+  "name": "Stalevo",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.46",
+  "img": "pages/m/cn/p-16.webp",
+  "moa": "Levodopa + carbidopa + entacapone",
+  "uses": "Fixed combination that simplifies the regimen"
+ },
+ {
+  "id": "mm-amantadine-2",
+  "name": "Amantadine",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.47",
+  "img": "pages/m/cn/p-17.webp",
+  "moa": "NMDA antagonist, ↑ dopamine",
+  "uses": "Mild parkinsonism (adjunct); iatrogenic dyskinesias in advanced disease"
+ },
+ {
+  "id": "mm-antimuscarinics-benztropine-biperiden-tr",
+  "name": "Antimuscarinics (benztropine, biperiden, trihexyphenidyl)",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.48",
+  "img": "pages/m/cn/p-17.webp",
+  "moa": "Block muscarinic ACh Adenosine A2A antagonist",
+  "uses": "Tremor and rigidity (little effect on bradykinesia); drug-induced parkinsonism, preferred over levodopa; young patients with tremor"
+ },
+ {
+  "id": "mm-istradefylline-2",
+  "name": "Istradefylline",
+  "src": "moussa",
+  "sec": "Parkinsonism",
+  "book": "book p.48",
+  "img": "pages/m/cn/p-17.webp",
+  "uses": "Oral adjunct to carbidopa-levodopa: reduces off-periods, improves motor function"
+ },
+ {
+  "id": "mm-antipsychotics",
+  "name": "Antipsychotics",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.51",
+  "img": "pages/m/cn/p-19.webp",
+  "moa": "D2 blockade",
+  "uses": "Schizophrenia; bipolar disorder; psychotic depression; dementia-related psychosis; drug-induced psychosis"
+ },
+ {
+  "id": "mm-chlorpromazine-thioridazine",
+  "name": "Chlorpromazine Thioridazine",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.51",
+  "img": "pages/m/cn/p-19.webp",
+  "moa": "Low-potency D2 blocker"
+ },
+ {
+  "id": "mm-perphenazine",
+  "name": "Perphenazine",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.51",
+  "img": "pages/m/cn/p-19.webp",
+  "moa": "High-potency D2 blocker",
+  "uses": "Psychosis"
+ },
+ {
+  "id": "mm-molindone",
+  "name": "Molindone",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.51",
+  "img": "pages/m/cn/p-19.webp",
+  "moa": "D2 blocker"
+ },
+ {
+  "id": "mm-clozapine",
+  "name": "Clozapine",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.52",
+  "img": "pages/m/cn/p-19.webp",
+  "moa": "Low D2 / high 5-HT2A block",
+  "uses": "Schizophrenia"
+ },
+ {
+  "id": "mm-olanzapine-quetiapine",
+  "name": "Olanzapine Quetiapine",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.52",
+  "img": "pages/m/cn/p-19.webp",
+  "moa": "5-HT2A + D2 blockade",
+  "uses": "Schizophrenia: positive and negative symptoms"
+ },
+ {
+  "id": "mm-aripiprazole",
+  "name": "Aripiprazole",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.52",
+  "img": "pages/m/cn/p-19.webp",
+  "moa": "Partial D2 agonist",
+  "uses": "Schizophrenia; mania"
+ },
+ {
+  "id": "mm-brexpiprazole",
+  "name": "Brexpiprazole",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.52",
+  "img": "pages/m/cn/p-19.webp",
+  "uses": "Schizophrenia"
+ },
+ {
+  "id": "mm-cariprazine",
+  "name": "Cariprazine",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.52",
+  "img": "pages/m/cn/p-19.webp",
+  "moa": "D3 partial agonist",
+  "uses": "Schizophrenia; negative symptoms"
+ },
+ {
+  "id": "mm-lithium",
+  "name": "Lithium",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.56",
+  "img": "pages/m/cn/p-20.webp",
+  "moa": "Inositol depletion",
+  "uses": "Bipolar disorder: mania and maintenance"
+ },
+ {
+  "id": "mm-valproate-divalproex",
+  "name": "Valproate / divalproex",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.56",
+  "img": "pages/m/cn/p-20.webp",
+  "uses": "Acute mania"
+ },
+ {
+  "id": "mm-carbamazepine",
+  "name": "Carbamazepine",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.56",
+  "img": "pages/m/cn/p-20.webp",
+  "uses": "Acute mania; maintenance"
+ },
+ {
+  "id": "mm-lamotrigine",
+  "name": "Lamotrigine",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.56",
+  "img": "pages/m/cn/p-20.webp",
+  "uses": "Maintenance of bipolar depression; reduces depressive relapse; NOT effective for acute mania"
+ },
+ {
+  "id": "mm-quetiapine",
+  "name": "Quetiapine",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.56",
+  "img": "pages/m/cn/p-20.webp",
+  "moa": "5-HT2A + D2 blockade",
+  "uses": "Bipolar depression; mania"
+ },
+ {
+  "id": "mm-olanzapine",
+  "name": "Olanzapine",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.56",
+  "img": "pages/m/cn/p-20.webp",
+  "moa": "LITHIUM",
+  "uses": "Mania"
+ },
+ {
+  "id": "mm-lithium-2",
+  "name": "Lithium",
+  "src": "moussa",
+  "sec": "Antipsychotics",
+  "book": "book p.57",
+  "img": "pages/m/cn/p-20.webp",
+  "moa": "Inhibits inositol monophosphatase LITHIUM — ADVERSE EFFECTS LITHIUM — INTERACTIONS",
+  "uses": "Bipolar disorder (mania and maintenance); bipolar depression; augmentation of antidepressants; cluster headaches p.58 p.59"
+ },
+ {
+  "id": "mm-ssris-fluoxetine-citalopram-escitalopram",
+  "name": "SSRIs fluoxetine, citalopram, escitalopram, paroxetine, sertraline, fluvoxamine",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.60",
+  "img": "pages/m/cn/p-22.webp",
+  "moa": "serotonin reuptake block"
+ },
+ {
+  "id": "mm-snris-venlafaxine-desvenlafaxine-duloxet",
+  "name": "SNRIs venlafaxine, desvenlafaxine, duloxetine, levomilnacipran, milnacipran",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.60",
+  "img": "pages/m/cn/p-22.webp",
+  "moa": "serotonin + norepinephrine reuptake block"
+ },
+ {
+  "id": "mm-tcas-imipramine-amitriptyline-clomiprami",
+  "name": "TCAs imipramine, amitriptyline, clomipramine, desipramine, nortriptyline, doxepin 5-HT2 receptor modulators trazodone, nefazodone, vortioxetine",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.60",
+  "img": "pages/m/cn/p-22.webp",
+  "moa": "SERT + NET block + M, H1, α1 block 5-HT2 block",
+  "uses": "MDD, anxiety disorders, pain, OCD, eating disorders, PTSD, PMDD, vasomotor symptoms, smoking cessation"
+ },
+ {
+  "id": "mm-tetracyclic-unicyclic-bupropion-mirtazap",
+  "name": "Tetracyclic / unicyclic bupropion, mirtazapine",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.60",
+  "img": "pages/m/cn/p-22.webp",
+  "moa": "NE + DA reuptake block / α2 block"
+ },
+ {
+  "id": "mm-maois-phenelzine-tranylcypromine-isocarb",
+  "name": "MAOIs phenelzine, tranylcypromine, isocarboxazid, selegiline, moclobemide",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.60",
+  "img": "pages/m/cn/p-22.webp",
+  "moa": "MAO-A and/or MAO-B block"
+ },
+ {
+  "id": "mm-nmda-antagonist-ketamine-off-label-iv",
+  "name": "NMDA antagonist ketamine (off-label IV)",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.60",
+  "img": "pages/m/cn/p-22.webp",
+  "moa": "NMDA block",
+  "uses": "treatment-resistant depression, effect within 24 hours"
+ },
+ {
+  "id": "mm-gaba-modulator-a-brexanolone",
+  "name": "GABA modulator A brexanolone",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.60",
+  "img": "pages/m/cn/p-22.webp",
+  "moa": "GABA positive allosteric A modulation",
+  "uses": "postpartum depression only"
+ },
+ {
+  "id": "mm-ssris-fluoxetine-citalopram-escitalopram-2",
+  "name": "SSRIs fluoxetine, citalopram, escitalopram, paroxetine, sertraline",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.61",
+  "img": "pages/m/cn/p-23.webp",
+  "moa": "SERT block",
+  "uses": "MDD, anxiety disorders, pain, OCD, eating disorders, PTSD, PMDD, vasomotor symptoms, smoking cessation"
+ },
+ {
+  "id": "mm-fluvoxamine",
+  "name": "Fluvoxamine",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.61",
+  "img": "pages/m/cn/p-23.webp",
+  "uses": "OCD only"
+ },
+ {
+  "id": "mm-snris-venlafaxine-desvenlafaxine-levomil",
+  "name": "SNRIs venlafaxine, desvenlafaxine, levomilnacipran, milnacipran",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.61",
+  "img": "pages/m/cn/p-23.webp",
+  "moa": "SERT + NET block",
+  "uses": "MDD, anxiety disorders, pain, OCD, eating disorders, PTSD, PMDD, vasomotor symptoms, smoking cessation"
+ },
+ {
+  "id": "mm-duloxetine",
+  "name": "Duloxetine",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.61",
+  "img": "pages/m/cn/p-23.webp",
+  "uses": "MDD, GAD, diabetic neuropathy, chronic musculoskeletal pain, fibromyalgia"
+ },
+ {
+  "id": "mm-milnacipran",
+  "name": "Milnacipran",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.61",
+  "img": "pages/m/cn/p-23.webp",
+  "moa": "SERT + NET block, high NET selectivity",
+  "uses": "fibromyalgia (USA only), MDD (widely used in Europe)"
+ },
+ {
+  "id": "mm-levomilnacipran",
+  "name": "Levomilnacipran",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.61",
+  "img": "pages/m/cn/p-23.webp",
+  "moa": "SERT + NET block, highest NET selectivity TRICYCLIC ANTIDEPRESSANTS (TCAs)",
+  "uses": "MDD"
+ },
+ {
+  "id": "mm-tcas-imipramine-amitriptyline-desipramin",
+  "name": "TCAs imipramine, amitriptyline, desipramine, nortriptyline, doxepin",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.62",
+  "img": "pages/m/cn/p-23.webp",
+  "moa": "SERT + NET block + M, H1, α1 block",
+  "uses": "MDD (second/third-line), neuropathic pain (low doses), OCD (clomipramine), enuresis"
+ },
+ {
+  "id": "mm-clomipramine",
+  "name": "Clomipramine",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.62",
+  "img": "pages/m/cn/p-23.webp",
+  "moa": "strongest SERT block",
+  "uses": "OCD"
+ },
+ {
+  "id": "mm-desipramine-nortriptyline",
+  "name": "Desipramine, nortriptyline",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.62",
+  "img": "pages/m/cn/p-23.webp",
+  "moa": "more NET-selective, less anticholinergic",
+  "uses": "MDD"
+ },
+ {
+  "id": "mm-imipramine-amitriptyline",
+  "name": "Imipramine, amitriptyline",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.62",
+  "img": "pages/m/cn/p-23.webp",
+  "moa": "more SERT + more anticholinergic",
+  "uses": "MDD, neuropathic pain, enuresis"
+ },
+ {
+  "id": "mm-trazodone",
+  "name": "Trazodone",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.63",
+  "img": "pages/m/cn/p-24.webp",
+  "moa": "5-HT2A antagonist + weak SERT/NET block",
+  "uses": "primary current use hypnotic (unlabeled), MDD (largely replaced by SSRIs)"
+ },
+ {
+  "id": "mm-nefazodone",
+  "name": "Nefazodone",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.63",
+  "img": "pages/m/cn/p-24.webp",
+  "moa": "5-HT2 block + weak SERT block",
+  "uses": "MDD (largely replaced by SSRIs)"
+ },
+ {
+  "id": "mm-vortioxetine",
+  "name": "Vortioxetine",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.63",
+  "img": "pages/m/cn/p-24.webp",
+  "moa": "multimodal serotonin modulator TETRACYCLIC & UNICYCLIC",
+  "uses": "cognitive dysfunction in depression"
+ },
+ {
+  "id": "mm-bupropion",
+  "name": "Bupropion",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.64",
+  "img": "pages/m/cn/p-24.webp",
+  "moa": "NE + DA reuptake block, nicotinic block",
+  "uses": "MDD (including seasonal), smoking cessation, ADHD (off-label), augmentation of other antidepressants"
+ },
+ {
+  "id": "mm-mirtazapine",
+  "name": "Mirtazapine",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.64",
+  "img": "pages/m/cn/p-24.webp",
+  "moa": "α2 autoreceptor block → ↑ NE + 5- HT, 5-HT2/5-HT3 and H1 block MONOAMINE OXIDASE INHIBITORS",
+  "uses": "MDD, adjunct, patients needing weight gain or improved sleep"
+ },
+ {
+  "id": "mm-phenelzine-tranylcypromine-isocarboxazid",
+  "name": "Phenelzine, tranylcypromine, isocarboxazid",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.65",
+  "img": "pages/m/cn/p-24.webp",
+  "moa": "irreversible MAO-A/B block"
+ },
+ {
+  "id": "mm-selegiline-2",
+  "name": "Selegiline",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.65",
+  "img": "pages/m/cn/p-24.webp",
+  "moa": "MAO-B selective at low dose, nonselective at high dose or transdermal",
+  "uses": "MDD unresponsive to other agents (third- line)"
+ },
+ {
+  "id": "mm-moclobemide",
+  "name": "Moclobemide",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.65",
+  "img": "pages/m/cn/p-24.webp",
+  "moa": "reversible MAO-A block"
+ },
+ {
+  "id": "mm-ketamine-off-label-iv",
+  "name": "Ketamine (off-label IV)",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.66",
+  "img": "pages/m/cn/p-24.webp",
+  "moa": "NMDA receptor block",
+  "uses": "treatment-resistant depression, effect within 24 hours"
+ },
+ {
+  "id": "mm-brexanolone",
+  "name": "Brexanolone",
+  "src": "moussa",
+  "sec": "Antidepressants",
+  "book": "book p.66",
+  "img": "pages/m/cn/p-24.webp",
+  "moa": "GABA positive allosteric A modulation",
+  "uses": "postpartum depression only (only drug specifically approved for PPD)"
+ },
+ {
+  "id": "mm-morphine-hydromorphone-fentanyl",
+  "name": "Morphine, hydromorphone, fentanyl",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.72",
+  "img": "pages/m/cn/p-26.webp",
+  "moa": "strong μ agonists IV",
+  "uses": "acute severe pain (first-line), cancer pain (WHO ladder, fixed-interval dosing, PCA), pulmonary edema with myocardial ischemia"
+ },
+ {
+  "id": "mm-loperamide-diphenoxylate",
+  "name": "Loperamide, diphenoxylate",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.72",
+  "img": "pages/m/cn/p-26.webp",
+  "moa": "peripheral μ agonists",
+  "uses": "diarrhea control"
+ },
+ {
+  "id": "mm-meperidine",
+  "name": "Meperidine",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.72",
+  "img": "pages/m/cn/p-26.webp",
+  "moa": "μ agonist + α2 adrenoceptor mechanism",
+  "uses": "shivering (most effective)"
+ },
+ {
+  "id": "mm-remifentanil-fentanyl-sufentanil-alfenta",
+  "name": "Remifentanil, fentanyl, sufentanil, alfentanil",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.72",
+  "img": "pages/m/cn/p-26.webp",
+  "moa": "μ agonists",
+  "uses": "premedication of anesthesia, procedural sedation, high-risk cardiac surgery"
+ },
+ {
+  "id": "mm-p-74-contraindications",
+  "name": "p.74 CONTRAINDICATIONS",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.72",
+  "img": "pages/m/cn/p-26.webp",
+  "moa": "STRONG AGONISTS"
+ },
+ {
+  "id": "mm-morphine",
+  "name": "Morphine",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.75",
+  "img": "pages/m/cn/p-26.webp",
+  "moa": "full μ agonist, reference standard",
+  "uses": "acute severe pain, cancer pain, pulmonary edema"
+ },
+ {
+  "id": "mm-hydromorphone-oxymorphone",
+  "name": "Hydromorphone, oxymorphone",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.75",
+  "img": "pages/m/cn/p-26.webp",
+  "moa": "more potent phenanthrene derivatives",
+  "uses": "alternative when morphine is not tolerated"
+ },
+ {
+  "id": "mm-methadone",
+  "name": "Methadone",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.75",
+  "img": "pages/m/cn/p-26.webp",
+  "moa": "μ agonist + NMDA antagonist + NET/SERT inhibitor",
+  "uses": "neuropathic and difficult-to-treat cancer pain, OUD maintenance (oral once daily)"
+ },
+ {
+  "id": "mm-fentanyl",
+  "name": "Fentanyl",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.75",
+  "img": "pages/m/cn/p-26.webp",
+  "moa": "100× morphine potency, CYP3A4, no active metabolites",
+  "uses": "chronic unremitting cancer pain (patch), breakthrough cancer pain (lozenge), anesthesia"
+ },
+ {
+  "id": "mm-alfentanil",
+  "name": "Alfentanil",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.76",
+  "img": "pages/m/cn/p-27.webp",
+  "moa": "5–7× fentanyl potency, parenteral only less potent than fentanyl, much shorter duration ester hydrolysed by plasma esterases, t½ ~4 min",
+  "uses": "premedication of anesthesia, procedural sedation, high-risk cardiac surgery"
+ },
+ {
+  "id": "mm-meperidine-2",
+  "name": "Meperidine",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.76",
+  "img": "pages/m/cn/p-27.webp",
+  "moa": "antimuscarinic, active normeperidine metabolite",
+  "uses": "antishivering at low doses, labor analgesia (now less preferred than morphine)"
+ },
+ {
+  "id": "mm-codeine",
+  "name": "Codeine",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.77",
+  "img": "pages/m/cn/p-27.webp",
+  "moa": "low μ affinity, CYP2D6 prodrug → morphine",
+  "uses": "antitussive (15 mg), analgesia (30–60 mg), combined with acetaminophen"
+ },
+ {
+  "id": "mm-hydrocodone",
+  "name": "Hydrocodone",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.77",
+  "img": "pages/m/cn/p-27.webp",
+  "moa": "CYP2D6 → hydromorphone",
+  "uses": "analgesia, combined with acetaminophen"
+ },
+ {
+  "id": "mm-oxycodone",
+  "name": "Oxycodone",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.77",
+  "img": "pages/m/cn/p-27.webp",
+  "moa": "CYP2D6 → oxymorphone, more potent",
+  "uses": "analgesia (immediate-release or controlled-release)"
+ },
+ {
+  "id": "mm-buprenorphine",
+  "name": "Buprenorphine",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.77",
+  "img": "pages/m/cn/p-27.webp",
+  "moa": "partial μ agonist + κ antagonist",
+  "uses": "opioid dependence (do not stop abruptly before surgery), analgesia"
+ },
+ {
+  "id": "mm-nalbuphine",
+  "name": "Nalbuphine",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.77",
+  "img": "pages/m/cn/p-27.webp",
+  "moa": "κ agonist / partial μ antagonist, parenteral only",
+  "uses": "analgesia (equipotent to morphine), antipruritic"
+ },
+ {
+  "id": "mm-pentazocine",
+  "name": "Pentazocine",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.77",
+  "img": "pages/m/cn/p-27.webp",
+  "moa": "κ agonist + weak μ antagonist",
+  "uses": "analgesia (precipitates withdrawal in μ-dependent patients)"
+ },
+ {
+  "id": "mm-butorphanol",
+  "name": "Butorphanol",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.77",
+  "img": "pages/m/cn/p-27.webp",
+  "moa": "predominantly κ agonist",
+  "uses": "analgesia"
+ },
+ {
+  "id": "mm-tramadol",
+  "name": "Tramadol",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.77",
+  "img": "pages/m/cn/p-27.webp",
+  "moa": "weak μ agonist + moderate SERT, weak NET block",
+  "uses": "analgesia (minimally reversed by naloxone)"
+ },
+ {
+  "id": "mm-tapentadol",
+  "name": "Tapentadol",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.77",
+  "img": "pages/m/cn/p-27.webp",
+  "moa": "moderate μ agonist + strong NET block",
+  "uses": "analgesia (lower serotonin syndrome risk than tramadol)"
+ },
+ {
+  "id": "mm-loperamide",
+  "name": "Loperamide",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.77",
+  "img": "pages/m/cn/p-27.webp",
+  "moa": "peripheral μ agonist, limited CNS entry, OTC μ agonist combined with atropine",
+  "uses": "antidiarrheal"
+ },
+ {
+  "id": "mm-diphenoxylate",
+  "name": "Diphenoxylate",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.77",
+  "img": "pages/m/cn/p-27.webp",
+  "moa": "OPIOID ANTAGONISTS"
+ },
+ {
+  "id": "mm-naloxone-nalmefene",
+  "name": "Naloxone, nalmefene",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.78",
+  "img": "pages/m/cn/p-27.webp",
+  "moa": "pure antagonist, μ > δ > κ",
+  "uses": "reverse all opioid effects within 1–3 min IV, opioid overdose, neonatal respiratory depression"
+ },
+ {
+  "id": "mm-naltrexone",
+  "name": "Naltrexone",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.78",
+  "img": "pages/m/cn/p-27.webp",
+  "moa": "pure antagonist, oral, long-acting (depot monthly)",
+  "uses": "OUD maintenance, alcohol dependence, weight loss (with bupropion)"
+ },
+ {
+  "id": "mm-all-nsaids",
+  "name": "All NSAIDs",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.79",
+  "img": "pages/m/cn/p-29.webp",
+  "moa": "COX inhibition → ↓ PG, PGI , TXA",
+  "uses": "pain, fever, inflammation, anti-rheumatic effects (all except paracetamol)"
+ },
+ {
+  "id": "mm-paracetamol",
+  "name": "Paracetamol",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.79",
+  "img": "pages/m/cn/p-29.webp",
+  "moa": "selective central COX-3 block CLASSIFICATION OF NSAIDs",
+  "uses": "central analgesia and antipyresis, minimal peripheral effects"
+ },
+ {
+  "id": "mm-salicylates-aspirin-na-salicylate-diflun",
+  "name": "Salicylates aspirin, Na-salicylate, diflunisal, benorilate",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.80",
+  "img": "pages/m/cn/p-29.webp",
+  "moa": "irreversible COX acetylation",
+  "uses": "antiplatelet at low dose, analgesic, antipyretic, anti- inflammatory"
+ },
+ {
+  "id": "mm-pyrazolones-azapropazone",
+  "name": "Pyrazolones azapropazone",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.80",
+  "img": "pages/m/cn/p-29.webp",
+  "moa": "COX block + uricosuric",
+  "uses": "inflammation, gout"
+ },
+ {
+  "id": "mm-propionic-acid-derivatives-ibuprofen-nap",
+  "name": "Propionic acid derivatives ibuprofen, naproxen, ketoprofen, flurbiprofen, oxaprozin",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.80",
+  "img": "pages/m/cn/p-29.webp",
+  "moa": "COX block, less gastric irritation than aspirin",
+  "uses": "pain, fever, inflammation; oxaprozin also lowers uric acid"
+ },
+ {
+  "id": "mm-indoles-indomethacin-sulindac",
+  "name": "Indoles indomethacin, sulindac",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.80",
+  "img": "pages/m/cn/p-29.webp",
+  "moa": "COX block, very potent",
+  "uses": "antipyretic, analgesic, anti-rheumatic"
+ },
+ {
+  "id": "mm-fenamates-mefenamic-acid",
+  "name": "Fenamates mefenamic acid",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.80",
+  "img": "pages/m/cn/p-29.webp",
+  "moa": "COX block",
+  "uses": "short-term pain only (under 1 week)"
+ },
+ {
+  "id": "mm-phenylacetic-acid-diclofenac",
+  "name": "Phenylacetic acid diclofenac",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.80",
+  "img": "pages/m/cn/p-29.webp",
+  "moa": "COX block, 4× synovial concentration",
+  "uses": "arthritis, myositis, acute gout, postoperative ocular inflammation (eye drops)"
+ },
+ {
+  "id": "mm-oxicams-piroxicam-meloxicam",
+  "name": "Oxicams piroxicam, meloxicam",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.80",
+  "img": "pages/m/cn/p-29.webp",
+  "moa": "COX block, meloxicam COX-2- preferring, piroxicam t½ 45 h",
+  "uses": "arthritis, pain, fever"
+ },
+ {
+  "id": "mm-coxibs-celecoxib-etoricoxib-parecoxib",
+  "name": "COXIBs celecoxib, etoricoxib, parecoxib",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.80",
+  "img": "pages/m/cn/p-29.webp",
+  "moa": "COX-2 block",
+  "uses": "arthritis, inflammation, postoperative pain (parecoxib)"
+ },
+ {
+  "id": "mm-paracetamol-2",
+  "name": "Paracetamol",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.80",
+  "img": "pages/m/cn/p-29.webp",
+  "moa": "central COX-3 block ASPIRIN: MECHANISM",
+  "uses": "pain, fever; no anti-inflammatory or antiplatelet effect"
+ },
+ {
+  "id": "mm-aspirin",
+  "name": "Aspirin",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.81",
+  "img": "pages/m/cn/p-29.webp",
+  "moa": "irreversible COX-1/2/3 acetylation; platelet effect lasts 7–10 days",
+  "uses": "antiplatelet, analgesic, antipyretic, anti-inflammatory"
+ },
+ {
+  "id": "mm-salicylic-acid",
+  "name": "Salicylic acid",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.84",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "keratolytic, fungistatic, antiseptic",
+  "uses": "corns and warts (20% in collodion), tinea (with benzoic acid), hyperhidrosis (with talcum)"
+ },
+ {
+  "id": "mm-methyl-salicylate",
+  "name": "Methyl salicylate",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.84",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "counter-irritant",
+  "uses": "arthritis, myositis"
+ },
+ {
+  "id": "mm-aspirin-2",
+  "name": "Aspirin",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.84",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "COX block",
+  "uses": "any fever, mild superficial pain (headache, toothache, myalgia, arthralgia, neuralgia, dysmenorrhoea), common cold"
+ },
+ {
+  "id": "mm-aspirin-high-dose",
+  "name": "Aspirin, high dose",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.84",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "COX block + uricosuric above 5 g/day",
+  "uses": "rheumatic fever, rheumatoid arthritis, chronic gout"
+ },
+ {
+  "id": "mm-aspirin-75-150-mg",
+  "name": "Aspirin, 75–150 mg",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.84",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "platelet TXA block",
+  "uses": "prophylaxis of MI, stroke, TIA, thromboembolic disease"
+ },
+ {
+  "id": "mm-p-86-other-non-selective-cox-inhibitors",
+  "name": "p.86 OTHER NON-SELECTIVE COX INHIBITORS",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.84",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "DRUG GROUPS: KEY FEATURES"
+ },
+ {
+  "id": "mm-diclofenac",
+  "name": "Diclofenac",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.87",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "COX block, 4× synovial concentration, many routes",
+  "uses": "arthritis, myositis, acute gout, postoperative ocular inflammation (eye drops)"
+ },
+ {
+  "id": "mm-ibuprofen",
+  "name": "Ibuprofen",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.87",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "COX block, less gastric irritation than aspirin",
+  "uses": "OTC first choice for mild pain and fever"
+ },
+ {
+  "id": "mm-oxaprozin",
+  "name": "Oxaprozin",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.87",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "COX block + lowers serum uric acid",
+  "uses": "gout with coexisting arthritis"
+ },
+ {
+  "id": "mm-indomethacin",
+  "name": "Indomethacin",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.87",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "COX block, very potent",
+  "uses": "antipyretic, analgesic, anti-rheumatic"
+ },
+ {
+  "id": "mm-piroxicam-meloxicam",
+  "name": "Piroxicam, meloxicam",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.87",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "COX block, meloxicam COX-2- preferring, piroxicam once daily",
+  "uses": "arthritis, pain, inflammation"
+ },
+ {
+  "id": "mm-azapropazone",
+  "name": "Azapropazone",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.87",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "COX block + uricosuric, long t½",
+  "uses": "inflammation, gout"
+ },
+ {
+  "id": "mm-mefenamic-acid",
+  "name": "Mefenamic acid",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.87",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "COX block PARACETAMOL (COX-3 INHIBITOR)",
+  "uses": "short-term pain only (under 1 week)"
+ },
+ {
+  "id": "mm-paracetamol-3",
+  "name": "Paracetamol",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.88",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "central COX-3 block",
+  "uses": "mild-to-moderate pain and fever, especially when aspirin is contraindicated: aspirin allergy, bronchial asthma, children with viral illness, haemophilia, peptic ulcer, gout"
+ },
+ {
+  "id": "mm-celecoxib-etoricoxib",
+  "name": "Celecoxib, etoricoxib",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.89",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "COX-2 block, COX-1 spared",
+  "uses": "anti-inflammatory and anti-rheumatic, arthritis"
+ },
+ {
+  "id": "mm-parecoxib",
+  "name": "Parecoxib",
+  "src": "moussa",
+  "sec": "Opioids",
+  "book": "book p.89",
+  "img": "pages/m/cn/p-30.webp",
+  "moa": "COX-2 block, prodrug → valdecoxib",
+  "uses": "short-term postoperative pain (IV or IM)"
+ },
+ {
+  "id": "mm-methotrexate",
+  "name": "Methotrexate",
+  "src": "moussa",
+  "sec": "Anti-Inflammatory & Anti-Rheumatic",
+  "book": "book p.90",
+  "img": "pages/m/cn/p-32.webp",
+  "moa": "antifolate antimetabolite",
+  "uses": "RA (first-line csDMARD), psoriasis"
+ },
+ {
+  "id": "mm-leflunomide",
+  "name": "Leflunomide",
+  "src": "moussa",
+  "sec": "Anti-Inflammatory & Anti-Rheumatic",
+  "book": "book p.90",
+  "img": "pages/m/cn/p-32.webp",
+  "moa": "↓ pyrimidine synthesis",
+  "uses": "RA"
+ },
+ {
+  "id": "mm-sulfasalazine",
+  "name": "Sulfasalazine",
+  "src": "moussa",
+  "sec": "Anti-Inflammatory & Anti-Rheumatic",
+  "book": "book p.90",
+  "img": "pages/m/cn/p-32.webp",
+  "moa": "↓ neutrophil chemotaxis",
+  "uses": "RA, inflammatory bowel disease (ulcerative colitis)"
+ },
+ {
+  "id": "mm-hydroxychloroquine-t-lymphocyte-function",
+  "name": "Hydroxychloroquine ↓ T-lymphocyte function / chloroquine",
+  "src": "moussa",
+  "sec": "Anti-Inflammatory & Anti-Rheumatic",
+  "book": "book p.90",
+  "img": "pages/m/cn/p-32.webp",
+  "uses": "mild RA, SLE"
+ },
+ {
+  "id": "mm-azathioprine-cyclophosphamide-cyclospori",
+  "name": "Azathioprine / cyclophosphamide / cyclosporine",
+  "src": "moussa",
+  "sec": "Anti-Inflammatory & Anti-Rheumatic",
+  "book": "book p.90",
+  "img": "pages/m/cn/p-32.webp",
+  "moa": "cytotoxic immunosuppression",
+  "uses": "severe RA, SLE, vasculitis"
+ },
+ {
+  "id": "mm-mycophenolate-mofetil",
+  "name": "Mycophenolate mofetil",
+  "src": "moussa",
+  "sec": "Anti-Inflammatory & Anti-Rheumatic",
+  "book": "book p.90",
+  "img": "pages/m/cn/p-32.webp",
+  "moa": "↓ purine synthesis",
+  "uses": "lupus nephritis, transplant rejection"
+ },
+ {
+  "id": "mm-tsdmards-tofacitinib-jak-and-bdmards-ant",
+  "name": "tsDMARDs (tofacitinib JAK) and bDMARDs (anti-TNF).",
+  "src": "moussa",
+  "sec": "Anti-Inflammatory & Anti-Rheumatic",
+  "book": "book p.91",
+  "img": "pages/m/cn/p-33.webp",
+  "moa": "TARGETED AND BIOLOGICAL DMARDs"
+ },
+ {
+  "id": "mm-tofacitinib",
+  "name": "Tofacitinib",
+  "src": "moussa",
+  "sec": "Anti-Inflammatory & Anti-Rheumatic",
+  "book": "book p.91",
+  "img": "pages/m/cn/p-33.webp",
+  "moa": "JAK-1 / JAK-3 inhibitor",
+  "uses": "RA, psoriatic arthritis, ulcerative colitis"
+ },
+ {
+  "id": "mm-adalimumab-infliximab-etanercept",
+  "name": "Adalimumab / infliximab / etanercept",
+  "src": "moussa",
+  "sec": "Anti-Inflammatory & Anti-Rheumatic",
+  "book": "book p.91",
+  "img": "pages/m/cn/p-33.webp",
+  "moa": "TNF-α blockers",
+  "uses": "RA: reduce signs and symptoms, retard structural joint damage"
+ },
+ {
+  "id": "mm-rituximab",
+  "name": "Rituximab",
+  "src": "moussa",
+  "sec": "Anti-Inflammatory & Anti-Rheumatic",
+  "book": "book p.91",
+  "img": "pages/m/cn/p-33.webp",
+  "moa": "anti-CD20, depletes B cells",
+  "uses": "RA: controls symptoms, inhibits structural joint damage"
+ },
+ {
+  "id": "mm-abatacept",
+  "name": "Abatacept",
+  "src": "moussa",
+  "sec": "Anti-Inflammatory & Anti-Rheumatic",
+  "book": "book p.91",
+  "img": "pages/m/cn/p-33.webp",
+  "moa": "blocks T-cell co- stimulation",
+  "uses": "RA"
+ },
+ {
+  "id": "mm-tocilizumab",
+  "name": "Tocilizumab",
+  "src": "moussa",
+  "sec": "Anti-Inflammatory & Anti-Rheumatic",
+  "book": "book p.91",
+  "img": "pages/m/cn/p-33.webp",
+  "moa": "IL-6 receptor blocker",
+  "uses": "RA; cytokine release syndrome"
+ },
+ {
+  "id": "mm-anakinra-rilonacept-canakinumab",
+  "name": "Anakinra / rilonacept / canakinumab",
+  "src": "moussa",
+  "sec": "Anti-Inflammatory & Anti-Rheumatic",
+  "book": "book p.91",
+  "img": "pages/m/cn/p-33.webp",
+  "moa": "IL-1 blockers",
+  "uses": "RA, CAPS, periodic fever syndromes"
+ },
+ {
+  "id": "mm-any-nsaid-not-aspirin-other-salicylates-",
+  "name": "Any NSAID (not aspirin, other salicylates, tolmetin)",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.93",
+  "img": "pages/m/cn/p-36.webp",
+  "moa": "↓ urate crystal phagocytosis",
+  "uses": "acute attack; indomethacin and naproxen are the traditional first choices; oxaprozin also lowers serum uric acid"
+ },
+ {
+  "id": "mm-prednisone-triamcinolone-acetate-methylp",
+  "name": "Prednisone / triamcinolone acetate / methylprednisolone",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.93",
+  "img": "pages/m/cn/p-36.webp",
+  "moa": "anti-inflammatory steroid",
+  "uses": "when NSAIDs are contraindicated: oral prednisone; intra-articular for monoarticular gout"
+ },
+ {
+  "id": "mm-colchicine",
+  "name": "Colchicine",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.93",
+  "img": "pages/m/cn/p-36.webp",
+  "moa": "anti-mitotic, ↓ PMNL migration",
+  "uses": "acute gout when NSAIDs and corticosteroids are contraindicated or not tolerated; prophylaxis between attacks; familial Mediterranean fever"
+ },
+ {
+  "id": "mm-colchicine-no-effect-on-uric-acid-level",
+  "name": "Colchicine: no effect on uric acid level.",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.94",
+  "img": "pages/m/cn/p-37.webp",
+  "moa": "COLCHICINE"
+ },
+ {
+  "id": "mm-colchicine-2",
+  "name": "Colchicine",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.94",
+  "img": "pages/m/cn/p-37.webp",
+  "moa": "binds tubulin, anti- mitotic",
+  "uses": "acute gout attack; prophylaxis between attacks (starting 12 h after the attack resolves); prophylaxis of familial Mediterranean fever (polyserositis)"
+ },
+ {
+  "id": "mm-uricosurics-probenecid-alkalinize-urine-",
+  "name": "Uricosurics (probenecid): alkalinize urine + fluids.",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.95",
+  "img": "pages/m/cn/p-38.webp",
+  "moa": "PROPHYLAXIS: URICOSURICS"
+ },
+ {
+  "id": "mm-probenecid",
+  "name": "Probenecid",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.95",
+  "img": "pages/m/cn/p-38.webp",
+  "moa": "↓ tubular urate reabsorption",
+  "uses": "monotherapy, or with a xanthine oxidase inhibitor, when allopurinol / febuxostat is contraindicated and the patient under-excretes uric acid"
+ },
+ {
+  "id": "mm-benzbromarone",
+  "name": "Benzbromarone",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.95",
+  "img": "pages/m/cn/p-38.webp",
+  "moa": "potent uricosuric",
+  "uses": "uric acid lowering in gout; safe in mild-to-moderate renal impairment"
+ },
+ {
+  "id": "mm-allopurinol",
+  "name": "Allopurinol",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.96",
+  "img": "pages/m/cn/p-39.webp",
+  "moa": "xanthine oxidase inhibitor",
+  "uses": "first-line for hyperuricaemia and chronic gout, especially gouty nephropathy or urate renal stones; hyperuricaemia from anti-cancer drugs; failure or contraindication of uricosurics"
+ },
+ {
+  "id": "mm-febuxostat",
+  "name": "Febuxostat",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.97",
+  "img": "pages/m/cn/p-40.webp",
+  "moa": "selective xanthine oxidase inhibitor",
+  "uses": "chronic gout when allopurinol is not tolerated or fails; safe in moderate chronic kidney disease"
+ },
+ {
+  "id": "mm-pegloticase",
+  "name": "Pegloticase",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.97",
+  "img": "pages/m/cn/p-40.webp",
+  "moa": "urate oxidase, urate → allantoin",
+  "uses": "refractory chronic gout (IV)"
+ },
+ {
+  "id": "mm-rasburicase",
+  "name": "Rasburicase",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.97",
+  "img": "pages/m/cn/p-40.webp",
+  "moa": "urate oxidase (IV)",
+  "uses": "prevention and treatment of hyperuricaemia in haematological malignancy at risk of tumour lysis syndrome; not used in chronic gout"
+ },
+ {
+  "id": "mm-drugs-contraindicated-in-gout",
+  "name": "Drugs contraindicated in gout.",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.98",
+  "img": "pages/m/cn/p-41.webp",
+  "moa": "DRUGS CONTRAINDICATED IN GOUT"
+ },
+ {
+  "id": "mm-aspirin-small-dose",
+  "name": "Aspirin, small dose",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.98",
+  "img": "pages/m/cn/p-41.webp",
+  "moa": "↓ urate secretion"
+ },
+ {
+  "id": "mm-thiazides-loop-diuretics-acetazolamide",
+  "name": "Thiazides, loop diuretics, acetazolamide",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.98",
+  "img": "pages/m/cn/p-41.webp",
+  "moa": "↑ urate reabsorption contraindicated"
+ },
+ {
+  "id": "mm-diazoxide",
+  "name": "Diazoxide",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.98",
+  "img": "pages/m/cn/p-41.webp",
+  "moa": "↑ uric acid retention"
+ },
+ {
+  "id": "mm-red-meat-liver",
+  "name": "Red meat, liver",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.98",
+  "img": "pages/m/cn/p-41.webp",
+  "moa": "nucleoproteins → uric acid"
+ },
+ {
+  "id": "mm-coffee-tea",
+  "name": "Coffee, tea",
+  "src": "moussa",
+  "sec": "Gout Treatment",
+  "book": "book p.98",
+  "img": "pages/m/cn/p-41.webp",
+  "moa": "methyl-uric acid (soluble) not contraindicated"
+ },
+ {
+  "id": "mm-clinical-uses-adhd-narcolepsy",
+  "name": "Clinical uses: ADHD, narcolepsy.",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.101",
+  "img": "pages/m/cn/p-45.webp",
+  "moa": "CLINICAL USES OF CNS STIMULANTS"
+ },
+ {
+  "id": "mm-methylphenidate",
+  "name": "Methylphenidate",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.101",
+  "img": "pages/m/cn/p-45.webp",
+  "moa": "blocks DAT + NET"
+ },
+ {
+  "id": "mm-amphetamine-salts",
+  "name": "Amphetamine salts",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.101",
+  "img": "pages/m/cn/p-45.webp",
+  "moa": "promote DA / NE release",
+  "uses": "ADHD (first-line); narcolepsy"
+ },
+ {
+  "id": "mm-atomoxetine",
+  "name": "Atomoxetine",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.101",
+  "img": "pages/m/cn/p-45.webp",
+  "moa": "selective NET inhibitor",
+  "uses": "ADHD, non-stimulant alternative, not a controlled substance"
+ },
+ {
+  "id": "mm-modafinil-armodafinil",
+  "name": "Modafinil / armodafinil",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.101",
+  "img": "pages/m/cn/p-45.webp",
+  "moa": "↑ wakefulness",
+  "uses": "narcolepsy / excessive daytime sleepiness; obstructive sleep apnoea (adjunct to CPAP); shift-work sleep disorder"
+ },
+ {
+  "id": "mm-doxapram",
+  "name": "Doxapram",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.101",
+  "img": "pages/m/cn/p-45.webp",
+  "moa": "chemoreceptor stimulation",
+  "uses": "respiratory depression at anaesthetic emergence (IV)"
+ },
+ {
+  "id": "mm-aminophylline-theophylline",
+  "name": "Aminophylline / theophylline",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.101",
+  "img": "pages/m/cn/p-45.webp",
+  "moa": "bronchodilation",
+  "uses": "bronchial asthma: IV acute, oral chronic"
+ },
+ {
+  "id": "mm-caffeine-citrate",
+  "name": "Caffeine citrate",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.101",
+  "img": "pages/m/cn/p-45.webp",
+  "moa": "adenosine blockade",
+  "uses": "apnoea of prematurity (IV; preferred over theophylline, wider therapeutic index in neonates)"
+ },
+ {
+  "id": "mm-methylxanthines-caffeine-theophylline-me",
+  "name": "Methylxanthines (caffeine, theophylline): mechanisms.",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.102",
+  "img": "pages/m/cn/p-46.webp",
+  "moa": "METHYLXANTHINES"
+ },
+ {
+  "id": "mm-caffeine",
+  "name": "Caffeine",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.102",
+  "img": "pages/m/cn/p-46.webp",
+  "moa": "adenosine blockade (CNS)",
+  "uses": "fatigue; apnoea of prematurity; migraine (with ergotamine); headache (with aspirin / paracetamol)"
+ },
+ {
+  "id": "mm-theophylline",
+  "name": "Theophylline",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.102",
+  "img": "pages/m/cn/p-46.webp",
+  "moa": "PDE-4 inhibition (bronchi)",
+  "uses": "bronchial asthma (acute and chronic), COPD"
+ },
+ {
+  "id": "mm-theobromine",
+  "name": "Theobromine",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.102",
+  "img": "pages/m/cn/p-46.webp",
+  "moa": "weakest methylxanthine"
+ },
+ {
+  "id": "mm-aminophylline-iv",
+  "name": "Aminophylline (IV)",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.102",
+  "img": "pages/m/cn/p-46.webp",
+  "moa": "theophylline salt",
+  "uses": "acute severe asthma"
+ },
+ {
+  "id": "mm-pentoxifylline",
+  "name": "Pentoxifylline",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.102",
+  "img": "pages/m/cn/p-46.webp",
+  "moa": "↑ RBC flexibility, ↓ viscosity",
+  "uses": "intermittent claudication"
+ },
+ {
+  "id": "mm-caffeine-vs-theophylline-effects",
+  "name": "Caffeine vs theophylline effects.",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.103",
+  "img": "pages/m/cn/p-47.webp",
+  "moa": "CAFFEINE vs THEOPHYLLINE"
+ },
+ {
+  "id": "mm-caffeine-2",
+  "name": "Caffeine",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.103",
+  "img": "pages/m/cn/p-47.webp",
+  "moa": "CNS stimulant, ↑ alertness",
+  "uses": "fatigue; apnoea of prematurity (IV); with ergotamine (Cafergot): acute migraine; with aspirin / paracetamol: headache; with neostigmine: myasthenia gravis (adjunct)"
+ },
+ {
+  "id": "mm-theophylline-2",
+  "name": "Theophylline",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.103",
+  "img": "pages/m/cn/p-47.webp",
+  "moa": "bronchodilation, ↑ cAMP",
+  "uses": "bronchospasm; acute severe asthma (aminophylline IV); chronic asthma and COPD (oral)"
+ },
+ {
+  "id": "mm-caffeine-ergotamine-cafergot",
+  "name": "Caffeine + ergotamine (Cafergot)",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.103",
+  "img": "pages/m/cn/p-47.webp",
+  "moa": "vasoconstriction + adenosine block",
+  "uses": "acute migraine"
+ },
+ {
+  "id": "mm-caffeine-neostigmine",
+  "name": "Caffeine + neostigmine",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.103",
+  "img": "pages/m/cn/p-47.webp",
+  "moa": "muscle contractility",
+  "uses": "myasthenia gravis (adjunct)"
+ },
+ {
+  "id": "mm-doxapram-caffeine",
+  "name": "Doxapram / caffeine",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.103",
+  "img": "pages/m/cn/p-47.webp",
+  "moa": "respiratory centre stimulation",
+  "uses": "overdose of CNS depressants (largely replaced)"
+ },
+ {
+  "id": "mm-pentoxifylline-for-intermittent-claudica",
+  "name": "Pentoxifylline for intermittent claudication.",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.104",
+  "img": "pages/m/cn/p-48.webp",
+  "moa": "PENTOXIFYLLINE"
+ },
+ {
+  "id": "mm-pentoxifylline-2",
+  "name": "Pentoxifylline",
+  "src": "moussa",
+  "sec": "CNS Stimulants",
+  "book": "book p.104",
+  "img": "pages/m/cn/p-48.webp",
+  "moa": "↑ RBC flexibility, ↓ viscosity",
+  "uses": "chronic occlusive arterial disease (intermittent claudication)"
+ }
+]);
