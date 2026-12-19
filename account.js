@@ -99,6 +99,14 @@ var css = ''
 + '.bnews{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-family:inherit;font-size:13px;font-weight:800;color:var(--teal-d);background:var(--teal-soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}'
 + '.bnews .bdot{width:7px;height:7px;border-radius:50%;background:var(--red)}'
 + '#acctBtn{position:relative}'
++ '#addFriendBtn,#newsBtn{position:relative;margin-inline-end:0}'
++ '.frow{display:flex;align-items:center;gap:10px;width:100%;padding:13px 2px;border:0;border-bottom:1px dashed var(--line);background:none;font-family:inherit;font-size:15.5px;font-weight:700;color:var(--ink);cursor:pointer;text-align:start}'
++ '.frow:last-child{border-bottom:0}'
++ '.frow .flab{flex:1;min-width:0}'
++ '.frow .fcount{font-size:13px;font-weight:700;color:var(--muted)}'
++ '.frow .fgo{color:var(--muted);font-size:19px;line-height:1}'
++ '@media (max-width:430px){#acctBtn span{display:none}#acctBtn{padding:5px 6px}#addFriendBtn,#newsBtn{width:30px;height:30px;flex:0 0 30px}#addFriendBtn svg,#newsBtn svg{width:17px;height:17px}}'
++ '#newsBtn[hidden],#addFriendBtn[hidden]{display:none}'
 + '.ndot{position:absolute;top:6px;inset-inline-end:8px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--card)}'
 + '.nhead{display:flex;align-items:center;gap:8px;justify-content:space-between}'
 + '.ntitle{font-size:17px;font-weight:900;color:var(--teal-d)}'
@@ -180,12 +188,53 @@ function mountButton(){
   b.type = 'button';
   b.setAttribute('data-a', 'account');
   themeBtn.parentNode.insertBefore(b, themeBtn);
+
+  /* add a friend, right beside the name chip */
+  var af = document.createElement('button');
+  af.className = 'hbtn';
+  af.id = 'addFriendBtn';
+  af.type = 'button';
+  af.setAttribute('data-a', 'add-friend-top');
+  af.setAttribute('aria-label', 'Add a friend');
+  af.title = 'Add a friend';
+  af.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<circle cx="9.5" cy="8" r="3.6"/><path d="M3.4 20.2c.5-3.6 3.1-5.6 6.1-5.6 1.2 0 2.3.3 3.2 1"/>' +
+    '<path d="M18 13.4v6"/><path d="M15 16.4h6"/></svg>';
+  themeBtn.parentNode.insertBefore(af, themeBtn);
+
+  /* what is new */
+  var nb = document.createElement('button');
+  nb.className = 'hbtn';
+  nb.id = 'newsBtn';
+  nb.type = 'button';
+  nb.setAttribute('data-a', 'news');
+  nb.setAttribute('aria-label', 'What is new');
+  nb.title = 'What is new';
+  nb.hidden = true;
+  nb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M12 3.4a5.4 5.4 0 0 0-5.4 5.4c0 4.3-1.3 5.6-2.1 6.5h15c-.8-.9-2.1-2.2-2.1-6.5A5.4 5.4 0 0 0 12 3.4Z"/>' +
+    '<path d="M10.2 19a1.9 1.9 0 0 0 3.6 0"/></svg><span class="ndot" id="newsDot" hidden></span>';
+  themeBtn.parentNode.insertBefore(nb, themeBtn);
+  paintButton();
+}
+function notifCount(){
+  var n = unreadNews().length;
+  if(session) n += (friendsCache.incoming || []).length;
+  return n;
 }
 function paintButton(){
   var b = byId('acctBtn');
+  var nb = byId('newsBtn');
+  if(nb){
+    nb.hidden = !session;
+    var dot2 = byId('newsDot');
+    if(dot2) dot2.hidden = !notifCount();
+  }
+  var af = byId('addFriendBtn');
+  if(af) af.hidden = false;
   if(!b) return;
   if(session && profile){
-    var dot = unreadNews().length ? '<span class="ndot"></span>' : '';
+    var dot = notifCount() ? '<span class="ndot"></span>' : '';
     b.innerHTML = dot + '<img class="av sm" src="' + avSrc(profile.avatar) + '" alt=""><span style="margin-inline-start:6px">' + esc(profile.username || 'My account') + '</span>';
   } else if(session){
     b.textContent = 'My account';
@@ -414,8 +463,41 @@ function loadNews(){
     }).catch(function(){});
 }
 
+function fillHomeFriends(){
+  var box = byId('home-friends');
+  if(!box || !session) return;
+  var start = new Date(); start.setHours(0, 0, 0, 0);
+  sb.rpc('friends_progress', { since_ms: start.getTime() }).then(function(r){
+    if(r && r.error){ box.innerHTML = '<h2>Friends</h2><p class="muted">Cannot load your friends right now.</p>'; return; }
+    var rows = ((r && r.data) || []).filter(function(u){ return u.u_id !== session.user.id; });
+    if(!rows.length){
+      box.innerHTML = '<h2>Friends</h2><p class="muted">No friends yet. Add someone and their day shows here.</p>' +
+        '<div class="row" style="margin-top:10px"><button class="btn secondary" data-a="fr-go" data-sub="find">Add a friend</button></div>';
+      return;
+    }
+    rows.sort(function(a, b){ return (b.n_today - a.n_today) || (b.n_known - a.n_known); });
+    box.innerHTML = '<h2>Friends today</h2>' + rows.map(function(u){
+      return '<div class="lrow"><img class="av sm" src="' + avSrc(u.av) + '" alt="">' +
+        '<div class="who"><b>' + esc(u.uname || 'user') + '</b><span>Today ' + ar(u.n_today) + ' \u00b7 known ' + ar(u.n_known) + '</span></div>' +
+        '<button class="btn ghost" data-a="fr-compare" data-id="' + esc(u.u_id) + '" data-name="' + esc(u.uname || '') + '">Chapters</button></div>';
+    }).join('');
+  }, function(){ box.innerHTML = '<h2>Friends</h2><p class="muted">Cannot load your friends right now.</p>'; });
+}
+function homeFriendsSection(){
+  var view = byId('view');
+  if(!view || !session || view.querySelector('#home-friends')) return;
+  var sec = document.createElement('div');
+  sec.className = 'panel';
+  sec.id = 'home-friends';
+  sec.innerHTML = '<h2>Friends</h2><p class="muted">Loading…</p>';
+  var rp = view.querySelector('[data-act="reset-progress"]');
+  var row = (rp && rp.closest) ? rp.closest('.row') : rp;
+  if(row && row.parentNode) row.parentNode.insertBefore(sec, row); else view.appendChild(sec);
+  fillHomeFriends();
+}
 function decorateHome(){
   if(!session) return;
+  homeFriendsSection();
   var banner = document.querySelector('.banner');
   if(!banner) return;
   var un = unreadNews();
@@ -640,7 +722,7 @@ window.MARO_VIEW = function(v, el){
     return true;
   }
   if(v === 'settings'){ el.innerHTML = settingsHTML(); return true; }
-  if(v === 'friends'){ el.innerHTML = friendsHTML(); loadFriends(); return true; }
+  if(v === 'friends'){ if(!el.querySelector('.frow')) frView = 'index'; el.innerHTML = friendsHTML(); loadFriends(); return true; }
   if(v === 'owner'){ el.innerHTML = ownerHTML(); loadOwner(); return true; }
   if(v === 'news'){ el.innerHTML = newsHTML(); markNewsSeen(); return true; }
   return false;
@@ -917,20 +999,59 @@ function savePassword(){
 }
 
 /* ---- friends ---- */
-function friendsHTML(){
-  if(!session) return '<h1>My friends</h1><div class="panel"><p class="muted">You need an account first.</p><button class="btn primary" data-a="account">Sign in / new account</button></div>';
-  return '<h1>My friends</h1>' +
-    '<div class="panel"><h2>Order today</h2><div id="fr-rank"><p class="muted">Loading…</p></div>' +
-    '<p class="muted" style="margin-top:8px">Who solved the most today, and how many are known and left. You and your friends only.</p></div>' +
-    '<div class="panel"><h2>Hard cards your friends sent</h2><div id="fr-sent"><p class="muted">Loading…</p></div></div>' +
-    '<div class="panel"><h2>Search your friend</h2>' +
-    '<p class="muted">Type their name on the site (not the email).</p>' +
+var frView = 'index';
+function frRow(label, sub, count){
+  return '<button class="frow" type="button" data-a="fr-go" data-sub="' + sub + '">' +
+    '<span class="flab">' + esc(label) + '</span>' +
+    (count ? '<span class="fcount">' + esc(count) + '</span>' : '') +
+    '<span class="fgo">\u203a</span></button>';
+}
+function frBackRow(){
+  return '<div class="row" style="margin-top:14px"><button class="btn ghost" data-a="fr-back">Back to friends</button>' +
+    '<button class="btn ghost" data-act="home">Home</button></div>';
+}
+function findBoxHTML(){
+  return '<p class="muted">Type their name on the site (not the email).</p>' +
     '<input class="inp" id="fr-q" type="text" placeholder="Username" style="direction:rtl;text-align:right">' +
     '<div class="row" style="margin-top:10px"><button class="btn secondary" data-a="search-friends">Search</button></div>' +
-    '<div id="fr-results"></div></div>' +
-    '<div class="panel"><h2>Requests you got</h2><div id="fr-incoming"><p class="muted">Loading…</p></div></div>' +
-    '<div class="panel"><h2>Your friends</h2><div id="fr-list"><p class="muted">Loading…</p></div><div id="fr-cmp"></div></div>' +
+    '<div id="fr-results"></div>';
+}
+function friendsHTML(){
+  if(!session) return '<h1>My friends</h1><div class="panel"><p class="muted">You need an account first.</p><button class="btn primary" data-a="account">Sign in / new account</button></div>';
+  var h = '<h1>My friends</h1>';
+  var inc = (friendsCache.incoming || []).length;
+  var outg = (friendsCache.outgoing || []).length;
+  var fr = (friendsCache.friends || []).length;
+  if(frView === 'requests'){
+    return h + '<div class="panel"><h2>Requests you got</h2><div id="fr-incoming"><p class="muted">Loading…</p></div>' +
+      '<p class="field" style="margin-top:12px">Waiting for them</p><div id="fr-outgoing"><p class="muted">Loading…</p></div></div>' + frBackRow();
+  }
+  if(frView === 'list'){
+    return h + '<div class="panel"><h2>Your friends</h2><div id="fr-list"><p class="muted">Loading…</p></div><div id="fr-cmp"></div></div>' + frBackRow();
+  }
+  if(frView === 'rank'){
+    return h + '<div class="panel"><h2>Order today</h2><div id="fr-rank"><p class="muted">Loading…</p></div>' +
+      '<p class="muted" style="margin-top:8px">Who solved the most today, and how many are known and left. You and your friends only.</p></div>' + frBackRow();
+  }
+  if(frView === 'sent'){
+    return h + '<div class="panel"><h2>Hard cards sent between friends</h2><div id="fr-sent"><p class="muted">Loading…</p></div></div>' + frBackRow();
+  }
+  if(frView === 'privacy'){
+    return h + privacyHTML() + frBackRow();
+  }
+  if(frView === 'find'){
+    return h + '<div class="panel"><h2>Find a friend</h2>' + findBoxHTML() + '</div>' + frBackRow();
+  }
+  h += '<div class="panel" style="padding:6px 14px">' +
+    frRow('Requests', 'requests', inc ? ar(inc) + ' waiting' : (outg ? ar(outg) + ' sent' : 'none')) +
+    frRow('Your friends', 'list', fr ? ar(fr) : 'none') +
+    frRow('Order today', 'rank', '') +
+    frRow('Hard cards sent between friends', 'sent', '') +
+    frRow('Privacy', 'privacy', pvAll ? 'hidden' : '') +
+    frRow('Find a friend', 'find', '') +
+    '</div>' +
     '<div class="row"><button class="btn ghost" data-a="account">Back to your account</button><button class="btn ghost" data-act="home">Home</button></div>';
+  return h;
 }
 
 function loadFriends(){
@@ -980,13 +1101,16 @@ function paintFriends(opt){
       return personRow(pm[uid], uid, '<button class="btn primary" data-a="accept" data-id="' + esc(x.id) + '">Accept</button><button class="btn ghost" data-a="decline" data-id="' + esc(x.id) + '">Decline</button>');
     }).join('') : '<p class="muted">No new requests.</p>';
   }
+  var outBox = byId('fr-outgoing');
+  var outHTML = friendsCache.outgoing.length ? friendsCache.outgoing.map(function(x){
+      var uid = other(x);
+      return personRow(pm[uid], uid, '<button class="btn ghost" data-a="decline" data-id="' + esc(x.id) + '">Cancel</button>');
+    }).join('') : '<p class="muted">No requests waiting on them.</p>';
+  if(outBox){ outBox.innerHTML = outHTML; }
   if(list){
     var html = '';
-    if(friendsCache.outgoing.length){
-      html += '<p class="muted" style="margin:0 0 4px">Requests still waiting:</p>' + friendsCache.outgoing.map(function(x){
-        var uid = other(x);
-        return personRow(pm[uid], uid, '<button class="btn ghost" data-a="decline" data-id="' + esc(x.id) + '">Cancel</button>');
-      }).join('');
+    if(friendsCache.outgoing.length && !outBox){
+      html += '<p class="muted" style="margin:0 0 4px">Requests still waiting:</p>' + outHTML;
     }
     html += friendsCache.friends.length ? friendsCache.friends.map(function(x){
       var uid = other(x);
@@ -1124,8 +1248,24 @@ function paintResults(rows, q){
 
 /* ---- what's new ---- */
 function newsHTML(){
-  if(!session) return '<h1>What is new</h1><div class="panel"><p class="muted">You need an account first.</p><button class="btn primary" data-a="account">Sign in / new account</button></div>';
-  var html = '<h1>New from عمار</h1>';
+  if(!session) return '<h1>Notifications</h1><div class="panel"><p class="muted">You need an account first.</p><button class="btn primary" data-a="account">Sign in / new account</button></div>';
+  var html = '<h1>Notifications</h1>';
+  var inc = friendsCache.incoming || [];
+  if(inc.length){
+    html += '<div class="panel"><h2>Friend requests</h2>' + inc.map(function(x){
+      var uid = x.requester;
+      var pm = friendsCache.profiles[uid] || {};
+      return personRow(pm, uid,
+        '<button class="btn primary" data-a="accept" data-id="' + esc(x.id) + '">Accept</button>' +
+        '<button class="btn ghost" data-a="decline" data-id="' + esc(x.id) + '">Decline</button>');
+    }).join('') + '</div>';
+  }
+  html += '<div class="panel" style="padding:6px 14px">' +
+    frRow('Hard cards friends sent you', 'sent', '') +
+    frRow('Your friends', 'list', (friendsCache.friends || []).length ? ar((friendsCache.friends || []).length) : '') +
+    frRow('Order today', 'rank', '') +
+    '</div>';
+  html += '<h2 style="margin:18px 0 6px;font-size:17px">New from عمار</h2>';
   if(!news.length){
     html += '<div class="panel"><p class="muted">Nothing new yet. Anything that comes out shows up here.</p></div>';
   } else {
@@ -1507,6 +1647,24 @@ document.addEventListener('click', function(ev){
   if(a === 'save-pass'){ savePassword(); return; }
   if(a === 'friends'){ go('friends'); return; }
   if(a === 'news'){ go('news'); return; }
+  if(a === 'add-friend-top'){ if(window.MARO_ADDFRIEND) window.MARO_ADDFRIEND(); else go('account'); return; }
+  if(a === 'fr-go'){
+    frView = el.getAttribute('data-sub') || 'index';
+    if(MARO.state.view !== 'friends'){ MARO.state.view = 'friends'; }
+    MARO.render();
+    loadFriends();
+    if(frView === 'privacy') loadPrivacy(true).then(function(){ MARO.render(); });
+    return;
+  }
+  if(a === 'fr-back'){ frView = 'index'; MARO.render(); return; }
+  if(a === 'fr-compare'){
+    frView = 'list';
+    if(MARO.state.view !== 'friends'){ MARO.state.view = 'friends'; }
+    MARO.render();
+    var cid = el.getAttribute('data-id'), cname = el.getAttribute('data-name') || '';
+    setTimeout(function(){ showCompare(cid, cname); }, 80);
+    return;
+  }
   if(a === 'publish-news'){ publishNews(); return; }
   if(a === 'owner'){ go('owner'); return; }
   if(a === 'owner-refresh'){ loadOwner(); return; }
