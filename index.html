@@ -710,6 +710,7 @@ body.selon{padding-bottom:84px}
 <script src="pharm.js"></script>
 <script src="explain3.js"></script>
 <script src="pharm2.js"></script>
+<script src="chapters.js"></script>
 <script src="patho-hl.js"></script>
 <script src="patho.js"></script>
 <script src="tarek.js"></script>
@@ -845,7 +846,7 @@ function toggleDone(key){
 function selList(){ return state.sel || []; }
 function isSel(ch){ return selList().indexOf(ch) > -1; }
 function selKey(){ var s = selList(); if(!s.length) return ''; return s.length === 1 ? s[0] : s.slice().sort().join('|'); }
-function inSel(c){ var s = selList(); if(!s.length) return true; return s.indexOf(c.chapter) > -1 || (c.year ? s.indexOf(c.year) > -1 : false); }
+function inSel(c){ var s = selList(); if(!s.length) return true; return s.indexOf(chapKey(c)) > -1 || (c.year ? s.indexOf(c.year) > -1 : false); }
 function currentDeckKey(){ return deckKey(state.kind, selKey(), state.drug); }
 function rememberPos(){
   if(state.view !== 'kind' || !state.queue.length) return;
@@ -864,11 +865,11 @@ EXPLAIN.forEach(function(e){
   var m = /^SECTION\s+(\d+)\s*:\s*(.+)$/.exec(e.sec || '');
   if(m) SEC_NAME['SECTION ' + m[1]] = m[2].trim();
 });
-function chapterLabel(ch){ var s = SEC_NAME[ch]; if(s) return s; return secTitle(ch); }
+function chapterLabel(ch){ var s = SEC_NAME[ch]; if(s) return s; return secTitle(String(ch).split('|').pop()); }
 /* Dr. Moussa's cards come from three books; Dr. Yasser's from his numbered chapters.
    The book is read from the card's own page image (am = Antimicrobial, cn = CNS, en = Endocrine),
    and a page number comes from the card's own "book p.N". Nothing here is guessed. */
-var BOOK_ORDER = { 'CNS':1, 'Endocrine':2, 'Antimicrobial':3, 'Dr. Yasser':4, 'Pathology':5, 'Chapters':6 };
+var BOOK_ORDER = { 'Endocrine':1, 'CNS':2, 'Antimicrobials & Chemotherapy':3, 'Dr. Yasser':4, 'Pathology':5, 'Repeated Questions':6 };
 function bookOf(c){
   if(!c) return '';
   if(c.kind === 'patho' || c.kind === 'tarek') return 'Pathology';
@@ -892,11 +893,27 @@ function secTitle(ch){
   }
   return t;
 }
+/* Which book and which chapter a card belongs to. Dr. Moussa's booklet sections are placed in the
+   chapter of his big book that they belong to (chapters.js); the other doctors' items are chapter level already. */
+function bigChapterOf(c){
+  if(!c) return ['', ''];
+  if(c.src === 'moussa'){
+    var k = String(c.sec || c.chapter || c.chapterFull || '').replace(/^(CNS|ANTIMICROBIAL) · /, '').toLowerCase().trim();
+    var m = (window.BIGBOOK && window.BIGBOOK.map) ? window.BIGBOOK.map[k] : null;
+    if(m) return m;
+    return ['', secTitle(c.sec || '')];
+  }
+  if(c.src === 'yasser') return ['Dr. Yasser', secTitle(c.chapter || c.sec || '')];
+  if(c.kind === 'tarek') return ['Repeated Questions', c.chapter || ''];
+  if(c.kind === 'patho') return ['Pathology', c.chapter || ''];
+  return ['', c.chapter || ''];
+}
+function chapKey(c){ var b = bigChapterOf(c); return b[0] || b[1] || ''; }
 function pageNo(c){ var m = /p\.\s*(\d+)/.exec(String((c && c.book) || '')); return m ? +m[1] : 0; }
-function bookRank(c){ var g = bookOf(c); return BOOK_ORDER[g] || 50; }
+function bookRank(c){ var b = bigChapterOf(c); return BOOK_ORDER[b[0]] || 50; }
 function chaptersOf(list){
   var out = [];
-  list.forEach(function(c){ if(c.chapter && out.indexOf(c.chapter) < 0) out.push(c.chapter); });
+  list.forEach(function(c){ var k = chapKey(c); if(k && out.indexOf(k) < 0) out.push(k); });
   return out;
 }
 function sizeStrip(){
@@ -963,13 +980,13 @@ function updateSelUI(){
   var sum = document.getElementById('sumcards');
   if(sum) sum.textContent = ar(t.cards);
   var lab = document.getElementById('selcount');
-  if(lab) lab.textContent = t.chapters ? ar(t.chapters) + ' picked' : 'All chapters';
+  if(lab) lab.textContent = t.chapters ? ar(t.chapters) + ' picked' : 'All books';
   var bar = document.getElementById('selstart');
   if(bar){
     if(t.chapters){
       bar.hidden = false;
       var b = document.getElementById('selstartbtn');
-      if(b) b.textContent = 'Start · ' + ar(t.chapters) + (t.chapters === 1 ? ' chapter' : ' chapters') + ' · ' + ar(t.cards) + ' cards';
+      if(b) b.textContent = 'Start · ' + ar(t.chapters) + (t.chapters === 1 ? ' book' : ' books') + ' · ' + ar(t.cards) + ' cards';
       document.body.classList.add('selon');
     } else {
       bar.hidden = true;
@@ -996,7 +1013,7 @@ function selBar(){
 }
 function chapterCounts(list){
   var out = {};
-  list.forEach(function(c){ if(c.chapter) out[c.chapter] = (out[c.chapter] || 0) + 1; });
+  list.forEach(function(c){ var k = chapKey(c); if(k) out[k] = (out[k] || 0) + 1; });
   return out;
 }
 function sectionSort(a, b){
@@ -1074,28 +1091,12 @@ function chapterRows(fullList, cnt, sel){
   if(state.sel && state.sel.length){
     state.sel = state.sel.filter(function(k){ return (cnt[k] || 0) > 0; });
   }
-  var groups = {}, order = [];
-  list.forEach(function(c){
-    if(!c.chapter) return;
-    var g = bookOf(c) || 'Chapters';
-    if(!groups[g]){ groups[g] = { keys:[], page:{} }; order.push(g); }
-    if(groups[g].keys.indexOf(c.chapter) < 0) groups[g].keys.push(c.chapter);
-    var p = pageNo(c);
-    if(p && (!groups[g].page[c.chapter] || p < groups[g].page[c.chapter])) groups[g].page[c.chapter] = p;
+  /* books only: no chapters, no per-topic labels between his questions */
+  var order = Object.keys(cnt).sort(function(a, b){
+    return (BOOK_ORDER[a] || 50) - (BOOK_ORDER[b] || 50) || String(a).localeCompare(String(b));
   });
-  order.sort(function(a, b){ return (BOOK_ORDER[a] || 50) - (BOOK_ORDER[b] || 50) || String(a).localeCompare(String(b)); });
-  return order.map(function(g){
-    var G = groups[g];
-    G.keys.sort(function(a, b){
-      var pa = G.page[a] || 9999, pb = G.page[b] || 9999;
-      if(pa !== pb) return pa - pb;
-      return sectionSort(a, b) || String(secTitle(a)).localeCompare(String(secTitle(b)));
-    });
-    var n = G.keys.reduce(function(a, k){ return a + (cnt[k] || 0); }, 0);
-    return '<div class="cgroup"><div class="chead"><span class="gname">' + esc(g) + '</span>' +
-      '<span class="gnum">' + ar(G.keys.length) + (G.keys.length === 1 ? ' section' : ' sections') + ' · ' + ar(n) + '</span></div>' +
-      G.keys.map(function(ch){ return chapRow(ch, chapterLabel(ch), cnt[ch] || 0, picked.indexOf(ch) > -1, null); }).join('') +
-      '</div>';
+  return order.map(function(b){
+    return chapRow(b, b, cnt[b] || 0, picked.indexOf(b) > -1, null);
   }).join('');
 }
 
@@ -1126,7 +1127,17 @@ function chipHTML(isSel, act, val, text, count){
 
 var lastCardId = null;
 var _cardsCache = null;
-function allCards(){ if(!_cardsCache) _cardsCache = allCardsRaw(); return _cardsCache; }
+function allCards(){
+  if(!_cardsCache){
+    _cardsCache = allCardsRaw();
+    _cardsCache.forEach(function(o){
+      var bc = bigChapterOf(o);
+      o.bookName = bc[0] || '';
+      if(bc[1]) o.chapterFull = bc[1];   /* the chapter of his big book, shown on the card */
+    });
+  }
+  return _cardsCache;
+}
 function allCardsRaw(){
   var out = [];
   DRUGS.forEach(function(d){
