@@ -4313,7 +4313,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.101",
   "img": "pages/m/cn/p-45.webp",
-  "moa": "CLINICAL USES OF CNS STIMULANTS"
+  "moa": "CLINICAL USES OF CNS STIMULANTS",
+  "uses": "CLINICAL USES OF CNS STIMULANTS: 1. ADHD — methylphenidate or amphetamine salts first-line; atomoxetine as a non-stimulant alternative, not a controlled substance. 2. Narcolepsy — modafinil, armodafinil, amphetamines, methylphenidate. 3. Obstructive sleep apnoea (adjunct to CPAP) — modafinil, armodafinil improve wakefulness but do not treat the obstruction. 4. Shift-work sleep disorder — modafinil. 5. Respiratory depression."
  },
  {
   "id": "mm-methylphenidate",
@@ -4322,7 +4323,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.101",
   "img": "pages/m/cn/p-45.webp",
-  "moa": "blocks DAT + NET"
+  "moa": "Blocks DAT + NET reuptake.",
+  "uses": "ADHD (first-line); narcolepsy."
  },
  {
   "id": "mm-amphetamine-salts",
@@ -4331,8 +4333,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.101",
   "img": "pages/m/cn/p-45.webp",
-  "moa": "promote DA / NE release",
-  "uses": "ADHD (first-line); narcolepsy"
+  "moa": "Promote DA/NE release.",
+  "uses": "ADHD (first-line); narcolepsy."
  },
  {
   "id": "mm-atomoxetine",
@@ -4341,8 +4343,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.101",
   "img": "pages/m/cn/p-45.webp",
-  "moa": "selective NET inhibitor",
-  "uses": "ADHD, non-stimulant alternative, not a controlled substance"
+  "moa": "Selective NET inhibitor.",
+  "uses": "ADHD — non-stimulant alternative, not a controlled substance."
  },
  {
   "id": "mm-modafinil-armodafinil",
@@ -4351,8 +4353,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.101",
   "img": "pages/m/cn/p-45.webp",
-  "moa": "↑ wakefulness",
-  "uses": "narcolepsy / excessive daytime sleepiness; obstructive sleep apnoea (adjunct to CPAP); shift-work sleep disorder"
+  "moa": "Promotes wakefulness (wake-promoting agent).",
+  "uses": "Narcolepsy; excessive daytime sleepiness; obstructive sleep apnoea as an adjunct to CPAP (improves wakefulness, does not treat obstruction); shift-work sleep disorder."
  },
  {
   "id": "mm-doxapram",
@@ -4361,8 +4363,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.101",
   "img": "pages/m/cn/p-45.webp",
-  "moa": "chemoreceptor stimulation",
-  "uses": "respiratory depression at anaesthetic emergence (IV)"
+  "moa": "Activates peripheral chemoreceptors and the respiratory centre (dose-dependent).",
+  "uses": "Respiratory depression: post-anaesthetic; COPD exacerbation."
  },
  {
   "id": "mm-aminophylline-theophylline",
@@ -4371,8 +4373,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.101",
   "img": "pages/m/cn/p-45.webp",
-  "moa": "bronchodilation",
-  "uses": "bronchial asthma: IV acute, oral chronic"
+  "moa": "Methylxanthine: PDE-4 inhibition (↑ cAMP/cGMP) and adenosine receptor blockade.",
+  "uses": "Theophylline has the strongest CVS and smooth-muscle effects: bronchodilation, vasodilation, ↑ cardiac contractility."
  },
  {
   "id": "mm-caffeine-citrate",
@@ -4381,8 +4383,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.101",
   "img": "pages/m/cn/p-45.webp",
-  "moa": "adenosine blockade",
-  "uses": "apnoea of prematurity (IV; preferred over theophylline, wider therapeutic index in neonates)"
+  "moa": "Methylxanthine with the strongest CNS effect: PDE-4 inhibition and adenosine receptor blockade.",
+  "uses": "Caffeine citrate — apnea of prematurity; also fatigue, and headache combinations."
  },
  {
   "id": "mm-methylxanthines-caffeine-theophylline-me",
@@ -4391,7 +4393,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.102",
   "img": "pages/m/cn/p-46.webp",
-  "moa": "METHYLXANTHINES"
+  "moa": "(1) PDE-4 inhibition: ↑ intracellular cAMP and cGMP → smooth muscle relaxation (bronchodilation, vasodilation), ↑ cardiac contractility, lipolysis. (2) Adenosine receptor blockade.",
+  "uses": "Members: caffeine (strongest CNS effect), theophylline (strongest CVS and smooth-muscle effect), theobromine (weakest). Natural alkaloids: coffee, tea, cocoa, cola plants."
  },
  {
   "id": "mm-caffeine",
@@ -4400,8 +4403,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.102",
   "img": "pages/m/cn/p-46.webp",
-  "moa": "adenosine blockade (CNS)",
-  "uses": "fatigue; apnoea of prematurity; migraine (with ergotamine); headache (with aspirin / paracetamol)"
+  "moa": "Strongest CNS effect among the methylxanthines: ↑ cortical activity — ↑ alertness, ↑ sensory acuity, anti-fatigue. Large dose: insomnia, anxiety, tremors (especially children); ↑ respiratory centre, vasomotor centre, vagal centre.",
+  "uses": "Fatigue; caffeine + ergotamine (Cafergot) for acute migraine; caffeine + aspirin/paracetamol for headache; caffeine + neostigmine in myasthenia gravis (adjunct); doxapram/caffeine in overdose of CNS depressants."
  },
  {
   "id": "mm-theophylline",
@@ -4410,8 +4413,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.102",
   "img": "pages/m/cn/p-46.webp",
-  "moa": "PDE-4 inhibition (bronchi)",
-  "uses": "bronchial asthma (acute and chronic), COPD"
+  "moa": "Methylxanthine with the strongest CVS and smooth-muscle effects; narrow therapeutic index.",
+  "uses": "Bronchodilation (asthma/COPD) and other smooth-muscle effects."
  },
  {
   "id": "mm-theobromine",
@@ -4420,7 +4423,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.102",
   "img": "pages/m/cn/p-46.webp",
-  "moa": "weakest methylxanthine"
+  "moa": "Methylxanthine with the weakest effects of the three.",
+  "uses": "Cocoa alkaloid — weak stimulant and diuretic."
  },
  {
   "id": "mm-aminophylline-iv",
@@ -4429,8 +4433,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.102",
   "img": "pages/m/cn/p-46.webp",
-  "moa": "theophylline salt",
-  "uses": "acute severe asthma"
+  "moa": "Theophylline ethylenediamine salt (IV methylxanthine).",
+  "uses": "IV bronchodilation in acute severe airways obstruction."
  },
  {
   "id": "mm-pentoxifylline",
@@ -4439,8 +4443,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.102",
   "img": "pages/m/cn/p-46.webp",
-  "moa": "↑ RBC flexibility, ↓ viscosity",
-  "uses": "intermittent claudication"
+  "moa": "↑ RBC flexibility (deformability); ↓ plasma fibrinogen → ↓ blood viscosity; ↓ platelet aggregation → ↑ tissue perfusion in ischaemic limbs.",
+  "uses": "Chronic occlusive arterial disease (intermittent claudication)."
  },
  {
   "id": "mm-caffeine-vs-theophylline-effects",
@@ -4449,7 +4453,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.103",
   "img": "pages/m/cn/p-47.webp",
-  "moa": "CAFFEINE vs THEOPHYLLINE"
+  "moa": "Caffeine: strongest CNS effect. Theophylline: strongest CVS and smooth-muscle effect, less CNS effect.",
+  "uses": "Caffeine is used for fatigue, headache and migraine combinations; theophylline for bronchodilation and cardiac/smooth-muscle effects."
  },
  {
   "id": "mm-caffeine-2",
@@ -4458,8 +4463,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.103",
   "img": "pages/m/cn/p-47.webp",
-  "moa": "CNS stimulant, ↑ alertness",
-  "uses": "fatigue; apnoea of prematurity (IV); with ergotamine (Cafergot): acute migraine; with aspirin / paracetamol: headache; with neostigmine: myasthenia gravis (adjunct)"
+  "moa": "Methylxanthine with the strongest CNS effect.",
+  "uses": "Fatigue, headache combinations, acute migraine with ergotamine, myasthenia gravis adjunct."
  },
  {
   "id": "mm-theophylline-2",
@@ -4468,8 +4473,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.103",
   "img": "pages/m/cn/p-47.webp",
-  "moa": "bronchodilation, ↑ cAMP",
-  "uses": "bronchospasm; acute severe asthma (aminophylline IV); chronic asthma and COPD (oral)"
+  "moa": "Methylxanthine: PDE-4 inhibition and adenosine receptor blockade, with the strongest CVS and smooth-muscle effects.",
+  "uses": "Bronchodilator with a narrow therapeutic index."
  },
  {
   "id": "mm-caffeine-ergotamine-cafergot",
@@ -4478,8 +4483,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.103",
   "img": "pages/m/cn/p-47.webp",
-  "moa": "vasoconstriction + adenosine block",
-  "uses": "acute migraine"
+  "moa": "Caffeine potentiates the vasoconstrictor effect of ergotamine.",
+  "uses": "Acute migraine (Cafergot)."
  },
  {
   "id": "mm-caffeine-neostigmine",
@@ -4488,8 +4493,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.103",
   "img": "pages/m/cn/p-47.webp",
-  "moa": "muscle contractility",
-  "uses": "myasthenia gravis (adjunct)"
+  "moa": "Caffeine as an adjunct to neostigmine's acetylcholinesterase inhibition.",
+  "uses": "Myasthenia gravis (adjunct)."
  },
  {
   "id": "mm-doxapram-caffeine",
@@ -4498,8 +4503,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.103",
   "img": "pages/m/cn/p-47.webp",
-  "moa": "respiratory centre stimulation",
-  "uses": "overdose of CNS depressants (largely replaced)"
+  "moa": "Respiratory stimulants acting on the respiratory centre and peripheral chemoreceptors.",
+  "uses": "Overdose of CNS depressants (largely historical)."
  },
  {
   "id": "mm-pentoxifylline-for-intermittent-claudica",
@@ -4508,7 +4513,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.104",
   "img": "pages/m/cn/p-48.webp",
-  "moa": "PENTOXIFYLLINE"
+  "moa": "↑ RBC flexibility, ↓ plasma fibrinogen → ↓ blood viscosity, ↓ platelet aggregation → ↑ tissue perfusion in ischaemic limbs.",
+  "uses": "Intermittent claudication (chronic occlusive arterial disease)."
  },
  {
   "id": "mm-pentoxifylline-2",
@@ -4517,7 +4523,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "CNS Stimulants",
   "book": "book p.104",
   "img": "pages/m/cn/p-48.webp",
-  "moa": "↑ RBC flexibility, ↓ viscosity",
-  "uses": "chronic occlusive arterial disease (intermittent claudication)"
+  "moa": "Methylxanthine derivative: ↑ RBC deformability, ↓ fibrinogen, ↓ platelet aggregation.",
+  "uses": "Intermittent claudication."
  }
 ]);
