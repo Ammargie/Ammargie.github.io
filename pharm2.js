@@ -1,4 +1,4 @@
-
+/* MARO — Dr. Moussa, Mechanism of Action & Uses, verbatim from the module booklets. */
 window.PHARM = (window.PHARM || []).concat([
  {
   "id": "mm-penicillin-g",
@@ -684,10 +684,7 @@ window.PHARM = (window.PHARM || []).concat([
   "book": "book p.72",
   "img": "pages/m/am/p-26.webp",
   "uses": "tinea cruris & corporis"
- }
-]);
-
-window.PHARM = (window.PHARM || []).concat([
+ },
  {
   "id": "mm-acyclovir-valacyclovir-famciclovir-oral-",
   "name": "Acyclovir, valacyclovir, famciclovir (oral nucleoside analogs)",
@@ -883,10 +880,7 @@ window.PHARM = (window.PHARM || []).concat([
   "img": "pages/m/am/p-32.webp",
   "moa": "prevent post-translational cleavage of the Gag-Pol polyprotein → immature, non-infectious viral particles; do NOT require intracellular activation INTEGRASE INHIBITORS",
   "uses": "boosted atazanavir is recommended in pregnancy"
- }
-]);
-
-window.PHARM = (window.PHARM || []).concat([
+ },
  {
   "id": "mm-instis-dolutegravir",
   "name": "INSTIs: dolutegravir",
@@ -1034,10 +1028,7 @@ window.PHARM = (window.PHARM || []).concat([
   "img": "pages/m/am/p-37.webp",
   "moa": "activated by haem iron, it generates free radicals that alkylate and damage parasite proteins and DNA PRIMAQUINE",
   "uses": "artemisinin-based combination therapy (ACT) is the international standard of care for uncomplicated falciparum malaria in nearly all endemic areas; effective against P. falciparum (including chloroquine-resistant strains), P. vivax, P. ovale, P. malariae"
- }
-]);
-
-window.PHARM = (window.PHARM || []).concat([
+ },
  {
   "id": "mm-primaquine",
   "name": "Primaquine",
@@ -1345,10 +1336,7 @@ window.PHARM = (window.PHARM || []).concat([
   "book": "book p.113",
   "img": "pages/m/am/p-46.webp",
   "uses": "drug of choice: praziquantel; alternative: niclosamide on empty stomach then saline purge"
- }
-]);
-
-window.PHARM = (window.PHARM || []).concat([
+ },
  {
   "id": "mm-insulin",
   "name": "Insulin",
@@ -1356,8 +1344,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Insulin",
   "book": "book p.2",
   "img": "pages/m/en/p-02.webp",
-  "moa": "tyrosine kinase receptor → GLUT-4 translocation",
-  "uses": "all cases of insulin-dependent (type 1) DM; type 2 DM temporarily during stress (infection, operation, pregnancy); type 2 DM permanently after failure of diet + exercise + oral hypoglycemics, in renal impairment, post-DKA; emergency treatment of DKA & non-ketotic hyperosmolar coma; hyperkalemia due to renal failure"
+  "moa": "1. Insulin binds to α subunit of tyrosine kinase receptors, ⇨ Activation of tyrosine kinase activity of β subunit ⇨ Phosphorylation of intracellular proteins ⇨ Change in enzyme activity, gene expression and translocation of Glut-4 transporter ⇨ Glucose uptake by adipose tissue & skeletal muscle. 2. The insulin/receptor complex is then rapidly internalized into the cell ⇨ Metabolism of insulin and recycling of the receptor.",
+  "uses": "I) Diabetes Mellitus: 1. Type-1 diabetics: ALL cases of Insulin Dependent Diabetes Mellitus (IDDM). 2. Types-2 diabetics: Non Insulin Dependent Diabetes Mellitus (NIDDM). a. Temporary in NIDDM during STRESS periods e.g. Infection, Operation & Pregnancy. - Patients with temporary indications can be shifted back to another anti-diabetic after the end of the temporary indication. b. Permanently in NIDDM with: Failure of Diet regulation + Exercise + Oral hypoglycemics. Renal impairment. Post-DKA management. 3. Emergency treatment of Diabetic Ketoacidosis & Non-ketotic Hyperosmolar Diabetic coma. II) Other indications: Hyperkalemia due to renal failure."
  },
  {
   "id": "mm-sulfonylureas-tolbutamide-acetohexamide-",
@@ -1366,8 +1354,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sulfonylureas",
   "book": "book p.8",
   "img": "pages/m/en/p-02.webp",
-  "moa": "block β -cell K-ATP channels → insulin release",
-  "uses": "type 2 DM after failure of diet regulation & exercise — non-obese patients, no stress, no major organ disease, no history of DKA; needs ~30% functional β - cells, ineffective in type 1"
+  "moa": "Bind the sulfonylurea receptor on pancreatic β-cells → block ATP-sensitive K⁺ channels (K-ATP) → membrane depolarization → Ca²⁺ influx → insulin exocytosis. Require ~30% functional β-cells. Ineffective in Type 1 DM.",
+  "uses": "1. Type-2 Diabetes after failure of Diet regulation & exercise. In non-obese patients: No stress. No Major organ disease. No History of diabetic ketoacidosis."
  },
  {
   "id": "mm-repaglinide-mitiglinide-nateglinide-metf",
@@ -1376,8 +1364,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Other Secretagogues & Metformin",
   "book": "book p.11–12",
   "img": "pages/m/en/p-02.webp",
-  "moa": "regulate β -cell K-ATP channels → insulin release activates AMPK → ↓ hepatic gluconeogenesis",
-  "uses": "controlling postprandial glucose excursions type 2 DM: first-line at diagnosis, particularly overweight/obese — alone or with other oral antidiabetics and/or insulin; ovulation induction in polycystic ovary syndrome (PCOS)"
+  "moa": "Repaglinide & Mitiglinide, Nateglinide: Bind to the sulfonylurea receptor on β-cells (two overlapping + one unique binding site) → regulate K-ATP channel → insulin secretion. Metformin: Activates AMP-dependent protein kinase (AMPK) (substrate: organic cation transporter OCT1). ↓ Hepatic gluconeogenesis & ↓ Lipogenesis. ↑ Fatty acid oxidation. ↑ Muscle glucose uptake. ↓ Intestinal glucose absorption. ↑ Anaerobic glycolysis: glucose, ↑ lactic acid.",
+  "uses": "Repaglinide: Peak effect ~1 h & duration 4–7 h, just before each meal. Cleared by CYP3A4, safe in renal impairment. No sulfur moiety → usable in sulfonylurea allergy. Nateglinide: Absorbed within 20 min; peak <1 h; duration ~4 h; metabolized by CYP2C9 and CYP3A4; safe in renal impairment. Primary use: controlling postprandial glucose excursions; risk of hypoglycemia if meal is skipped or delayed. Metformin: 1. Type 2 DM (first-line at diagnosis): particularly in overweight/obese patients. Monotherapy or in combination with other oral antidiabetic drugs and/or insulin. 2. Non-diabetic uses: induction of ovulation in patients with polycystic ovary syndrome (PCOS)."
  },
  {
   "id": "mm-pioglitazone",
@@ -1386,8 +1374,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Thiazolidinediones",
   "book": "book p.13",
   "img": "pages/m/en/p-03.webp",
-  "moa": "PPAR- γ agonist → GLUT- type 2 DM (insulin sensitizer); non-diabetic insulin- 1/GLUT-4, lipoprotein lipase -GLUCOSIDASE INHIBITORS",
-  "uses": "resistant patients after stroke/TIA — ↓ neointimal proliferation after coronary stenting, reduces subsequent stroke/MI risk"
+  "moa": "PPAR-γ agonist & some PPAR-α (nuclear receptor in muscle, fat, liver) ⇨ modulates lipid/glucose metabolism genes: GLUT-1, GLUT-4, lipoprotein lipase. Effects: ↑ Insulin-mediated glucose uptake. ↑ Adiponectin. ↓ Hepatic glucose output. ↓ Plasma free fatty acids. ↓ Resistin: shifts triglycerides from visceral to subcutaneous fat. Onset slow (maximal effect over 1–3 months).",
+  "uses": "Cardiovascular benefit: ↓ Neointimal proliferation after coronary stenting: In non-diabetic insulin-resistant patients post-stroke/TIA. Pioglitazone: reduces subsequent stroke/MI risk."
  },
  {
   "id": "mm-acarbose-miglitol",
@@ -1396,8 +1384,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "α-Glucosidase Inhibitors",
   "book": "book p.14",
   "img": "pages/m/en/p-03.webp",
-  "moa": "inhibit intestinal α - glucosidase → ↓ starch digestion GLP-1 RECEPTOR AGONISTS",
-  "uses": "type 2 DM: alone or with a sulfonylurea or metformin"
+  "moa": "Competitively inhibit α-Glucosidase on brush border of intestinal mucosa: ↓ Digestion/absorption of starch and disaccharides. ↓ Blunt postprandial hyperglycemia rise by 30–50%.",
+  "uses": "In Type-2 diabetes: Either alone or with Sulfonylurea or Metformin."
  },
  {
   "id": "mm-exenatide-liraglutide-dulaglutide-semagl",
@@ -1406,8 +1394,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "GLP-1 Receptor Agonists",
   "book": "book p.15–16",
   "img": "pages/m/en/p-03.webp",
-  "moa": "GLP-1 receptor agonist: ↑ glucose-dependent insulin, ↓ glucagon, ↓ gastric emptying, ↓ appetite",
-  "uses": "type 2 DM; obesity — liraglutide and semaglutide are approved for weight loss"
+  "moa": "⇧ glucose-dependent insulin secretion. ⇩ glucagon. ⇩ (delay) gastric emptying. ⇩ appetite (central CNS effect). ⇩ β-cell apoptosis. ⇩ hypoglycemia risk than sulfonylureas, insulin release is more pronounced when glucose is elevated. Native GLP-1 is rapidly degraded by DPP-4: Too short-lived for therapeutic use.",
+  "uses": "Exenatide: 5 or 10 mcg SC twice daily (within 60 min of breakfast and dinner); exenatide extended-release 2 mg SC once weekly. Liraglutide: once daily SC; 3 mg/day approved for obesity. Dulaglutide: 2 GLP-1 analog molecules fused with an IgG4 fragment. Semaglutide SC (Ozempic): once weekly SC; 2.4 mg/day (Wegovy) approved for obesity. Oral semaglutide (Rybelsus): take fasting with water, wait 30 min before eating."
  },
  {
   "id": "mm-tirzepatide",
@@ -1416,7 +1404,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Dual GIP/GLP-1 Agonist & DPP-4 Inhibitors",
   "book": "book p.18",
   "img": "pages/m/en/p-03.webp",
-  "uses": "type 2 DM; obesity (average weight loss 6.2–12.9 kg)"
+  "uses": "Efficacy: HbA1c reduction 1.9–2.6% (dose-dependent); average weight loss 6.2–12.9 kg. Benefits: Blood pressure - Lipids - Fatty liver.",
+  "moa": "Analog of GIP; binds both GIP and GLP-1 receptors."
  },
  {
   "id": "mm-dpp-4-inhibitors-gliptins-sitagliptin-li",
@@ -1425,8 +1414,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Dual GIP/GLP-1 Agonist & DPP-4 Inhibitors",
   "book": "book p.18",
   "img": "pages/m/en/p-03.webp",
-  "moa": "dual GIP/GLP-1 receptor agonist block DPP-4 → ↑ endogenous GLP-1 and GIP",
-  "uses": "type 2 DM"
+  "moa": "Block DPP-4 enzyme → ⇧ endogenous GLP-1 and GIP action → ⇧ glucose-dependent insulin release, ⇩ glucagon, ⇩ gastric emptying. HbA1c reduction ~0.5–1.0%; weight neutral.",
+  "uses": "Sitagliptin: 100 mg once daily; primarily renal excretion; ⇩ to 50 mg (eGFR 30–50), 25 mg (eGFR <30). Linagliptin: primarily biliary excretion; NO dose adjustment needed in renal failure. Alogliptin: 25 mg once daily, 12.5 mg for CrCl 30–60, 6.25 mg for CrCl <30. Vildagliptin: 50 mg once or twice daily, quarterly LFT monitoring in first year."
  },
  {
   "id": "mm-pramlintide",
@@ -1435,8 +1424,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Amylin Analogue",
   "book": "book p.20",
   "img": "pages/m/en/p-04.webp",
-  "moa": "amylin analogue: ↓ glucagon, ↓ gastric emptying, ↓ appetite SGLT2 INHIBITORS",
-  "uses": "T1DM and insulin-treated T2DM (SC before meals); most useful in T1DM with postprandial hyperglycemia"
+  "moa": "A synthetic amylin analogue: Amylin is co-secreted with insulin from β-cell. Actions: ⇩ glucagon secretion. ⇩ (delay) gastric emptying. ⇩ appetite (central CNS effect). → Decreased post prandial glucose elevation.",
+  "uses": "Approved for T1DM and insulin-treated T2DM (SC injection before meals). Most useful in T1DM with postprandial hyperglycemia."
  },
  {
   "id": "mm-canagliflozin-dapagliflozin-empagliflozi",
@@ -1445,8 +1434,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "SGLT2 Inhibitors",
   "book": "book p.21",
   "img": "pages/m/en/p-04.webp",
-  "moa": "block SGLT2 → glycosuria TEPLIZUMAB",
-  "uses": "type 2 DM — recommended early, alongside or after metformin, and in established CVD, heart failure or CKD regardless of HbA1c"
+  "moa": "SGLT2 accounts for approximately 90% of renal glucose reabsorption in the proximal tubule. SGLT2 inhibitors block this transporter: → glycosuria → lowers plasma glucose independently of insulin. This reduces the glycosuria threshold from 180 mg/dL → 40 mg/dL. HbA1c reduction 0.5–1%. weight loss 2–5 kg.",
+  "uses": "Updated clinical positioning (ADA 2024): SGLT2 inhibitors are recommended early. Alongside or after metformin. In patients with established CVD, heart failure, or CKD, regardless of HbA1c."
  },
  {
   "id": "mm-teplizumab",
@@ -1455,8 +1444,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Teplizumab",
   "book": "book p.22",
   "img": "pages/m/en/p-04.webp",
-  "moa": "anti-CD3 monoclonal antibody → modulates autoreactive T cells GLUCAGON",
-  "uses": "delays progression to clinical T1DM in high-risk pre- T1DM individuals (stage 2, with autoantibodies & dysglycemia); NOT a treatment for established T1DM"
+  "moa": "Humanized anti-CD3 monoclonal antibody: → modulates autoreactive T cells.",
+  "uses": "Teplizumab DELAYS progression to clinical T1DM in high-risk pre-T1DM individuals (stage 2, with autoantibodies & dysglycemia). It is NOT a treatment for established T1DM."
  },
  {
   "id": "mm-glucagon",
@@ -1465,7 +1454,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Glucagon",
   "book": "book p.23",
   "img": "pages/m/en/p-04.webp",
-  "uses": "emergency treatment of severe hypoglycemia when the patient is unconscious, or unable to take oral glucose and IV glucose is unavailable; IV glucagon for ERCP (relaxes the sphincter of Oddi); beta- blocker overdose (positive inotropic/chronotropic)"
+  "uses": "Primary indication: 1. Emergency treatment of severe hypoglycemia when patient is: Unconscious. Or unable to take oral glucose and IV glucose is unavailable. 2. Other uses: a. IV glucagon for ERCP (relaxes sphincter of Oddi). b. Beta-blocker overdose (positive inotropic/chronotropic)."
  },
  {
   "id": "mm-thyroid-hormones-levothyroxine-t4-liothy",
@@ -1593,10 +1582,7 @@ window.PHARM = (window.PHARM || []).concat([
   "img": "pages/m/en/p-10.webp",
   "moa": "potent synthetic steroid with both glucocorticoid and mineralocorticoid activity — most widely used mineralocorticoid",
   "uses": "adrenocortical insufficiency with mineralocorticoid deficiency (salt retention)"
- }
-]);
-
-window.PHARM = (window.PHARM || []).concat([
+ },
  {
   "id": "mm-hydrocortisone-fludrocortisone",
   "name": "Hydrocortisone + fludrocortisone",
@@ -2077,10 +2063,7 @@ window.PHARM = (window.PHARM || []).concat([
   "book": "book p.61",
   "img": "pages/m/en/p-24.webp",
   "uses": "hypocalcemia (vitamin D deficiency, rickets, osteomalacia, renal disease); topical in psoriasis; secondary hyperparathyroidism due to renal failure"
- }
-]);
-
-window.PHARM = (window.PHARM || []).concat([
+ },
  {
   "id": "mm-bdzs",
   "name": "BDZs",
@@ -2783,10 +2766,7 @@ window.PHARM = (window.PHARM || []).concat([
   "img": "pages/m/cn/p-13.webp",
   "moa": "surface Na⁺ block",
   "uses": "topical mucosal anaesthesia, over the counter"
- }
-]);
-
-window.PHARM = (window.PHARM || []).concat([
+ },
  {
   "id": "mm-levodopa",
   "name": "Levodopa",
