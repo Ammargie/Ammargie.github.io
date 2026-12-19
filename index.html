@@ -264,7 +264,7 @@ p{margin:0 0 10px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row.two>.btn{flex:1}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.chip{background:var(--teal-soft);color:var(--teal-d);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+.chip{background:var(--teal-soft);color:var(--teal-d);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;white-space:nowrap}
 .btn .cnum{font-size:12px;font-weight:800;opacity:.6;margin-inline-start:5px}
 .banner{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;padding:20px 18px 16px;margin:6px 0 14px;background:var(--card-grad);box-shadow:var(--shadow)}
 .banner::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--teal)}
@@ -300,11 +300,12 @@ p{margin:0 0 10px}
 .cbtick.on{background:var(--teal);border-color:var(--teal);color:#fff}
 .blab{display:inline-flex;align-items:center;gap:6px}
 .blab .bulb{width:15px;height:15px;flex:none;display:block}
-.pinbar{position:sticky;top:6px;z-index:40;display:flex;align-items:center;gap:9px;margin:0 0 10px;
+.pinbar{position:sticky;top:6px;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 10px;
   background:var(--teal-soft);border:1px solid rgba(138,106,18,.35);border-radius:14px;padding:8px 10px;
   box-shadow:0 6px 16px rgba(58,47,20,.10)}
 .pinbar .pdot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--teal)}
-.pinbar .ptext{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--teal-d);line-height:1.3}
+.pinbar .ptext{flex:1 1 132px;min-width:0;font-size:12.5px;font-weight:700;color:var(--teal-d);line-height:1.3;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .pinbar .ptext b{font-weight:900}
 .pinbar .popen{flex:none;border:0;background:transparent;color:var(--teal-d);font:800 12.5px/1 inherit;cursor:pointer;padding:4px 2px}
 .pinbar .pflag{flex:none;border:1px solid rgba(138,106,18,.45);background:var(--card);color:var(--teal-d);
@@ -458,11 +459,12 @@ p{margin:0 0 10px}
 .card .skipdot{font-size:12px;font-weight:800;color:var(--muted,#7a7f8c);background:rgba(127,133,148,.16);border-radius:8px;padding:2px 9px}
 /* the gutter for the skipped column is reserved from the start on a phone,
    so the column appearing never shifts the card */
-@media (max-width:719px){#view{padding-left:30px}}
-.skiprail{position:fixed;left:7px;top:78px;bottom:58px;width:38px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;z-index:60;-webkit-overflow-scrolling:touch}
+@media (max-width:719px){#view{padding-left:0;padding-right:40px}}
+.skiprail{position:fixed;left:auto;right:5px;top:78px;bottom:58px;width:38px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;z-index:60;-webkit-overflow-scrolling:touch}
 .skiprail button{flex:0 0 auto;width:29px;height:29px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 12px/1 'Cairo',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}
 .skiprail button.cur{background:var(--gold);border-color:var(--gold);color:#231a00}
-@media (min-width:720px){.skiprail{left:calc(50vw - 382px)}}
+@media (max-width:719px){.skiprail{width:34px}.skiprail button{width:27px;height:27px}}
+@media (min-width:720px){.skiprail{right:auto;left:max(46px, calc(50vw - 382px))}}
 .card .front-mid{padding-top:0}
 .drug{font-size:30px;font-weight:900;line-height:1.2;margin:0 0 8px;direction:ltr;text-align:left;unicode-bidi:isolate}
 .prompt{font-size:19px;color:var(--muted);font-weight:600;margin:0;text-align:left}
@@ -1568,6 +1570,12 @@ function placeNav(){
   if(tb && rail){
     var bb = tb.getBoundingClientRect();
     rail.style.top = Math.max(78, bb.bottom + 10) + 'px';
+    /* on a phone the column shares the right edge with the next arrow, so it stops above it */
+    if(window.matchMedia('(max-width:719px)').matches){
+      rail.style.bottom = (window.innerHeight - top + 12) + 'px';
+    } else {
+      rail.style.bottom = '58px';
+    }
   }
 }
 window.addEventListener('scroll', function(){ placeNav(); }, {passive:true});
@@ -2951,6 +2959,13 @@ function toggleFlag(c){
     text:o.text, at:Date.now()});
   saveFlags(); return true;
 }
+/* the band says which card, not the drug list that is already on the card itself */
+function shortName(n){
+  var s = String(n || '');
+  var cut = s.search(/\s[\u2014\u2013-]\s/);
+  if(cut > 3) s = s.slice(0, cut);
+  return s.replace(/[\s,;:]+$/, '');
+}
 function pinBar(c){
   if(!c || !c.comps || !c.comps.length) return '';
   if(pinClosedFor(c)) return '';
@@ -2958,7 +2973,7 @@ function pinBar(c){
   var uniq = kinds.filter(function(v, i){ return kinds.indexOf(v) === i; });
   return '<div class="pinbar" data-act="pin-open">' +
     '<span class="pdot" aria-hidden="true"></span>' +
-    '<span class="ptext"><b>Reminder</b> · ' + esc(uniq.join(' & ')) + ' for ' + esc(c.name || c.chapter || 'this card') + '</span>' +
+    '<span class="ptext"><b>Reminder</b> · ' + esc(uniq.join(' & ')) + ' for ' + esc(shortName(c.name || c.chapter || 'this card')) + '</span>' +
     '<button class="pflag' + (flagFor(c) ? ' on' : '') + '" type="button" data-act="pin-flag">' + (flagFor(c) ? 'Flagged' : 'Flag') + '</button>' +
     '<button class="popen" type="button" data-act="pin-open">Open ›</button>' +
     '<button class="px" type="button" data-act="pin-close" aria-label="Dismiss">×</button></div>';
