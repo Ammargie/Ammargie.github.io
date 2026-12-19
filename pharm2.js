@@ -2803,7 +2803,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.39",
   "img": "pages/m/cn/p-15.webp",
-  "moa": "Dopamine precursor"
+  "moa": "Why not dopamine? Dopamine does NOT cross BBB. Levodopa crosses via L-amino acid transporter (LAT) → decarboxylated to dopamine in brain. Carbidopa rationale: peripheral dopa decarboxylase inhibitor; does NOT cross BBB; reduces peripheral dopamine formation → ↓ peripheral ADRs (nausea, arrhythmias); ↓ levodopa dose by ~75%; ↑ plasma levodopa → more reaches brain.",
+  "uses": "Clinical use: most efficacious motor therapy; especially effective for bradykinesia. 1/3 respond very well, 1/3 less well, 1/3 cannot tolerate or non-responsive. Take 30–60 min before meals."
  },
  {
   "id": "mm-dopamine-agonists",
@@ -2812,7 +2813,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.39",
   "img": "pages/m/cn/p-15.webp",
-  "moa": "Direct D2/D3 stimulation"
+  "moa": "Advantages over levodopa: 1. Direct action. 2. No enzymatic conversion needed. 3. No toxic metabolites. 4. No competition for transport across gut/BBB. 5. Lower dyskinesia risk: less pulsatile dopamine receptor stimulation → lower incidence of response fluctuations and dyskinesias with long-term use → often used as FIRST-LINE.",
+  "uses": "Monotherapy for mild PD; adjunct in advanced disease (permits ↓ levodopa dose, smooths fluctuations). Disadvantages: less symptomatic benefit than levodopa; more mental side effects — hallucinations, confusion (especially in elderly)."
  },
  {
   "id": "mm-mao-b-inhibitors",
@@ -2821,7 +2823,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.39",
   "img": "pages/m/cn/p-15.webp",
-  "moa": "Block dopamine breakdown"
+  "moa": "MAO-B function: Selectively metabolizes dopamine in brain; inhibition → ↑ dopamine availability → prolongs levodopa effect.",
+  "uses": "Adjunct to levodopa (↓ wearing-off); mild monotherapy effect."
  },
  {
   "id": "mm-comt-inhibitors",
@@ -2830,8 +2833,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.39",
   "img": "pages/m/cn/p-15.webp",
-  "moa": "Block levodopa breakdown",
-  "uses": "Parkinsonism"
+  "moa": "Rationale: Carbidopa inhibition of decarboxylase → compensatory ↑ COMT activity → ↑ 3-O-methyldopa (3-OMD). 3-OMD competes with levodopa for intestinal/BBB transport; COMT inhibitors → ↓ 3-OMD → ↑ levodopa bioavailability → more prolonged on-time.",
+  "uses": "Adjunct to levodopa in response fluctuations ONLY. NO benefit as initial therapy alone or with levodopa."
  },
  {
   "id": "mm-antimuscarinics",
@@ -2840,7 +2843,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.39",
   "img": "pages/m/cn/p-15.webp",
-  "moa": "Block muscarinic ACh"
+  "moa": "Rationale: Restore dopamine-cholinergic balance in basal ganglia. Effect: Improve tremor and rigidity; LITTLE EFFECT on bradykinesia.",
+  "uses": "Drugs: benztropine mesylate, biperiden, trihexyphenidyl. Avoid in elderly: poorly tolerated due to CNS adverse effects (confusion, hallucinations, memory impairment). TAPER GRADUALLY to prevent acute exacerbation of parkinsonism. Used for drug-induced parkinsonism: preferred over levodopa (levodopa ineffective if neuroleptic continued and may worsen psychosis)."
  },
  {
   "id": "mm-amantadine",
@@ -2849,7 +2853,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.39",
   "img": "pages/m/cn/p-15.webp",
-  "moa": "Block glutamate"
+  "moa": "1. Potentiates dopamine release / synthesis / reuptake inhibition. 2. NMDA glutamate receptor antagonist (antidyskinetic effect). 3. Adenosine A2A receptor antagonism: reduces inhibition of D2 receptor function. 4. Anticholinergic activity.",
+  "uses": "Mild parkinsonism (adjunct). Reduces iatrogenic dyskinesias in advanced disease. Short-lived efficacy (~weeks) for parkinsonian symptoms."
  },
  {
   "id": "mm-istradefylline",
@@ -2858,7 +2863,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.39",
   "img": "pages/m/cn/p-15.webp",
-  "moa": "Adenosine A2A block"
+  "moa": "Selective adenosine A2A receptor antagonist (analog of caffeine); reduces inhibition of D2 receptor function.",
+  "uses": "Oral. Reduces off-periods. Improves motor function as adjunct to carbidopa-levodopa."
  },
  {
   "id": "mm-levodopa-2",
@@ -2867,8 +2873,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.40",
   "img": "pages/m/cn/p-15.webp",
-  "moa": "Dopamine precursor, crosses BBB Peripheral decarboxylase inhibitor",
-  "uses": "Most efficacious motor therapy, especially effective for bradykinesia"
+  "moa": "Levodopa crosses the BBB via the L-amino acid transporter (LAT) → decarboxylated to dopamine in the brain; dopamine itself does NOT cross the BBB. Amino acids compete for intestinal and BBB transport; only 1–3% of administered levodopa reaches brain unaltered. Rapidly absorbed from small intestine; food delays absorption.",
+  "uses": "Formulations: immediate-release Sinemet (25/100, 25/250 carbidopa/levodopa) TID-QID; Parcopa (oral disintegrating); Rytary (extended-release); Duopa (intraduodenal gel infusion); inhaled levodopa (Inbrija) for off-episodes. Take 30–60 min before meals."
  },
  {
   "id": "mm-carbidopa",
@@ -2877,7 +2883,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.40",
   "img": "pages/m/cn/p-15.webp",
-  "uses": "Given with levodopa: blocks peripheral conversion, fewer peripheral ADRs (nausea, arrhythmias), levodopa dose ↓ ~75%, more levodopa reaches the brain"
+  "uses": "Given with levodopa (Sinemet 25/100 and 25/250 carbidopa/levodopa) to improve brain delivery and reduce peripheral effects.",
+  "moa": "Peripheral dopa decarboxylase inhibitor. Does NOT cross BBB. Reduces peripheral dopamine formation → ↓ peripheral ADRs (nausea, arrhythmias). ↓ levodopa dose by ~75%. ↑ plasma levodopa → more reaches brain."
  },
  {
   "id": "mm-dopamine-agonists-2",
@@ -2886,8 +2893,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.43",
   "img": "pages/m/cn/p-16.webp",
-  "moa": "Direct D2/D3 stimulation D3-preferring agonist",
-  "uses": "Parkinson disease, often used as first-line"
+  "moa": "Direct dopamine receptor agonists: no enzymatic conversion needed, no toxic metabolites, no competition for gut/BBB transport, lower dyskinesia risk than levodopa.",
+  "uses": "Monotherapy for mild PD; adjunct in advanced disease. Adverse effects common to all dopamine agonists: nausea and anorexia (take with meals), constipation, postural hypotension, peripheral edema, hallucinations/confusion/delusions (more common and severe than with levodopa), impulse control disorders (up to 45% prevalence), sudden sleep attacks, withdrawal syndrome."
  },
  {
   "id": "mm-pramipexole",
@@ -2896,8 +2903,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.43",
   "img": "pages/m/cn/p-16.webp",
-  "moa": "Pure D2 agonist",
-  "uses": "Monotherapy for mild PD; adjunct in advanced disease (permits ↓ levodopa dose, smooths fluctuations)"
+  "moa": "Preferential D3 receptor affinity (nonergot).",
+  "uses": "Monotherapy for mild PD; advanced disease (permits ↓ levodopa dose, smooths fluctuations)."
  },
  {
   "id": "mm-ropinirole",
@@ -2906,7 +2913,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.43",
   "img": "pages/m/cn/p-16.webp",
-  "uses": "Monotherapy for mild PD; adjunct in advanced PD; extended-release once daily available"
+  "uses": "Monotherapy mild PD; adjunct in advanced PD. Extended-release once daily available.",
+  "moa": "Relatively pure D2 receptor agonist (nonergot)."
  },
  {
   "id": "mm-rotigotine",
@@ -2915,8 +2923,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.43",
   "img": "pages/m/cn/p-16.webp",
-  "moa": "Transdermal patch agonist",
-  "uses": "Early PD; less clear benefit in advanced disease"
+  "moa": "Transdermal patch; once daily; supposed continuous dopaminergic stimulation.",
+  "uses": "Early PD; less clear benefit in advanced disease."
  },
  {
   "id": "mm-apomorphine",
@@ -2925,8 +2933,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.43",
   "img": "pages/m/cn/p-16.webp",
-  "moa": "Injected dopamine agonist",
-  "uses": "Rescue therapy for severe off-periods; anti-emetic pre-treatment mandatory"
+  "moa": "Subcutaneous injection ONLY (extensive first-pass metabolism).",
+  "uses": "RESCUE therapy for severe off-periods. Anti-emetic pre-treatment: mandatory."
  },
  {
   "id": "mm-mao-b-inhibitors-2",
@@ -2935,8 +2943,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.45",
   "img": "pages/m/cn/p-16.webp",
-  "moa": "Block brain dopamine breakdown",
-  "uses": "Adjunct to levodopa (↓ wearing- off); mild monotherapy effect"
+  "moa": "Selective inhibition of MAO-B, which selectively metabolizes dopamine in the brain → ↑ dopamine availability → prolongs levodopa effect.",
+  "uses": "Adjunct to levodopa for response fluctuations; monotherapy for early PD."
  },
  {
   "id": "mm-selegiline",
@@ -2945,7 +2953,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.45",
   "img": "pages/m/cn/p-16.webp",
-  "moa": "Irreversible MAO-B inhibitor Potent MAO-B inhibitor"
+  "moa": "Selective irreversible MAO-B inhibitor at standard doses (10 mg/day). At higher doses also inhibits MAO-A.",
+  "uses": "Adjunct to levodopa (↓ wearing-off); mild monotherapy effect."
  },
  {
   "id": "mm-rasagiline",
@@ -2954,8 +2963,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.45",
   "img": "pages/m/cn/p-16.webp",
-  "moa": "4- COMT INHIBITORS",
-  "uses": "Adjunct to levodopa for response fluctuations; monotherapy for early / mild PD"
+  "moa": "Selective irreversible MAO-B inhibitor; more potent than selegiline.",
+  "uses": "Adjunct to levodopa for response fluctuations; monotherapy for early PD."
  },
  {
   "id": "mm-comt-inhibitors-2",
@@ -2964,8 +2973,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.46",
   "img": "pages/m/cn/p-16.webp",
-  "moa": "Block levodopa breakdown",
-  "uses": "Adjunct to levodopa in response fluctuations only"
+  "moa": "COMT inhibition reduces 3-O-methyldopa (3-OMD), which competes with levodopa for intestinal/BBB transport → ↑ levodopa bioavailability → more prolonged on-time.",
+  "uses": "Adjunct to levodopa in response fluctuations only; no benefit as initial therapy alone or with levodopa."
  },
  {
   "id": "mm-entacapone",
@@ -2974,8 +2983,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.46",
   "img": "pages/m/cn/p-16.webp",
-  "moa": "Peripheral COMT inhibitor",
-  "uses": "Adjunct to levodopa in response fluctuations (preferred)"
+  "moa": "PREFERRED: peripheral COMT inhibitor only (does not enter CNS).",
+  "uses": "Dosing: 200 mg with EACH levodopa dose."
  },
  {
   "id": "mm-tolcapone",
@@ -2984,8 +2993,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.46",
   "img": "pages/m/cn/p-16.webp",
-  "moa": "Central + peripheral COMT inhibitor",
-  "uses": "Adjunct to levodopa in response fluctuations"
+  "moa": "Central AND peripheral COMT inhibitor. Slightly more potent and longer-acting than entacapone.",
+  "uses": "Adjunct to levodopa in response fluctuations."
  },
  {
   "id": "mm-opicapone",
@@ -2994,8 +3003,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.46",
   "img": "pages/m/cn/p-16.webp",
-  "moa": "Long-acting COMT inhibitor",
-  "uses": "Reduces off-periods"
+  "moa": "Long-acting, peripheral COMT inhibitor.",
+  "uses": "Reduces off-periods."
  },
  {
   "id": "mm-stalevo",
@@ -3004,8 +3013,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.46",
   "img": "pages/m/cn/p-16.webp",
-  "moa": "Levodopa + carbidopa + entacapone",
-  "uses": "Fixed combination that simplifies the regimen"
+  "moa": "Combination of levodopa, carbidopa and entacapone.",
+  "uses": "Simplifies dosing: the COMT inhibitor is taken with each levodopa dose."
  },
  {
   "id": "mm-amantadine-2",
@@ -3014,8 +3023,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.47",
   "img": "pages/m/cn/p-17.webp",
-  "moa": "NMDA antagonist, ↑ dopamine",
-  "uses": "Mild parkinsonism (adjunct); iatrogenic dyskinesias in advanced disease"
+  "moa": "NMDA glutamate receptor antagonist (antidyskinetic), potentiates dopamine release, adenosine A2A antagonism, anticholinergic activity.",
+  "uses": "Adjunct in mild parkinsonism; reduces iatrogenic dyskinesias in advanced disease; short-lived efficacy (~weeks). Adverse effects: restlessness, depression, suicidal ideation, irritability, hallucinations, impulse-control disorders, insomnia, livedo reticularis, peripheral edema, urinary retention; ABRUPT WITHDRAWAL causes acute confusional state, hyperpyrexia, acute worsening of parkinsonism."
  },
  {
   "id": "mm-antimuscarinics-benztropine-biperiden-tr",
@@ -3024,8 +3033,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.48",
   "img": "pages/m/cn/p-17.webp",
-  "moa": "Block muscarinic ACh Adenosine A2A antagonist",
-  "uses": "Tremor and rigidity (little effect on bradykinesia); drug-induced parkinsonism, preferred over levodopa; young patients with tremor"
+  "moa": "Restore dopamine-cholinergic balance in basal ganglia → improve tremor and rigidity; little effect on bradykinesia.",
+  "uses": "Benztropine mesylate, biperiden, trihexyphenidyl. Used for drug-induced parkinsonism (preferred over levodopa). Avoid in the elderly; taper gradually."
  },
  {
   "id": "mm-istradefylline-2",
@@ -3034,7 +3043,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Parkinsonism",
   "book": "book p.48",
   "img": "pages/m/cn/p-17.webp",
-  "uses": "Oral adjunct to carbidopa-levodopa: reduces off-periods, improves motor function"
+  "uses": "Adjunct to carbidopa-levodopa: reduces off-periods and improves motor function. Adverse effect: dyskinesias.",
+  "moa": "Selective adenosine A2A receptor antagonist (analog of caffeine); reduces inhibition of D2 receptor function."
  },
  {
   "id": "mm-antipsychotics",
