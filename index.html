@@ -501,6 +501,7 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 .card .chead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;min-height:22px}
 .card .chead .cright{display:flex;align-items:center;gap:6px}
 .card .chead .kind,.card .chead .impdot,.card .chead .harddot{position:static;top:auto;left:auto;right:auto}
+.card .chead .catdot{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-line);background:var(--gold-soft);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .card .front-mid{padding-top:0}
 /* --- book page thumbnail on the card --- */
 .pimg{display:block;margin-top:14px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card-2);cursor:zoom-in;width:100%;font-family:inherit;text-align:start}
@@ -1159,7 +1160,7 @@ function allCardsRaw(){
   });
   PATHO.forEach(function(e){
     out.push({id:e.id, kind:'patho', name:e.q, prompt:(e.head ? 'Section heading in the book' : 'Explain'), head:!!e.head, answer:e.a, comps:[],
-      chapter:e.ch || '', chapterFull:e.ch || '', imp:e.imp || '', lang:'en', gloss:'', img:e.img || '', grp:e.grp || 'p1', src:'patho'});
+      chapter:e.ch || '', chapterFull:e.ch || '', imp:e.imp || '', cat:e.cat || '', catWhy:e.catWhy || '', lang:'en', gloss:'', img:e.img || '', grp:e.grp || 'p1', src:'patho'});
   });
   EXPLAIN.forEach(function(e, i){
     var m = /SECTION\s+(\d+)/.exec(e.sec || '');
@@ -1797,7 +1798,7 @@ function renderKind(){
     var ans = answerHTML(current);
     if(state.flipped){
       html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
-        '<span class="cright">' + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
+        '<span class="cright">' + (current.cat ? '<span class="catdot">Written ' + esc(current.cat) + '</span>' : '') + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
         '<div>' + ansHead(current) +
         '<div class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + ans.html + '</div>' +
         (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') +
@@ -1807,7 +1808,7 @@ function renderKind(){
         '<span class="hint">Tap again to go back to the question</span></div>';
     } else {
       html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
-        '<span class="cright">' + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
+        '<span class="cright">' + (current.cat ? '<span class="catdot">Written ' + esc(current.cat) + '</span>' : '') + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
         '<div class="front-mid"><p class="drug' + (current.lang === 'en' ? ' long en-block' : ' en') + '">' + esc(current.name) + '</p>' +
         '<p class="prompt">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.prompt) + '</p></div>' +
         '<span class="hint">Tap the card to see the answer</span></div>';
@@ -1937,6 +1938,14 @@ function roundCards(){
   if(state.src) list = list.filter(function(c){ return (c.src || '') === state.src; });
   if(selList().length) list = list.filter(inSel);
   if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
+  if(state.kind === 'patho'){
+    /* his written categories: A first, then B, then C, then whatever the file does not categorise */
+    var catRank = { 'A':0, 'B':1, 'C':2 };
+    list = list.slice().sort(function(a, b){
+      var ra = (a.cat in catRank) ? catRank[a.cat] : 3, rb = (b.cat in catRank) ? catRank[b.cat] : 3;
+      return ra - rb;
+    });
+  }
   if(state.kind === 'all') list = shuffled(list);
   else list = list.slice().sort(function(a, b){
     /* book first, then the book's own page order, then the order the cards were written in */
