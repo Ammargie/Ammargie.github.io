@@ -1,0 +1,644 @@
+/* MARO — accounts layer: sign-up / sign-in, profile + avatar, friends, owner page, cross-device sync.
+   Local-only mode is untouched: if this file fails to load, or nobody signs in, the site behaves exactly as before. */
+(function(){
+'use strict';
+var SB_URL = 'https://uuojpbkdsvyvspaublak.supabase.co';
+var SB_KEY = 'sb_publishable_4lHicdJjea7wbKH4CaLA5w_xa3BOiOd';
+var AVATARS = ['a1','a2','a3','a4','a5','a6','a7','a8'];
+var MARO = window.MARO;
+if(!MARO) return;
+if(!window.supabase || !window.supabase.createClient) return;
+
+var sb = window.supabase.createClient(SB_URL, SB_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+});
+
+/* ---------------- helpers ---------------- */
+var ARD = '٠١٢٣٤٥٦٧٨٩';
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function byId(id){ return document.getElementById(id); }
+function toast(m){ try{ MARO.toast(m); }catch(e){} }
+function go(v){ MARO.state.view = v; MARO.render(); }
+function avSrc(a){ return 'avatars/' + (AVATARS.indexOf(a) > -1 ? a : 'a1') + '.png'; }
+function when(iso){
+  if(!iso) return '';
+  var t = new Date(iso).getTime();
+  if(!t) return '';
+  var d = Math.floor((Date.now() - t) / 86400000);
+  if(d <= 0) return 'النهاردة';
+  if(d === 1) return 'امبارح';
+  if(d < 30) return 'من ' + ar(d) + ' يوم';
+  return ar(Math.floor(d / 30)) + ' شهر';
+}
+
+var css = ''
++ '.av{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:var(--card-2);display:block}'
++ '.av.sm{width:30px;height:30px}'
++ '.av.lg{width:84px;height:84px;box-shadow:var(--shadow)}'
++ '.avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 4px}'
++ '.avopt{padding:0;border:2px solid transparent;border-radius:50%;background:none;cursor:pointer;line-height:0}'
++ '.avopt img{width:100%;height:auto;border-radius:50%;display:block}'
++ '.avopt.sel{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}'
++ '.seg{display:flex;gap:8px;margin:6px 0 14px}'
++ '.seg button{flex:1;font-family:inherit;font-size:16px;font-weight:700;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}'
++ '.seg button.sel{background:var(--sel-bg);color:var(--teal-d);border-color:var(--teal)}'
++ '.inp{width:100%;font-family:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);direction:ltr;text-align:left}'
++ '.lrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}'
++ '.lrow:last-child{border-bottom:0}'
++ '.lrow .who{flex:1;min-width:0}'
++ '.lrow .who b{display:block;font-size:16px;line-height:1.3;word-break:break-word}'
++ '.lrow .who span{font-size:13px;color:var(--muted)}'
++ '.lrow .btn{min-height:36px;padding:6px 12px;font-size:14px}'
++ '.note{font-size:14px;border-radius:12px;padding:10px 12px;margin:10px 0;border:1px solid var(--line);background:var(--card-2);color:var(--muted)}'
++ '.note.err{color:var(--red);border-color:#e7c8c5;background:#fdf1ef}'
++ '[data-theme="dark"] .note.err{background:#221312;border-color:#4a2622}'
++ '.note.ok{color:var(--green);border-color:#cfe0d1;background:#f1f7f2}'
++ '[data-theme="dark"] .note.ok{background:#122016;border-color:#24402c}'
++ '.who-top{display:flex;align-items:center;gap:14px;margin-bottom:6px}'
++ '.who-top .t{flex:1;min-width:0}'
++ '.who-top .t b{display:block;font-size:20px;line-height:1.3}'
++ '.badge-owner{background:var(--teal);color:var(--on-teal);border-radius:8px;padding:1px 9px;font-size:12px;font-weight:800;margin-inline-start:6px}'
++ '.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}'
++ '.statbox{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card-2)}'
++ '.statbox b{display:block;font-size:22px;line-height:1.2;color:var(--teal-d)}'
++ '.statbox span{font-size:13px;color:var(--muted)}'
++ '.mini-av{display:flex;align-items:center;gap:8px}'
++ 'body.acctview #topnote{display:none}'
++ '@media (prefers-reduced-motion: reduce){.avopt{transition:none!important}}';
+(function(){ var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); })();
+
+/* ---------------- state ---------------- */
+var session = null;
+var profile = null;      /* {id, username, avatar, is_owner} */
+var tab = 'signup';
+var pickAv = 'a1';
+var note = { text: '', kind: '' };
+var busy = false;
+var friendsCache = { friends: [], incoming: [], outgoing: [], profiles: {} };
+var applying = false;
+
+function setNote(text, kind){ note = { text: text || '', kind: kind || '' }; }
+function noteHTML(){ return note.text ? '<div class="note ' + note.kind + '">' + esc(note.text) + '</div>' : ''; }
+
+/* ---------------- topbar button ---------------- */
+function mountButton(){
+  if(byId('acctBtn')) return;
+  var themeBtn = byId('themeBtn');
+  if(!themeBtn || !themeBtn.parentNode) return;
+  var b = document.createElement('button');
+  b.className = 'btn ghost';
+  b.id = 'acctBtn';
+  b.type = 'button';
+  b.setAttribute('data-a', 'account');
+  themeBtn.parentNode.insertBefore(b, themeBtn);
+}
+function paintButton(){
+  var b = byId('acctBtn');
+  if(!b) return;
+  if(session && profile){
+    b.innerHTML = '<img class="av sm" src="' + avSrc(profile.avatar) + '" alt=""><span style="margin-inline-start:6px">' + esc(profile.username || 'حسابي') + '</span>';
+  } else if(session){
+    b.textContent = 'حسابي';
+  } else {
+    b.textContent = 'دخول';
+  }
+}
+
+/* ---------------- auth bootstrap ---------------- */
+function boot(){
+  mountButton();
+  paintButton();
+  sb.auth.getSession().then(function(r){
+    session = (r && r.data && r.data.session) || null;
+    if(session) afterSignIn(); else paintButton();
+  }).catch(function(){ paintButton(); });
+  sb.auth.onAuthStateChange(function(ev, s){
+    session = s || null;
+    if(session){ afterSignIn(); } else { profile = null; paintButton(); }
+  });
+}
+
+function afterSignIn(){
+  loadProfile().then(function(){
+    paintButton();
+    pullSync();
+    if(MARO.state.view === 'account' || MARO.state.view === 'friends' || MARO.state.view === 'owner') MARO.render();
+  });
+}
+
+function loadProfile(){
+  if(!session) return Promise.resolve(null);
+  var uid = session.user.id;
+  return sb.from('profiles').select('id,username,avatar,is_owner').eq('id', uid).maybeSingle()
+    .then(function(r){
+      if(r.error) throw r.error;
+      if(r.data){ profile = r.data; return profile; }
+      /* the trigger should have created it; if not, make it now */
+      return sb.from('profiles').insert({ id: uid }).select('id,username,avatar,is_owner').maybeSingle().then(function(r2){
+        if(r2.data) profile = r2.data;
+        return profile;
+      });
+    })
+    .then(function(p){
+      sb.from('profiles').update({ last_seen: new Date().toISOString() }).eq('id', uid).then(function(){}, function(){});
+      return p;
+    })
+    .catch(function(){ return profile; });
+}
+
+/* ---------------- sync ---------------- */
+var pushTimer = null, dirty = false, lastPull = 0;
+
+function localSnap(){
+  var l = MARO.local ? MARO.local() : {};
+  return { v: 1, cards: l.cards || [], hard: l.hard || [], review: l.review || [],
+           status: l.status || {}, at: l.at || {}, updated: Date.now() };
+}
+function uniq(a){
+  var seen = {}, out = [];
+  a.forEach(function(x){ if(x != null && !seen[String(x)]){ seen[String(x)] = 1; out.push(x); } });
+  return out;
+}
+function unionById(a, b){
+  var seen = {}, out = [];
+  (a || []).concat(b || []).forEach(function(c){
+    if(!c || !c.id || seen[c.id]) return;
+    seen[c.id] = 1; out.push(c);
+  });
+  return out;
+}
+function mergeSnaps(remote, local){
+  remote = remote || {}; local = local || {};
+  var rs = remote.status || {}, ls = local.status || {}, ra = remote.at || {}, la = local.at || {};
+  var status = {}, at = {};
+  Object.keys(ls).concat(Object.keys(rs)).forEach(function(id){
+    var l = ls[id], r = rs[id];
+    if(l && r){ status[id] = (l === r) ? l : (((la[id] || 0) >= (ra[id] || 0)) ? l : r); }
+    else status[id] = l || r;
+    at[id] = Math.max(la[id] || 0, ra[id] || 0);
+  });
+  return {
+    v: 1,
+    cards: unionById(local.cards || [], remote.cards || []),
+    hard: uniq((local.hard || []).concat(remote.hard || [])),
+    review: uniq((local.review || []).concat(remote.review || [])),
+    status: status, at: at, updated: Date.now()
+  };
+}
+
+function applySnap(snap){
+  if(!snap || !MARO.setLocal) return;
+  applying = true;
+  try{
+    MARO.setLocal({ cards: snap.cards || [], hard: snap.hard || [], review: snap.review || [], status: snap.status || {}, at: snap.at || {} });
+  } finally { applying = false; }
+}
+
+function pullSync(force){
+  if(!session) return Promise.resolve();
+  var now = Date.now();
+  if(!force && now - lastPull < 45000) return Promise.resolve();
+  lastPull = now;
+  return sb.from('study_state').select('data').eq('user_id', session.user.id).maybeSingle()
+    .then(function(r){
+      if(r.error) throw r.error;
+      var remote = (r.data && r.data.data) || null;
+      var merged = mergeSnaps(remote, localSnap());
+      applySnap(merged);
+      queuePush(merged);
+      if(MARO.state.view !== 'kind') MARO.render();
+    })
+    .catch(function(){ /* offline: local keeps working */ });
+}
+
+function queuePush(snap){
+  if(!session) return;
+  dirty = true;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(function(){ doPush(snap); }, 1200);
+}
+
+function doPush(snap){
+  if(!session) return;
+  var data = snap || mergeSnaps(null, localSnap());
+  dirty = false;
+  sb.from('study_state').upsert({ user_id: session.user.id, data: data, updated_at: new Date().toISOString() }, { onConflict: 'user_id' })
+    .then(function(r){ if(r.error) dirty = true; }, function(){ dirty = true; });
+}
+
+window.MARO_ONCHANGE = function(){
+  if(applying || !session) return;
+  queuePush();
+};
+
+/* ---------------- views ---------------- */
+window.MARO_VIEW = function(v, el){
+  var mine = (v === 'account' || v === 'friends' || v === 'owner');
+  document.body.classList.toggle('acctview', mine);
+  if(v === 'account'){ el.innerHTML = accountHTML(); return true; }
+  if(v === 'friends'){ el.innerHTML = friendsHTML(); loadFriends(); return true; }
+  if(v === 'owner'){ el.innerHTML = ownerHTML(); loadOwner(); return true; }
+  return false;
+};
+
+/* ---- account / sign-up / profile ---- */
+function avatarGrid(sel){
+  return '<div class="avgrid">' + AVATARS.map(function(a){
+    return '<button type="button" class="avopt' + (a === sel ? ' sel' : '') + '" data-a="pick-av" data-av="' + a + '" aria-label="أفاتار"><img src="avatars/' + a + '.png" alt=""></button>';
+  }).join('') + '</div>';
+}
+
+function accountHTML(){
+  var h = '<h1>حسابك</h1>';
+
+  if(!session){
+    h += '<p class="muted">الحساب بيخلي كروتك وإحصائياتك تمشي معاك على أي جهاز، وتقدر تضيف أصحابك. من غير حساب، الموقع شغال زي ما هو بالظبط وكل حاجة محفوظة على الجهاز ده.</p>';
+    h += '<div class="panel"><div class="seg">' +
+      '<button type="button" class="' + (tab === 'signup' ? 'sel' : '') + '" data-a="tab" data-tab="signup">حساب جديد</button>' +
+      '<button type="button" class="' + (tab === 'signin' ? 'sel' : '') + '" data-a="tab" data-tab="signin">دخول</button>' +
+      '</div>';
+    h += noteHTML();
+    if(tab === 'signup'){
+      h += '<label class="field" for="au-email">الإيميل</label><input class="inp" id="au-email" type="email" autocomplete="email" placeholder="you@example.com">' +
+           '<label class="field" for="au-pass">الباسورد</label><input class="inp" id="au-pass" type="password" autocomplete="new-password" placeholder="٦ حروف على الأقل">' +
+           '<label class="field" for="au-name">اسمك في الموقع</label><input class="inp" id="au-name" type="text" autocomplete="username" placeholder="مثال: ammar" style="direction:rtl;text-align:right">' +
+           '<label class="field">اختار صورتك</label>' + avatarGrid(pickAv) +
+           '<div class="row" style="margin-top:14px"><button class="btn primary" data-a="signup" ' + (busy ? 'disabled' : '') + '>اعمل حساب</button></div>' +
+           '<p class="muted" style="margin-top:10px">بعد ما تعمل الحساب، كروتك اللي على الجهاز ده هتترفع معاك تلقائي.</p>';
+    } else {
+      h += '<label class="field" for="au-email">الإيميل</label><input class="inp" id="au-email" type="email" autocomplete="email" placeholder="you@example.com">' +
+           '<label class="field" for="au-pass">الباسورد</label><input class="inp" id="au-pass" type="password" autocomplete="current-password">' +
+           '<div class="row" style="margin-top:14px"><button class="btn primary" data-a="signin" ' + (busy ? 'disabled' : '') + '>دخول</button></div>' +
+           '<p class="muted" style="margin-top:10px">لو نسيت الباسورد، قولّي وأنا أعملك لينك تغييره.</p>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  /* signed in */
+  var name = profile && profile.username;
+  h += '<div class="panel"><div class="who-top">' +
+    '<img class="av lg" src="' + avSrc(profile && profile.avatar) + '" alt="">' +
+    '<div class="t"><b>' + esc(name || 'من غير اسم') + (profile && profile.is_owner ? '<span class="badge-owner">أونر</span>' : '') + '</b>' +
+    '<span class="muted" style="font-size:14px">' + esc(session.user.email || '') + '</span></div></div>' +
+    noteHTML();
+
+  if(!name){
+    h += '<label class="field" for="au-name">اختار اسمك في الموقع</label><input class="inp" id="au-name" type="text" placeholder="مثال: ammar" style="direction:rtl;text-align:right">' +
+      '<label class="field">اختار صورتك</label>' + avatarGrid(pickAv) +
+      '<div class="row" style="margin-top:14px"><button class="btn primary" data-a="save-name">تمام</button></div>';
+  } else {
+    h += '<label class="field">صورتك</label>' + avatarGrid(profile.avatar || 'a1') +
+      '<label class="field" for="au-name">اسمك</label><input class="inp" id="au-name" type="text" value="' + esc(name) + '" style="direction:rtl;text-align:right">' +
+      '<div class="row" style="margin-top:12px"><button class="btn secondary" data-a="save-name">حفظ التغييرات</button></div>';
+  }
+
+  h += '<div class="row" style="margin-top:16px">' +
+    '<button class="btn secondary" data-a="friends">أصدقائي</button>' +
+    (profile && profile.is_owner ? '<button class="btn secondary" data-a="owner">صفحة الأونر</button>' : '') +
+    '<button class="btn ghost" data-a="sync">زامن دلوقتي</button>' +
+    '<button class="btn ghost" data-a="signout">خروج</button>' +
+    '</div>';
+  h += '<p class="muted" style="margin-top:12px">بياناتك بتتزامن مع حسابك أول ما تفتح الموقع وعلى طول وأنت بتذاكر. لو سجّلت خروج، الكروت بتفضل على الجهاز زي ما هي.</p>';
+  h += '</div>';
+  h += '<div class="row"><button class="btn ghost" data-act="home">رجوع للرئيسية</button></div>';
+  return h;
+}
+
+/* ---- friends ---- */
+function friendsHTML(){
+  if(!session) return '<h1>أصدقائي</h1><div class="panel"><p class="muted">محتاج تعمل حساب الأول.</p><button class="btn primary" data-a="account">دخول / حساب جديد</button></div>';
+  return '<h1>أصدقائي</h1>' +
+    '<div class="panel"><h2>دوّر على صاحبك</h2>' +
+    '<p class="muted">اكتب اسمه في الموقع (مش الإيميل).</p>' +
+    '<input class="inp" id="fr-q" type="text" placeholder="اسم المستخدم" style="direction:rtl;text-align:right">' +
+    '<div class="row" style="margin-top:10px"><button class="btn secondary" data-a="search-friends">دوّر</button></div>' +
+    '<div id="fr-results"></div></div>' +
+    '<div class="panel"><h2>طلبات جاتلك</h2><div id="fr-incoming"><p class="muted">بيحمّل…</p></div></div>' +
+    '<div class="panel"><h2>أصحابك</h2><div id="fr-list"><p class="muted">بيحمّل…</p></div></div>' +
+    '<div class="row"><button class="btn ghost" data-a="account">رجوع لحسابك</button><button class="btn ghost" data-act="home">الرئيسية</button></div>';
+}
+
+function loadFriends(){
+  if(!session) return;
+  sb.from('friendships').select('id,requester,addressee,status,created_at').then(function(r){
+    if(r.error){ paintFriends({ error: r.error.message }); return; }
+    var rows = r.data || [];
+    var me = session.user.id;
+    var inc = rows.filter(function(x){ return x.addressee === me && x.status === 'pending'; });
+    var outg = rows.filter(function(x){ return x.requester === me && x.status === 'pending'; });
+    var fr = rows.filter(function(x){ return x.status === 'accepted'; });
+    var ids = {};
+    rows.forEach(function(x){ ids[x.requester] = 1; ids[x.addressee] = 1; });
+    var list = Object.keys(ids);
+    var fetchP = list.length ? sb.from('profiles').select('id,username,avatar').in('id', list) : Promise.resolve({ data: [] });
+    fetchP.then(function(r2){
+      var map = {};
+      ((r2 && r2.data) || []).forEach(function(p){ map[p.id] = p; });
+      friendsCache = { friends: fr, incoming: inc, outgoing: outg, profiles: map };
+      paintFriends({});
+    });
+  });
+}
+
+function personRow(p, uid, actions){
+  p = p || { username: '؟', avatar: 'a1' };
+  return '<div class="lrow"><img class="av" src="' + avSrc(p.avatar) + '" alt="">' +
+    '<div class="who"><b>' + esc(p.username || 'من غير اسم') + '</b><span>' + (uid && uid === session.user.id ? 'أنت' : '') + '</span></div>' + actions + '</div>';
+}
+
+function paintFriends(opt){
+  var box = byId('fr-incoming'), list = byId('fr-list');
+  if(opt && opt.error){
+    if(list) list.innerHTML = '<p class="muted">حصلت مشكلة: ' + esc(opt.error) + '</p>';
+    if(box) box.innerHTML = '<p class="muted">—</p>';
+    return;
+  }
+  var me = session.user.id;
+  var pm = friendsCache.profiles;
+  var other = function(x){ return x.requester === me ? x.addressee : x.requester; };
+
+  if(box){
+    box.innerHTML = friendsCache.incoming.length ? friendsCache.incoming.map(function(x){
+      var uid = other(x);
+      return personRow(pm[uid], uid, '<button class="btn primary" data-a="accept" data-id="' + esc(x.id) + '">قبول</button><button class="btn ghost" data-a="decline" data-id="' + esc(x.id) + '">رفض</button>');
+    }).join('') : '<p class="muted">مفيش طلبات جديدة.</p>';
+  }
+  if(list){
+    var html = '';
+    if(friendsCache.outgoing.length){
+      html += '<p class="muted" style="margin:0 0 4px">طلبات لسه مستنية:</p>' + friendsCache.outgoing.map(function(x){
+        var uid = other(x);
+        return personRow(pm[uid], uid, '<button class="btn ghost" data-a="decline" data-id="' + esc(x.id) + '">إلغاء</button>');
+      }).join('');
+    }
+    html += friendsCache.friends.length ? friendsCache.friends.map(function(x){
+      var uid = other(x);
+      return personRow(pm[uid], uid, '<button class="btn ghost" data-a="unfriend" data-id="' + esc(x.id) + '">شيل</button>');
+    }).join('') : '<p class="muted">لسه مفيش أصحاب. دوّر على اسم صاحبك فوق.</p>';
+    list.innerHTML = html;
+  }
+}
+
+function paintResults(rows, q){
+  var box = byId('fr-results');
+  if(!box) return;
+  var me = session.user.id;
+  var friends = {}, sent = {}, recv = {};
+  friendsCache.friends.forEach(function(x){ friends[x.requester === me ? x.addressee : x.requester] = 1; });
+  friendsCache.outgoing.forEach(function(x){ sent[x.addressee] = x.id; });
+  friendsCache.incoming.forEach(function(x){ recv[x.requester] = x.id; });
+  if(!rows.length){ box.innerHTML = '<p class="muted" style="margin-top:10px">مفيش حد بالاسم ده.</p>'; return; }
+  box.innerHTML = '<div style="margin-top:10px">' + rows.map(function(p){
+    var act = friends[p.id] ? '<span class="chip">صاحبك</span>'
+      : recv[p.id] ? '<button class="btn primary" data-a="accept" data-id="' + esc(recv[p.id]) + '">قبول</button>'
+      : sent[p.id] ? '<span class="chip">مستني</span>'
+      : '<button class="btn secondary" data-a="add-friend" data-id="' + esc(p.id) + '">أضيفه</button>';
+    return personRow(p, p.id, act);
+  }).join('') + '</div>';
+}
+
+/* ---- owner ---- */
+function ownerHTML(){
+  if(!session) return '<h1>صفحة الأونر</h1><div class="panel"><p class="muted">محتاج تسجل دخول الأول.</p><button class="btn primary" data-a="account">دخول</button></div>';
+  if(!profile || !profile.is_owner){
+    return '<h1>صفحة الأونر</h1><div class="panel"><p class="muted">الصفحة دي لصاحب الموقع بس.</p><button class="btn ghost" data-act="home">رجوع</button></div>';
+  }
+  return '<h1>صفحة الأونر</h1>' +
+    '<div class="panel"><h2>الأرقام</h2><div id="ow-stats"><p class="muted">بيحمّل…</p></div></div>' +
+    '<div class="panel"><h2>الحسابات</h2><div id="ow-users"><p class="muted">بيحمّل…</p></div>' +
+    '<p class="muted" style="margin-top:10px">دي كل الحسابات اللي عملت حساب على الموقع. أنت بتذاكر وتختبر من نفس الصفحة زي أي حد — صفحتك الشخصية هي شاشة «حسابك».</p></div>' +
+    '<div class="row"><button class="btn ghost" data-a="owner-refresh">تحديث</button><button class="btn ghost" data-a="account">رجوع لحسابك</button><button class="btn ghost" data-act="home">الرئيسية</button></div>';
+}
+
+function loadOwner(){
+  if(!session || !profile || !profile.is_owner) return;
+  var st = byId('ow-stats'), us = byId('ow-users');
+  Promise.all([
+    sb.from('profiles').select('id,username,avatar,is_owner,created_at,last_seen').order('created_at', { ascending: false }),
+    sb.from('study_state').select('user_id,data,updated_at')
+  ]).then(function(res){
+    var pr = res[0], sr = res[1];
+    if(pr.error || sr.error){
+      if(st) st.innerHTML = '<p class="muted">حصلت مشكلة: ' + esc((pr.error || sr.error).message) + '</p>';
+      return;
+    }
+    var users = pr.data || [];
+    var states = {};
+    (sr.data || []).forEach(function(s){ states[s.user_id] = s; });
+    var totals = { known: 0, forgot: 0, hard: 0, cards: 0, review: 0, studied: 0 };
+    users.forEach(function(u){
+      var s = states[u.id];
+      var d = (s && s.data) || {};
+      var known = 0, forgot = 0;
+      var status = d.status || {};
+      Object.keys(status).forEach(function(k){ if(status[k] === 'known') known++; else if(status[k] === 'forgot') forgot++; });
+      var hard = (d.hard || []).length, cards = (d.cards || []).length, review = (d.review || []).length;
+      if(s) totals.studied++;
+      totals.known += known; totals.forgot += forgot; totals.hard += hard; totals.cards += cards; totals.review += review;
+      u._k = known; u._f = forgot; u._h = hard; u._c = cards; u._r = review; u._seen = s ? s.updated_at : null;
+    });
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var newToday = users.filter(function(u){ return new Date(u.created_at) >= today; }).length;
+    var activeToday = users.filter(function(u){ return u.last_seen && new Date(u.last_seen) >= today; }).length;
+
+    if(st){
+      st.innerHTML = '<div class="statgrid">' +
+        '<div class="statbox"><b>' + ar(users.length) + '</b><span>حساب مسجل</span></div>' +
+        '<div class="statbox"><b>' + ar(newToday) + '</b><span>سجلوا النهاردة</span></div>' +
+        '<div class="statbox"><b>' + ar(activeToday) + '</b><span>دخلوا النهاردة</span></div>' +
+        '<div class="statbox"><b>' + ar(totals.studied) + '</b><span>بدأوا يذاكروا</span></div>' +
+        '<div class="statbox"><b>' + ar(totals.known) + '</b><span>كارت معروف عند الكل</span></div>' +
+        '<div class="statbox"><b>' + ar(totals.hard) + '</b><span>كارت معلّم صعب</span></div>' +
+        '<div class="statbox"><b>' + ar(totals.cards) + '</b><span>كارت مضاف بكلامهم</span></div>' +
+        '<div class="statbox"><b>' + ar(totals.review) + '</b><span>في قوائم المراجعة</span></div>' +
+        '</div>';
+    }
+    if(us){
+      us.innerHTML = users.length ? users.map(function(u){
+        return '<div class="lrow"><img class="av" src="' + avSrc(u.avatar) + '" alt="">' +
+          '<div class="who"><b>' + esc(u.username || 'من غير اسم') + (u.is_owner ? '<span class="badge-owner">أونر</span>' : '') + '</b>' +
+          '<span>معروف ' + ar(u._k) + ' · منسي ' + ar(u._f) + ' · صعب ' + ar(u._h) + ' · كروته ' + ar(u._c) + '</span>' +
+          '<span style="display:block;font-size:12px;color:var(--muted)">' + (u._seen ? 'آخر مذاكرة ' + when(u._seen) : 'لسه ما ذاكرش') + ' · سجل ' + when(u.created_at) + '</span></div></div>';
+      }).join('') : '<p class="muted">مفيش حسابات لسه.</p>';
+    }
+  }).catch(function(e){
+    if(st) st.innerHTML = '<p class="muted">حصلت مشكلة: ' + esc(e && e.message) + '</p>';
+  });
+}
+
+/* ---------------- actions ---------------- */
+function errText(e){
+  var m = (e && (e.message || e.error_description || e.msg)) || '';
+  var c = (e && e.code) || (e && e.status) || '';
+  if(/invalid login credentials/i.test(m)) return 'الإيميل أو الباسورد غلط.';
+  if(/already registered|already been registered|user already exists/i.test(m)) return 'الإيميل ده متسجل قبل كده — جرّب «دخول».';
+  if(/email not confirmed/i.test(m)) return 'لازم تأكد إيميلك الأول من اللينك اللي بعتهولك.';
+  if(/password.*(6|length|short)/i.test(m)) return 'الباسورد لازم ٦ حروف على الأقل.';
+  if(/invalid email|email address .* is invalid/i.test(m)) return 'الإيميل مش صحيح.';
+  if(c === '23505' || /duplicate key/i.test(m)) return 'الاسم ده محجوز، اختار اسم تاني.';
+  if(/rate limit|too many/i.test(m)) return 'محاولات كتير، استنى شوية وجرّب تاني.';
+  if(/fetch|network|Failed to fetch/i.test(m)) return 'مفيش نت أو السيرفر مش راد. جرّب تاني.';
+  return m || 'حصلت مشكلة، جرّب تاني.';
+}
+
+function signUp(){
+  var email = (byId('au-email') || {}).value || '';
+  var pass = (byId('au-pass') || {}).value || '';
+  var name = ((byId('au-name') || {}).value || '').trim();
+  email = email.trim();
+  if(!email || !pass){ setNote('اكتب الإيميل والباسورد.', 'err'); MARO.render(); return; }
+  if(pass.length < 6){ setNote('الباسورد لازم ٦ حروف على الأقل.', 'err'); MARO.render(); return; }
+  if(name && !/^[\u0600-\u06FFa-zA-Z0-9_. ]{2,20}$/.test(name)){ setNote('الاسم من ٢ لـ٢٠ حرف، حروف وأرقام و_ ونقطة بس.', 'err'); MARO.render(); return; }
+  busy = true; setNote('بنعمل الحساب…', ''); MARO.render();
+  sb.auth.signUp({ email: email, password: pass }).then(function(r){
+    if(r.error) throw r.error;
+    busy = false;
+    if(!r.data.session){
+      setNote('الحساب اتعمل، بس محتاج تأكيد من الإيميل قبل ما تدخل.', 'ok');
+      tab = 'signin'; MARO.render(); return;
+    }
+    session = r.data.session;
+    return sb.from('profiles').update({ username: name || null, avatar: pickAv, last_seen: new Date().toISOString() }).eq('id', session.user.id)
+      .then(function(u){
+        if(u.error) throw u.error;
+        return loadProfile();
+      }).then(function(){
+        setNote('أهلاً! حسابك جاهز، وبياناتك على الجهاز اترفعت معاك.', 'ok');
+        paintButton(); pullSync(true);
+        MARO.render();
+      });
+  }).catch(function(e){
+    busy = false;
+    setNote(errText(e), 'err');
+    MARO.render();
+  });
+}
+
+function signIn(){
+  var email = ((byId('au-email') || {}).value || '').trim();
+  var pass = (byId('au-pass') || {}).value || '';
+  if(!email || !pass){ setNote('اكتب الإيميل والباسورد.', 'err'); MARO.render(); return; }
+  busy = true; setNote('بندخل…', ''); MARO.render();
+  sb.auth.signInWithPassword({ email: email, password: pass }).then(function(r){
+    if(r.error) throw r.error;
+    busy = false;
+    session = r.data.session;
+    setNote('أهلاً بيك تاني.', 'ok');
+    return loadProfile().then(function(){ paintButton(); pullSync(true); MARO.render(); });
+  }).catch(function(e){
+    busy = false;
+    setNote(errText(e), 'err');
+    MARO.render();
+  });
+}
+
+function saveName(){
+  if(!session) return;
+  var name = ((byId('au-name') || {}).value || '').trim();
+  if(name && !/^[\u0600-\u06FFa-zA-Z0-9_. ]{2,20}$/.test(name)){ setNote('الاسم من ٢ لـ٢٠ حرف، حروف وأرقام و_ ونقطة بس.', 'err'); MARO.render(); return; }
+  var patch = { avatar: pickAv };
+  if(name) patch.username = name;
+  sb.from('profiles').update(patch).eq('id', session.user.id).then(function(r){
+    if(r.error){ setNote(errText(r.error), 'err'); MARO.render(); return; }
+    return loadProfile().then(function(){
+      setNote('اتحفظ.', 'ok');
+      paintButton(); MARO.render();
+    });
+  }).catch(function(e){ setNote(errText(e), 'err'); MARO.render(); });
+}
+
+function signOut(){
+  sb.auth.signOut().then(function(){
+    session = null; profile = null; setNote('خرجت. كروتك لسه على الجهاز.', 'ok');
+    paintButton(); go('account');
+  });
+}
+
+function searchFriends(){
+  var q = ((byId('fr-q') || {}).value || '').trim();
+  if(q.length < 2){ toast('اكتب حرفين على الأقل.'); return; }
+  sb.from('profiles').select('id,username,avatar').ilike('username', '%' + q + '%').neq('id', session.user.id).limit(12).then(function(r){
+    if(r.error){ toast('حصلت مشكلة في البحث.'); return; }
+    paintResults(r.data || [], q);
+  });
+}
+
+function addFriend(uid){
+  var mine = friendsCache.incoming.filter(function(x){ return x.requester === uid; })[0];
+  if(mine){ setFriendStatus(mine.id, 'accepted'); return; }
+  sb.from('friendships').insert({ requester: session.user.id, addressee: uid, status: 'pending' }).then(function(r){
+    if(r.error){ toast(errText(r.error)); return; }
+    toast('اتبعت الطلب.');
+    loadFriends();
+    var q = ((byId('fr-q') || {}).value || '').trim();
+    if(q) searchFriends();
+  });
+}
+
+function setFriendStatus(id, status){
+  sb.from('friendships').update({ status: status }).eq('id', id).then(function(r){
+    if(r.error){ toast(errText(r.error)); return; }
+    toast(status === 'accepted' ? 'بقيتوا أصحاب.' : 'اتشال.');
+    loadFriends();
+  });
+}
+
+function removeFriend(id){
+  sb.from('friendships').delete().eq('id', id).then(function(r){
+    if(r.error){ toast(errText(r.error)); return; }
+    toast('اتشال من أصحابك.');
+    loadFriends();
+  });
+}
+
+/* one delegated listener for everything this layer adds */
+document.addEventListener('click', function(ev){
+  var el = ev.target.closest ? ev.target.closest('[data-a]') : null;
+  if(!el) return;
+  var a = el.getAttribute('data-a');
+  if(a === 'account'){ note = { text: '', kind: '' }; go('account'); return; }
+  if(a === 'tab'){ tab = el.getAttribute('data-tab') || 'signup'; note = { text: '', kind: '' }; MARO.render(); return; }
+  if(a === 'pick-av'){
+    pickAv = el.getAttribute('data-av') || 'a1';
+    if(session && profile && profile.username){
+      profile.avatar = pickAv;
+      sb.from('profiles').update({ avatar: pickAv }).eq('id', session.user.id).then(function(r){
+        if(r.error) toast(errText(r.error)); else { paintButton(); MARO.render(); }
+      });
+    } else {
+      MARO.render();
+    }
+    return;
+  }
+  if(a === 'signup'){ signUp(); return; }
+  if(a === 'signin'){ signIn(); return; }
+  if(a === 'save-name'){ saveName(); return; }
+  if(a === 'signout'){ signOut(); return; }
+  if(a === 'friends'){ go('friends'); return; }
+  if(a === 'owner'){ go('owner'); return; }
+  if(a === 'owner-refresh'){ loadOwner(); return; }
+  if(a === 'sync'){ pullSync(true).then(function(){ toast('اتزامن.'); }); return; }
+  if(a === 'search-friends'){ searchFriends(); return; }
+  if(a === 'add-friend'){ addFriend(el.getAttribute('data-id')); return; }
+  if(a === 'accept'){ setFriendStatus(el.getAttribute('data-id'), 'accepted'); return; }
+  if(a === 'decline'){ removeFriend(el.getAttribute('data-id')); return; }
+  if(a === 'unfriend'){ removeFriend(el.getAttribute('data-id')); return; }
+});
+
+/* keep two devices close: pull when the tab comes back, push anything pending */
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState !== 'visible' || !session) return;
+  if(dirty) doPush();
+  pullSync(false);
+});
+window.addEventListener('online', function(){ if(session && dirty) doPush(); });
+
+/* keep the button label in sync with deck re-renders */
+var _render = MARO.render;
+MARO.render = function(){ paintButton(); return _render.apply(null, arguments); };
+
+boot();
+window.MARO_ACCOUNTS = { client: sb, me: function(){ return session; }, profile: function(){ return profile; }, merge: mergeSnaps };
+})();

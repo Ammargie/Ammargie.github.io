@@ -10,9 +10,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f7f5ef; --ink:#16232b; --muted:#6b7280; --teal:#0f766e; --teal-d:#0b5b56;
-  --teal-soft:#e3f1ef; --line:#e5e1d6; --card:#fffdf9; --amber:#b45309; --amber-soft:#fdf3e3;
-  --red:#b3261e; --green:#166534; --shadow:0 1px 2px rgba(22,35,43,.06),0 8px 24px rgba(22,35,43,.06);
+  --bg:#f6f2e9; --ink:#1a1813; --muted:#7b7466; --teal:#8a6a12; --teal-d:#6b5310;
+  --teal-soft:#f2e8cc; --line:#e6dcc7; --card:#fffdf6; --amber:#8a6a12; --amber-soft:#f6eed6;
+  --red:#9c342b; --green:#3f6b46; --shadow:0 1px 2px rgba(58,47,20,.05),0 10px 30px rgba(58,47,20,.07);
+  --card-grad:linear-gradient(180deg,#fffdf6,#faf6ea); --card-2:#f9f5e9; --patho-grad:linear-gradient(180deg,#fffdf6,#fbf2e9);
+  --sel-bg:#f6eed6; --on-teal:#fffdf6; --track:#eae1cd; --hint:#a49a86;
+  --gloss-bg:#f6f2e5; --gloss-line:#e7dec9; --gloss-ink:#4a453a; --btn2-bg:#fffdf6;
+}
+[data-theme="dark"]{
+  --bg:#08080a; --ink:#efe9db; --muted:#9c9485; --card:#111113; --line:#242321;
+  --teal:#d6b25c; --teal-d:#e8cd8a; --teal-soft:#221e13; --amber:#d6b25c; --amber-soft:#221e13;
+  --red:#dd857c; --green:#8fbf94;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 34px rgba(0,0,0,.45);
+  --card-grad:linear-gradient(180deg,#141416,#0f0f11); --card-2:#0e0e10; --patho-grad:linear-gradient(180deg,#151313,#1d1512);
+  --sel-bg:#221e13; --on-teal:#161103; --track:#242321; --hint:#7e766a;
+  --gloss-bg:#16150f; --gloss-line:#2a2721; --gloss-ink:#ded5c3; --btn2-bg:#131315;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -20,7 +32,7 @@ body{
   background:var(--bg); color:var(--ink); font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
   font-size:17px; line-height:1.75; padding-bottom:env(safe-area-inset-bottom);
 }
-.wrap{max-width:660px;margin:0 auto;padding:14px 14px 28px}
+.wrap{max-width:660px;margin:0 auto;padding:18px 16px 34px}
 .en{direction:ltr;unicode-bidi:isolate;font-family:'Cairo',system-ui,sans-serif}
 h1{font-size:26px;line-height:1.35;margin:10px 0 6px;font-weight:900}
 h2{font-size:20px;margin:0 0 4px;font-weight:700}
@@ -29,12 +41,12 @@ p{margin:0 0 10px}
 .fact{display:inline-block;background:var(--teal-soft);color:var(--teal-d);font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px;margin-bottom:10px}
 .topbar{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:6px}
 .brand{font-weight:900;font-size:15px;color:var(--teal-d);letter-spacing:.3px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin:20px 0;box-shadow:var(--shadow)}
 .panel>h2{display:flex;align-items:center;gap:8px}
 .panel>h2::before{content:"";width:4px;height:20px;border-radius:2px;background:var(--teal);display:inline-block}
-.sections{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.sections{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
 .section{
-  display:flex;flex-direction:column;gap:2px;text-align:right;border:1px solid var(--line);background:#fff;
+  display:flex;flex-direction:column;gap:2px;text-align:right;border:1px solid var(--line);background:var(--card);
   border-radius:16px;padding:14px 14px 12px;cursor:pointer;font-family:inherit;color:inherit;
   transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease;
 }
@@ -43,24 +55,46 @@ p{margin:0 0 10px}
 .section .name{font-size:22px;font-weight:900;line-height:1.2;color:var(--teal-d)}
 .section .ar{font-size:14px;color:var(--muted);font-weight:600}
 .section .count{font-size:13px;color:var(--muted);margin-top:6px}
-.section.primary{background:linear-gradient(180deg,#ffffff,#f3faf8)}
-.section.secondary{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;background:#fbfaf6;padding:10px 14px}
-.section.secondary .name{font-size:18px;color:#334155}
+.section.primary{background:var(--card-grad)}
+.section.secondary{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;background:var(--card-2);padding:10px 14px}
+.section.secondary .name{font-size:18px;color:var(--ink)}
 .section.secondary .count{margin:0}
-.section.patho{grid-column:1/-1;background:linear-gradient(180deg,#fff,#fdf1ef);border-color:#e9bdb6;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+.section.patho{grid-column:1/-1;background:var(--patho-grad);border-color:#e9bdb6;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
 .section.patho .name{font-size:20px;color:#9f1c12}
 .section.patho .ptop{display:flex;align-items:center;gap:8px}
 .section.patho .count{margin:0}
 .badge-important{background:#b3261e;color:#fff;border-radius:8px;padding:1px 9px;font-size:12px;font-weight:800;letter-spacing:.3px}
 .card .kind.k-patho{background:#fbe3e0;color:#9f1c12}
+.card .impdot{position:absolute;top:14px;right:76px;font-size:12px;font-weight:800;color:#fff;background:#b3261e;border-radius:8px;padding:2px 9px}
+.drug.long{font-size:19px;line-height:1.55;font-weight:800}
+.en-block{direction:ltr;text-align:left;unicode-bidi:isolate}
+.modeopt{display:block;width:100%;text-align:right;font-family:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.modeopt .mt{display:block;font-size:18px;font-weight:900;color:var(--teal-d)}
+.modeopt .md{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.modeopt.sel{border-color:var(--teal);background:var(--sel-bg);box-shadow:0 0 0 1px var(--teal) inset}
+.pdfpage .pi p.en-block,.sheet .item p.en-block{direction:ltr;text-align:left}
+.pdfpage .pi .pn i,.sheet .item .n span{unicode-bidi:isolate}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes flyRight{to{transform:translateX(70px) rotate(2deg);opacity:0}}
+@keyframes flyLeft{to{transform:translateX(-70px) rotate(-2deg);opacity:0}}
+@keyframes tickIn{0%{transform:scale(.5);opacity:0}55%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+.card.fade{animation:cardIn .24s cubic-bezier(.2,.7,.2,1)}
+.card.fly-right{animation:flyRight .2s ease forwards}
+.card.fly-left{animation:flyLeft .2s ease forwards}
+.progress>span{transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.done .tick{display:block;font-size:34px;line-height:1;margin:0 auto 10px;color:var(--teal);animation:tickIn .45s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.gloss{margin-top:12px;background:var(--gloss-bg);border:1px solid var(--gloss-line);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.85;color:var(--gloss-ink);direction:rtl;text-align:right;unicode-bidi:plaintext}
+.pdfpage .pi .pn i b.imp,.sheet .item .n span b.imp{font-weight:800;color:#b3261e;background:#fbe3e0;border-radius:6px;padding:0 5px;margin-inline-start:4px;direction:rtl;unicode-bidi:isolate;display:inline-block}
+.card .answer{font-size:17px;line-height:1.75}
 .linkbtn{background:none;border:none;font-family:inherit;color:var(--teal-d);font-weight:700;font-size:15px;padding:8px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .btn{
   font-family:inherit;font-size:17px;font-weight:700;border-radius:14px;padding:13px 18px;border:1px solid transparent;
   cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
 }
-.btn.primary{background:var(--teal);color:#fff}
+.btn.primary{background:var(--teal);color:var(--on-teal)}
 .btn.primary:active{background:var(--teal-d)}
-.btn.secondary{background:#fff;color:var(--teal-d);border-color:#cfdcd9}
+.btn.secondary{background:var(--btn2-bg);color:var(--teal-d);border-color:var(--line)}
 .btn.ghost{background:transparent;color:var(--muted);border-color:var(--line);font-size:15px;padding:8px 12px;min-height:40px}
 .btn.warn{background:#fff;color:var(--red);border-color:#e7c8c5}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
@@ -69,10 +103,10 @@ p{margin:0 0 10px}
 .row.two>.btn{flex:1}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .chip{background:var(--teal-soft);color:var(--teal-d);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
-.progress{height:8px;background:#e8e4da;border-radius:999px;overflow:hidden;margin:8px 0 16px}
+.progress{height:8px;background:var(--track);border-radius:999px;overflow:hidden;margin:8px 0 16px}
 .progress>span{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .3s ease}
 .card{
-  background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 18px;box-shadow:var(--shadow);
+  background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px;box-shadow:var(--shadow);
   min-height:230px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;
 }
 .card .kind{position:absolute;top:14px;left:14px;font-size:12px;font-weight:800;letter-spacing:.4px;color:var(--teal-d);background:var(--teal-soft);border-radius:8px;padding:2px 9px}
@@ -81,24 +115,24 @@ p{margin:0 0 10px}
 .drug{font-size:30px;font-weight:900;line-height:1.2;margin:0 0 8px;direction:ltr;text-align:right;unicode-bidi:isolate}
 .prompt{font-size:19px;color:var(--muted);font-weight:600;margin:0}
 .answer{font-size:19px;line-height:1.9;margin:6px 0 0;white-space:pre-wrap}
-.card .hint{font-size:13px;color:#9aa3a0;margin-top:16px}
+.card .hint{font-size:13px;color:var(--hint);margin-top:16px}
 .card .sm-name{font-size:15px;font-weight:800;color:var(--teal-d);margin:0 0 6px;direction:ltr;text-align:right;unicode-bidi:isolate}
 .fade{animation:fade .22s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .stats{display:grid;gap:12px}
-.stat{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.stat{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card)}
 .stat .head{display:flex;justify-content:space-between;align-items:baseline}
 .stat .head b{font-size:17px;color:var(--teal-d)}
 .stat .nums{display:flex;gap:18px;margin-top:6px}
 .stat .num{display:flex;flex-direction:column;align-items:center;min-width:56px}
 .stat .num b{font-size:20px}
 .stat .num span{font-size:12px;color:var(--muted)}
-.stat .mini{height:6px;background:#eee9df;border-radius:999px;overflow:hidden;margin-top:8px}
+.stat .mini{height:6px;background:var(--track);border-radius:999px;overflow:hidden;margin-top:8px}
 .stat .mini>span{display:block;height:100%;background:var(--green)}
 label.field{display:block;margin:10px 0 4px;font-weight:700;font-size:15px}
 input[type=text],textarea,select{
   width:100%;font-family:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
-  background:#fff;color:var(--ink);
+  background:var(--card);color:var(--ink);
 }
 textarea{min-height:88px;resize:vertical}
 .mine{list-style:none;padding:0;margin:12px 0 0}
@@ -108,7 +142,7 @@ textarea{min-height:88px;resize:vertical}
 .done{text-align:center;padding:22px 8px}
 .done .big{font-size:24px;font-weight:900;color:var(--teal-d);margin-bottom:6px}
 .dialog{position:fixed;inset:0;background:rgba(16,24,28,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}
-.dialog .box{background:#fff;border-radius:20px 20px 0 0;padding:18px 18px 26px;width:100%;max-width:660px;max-height:86vh;overflow:auto}
+.dialog .box{background:var(--card);border-radius:20px 20px 0 0;padding:18px 18px 26px;width:100%;max-width:660px;max-height:86vh;overflow:auto}
 .dialog h3{margin:6px 0 2px;font-size:22px;direction:ltr;text-align:right;unicode-bidi:isolate}
 .dialog .kick{font-size:13px;font-weight:800;color:var(--amber);letter-spacing:.4px}
 .dialog .block{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
@@ -124,31 +158,39 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#16232b;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 #pdfstage{position:fixed;left:-12000px;top:0;width:794px;background:#fff;z-index:-1}
 .pdfpage{width:794px;height:1123px;background:#fff;color:#111;box-sizing:border-box;padding:46px 48px 92px;position:relative;font-family:'Cairo',system-ui,sans-serif}
-.pdfpage .ph{font-size:26px;font-weight:900;color:#0f766e;margin:0 0 2px;direction:ltr;text-align:right}
+.pdfpage .ph{font-size:26px;font-weight:900;color:#7d6112;margin:0 0 2px;direction:ltr;text-align:right}
 .pdfpage .psub{font-size:14px;color:#555;margin:0 0 14px}
-.pdfpage h4{font-size:19px;margin:18px 0 8px;padding-bottom:5px;border-bottom:2px solid #d9ece9;color:#0b5b56}
+.pdfpage h4{font-size:19px;margin:18px 0 8px;padding-bottom:5px;border-bottom:2px solid #eadfc4;color:#6b5310}
 .pdfpage .pi{border-bottom:1px dashed #ddd;padding:9px 0;page-break-inside:avoid}
 .pdfpage .pi .pn{font-size:16px;font-weight:900;direction:ltr;text-align:right;unicode-bidi:isolate}
-.pdfpage .pi .pn i{font-style:normal;font-size:11px;font-weight:800;color:#0b5b56;background:#e3f1ef;border-radius:6px;padding:1px 7px;margin-inline-start:8px;direction:rtl}
+.pdfpage .pi .pn i{font-style:normal;font-size:11px;font-weight:800;color:#6b5310;background:#f4ecd8;border-radius:6px;padding:1px 7px;margin-inline-start:8px;direction:rtl}
 .pdfpage .pi p{margin:3px 0 0;font-size:15px;line-height:1.8;direction:rtl}
 .pdfpage .pf{position:absolute;left:48px;right:48px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#666;border-top:1px solid #e2e2e2;padding-top:8px}
-.pdfpage .pf b{color:#0f766e;letter-spacing:.8px}
+.pdfpage .pf b{color:#7d6112;letter-spacing:.8px}
 @media print{
   body{background:#fff}
   .noprint{display:none!important}
   #pdfstage{position:static;left:0;width:auto}
 }
 </style>
+<script>
+(function(){
+  var t = null;
+  try { var raw = localStorage.getItem('maro.theme.v1'); t = raw ? JSON.parse(raw) : null; } catch(e) {}
+  if(t !== 'dark' && t !== 'light'){ t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar noprint">
     <span class="brand">عمار / MARO</span>
-    <span class="muted" id="topnote"></span>
+    <span style="display:flex;align-items:center;gap:8px"><button class="btn ghost" id="themeBtn" type="button" aria-label="تبديل الوضع">ليلي</button><span class="muted" id="topnote"></span></span>
   </div>
   <div id="view"></div>
 </div>
-<footer class="site noprint">كروت مراجعة — <b>عمار / MARO</b> · الكروت اللي بتضيفها وعلامات الصعب والإحصائيات محفوظة على المتصفح ده بس.</footer>
+<footer class="site noprint">كروت مراجعة — <b>عمار / MARO</b> · الكروت اللي بتضيفها وعلامات الصعب والإحصائيات محفوظة على المتصفح ده، ولو سجلت دخول بتتزامن مع حسابك.</footer>
 <div id="modal" hidden></div>
 <div id="toast" class="toast" hidden></div>
 <div id="pdfstage" aria-hidden="true"></div>
@@ -159,6 +201,7 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 (function(){
 'use strict';
 var DRUGS = window.DECK || [];
+var EXPLAIN = window.EXPLAIN || [];
 var KINDS = [
   {kind:'moa', label:'MOA', ar:'طريقة العمل', prompt:'إزاي بيشتغل؟'},
   {kind:'uses', label:'Uses', ar:'الاستخدامات', prompt:'بيستخدم في إيه؟'},
@@ -175,16 +218,22 @@ var store = {
 var mine = store.get('maro.cards.v1', []); if(!Array.isArray(mine)) mine = [];
 var hardIds = store.get('maro.hard.v1', []); if(!Array.isArray(hardIds)) hardIds = [];
 var status = store.get('maro.status.v1', {}); if(!status || typeof status !== 'object') status = {};
+var reviewIds = store.get('maro.review.v1', []); if(!Array.isArray(reviewIds)) reviewIds = [];
+var statusAt = store.get('maro.statusAt.v1', {}); if(!statusAt || typeof statusAt !== 'object') statusAt = {};
 
 var view = document.getElementById('view');
 var modal = document.getElementById('modal');
 var toastEl = document.getElementById('toast');
 
-var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'' };
+var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', mode:'repeat', pendingKind:'moa' };
 
-function saveMine(){ store.set('maro.cards.v1', mine); }
-function saveHard(){ store.set('maro.hard.v1', hardIds); }
-function saveStatus(){ store.set('maro.status.v1', status); }
+function fireChange(){ try{ if(window.MARO_ONCHANGE) window.MARO_ONCHANGE(); }catch(e){} }
+function saveMine(){ store.set('maro.cards.v1', mine); fireChange(); }
+function saveHard(){ store.set('maro.hard.v1', hardIds); fireChange(); }
+function saveStatus(){ store.set('maro.status.v1', status); store.set('maro.statusAt.v1', statusAt); fireChange(); }
+function saveReview(){ store.set('maro.review.v1', reviewIds); fireChange(); }
+function addReview(id){ if(id && reviewIds.indexOf(id) < 0){ reviewIds.push(id); saveReview(); } }
+function reviewCards(){ var ids = reviewIds.slice(); return allCards().filter(function(c){ return ids.indexOf(c.id) > -1; }); }
 function kindInfo(k){ for(var i=0;i<KINDS.length;i++){ if(KINDS[i].kind===k) return KINDS[i]; } return KINDS[0]; }
 function isHard(id){ return hardIds.indexOf(id) > -1; }
 
@@ -195,18 +244,40 @@ function allCards(){
       var ans = d[k.kind];
       if(!ans) return;
       var comps = ['moa','uses'].filter(function(o){ return o !== k.kind && d[o]; }).map(function(o){ return {kind:o, text:d[o]}; });
-      out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps});
+      out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps,
+        chapter:(k.kind === 'explain' ? 'كيمو' : ''), chapterFull:(k.kind === 'explain' ? 'كيمو — الأدوية الستة' : '')});
     });
+  });
+  EXPLAIN.forEach(function(e, i){
+    var m = /SECTION\s+(\d+)/.exec(e.sec || '');
+    out.push({id:'ex-' + (i + 1), kind:'explain', name:e.q, prompt:'اشرح', answer:e.a, comps:[],
+      chapter:(m ? 'SECTION ' + m[1] : ''), chapterFull:(e.sec || ''), important:!!e.imp, lang:'en', gloss:e.g || ''});
   });
   mine.forEach(function(c){
     var k = kindInfo(c.kind);
     out.push({id:c.id, kind:c.kind, name:c.q, prompt:k.prompt, answer:c.a, comps:[], mine:true, year:c.year||''});
   });
-  return out;
+  var en = out.filter(function(c){ return c.lang === 'en'; });
+  var rest = out.filter(function(c){ return c.lang !== 'en'; });
+  return en.concat(rest);
 }
 function byId(cards, id){ for(var i=0;i<cards.length;i++){ if(cards[i].id===id) return cards[i]; } return null; }
 function ofKind(cards, k){ return cards.filter(function(c){ return c.kind===k; }); }
 function hardCards(){ return allCards().filter(function(c){ return isHard(c.id); }); }
+
+function themeNow(){ return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  var b = document.getElementById('themeBtn');
+  if(b) b.textContent = (t === 'dark' ? 'نهاري' : 'ليلي');
+  var m = document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute('content', t === 'dark' ? '#0f1517' : '#0f766e');
+}
+function toggleTheme(){
+  var next = themeNow() === 'dark' ? 'light' : 'dark';
+  store.set('maro.theme.v1', next);
+  applyTheme(next);
+}
 
 function toast(msg){
   toastEl.textContent = msg;
@@ -223,8 +294,11 @@ function statsFor(cards, k){
 
 function render(){
   modal.hidden = true;
+  if(window.MARO_VIEW && window.MARO_VIEW(state.view, view)){ try{ window.scrollTo(0,0); }catch(e){} return; }
   if(state.view === 'home') renderHome();
   else if(state.view === 'sheet') renderSheet();
+  else if(state.view === 'setup') renderSetup();
+  else if(state.view === 'review') renderReview();
   else renderKind();
   window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
 }
@@ -279,22 +353,83 @@ function renderHome(){
   html += '<button class="section patho" data-act="open" data-kind="patho"><span class="ptop"><span class="name">' + kp.label + '</span><span class="badge-important">مهم</span></span>' +
     '<span class="ar">' + kp.ar + ' — بالسنين</span><span class="count">' + ar(sp.total) + ' كارت' + (sp.hard ? ' · ' + ar(sp.hard) + ' صعب' : '') + '</span></button>';
   var s3 = statsFor(cards, 'explain'), k3 = kindInfo('explain');
-  html += '<button class="section secondary" data-act="open" data-kind="explain"><span><span class="name">' + k3.label + '</span> <span class="ar">— ' + k3.ar + '</span></span>' +
+  html += '<button class="section secondary" data-act="open" data-kind="explain"><span><span class="name">' + k3.label + ' — Pharma</span><span class="ar" style="display:block">' + k3.ar + ' · Dr. Moussa / VIP Academy</span></span>' +
     '<span class="count">' + ar(s3.total) + ' كارت' + (s3.hard ? ' · ' + ar(s3.hard) + ' صعب' : '') + '</span></button>';
   html += '</div><p class="muted" style="margin-top:12px">جوه كل كارت زرار «تذكار» بيفتح الجزء التاني من نفس الدواء (MOA ↔ Uses).</p>' +
     '<div class="row"><button class="btn secondary" data-act="open" data-kind="all">ذاكر التلاتة مع بعض</button>' +
-    '<button class="btn ghost" data-act="sheet">ورقة الصعب + PDF</button></div></div>';
+    '<button class="btn ghost" data-act="sheet">ورقة الصعب + PDF</button>' +
+    '<button class="btn ghost" data-act="review">قائمة المراجعة (' + ar(reviewIds.length) + ')</button></div></div>';
   html += statsPanel(cards) + addPanel();
+  view.innerHTML = html;
+  document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
+}
+
+function renderSetup(){
+  var kind = state.pendingKind;
+  var cards = allCards();
+  var list = kind === 'all' ? cards : (kind === 'review' ? reviewCards() : ofKind(cards, kind));
+  var label = kind === 'all' ? 'التلاتة مع بعض'
+    : (kind === 'explain' ? 'Explain — Pharma'
+    : (kind === 'review' ? 'قائمة المراجعة' : kindInfo(kind).label + ' — ' + kindInfo(kind).ar));
+  var chapters = [];
+  list.forEach(function(c){ if(c.chapter && chapters.indexOf(c.chapter) < 0) chapters.push(c.chapter); });
+  chapters.sort(function(a, b){
+    var na = /SECTION\s+(\d+)/.exec(a), nb = /SECTION\s+(\d+)/.exec(b);
+    if(na && nb) return (+na[1]) - (+nb[1]);
+    if(na) return -1; if(nb) return 1; return 0;
+  });
+  var chips = '';
+  if(chapters.length){
+    var lab = /SECTION/.test(chapters[0]) ? 'الفصل' : 'السنة';
+    chips = '<div class="row" style="margin:6px 0 4px"><span class="muted" style="align-self:center">' + lab + ':</span>' +
+      '<button class="btn ' + (state.year === '' ? 'sel' : 'ghost') + '" data-act="pick-year" data-year="">' + (lab === 'الفصل' ? 'كل الفصول' : 'كل السنين') + '</button>' +
+      chapters.map(function(y){ return '<button class="btn ' + (state.year === y ? 'sel' : 'ghost') + '" data-act="pick-year" data-year="' + esc(y) + '">' + esc(y) + '</button>'; }).join('') +
+      '</div>';
+  }
+  var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button><span class="chip">' + ar(list.length) + ' كارت</span></div>' +
+    '<h1>' + esc(label) + '</h1>' +
+    '<p class="muted">اختار طريقة المذاكرة قبل ما تبدأ.</p>' + chips +
+    '<div class="panel"><h2>طريقة المذاكرة</h2>' +
+    '<button class="modeopt ' + (state.mode === 'repeat' ? 'sel' : '') + '" data-act="mode" data-mode="repeat">' +
+      '<span class="mt">كرر لحد ما أحفظ</span><span class="md">اللي تغلط فيه يرجع آخر الدور، ويفضل يرجع تاني لحد ما تعرفه. القسم ما يخلصش غير لما كل كروته تبقى معروفة.</span></button>' +
+    '<button class="modeopt ' + (state.mode === 'log' ? 'sel' : '') + '" data-act="mode" data-mode="log">' +
+      '<span class="mt">سجّل وراجع بعدين</span><span class="md">بتعدي على الكروت مرة واحدة. اللي تغلط فيه بيتسجل في «قائمة المراجعة» وترجع له وقت ما تحب.</span></button>' +
+    '<div class="row" style="margin-top:12px"><button class="btn ' + (state.onlyHard ? 'sel' : 'ghost') + '" data-act="only-hard-setup">الصعب بس</button>' +
+      '<span class="muted" style="align-self:center">' + ar(list.filter(function(c){ return isHard(c.id); }).length) + ' كارت معلّم صعب</span></div>' +
+    '<div class="row" style="margin-top:14px"><button class="btn primary" data-act="start" style="flex:1">ابدأ</button></div></div>';
+  view.innerHTML = html;
+  document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
+}
+
+function renderReview(){
+  var list = reviewCards();
+  var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button><span class="chip">' + ar(list.length) + ' كارت</span></div>' +
+    '<h1>قائمة المراجعة</h1><p class="muted">كل كارت غلطت فيه في وضع «سجّل وراجع بعدين» بيتسجل هنا. راجعهم وقت ما تحب، ولما تعرف الكارت امسحه.</p>';
+  if(!list.length){
+    html += '<div class="panel"><p><b>القائمة فاضية.</b></p><p class="muted">ابدأ قسم باختيار «سجّل وراجع بعدين»، واللي تغلط فيه هيتجمع هنا.</p></div>';
+  } else {
+    html += '<div class="row two" style="margin:12px 0"><button class="btn primary" data-act="review-start">ذاكر القائمة</button>' +
+      '<button class="btn ghost" data-act="review-clear">امسح الكل</button></div>';
+    html += '<div class="panel sheet">';
+    list.forEach(function(c){
+      html += '<div class="item"><div class="n en">' + esc(c.name) + '<span>' + kindInfo(c.kind).label + (c.chapter ? ' · ' + esc(c.chapter) : '') + '</span></div>' +
+        '<p class="' + (c.lang === 'en' ? 'en-block' : '') + '">' + esc(c.answer) + '</p>' +
+        '<div class="row" style="margin-top:6px"><button class="btn ghost" data-act="review-del" data-id="' + esc(c.id) + '">امسح من القائمة</button></div></div>';
+    });
+    html += '</div>';
+  }
   view.innerHTML = html;
   document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
 }
 
 function renderKind(){
   var cards = allCards();
-  var list = state.kind === 'all' ? cards : ofKind(cards, state.kind);
+  var list = state.kind === 'review' ? reviewCards() : (state.kind === 'all' ? cards : ofKind(cards, state.kind));
   var allOfKind = list.slice();
-  if(state.year) list = list.filter(function(c){ return c.year === state.year; });
-  var label = state.kind === 'all' ? 'التلاتة مع بعض' : kindInfo(state.kind).label + ' — ' + kindInfo(state.kind).ar;
+  if(state.year) list = list.filter(function(c){ return c.chapter === state.year || c.year === state.year; });
+  var label = state.kind === 'all' ? 'التلاتة مع بعض'
+    : (state.kind === 'explain' ? 'Explain — Pharma'
+    : (state.kind === 'review' ? 'قائمة المراجعة' : kindInfo(state.kind).label + ' — ' + kindInfo(state.kind).ar));
   var hardCount = list.filter(function(c){ return isHard(c.id); }).length;
   var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button>' +
     '<span class="chip">' + ar(list.length) + ' كارت</span></div>' +
@@ -302,18 +437,31 @@ function renderKind(){
   html += '<div class="row" style="margin-bottom:12px"><button class="btn ' + (state.onlyHard ? 'sel' : 'ghost') + '" data-act="only-hard">الصعب بس</button>' +
     '<span class="muted" style="align-self:center">' + ar(hardCount) + ' كارت معلّم صعب</span></div>';
   var years = [];
-  allOfKind.forEach(function(c){ if(c.year && years.indexOf(c.year) < 0) years.push(c.year); });
+  allOfKind.forEach(function(c){ if(c.chapter && years.indexOf(c.chapter) < 0) years.push(c.chapter); });
+  years.sort(function(a, b){
+    var na = /SECTION\s+(\d+)/.exec(a), nb = /SECTION\s+(\d+)/.exec(b);
+    if(na && nb) return (+na[1]) - (+nb[1]);
+    if(na) return -1; if(nb) return 1; return 0;
+  });
   if(state.kind === 'patho' || years.length){
-    html += '<div class="row" style="margin-bottom:12px"><span class="muted" style="align-self:center">السنة:</span>' +
-      '<button class="btn ' + (state.year === '' ? 'sel' : 'ghost') + '" data-act="pick-year" data-year="">كل السنين</button>' +
+    var chipLab = years.length && /SECTION/.test(years[0]) ? 'الفصل' : 'السنة';
+    var chipAll = chipLab === 'الفصل' ? 'كل الفصول' : 'كل السنين';
+    if(chipLab === 'الفصل'){
+      var sel = state.year ? allOfKind.filter(function(c){ return c.chapter === state.year; })[0] : null;
+      html += '<p class="muted" style="margin:-4px 0 8px">' + (sel ? esc(sel.chapterFull) : 'Dr. Moussa / VIP Academy — Endocrine Pharmacology · كل الفصول') + '</p>';
+    }
+    html += '<div class="row" style="margin-bottom:12px"><span class="muted" style="align-self:center">' + chipLab + ':</span>' +
+      '<button class="btn ' + (state.year === '' ? 'sel' : 'ghost') + '" data-act="pick-year" data-year="">' + chipAll + '</button>' +
       years.map(function(y){ return '<button class="btn ' + (state.year === y ? 'sel' : 'ghost') + '" data-act="pick-year" data-year="' + esc(y) + '">' + esc(y) + '</button>'; }).join('') +
       '</div>';
   }
   var current = state.queue.length ? byId(cards, state.queue[0]) : null;
   var done = state.total > 0 && state.queue.length === 0;
   if(done){
-    html += '<div class="panel done"><div class="big">خلصت ' + esc(state.kind === 'all' ? 'الدور' : 'قسم ' + kindInfo(state.kind).label) + '</div>' +
-      '<p class="muted">عرفت ' + ar(state.total) + ' كارت من ' + ar(state.total) + '.' + (state.repeats ? ' ورجعت ' + ar(state.repeats) + ' كارت تاني.' : ' كلهم من أول مرة.') + '</p>' +
+    html += '<div class="panel done"><span class="tick">✓</span><div class="big">خلصت ' + esc(state.kind === 'all' ? 'الدور' : 'قسم ' + kindInfo(state.kind).label) + '</div>' +
+      '<p class="muted">' + (state.mode === 'log'
+        ? 'عديت على ' + ar(state.total) + ' كارت. اللي غلطت فيه اتسجل في قائمة المراجعة (' + ar(reviewIds.length) + ' كارت).'
+        : 'عرفت ' + ar(state.total) + ' كارت من ' + ar(state.total) + '.' + (state.repeats ? ' ورجعت ' + ar(state.repeats) + ' كارت تاني.' : ' كلهم من أول مرة.')) + '</p>' +
       '<div class="row two" style="margin-top:12px"><button class="btn primary" data-act="restart">ابدأ من جديد</button>' +
       '<button class="btn secondary" data-act="home">قسم تاني</button></div></div>';
   } else if(current){
@@ -323,12 +471,17 @@ function renderKind(){
       '<div class="progress"><span style="width:' + pct + '%"></span></div>';
     var kk = kindInfo(current.kind);
     if(state.flipped){
-      html += '<div class="card fade" data-act="flip"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') +
-        '<div><p class="sm-name en">' + esc(current.name) + '</p><p class="answer">' + esc(current.answer) + '</p></div>' +
+      html += '<div class="card fade" data-act="flip"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
+        (current.important ? '<span class="impdot">مهم</span>' : '') + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') +
+        '<div><p class="sm-name en">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.name) + '</p>' +
+        '<p class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + esc(current.answer) + '</p>' +
+        (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') + '</div>' +
         '<span class="hint">دوس تاني ترجع للسؤال</span></div>';
     } else {
-      html += '<div class="card fade" data-act="flip"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') +
-        '<div class="front-mid"><p class="drug en">' + esc(current.name) + '</p><p class="prompt">' + esc(current.prompt) + '</p></div>' +
+      html += '<div class="card fade" data-act="flip"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
+        (current.important ? '<span class="impdot">مهم</span>' : '') + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') +
+        '<div class="front-mid"><p class="drug' + (current.lang === 'en' ? ' long en-block' : ' en') + '">' + esc(current.name) + '</p>' +
+        '<p class="prompt">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.prompt) + '</p></div>' +
         '<span class="hint">دوس على الكارت تشوف الإجابة</span></div>';
     }
     html += '<div class="row" style="margin-top:12px">' +
@@ -339,7 +492,8 @@ function renderKind(){
     html += '</div>';
     if(state.flipped){
       html += '<div class="row two" style="margin-top:12px"><button class="btn primary" data-act="knew">عرفتها</button>' +
-        '<button class="btn secondary" data-act="forgot">نسيتها</button></div>';
+        '<button class="btn secondary" data-act="forgot">نسيتها</button></div>' +
+        '<p class="muted" style="margin-top:8px;text-align:center">أو اسحب الكارت: يمين = عرفتها · يسار = نسيتها</p>';
     } else {
       html += '<p class="muted" style="margin-top:10px">اقلب الكارت الأول، وبعدها اختار عرفتها ولا نسيتها.</p>';
     }
@@ -351,6 +505,7 @@ function renderKind(){
   }
   html += addPanel();
   view.innerHTML = html;
+  bindSwipe();
   document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
 }
 
@@ -370,7 +525,10 @@ function renderSheet(){
       if(!items.length) return;
       html += '<h2>' + k.label + ' — ' + k.ar + '</h2>';
       items.forEach(function(c){
-        html += '<div class="item"><div class="n en">' + esc(c.name) + '<span>' + k.label + (c.year ? ' · ' + esc(c.year) : '') + '</span></div><p>' + esc(c.answer) + '</p></div>';
+        html += '<div class="item"><div class="n en">' + esc(c.name) + '<span>' + k.label +
+          (c.chapter ? ' · ' + esc(c.chapter) : (c.year ? ' · ' + esc(c.year) : '')) +
+          (c.important ? ' <b class="imp">مهم</b>' : '') + '</span></div>' +
+          '<p class="' + (c.lang === 'en' ? 'en-block' : '') + '">' + esc(c.answer) + '</p></div>';
       });
     });
     html += '</div>';
@@ -386,11 +544,67 @@ function startRound(cards){
 }
 function roundCards(){
   var cards = allCards();
-  var list = state.kind === 'all' ? cards : ofKind(cards, state.kind);
-  if(state.year) list = list.filter(function(c){ return c.year === state.year; });
+  var list = state.kind === 'review' ? reviewCards() : (state.kind === 'all' ? cards : ofKind(cards, state.kind));
+  if(state.year) list = list.filter(function(c){ return c.chapter === state.year || c.year === state.year; });
   return state.onlyHard ? list.filter(function(c){ return isHard(c.id); }) : list;
 }
 
+function flyOut(dir, after){
+  var card = view.querySelector('[data-act="flip"]');
+  if(!card){ after(); return; }
+  card.classList.add(dir === 'right' ? 'fly-right' : 'fly-left');
+  setTimeout(after, 175);
+}
+function markKnew(){
+  flyOut('right', function(){
+    if(state.queue.length){ status[state.queue[0]] = 'known'; statusAt[state.queue[0]] = Date.now(); saveStatus(); state.queue.shift(); }
+    state.flipped = false; state.note = ''; render();
+  });
+}
+function markForgot(){
+  flyOut('left', function(){ markForgotNow(); });
+}
+function markForgotNow(){
+  var id = state.queue[0];
+  if(id){ status[id] = 'forgot'; statusAt[id] = Date.now(); saveStatus(); }
+  if(state.mode === 'log'){
+    addReview(id);
+    if(state.queue.length) state.queue.shift();
+    state.flipped = false;
+    state.note = 'اتسجل في قائمة المراجعة، هتلاقيه فيها.';
+    render(); return;
+  }
+  if(state.queue.length <= 1){ state.note = 'ده آخر كارت في القسم، لازم تعرفه عشان تخلص.'; state.flipped = false; render(); return; }
+  state.queue.push(state.queue.shift());
+  state.repeats++; state.flipped = false; state.note = 'اتأجل لآخر القسم، هيرجع تاني.'; render();
+}
+var justSwiped = false;
+function bindSwipe(){
+  var card = view.querySelector('[data-act="flip"]');
+  if(!card) return;
+  var sx = 0, sy = 0, active = false;
+  card.addEventListener('touchstart', function(e){
+    var t = e.touches[0]; sx = t.clientX; sy = t.clientY; active = true;
+    card.style.transition = 'none';
+  }, {passive:true});
+  card.addEventListener('touchmove', function(e){
+    if(!active) return;
+    var t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if(Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)){
+      card.style.transform = 'translateX(' + Math.max(-60, Math.min(60, dx)) + 'px)';
+      card.style.opacity = String(1 - Math.min(0.3, Math.abs(dx) / 320));
+    }
+  }, {passive:true});
+  card.addEventListener('touchend', function(e){
+    if(!active) return; active = false;
+    var dx = e.changedTouches[0].clientX - sx;
+    card.style.transition = 'transform .18s ease, opacity .18s ease';
+    card.style.transform = ''; card.style.opacity = '';
+    if(!state.flipped || Math.abs(dx) < 60) return;
+    justSwiped = true; setTimeout(function(){ justSwiped = false; }, 500);
+    if(dx > 0) markKnew(); else markForgot();
+  });
+}
 view.addEventListener('click', function(ev){
   var el = ev.target.closest('[data-act]');
   if(!el) return;
@@ -398,12 +612,26 @@ view.addEventListener('click', function(ev){
   var cards = allCards();
   if(act === 'home'){ state.view = 'home'; state.queue = []; state.total = 0; state.note=''; render(); return; }
   if(act === 'sheet'){ state.view = 'sheet'; render(); return; }
+  if(act === 'review'){ state.view = 'review'; render(); return; }
+  if(act === 'mode'){ state.mode = el.getAttribute('data-mode'); render(); return; }
+  if(act === 'start'){ state.view = 'kind'; state.note = ''; startRound(roundCards()); render(); return; }
+  if(act === 'only-hard-setup'){ state.onlyHard = !state.onlyHard; render(); return; }
+  if(act === 'review-start'){
+    if(!reviewCards().length){ toast('قائمة المراجعة فاضية.'); return; }
+    state.kind = 'review'; state.mode = 'repeat'; state.year = ''; state.onlyHard = false;
+    state.view = 'kind'; startRound(reviewCards()); render(); return;
+  }
+  if(act === 'review-del'){
+    var rid = el.getAttribute('data-id');
+    reviewIds = reviewIds.filter(function(x){ return x !== rid; }); saveReview(); render(); return;
+  }
+  if(act === 'review-clear'){ reviewIds = []; saveReview(); toast('اتمسحت القائمة — تمام.'); render(); return; }
   if(act === 'open'){
-    state.kind = el.getAttribute('data-kind');
+    state.pendingKind = el.getAttribute('data-kind');
+    state.kind = state.pendingKind;
     state.onlyHard = false;
     state.year = '';
-    state.view = 'kind';
-    startRound(state.kind === 'all' ? cards : ofKind(cards, state.kind));
+    state.view = 'setup';
     render(); return;
   }
   if(act === 'pick-year'){
@@ -417,18 +645,9 @@ view.addEventListener('click', function(ev){
     render(); return;
   }
   if(act === 'restart'){ startRound(roundCards()); render(); return; }
-  if(act === 'flip'){ state.flipped = !state.flipped; render(); return; }
-  if(act === 'knew'){
-    if(state.queue.length){ status[state.queue[0]] = 'known'; saveStatus(); state.queue.shift(); }
-    state.flipped = false; state.note = ''; render(); return;
-  }
-  if(act === 'forgot'){
-    var id = state.queue[0];
-    if(id){ status[id] = 'forgot'; saveStatus(); }
-    if(state.queue.length <= 1){ state.note = 'ده آخر كارت في القسم، لازم تعرفه عشان تخلص.'; state.flipped = false; render(); return; }
-    state.queue.push(state.queue.shift());
-    state.repeats++; state.flipped = false; state.note = 'اتأجل لآخر القسم، هيرجع تاني.'; render(); return;
-  }
+  if(act === 'flip'){ if(justSwiped) return; state.flipped = !state.flipped; render(); return; }
+  if(act === 'knew'){ markKnew(); return; }
+  if(act === 'forgot'){ markForgot(); return; }
   if(act === 'toggle-hard'){
     var cid = state.queue[0];
     if(!cid) return;
@@ -447,7 +666,7 @@ view.addEventListener('click', function(ev){
     return;
   }
   if(act === 'reset-stats'){
-    if(confirm('تصفر كل الإحصائيات؟')){ status = {}; saveStatus(); render(); }
+    if(confirm('تصفر كل الإحصائيات؟')){ status = {}; statusAt = {}; saveStatus(); render(); }
     return;
   }
   if(act === 'add-card'){
@@ -529,7 +748,10 @@ function pdfBlocks(list){
     items.forEach(function(c){
       var el = document.createElement('div');
       el.className = 'pi';
-      el.innerHTML = '<div class="pn en">' + esc(c.name) + '<i>' + k.label + (c.year ? ' · ' + esc(c.year) : '') + '</i></div><p>' + esc(c.answer) + '</p>';
+      el.innerHTML = '<div class="pn en">' + esc(c.name) + '<i>' + k.label +
+        (c.chapter ? ' · ' + esc(c.chapter) : (c.year ? ' · ' + esc(c.year) : '')) +
+        (c.important ? ' <b class="imp">مهم</b>' : '') + '</i></div>' +
+        '<p class="' + (c.lang === 'en' ? 'en-block' : '') + '">' + esc(c.answer) + '</p>';
       blocks.push(el);
     });
   });
@@ -629,9 +851,25 @@ function printSheet(list){
   }, 300);
 }
 
-window.MARO = {cards: allCards, hard: hardCards, buildPages: buildPdfPages, pdf: makePDF};
+window.MARO = {cards: allCards, hard: hardCards, buildPages: buildPdfPages, pdf: makePDF, theme: applyTheme,
+  state: state, render: render, toast: toast, kindInfo: kindInfo,
+  local: function(){ return {cards: mine, hard: hardIds, status: status, at: statusAt, review: reviewIds}; },
+  setLocal: function(o){
+    if(!o) return;
+    if(Array.isArray(o.cards)){ mine = o.cards; }
+    if(Array.isArray(o.hard)){ hardIds = o.hard; }
+    if(Array.isArray(o.review)){ reviewIds = o.review; }
+    if(o.status && typeof o.status === 'object'){ status = o.status; }
+    if(o.at && typeof o.at === 'object'){ statusAt = o.at; }
+    store.set('maro.cards.v1', mine); store.set('maro.hard.v1', hardIds);
+    store.set('maro.status.v1', status); store.set('maro.statusAt.v1', statusAt); store.set('maro.review.v1', reviewIds);
+  }};
+applyTheme(themeNow());
+document.getElementById('themeBtn').addEventListener('click', toggleTheme);
 render();
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="account.js"></script>
 </body>
 </html>
