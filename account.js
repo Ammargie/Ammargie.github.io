@@ -1509,13 +1509,28 @@ function signUp(){
     }
     session = r.data.session;
     if(draft.year && window.MARO_SET_YEAR) window.MARO_SET_YEAR(draft.year);
-    return sb.from('profiles').update({ username: name || null, avatar: pickAv, last_seen: new Date().toISOString() }).eq('id', session.user.id)
+    /* the name is saved on its own, so a name that is already taken never costs him the account */
+    var nameTaken = false;
+    return sb.from('profiles').update({ avatar: pickAv, last_seen: new Date().toISOString() }).eq('id', session.user.id)
       .then(function(u){
         if(u.error) throw u.error;
+        if(!name) return null;
+        return sb.from('profiles').update({ username: name }).eq('id', session.user.id).then(function(u2){
+          if(u2.error){
+            if(u2.error.code === '23505' || /duplicate key|already exists/i.test(u2.error.message || '')) nameTaken = true;
+            else throw u2.error;
+          }
+        });
+      }).then(function(){
         return loadProfile();
       }).then(function(){
-        draft = { email: '', pass: '', name: '' };
-        setNote('Welcome. Your account is ready, and the work on this device uploaded with it.', 'ok');
+        draft = { email: '', pass: '', name: '', year: '' };
+        if(nameTaken){
+          tab = 'signin';
+          setNote('That name is taken. Your account is made and you are signed in - open Settings and pick another name.', 'err');
+        } else {
+          setNote('Welcome. Your account is ready, and the work on this device uploaded with it.', 'ok');
+        }
         paintButton(); pullSync(true);
         MARO.render();
       });
