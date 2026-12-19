@@ -419,7 +419,19 @@ p{margin:0 0 10px}
 .prompt{font-size:19px;color:var(--muted);font-weight:600;margin:0}
 .answer{font-size:19px;line-height:1.9;margin:6px 0 0;white-space:pre-wrap}
 .card .hint{font-size:13px;color:var(--hint);margin-top:16px}
-.card .sm-name{font-size:15px;font-weight:800;color:var(--teal-d);margin:0 0 6px;direction:ltr;text-align:right;unicode-bidi:isolate}
+.card .sm-name{font-size:21px;font-weight:900;color:var(--amber);letter-spacing:.2px;line-height:1.3;margin:0 0 2px;direction:ltr;text-align:right;unicode-bidi:isolate}
+[data-theme="light"] .card .sm-name{color:#8a6a12}
+.card .ssub{font-size:11px;font-weight:800;letter-spacing:1.3px;color:var(--muted);margin:0 0 14px;direction:ltr;text-align:right;unicode-bidi:isolate}
+.answer .anslead{font-size:18px;line-height:1.8;margin:0 0 14px}
+.answer .stages{display:flex;flex-direction:column;gap:16px;margin:4px 0 0}
+.answer .stage{border-inline-start:3px solid rgba(214,178,92,.42);padding:2px 0 2px 13px}
+.answer .shead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:0 0 7px}
+.answer .snum{font-size:12px;font-weight:900;color:var(--amber);background:rgba(214,178,92,.16);border-radius:7px;padding:2px 8px}
+.answer .sname{font-size:19px;font-weight:900;color:var(--amber);letter-spacing:.2px;line-height:1.35}
+[data-theme="light"] .answer .snum,[data-theme="light"] .answer .sname{color:#8a6a12}
+.answer .sdesc{font-size:18px;line-height:1.8;margin:0}
+.answer .sbul{margin:9px 0 0;padding-inline-start:20px}
+.answer .sbul li{font-size:17.5px;line-height:1.75;margin:5px 0}
 .fade{animation:fade .22s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .stats{display:grid;gap:12px}
@@ -1111,7 +1123,7 @@ function mnemonicFor(card){
 }
 
 /* Key letters each carry their own colour, and the word each letter stands for carries the same colour.
-   Pharma decks only: the pathology cards keep no key. */
+   A card written as numbered points gets its letters from the points' own names. */
 var KEY_COLORS = 6;
 function keyKind(card){ return !!card && (card.kind === 'moa' || card.kind === 'uses' || card.kind === 'explain' || card.kind === 'mine'); }
 function segRanges(txt, mode){
@@ -1151,8 +1163,59 @@ function keyPlan(card){
   if(key.length < 3) return {marks:[], key:[]};
   return {marks:marks, key:key};
 }
+function ansHead(card){
+  var main = '', sub = '';
+  if(card.lang === 'en'){
+    if(card.kind === 'patho'){ main = card.name || ''; sub = card.chapterFull || card.chapter || ''; }
+    else { main = card.name ? (card.name + ' \u00b7 ' + (card.chapterFull || card.chapter)) : (card.chapterFull || card.chapter || ''); }
+  } else { main = card.name || ''; }
+  return '<p class="sm-name en">' + esc(main) + '</p>' + (sub ? '<p class="ssub en">' + esc(sub) + '</p>' : '');
+}
+/* An answer written as numbered points ("1. Congestion: 24 hrs." then "- ..." lines)
+   is drawn as one block per point: the number, the name in bold, then the detail. */
+function answerBlocks(txt){
+  var lines = String(txt || '').split(/\n/), blocks = [], plain = [], cur = null;
+  lines.forEach(function(raw){
+    var line = String(raw).replace(/\s+$/, '');
+    if(!line.trim()) return;
+    var m = /^\s*(\d{1,2})[.)]\s*(.+)$/.exec(line);
+    if(m){
+      var rest = m[2], nm = '', ds = rest, ci = rest.indexOf(':');
+      if(ci > 0 && ci <= 60){ nm = rest.slice(0, ci).trim(); ds = rest.slice(ci + 1).trim(); }
+      cur = {n:m[1], name:nm, desc:ds, bullets:[]};
+      blocks.push(cur);
+      return;
+    }
+    var b = /^\s*[-\u2013\u2022]\s*(.+)$/.exec(line);
+    if(b && cur){ cur.bullets.push(b[1].trim()); return; }
+    plain.push(line.trim());
+  });
+  return {blocks:blocks, plain:plain};
+}
+function blocksHTML(parsed){
+  var h = parsed.plain.length ? '<p class="anslead">' + esc(parsed.plain.join(' ')) + '</p>' : '';
+  h += '<div class="stages">' + parsed.blocks.map(function(b){
+    return '<div class="stage"><div class="shead"><span class="snum">' + esc(b.n) + '</span>' +
+      (b.name ? '<span class="sname">' + esc(b.name) + '</span>' : '') + '</div>' +
+      (b.desc ? '<p class="sdesc">' + esc(b.desc) + '</p>' : '') +
+      (b.bullets.length ? '<ul class="sbul">' + b.bullets.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      '</div>';
+  }).join('') + '</div>';
+  return h;
+}
 function answerHTML(card){
   var txt = String((card && card.answer) || '');
+  var parsed = answerBlocks(txt);
+  if(parsed.blocks.length >= 2){
+    var bk = [];
+    parsed.blocks.forEach(function(b, i){
+      if(!b.name) return;
+      var L = b.name.charAt(0).toUpperCase();
+      if(!/[A-Z]/.test(L)) return;
+      bk.push({l:L, ci:(bk.length % KEY_COLORS) + 1});
+    });
+    return {html: blocksHTML(parsed), key: bk.length >= 3 ? bk : []};
+  }
   var plan = keyPlan(card);
   if(!plan.marks.length) return {html: esc(txt), key: []};
   var html = '', pos = 0;
@@ -1658,11 +1721,8 @@ function renderKind(){
     if(state.flipped){
       html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
         '<span class="cright">' + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
-        '<div><p class="sm-name en">' + esc(current.lang === 'en'
-          ? (current.kind === 'patho' ? (current.chapterFull || current.chapter)
-             : (current.name ? current.name + ' · ' + (current.chapterFull || current.chapter) : (current.chapterFull || current.chapter)))
-          : current.name) + '</p>' +
-        '<p class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + ans.html + '</p>' +
+        '<div>' + ansHead(current) +
+        '<div class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + ans.html + '</div>' +
         (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') +
         (ans.key.length ? '<div class="mnem"><span class="mlab">MARO fingerprint</span>' +
             ans.key.map(function(x){ return '<b class="mc' + x.ci + '">' + x.l + '</b>'; }).join('<i>·</i>') + '</div>' : '') +
@@ -2368,10 +2428,16 @@ function pinBar(c){
     '<button class="popen" type="button" data-act="pin-open">Open ›</button>' +
     '<button class="px" type="button" data-act="pin-close" aria-label="Dismiss">×</button></div>';
 }
+/* "Explain — Explain" is the same word twice; when the two names match, show one. */
+function partLabel(kind){
+  var lab = kindInfo(kind).label || '', ar = kindInfo(kind).ar || '';
+  if(!ar || ar.toLowerCase() === lab.toLowerCase()) return lab;
+  return lab + ' — ' + ar;
+}
 function showReminderPart(card, comp){
   var html = '<div class="dialog" data-act="close-modal"><div class="box" onclick="event.stopPropagation()">' +
     '<span class="kick">' + esc(kindInfo(comp.kind).label) + '</span><h3 class="en">' + esc(card.name || card.chapter || '') + '</h3>' +
-    '<div class="block"><span class="lab">' + esc(kindInfo(comp.kind).label) + ' — ' + esc(kindInfo(comp.kind).ar) + '</span><p>' + esc(comp.text) + '</p></div>' +
+    '<div class="block"><span class="lab">' + esc(partLabel(comp.kind)) + '</span><p>' + esc(comp.text) + '</p></div>' +
     '<div class="row" style="margin-top:16px">' +
     (card.drug ? '<button class="btn primary" data-act="open-drug" data-drug="' + esc(card.drug) + '">Study ' + esc(card.drug) + '</button>' : '') +
     '<button class="btn secondary" data-act="close-modal">Close</button></div></div></div>';
@@ -2383,7 +2449,7 @@ function showReminder(card){
   var html = '<div class="dialog" data-act="close-modal"><div class="box" onclick="event.stopPropagation()">' +
     '<span class="kick">Reminder</span><h3 class="en">' + esc(card.name) + '</h3>';
   card.comps.forEach(function(c){
-    html += '<div class="block"><span class="lab">' + (c.kind === 'uses' ? kindInfo(c.kind).label : kindInfo(c.kind).label + ' — ' + kindInfo(c.kind).ar) + '</span><p>' + esc(c.text) + '</p></div>';
+    html += '<div class="block"><span class="lab">' + esc(partLabel(c.kind)) + '</span><p>' + esc(c.text) + '</p></div>';
   });
   html += '<div class="row" style="margin-top:16px">' +
     (card.drug ? '<button class="btn primary" data-act="open-drug" data-drug="' + esc(card.drug) + '">Study ' + esc(card.drug) + '</button>' : '') +

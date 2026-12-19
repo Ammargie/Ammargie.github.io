@@ -12,7 +12,7 @@ window.PATHO = [
   {
     id: 'p-lobar-stages', ch: 'PNEUMONIA', imp: 'red', img: 'pages/imp-02.webp',
     q: 'Lobar pneumonia — Morphology',
-    a: '1. Congestion (24 hours): heavy, red, oedematous lung; alveoli filled with protein-rich exudate and hyperaemic capillaries.\n2. Red hepatisation (few days): red, solid, airless lung with liver-like consistency; alveoli filled with neutrophils, lymphocytes, macrophages, red cells and fibrin.\n3. Grey hepatisation (few days): dry, grey, firm, solid lung; lysis of RBCs and accumulation of fibrin which shrinks away from the alveoli.\n4. Resolution (8–10 days if untreated): liquefaction and absorption of the exudate, enzymatic digestion of inflammatory debris by macrophages, and the lung returns to normal.'
+    a: 'Four stages.\n1. Congestion: 24 hrs.\n- heavy, red, edema.\n- Microscopic: lung alveoli: filled with protein rich exudate.\n- capillaries: hyperemia.\n2. Red hepatization: few days.\n- red solid airless lobe, liver-like consistency.\n- Microscopic: the alveolar spaces: filled with neutrophils, lymphocytes, macrophages, red cells, and fibrin.\n3. Grey hepatization: few days.\n- dry, grey, firm, solid.\n- Microscopic: Lysis of RBC\'s.\n- accumulation of fibrin \u2192 shrinks away from alveoli.\n4. Resolution: in 8-10 days in untreated cases.\n- liquefaction and absorption of Exudates.\n- enzymatic digestion of inflammatory debris macrophages, coughed up.\n- the lung returns to normal.\n- Fate: most cases resolution.\n- Complications (not common): failure of resolution \u2192 Carnification.'
   },
   {
     id: 'p-lobar-cause', ch: 'PNEUMONIA', imp: 'red', img: 'pages/imp-02.webp',
