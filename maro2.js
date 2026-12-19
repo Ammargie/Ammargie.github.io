@@ -173,10 +173,22 @@ var css = ''
 + '.ysel .yopt.on .yname::after{content:" \\2713";color:var(--teal)}'
 + '.goalcard{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);margin:0 0 14px}'
 + '.goalcard .st{display:flex;flex-direction:column;gap:2px}'
-+ '.vtitle{display:flex;flex-direction:column;align-items:center;gap:2px;margin:2px 0 6px}'
-+ '.vtitle .vwrap{font-family:\'Noto Naskh Arabic\',\'Noto Sans Arabic\',\'Geeza Pro\',\'Cairo\',system-ui,sans-serif;font-size:22px;font-weight:800;color:var(--ink);direction:rtl;unicode-bidi:isolate}'
-+ '.vtitle .vref{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.4px}'
-+ '.mline{text-align:center;font-size:13.5px;font-weight:700;color:var(--muted);margin:0 0 10px}'
++ '.ayah{position:relative;margin:4px auto 16px;max-width:520px;padding:15px 18px 13px;border-radius:18px;text-align:center;border:1px solid rgba(201,162,63,.30);background:radial-gradient(130% 150% at 50% 0%,rgba(201,162,63,.10),rgba(201,162,63,0) 72%)}'
++ '.ayah .arule{display:flex;align-items:center;justify-content:center;gap:10px}'
++ '.ayah .arule:before,.ayah .arule:after{content:\'\';height:1px;flex:1;background:linear-gradient(90deg,rgba(201,162,63,0),#c9a23f,rgba(201,162,63,0))}'
++ '.ayah .adia{width:7px;height:7px;flex:0 0 7px;transform:rotate(45deg);background:linear-gradient(135deg,#f3d98b,#b98a2a);box-shadow:0 0 9px rgba(201,162,63,.55)}'
++ '.ayah .atext{margin:10px 0 0;direction:rtl;unicode-bidi:isolate;text-align:center;font-family:\'Amiri\',\'Noto Naskh Arabic\',\'Geeza Pro\',\'Cairo\',serif;font-size:clamp(21px,6.2vw,28px);line-height:1.95;font-weight:700;color:#9a6a18;overflow-wrap:break-word;word-break:normal;text-wrap:balance}'
++ '.ayah .aref{margin:8px 0 0;font-size:11px;font-weight:800;letter-spacing:.7px;color:#9a6a18;opacity:.8;direction:ltr;unicode-bidi:isolate}'
++ '.ayah .arule.b{margin-top:10px}'
++ '@supports ((-webkit-background-clip:text) or (background-clip:text)){'
++ '.ayah .atext{background:linear-gradient(180deg,#c9a23f,#a9761f 60%,#7d540f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}'
++ '}'
++ '[data-theme="dark"] .ayah{border-color:rgba(201,162,63,.34);background:radial-gradient(130% 150% at 50% 0%,rgba(226,193,110,.13),rgba(226,193,110,0) 72%)}'
++ '[data-theme="dark"] .ayah .atext{color:#e2c16e}'
++ '[data-theme="dark"] .ayah .aref{color:#d8b567;opacity:.9}'
++ '@supports ((-webkit-background-clip:text) or (background-clip:text)){'
++ '[data-theme="dark"] .ayah .atext{background:linear-gradient(180deg,#f7e6b4,#e2c16e 50%,#b98a2a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}'
++ '}'
 + '.climb{width:100%;height:auto;display:block;margin:2px 0 10px;border-radius:16px}'
 + '.climb .sky{fill:url(#clSky)}'
 + '.climb .g1{stop-color:var(--sky-a)}'
@@ -609,9 +621,13 @@ function rankView(){
   stepUp = lastPoints !== null && p > lastPoints;
   lastPoints = p;
   var line = LINES[Math.floor(Date.now() / 3600000) % LINES.length];
-  var h = '<div class="vtitle"><span class="vwrap" dir="rtl" lang="ar">\u0644\u0627 \u064a\u0643\u0644\u0641 \u0627\u0644\u0644\u0647 \u0646\u0641\u0633\u064b\u0627 \u0625\u0644\u0627 \u0648\u0633\u0639\u0647\u0627</span>' +
-    '<span class="vref">Qur\'an 2:286</span></div>';
-  h += '<p class="mline">' + esc(line) + '</p>';
+  var mv = MOTI[Math.floor(Date.now() / 86400000) % MOTI.length];
+  var h = '<div class="ayah">' +
+    '<div class="arule" aria-hidden="true"><span class="adia"></span></div>' +
+    '<p class="atext" dir="rtl" lang="ar">' + mv.a + '</p>' +
+    '<div class="aref">' + mv.r + '</div>' +
+    '<div class="arule b" aria-hidden="true"><span class="adia"></span></div>' +
+    '</div>';
   h += '<div class="rankhead"><span class="lab">Your climb</span>' +
     '<div class="rrow"><span class="tier">' + esc(stageLabel(idx)) + '</span><span class="pts">' + p + ' points</span></div>' +
     mountainSVG(idx, frac) +
