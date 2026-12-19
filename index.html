@@ -423,6 +423,14 @@ p{margin:0 0 10px}
 }
 .card .kind{position:absolute;top:14px;left:14px;font-size:12px;font-weight:800;letter-spacing:.4px;color:var(--teal-d);background:var(--teal-soft);border-radius:8px;padding:2px 9px}
 .card .harddot{position:absolute;top:14px;right:14px;font-size:12px;font-weight:800;color:var(--amber);background:var(--amber-soft);border-radius:8px;padding:2px 9px}
+.examline{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12.5px;line-height:1.4;padding:7px 10px;margin:0 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card-2)}
+.examline .el-lab{font-weight:900;letter-spacing:.6px;text-transform:uppercase;font-size:10.5px;color:var(--teal)}
+.examline .el-what{font-weight:700;color:var(--ink)}
+.examline .el-in{color:var(--muted);margin-left:auto}
+.chaprow .contlab{display:inline-block;margin-left:8px;font-size:10.5px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:var(--teal)}
+.cprog{display:block;flex:0 0 100%;height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin:2px 0 6px}
+.cprog i{display:block;height:100%;background:var(--green);border-radius:3px;transition:width .2s ease}
+.cprog.full{background:var(--green)}
 .card .skipdot{font-size:12px;font-weight:800;color:var(--muted,#7a7f8c);background:rgba(127,133,148,.16);border-radius:8px;padding:2px 9px}
 .wrap.rail-on{padding-left:46px}
 .skiprail{position:fixed;left:2px;top:78px;bottom:58px;width:38px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;z-index:60;-webkit-overflow-scrolling:touch}
@@ -1067,15 +1075,34 @@ function sectionSort(a, b){
   if(na && nb) return (+na[1]) - (+nb[1]);
   if(na) return -1; if(nb) return 1; return 0;
 }
+/* how many of one book's cards he has solved, and whether he has started it */
+function bookProgress(key){
+  var cards = allCards(), solved = 0, total = 0, started = false;
+  for(var i = 0; i < cards.length; i++){
+    var c = cards[i];
+    if(chapKey(c) !== key) continue;
+    total++;
+    var st = status[c.id];
+    if(st){ started = true; }
+    if(st === 'known') solved++;
+  }
+  return { total: total, solved: solved, started: started, all: total > 0 && solved >= total };
+}
 function chapRow(val, text, count, isSel, doneKey){
+  var bp = bookProgress(val);
+  var pct = bp.total ? Math.round(bp.solved / bp.total * 100) : 0;
+  var cont = (bp.started && !bp.all) ? 'Continue' : '';
   var arabic = /[\u0600-\u06FF]/.test(text);
   var finished = isDone('book:' + val);
   return '<div class="chaprow">' +
     '<button class="chapbtn' + (isSel ? ' sel' : '') + '" data-act="pick-book" data-book="' + esc(val) + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
-      '<span class="cc">' + ar(count) + '</span><span class="cn' + (arabic ? ' ar' : '') + '">' + esc(text) + '</span></button>' +
+      '<span class="cc">' + ar(count) + '</span><span class="cn' + (arabic ? ' ar' : '') + '">' + esc(text) +
+        (cont ? '<span class="contlab">' + cont + '</span>' : '') + '</span></button>' +
     '<button class="cbtick' + (finished ? ' on' : '') + '" data-act="tick-book" data-book="' + esc(val) + '"' +
       ' aria-pressed="' + (finished ? 'true' : 'false') + '" aria-label="Mark this book finished" title="Mark finished when you are done">' +
-      (finished ? '\u2713' : '') + '</button></div>';
+      (finished ? '\u2713' : '') + '</button>' +
+    '<span class="cprog' + (bp.all ? ' full' : '') + '" aria-label="' + ar(bp.solved) + ' of ' + ar(bp.total) + ' solved">' +
+      '<i style="width:' + pct + '%"></i></span></div>';
 }
 function subjectOf(ch, book, card){
   var t = String(ch || '');
@@ -1637,7 +1664,23 @@ function renderHome(){
       '<span class="name">' + esc(name) + '</span><span class="count">' + ar(count) + '</span></span>' +
       '<span class="ar">' + esc(sub) + '</span></button>';
   }
-  var html = '<div class="bar"><span class="chip">' + ar(cards.length) + ' cards</span></div>' +
+  /* one thin line for the next exam, nothing else around it */
+  var examLine = '';
+  try{
+    var ex = window.MARO_EXAMS && window.MARO_EXAMS.next ? window.MARO_EXAMS.next() : null;
+    if(ex){
+      var ms = window.MARO_EXAMS.at(ex) - Date.now();
+      var days = Math.floor(ms / 86400000), hours = Math.floor((ms % 86400000) / 3600000);
+      var when = days >= 1 ? ar(days) + (days === 1 ? ' day' : ' days') : ar(hours) + (hours === 1 ? ' hour' : ' hours');
+      var d = new Date(ex.date + 'T' + (ex.start || '00:00') + ':00');
+      var dateTxt = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+      examLine = '<div class="examline"><span class="el-lab">Next exam</span>' +
+        '<span class="el-what">' + esc(ex.title) + '</span>' +
+        '<span class="el-in">in ' + when + ' \u00b7 ' + esc(dateTxt) + '</span></div>';
+    }
+  }catch(e){}
+  var html = examLine +
+    '<div class="bar"><span class="chip">' + ar(cards.length) + ' cards</span></div>' +
     '<h1 style="margin:2px 0 4px">All sections</h1>' +
     '<p class="muted" style="margin:0 0 14px">Three doctors. Open one and solve.</p>' +
     '<div class="panel">' +
@@ -1886,6 +1929,7 @@ function renderKind(){
     if(state.flipped){
       html += '<div class="row two" style="margin-top:12px"><button class="btn primary" data-act="knew">I knew it</button>' +
         '<button class="btn secondary" data-act="forgot">I forgot it</button></div>' +
+        '<div class="row" style="margin-top:8px"><button class="btn ghost" data-act="next-card" style="flex:1">Skip \u203a</button></div>' +
         '<p class="muted" style="margin-top:8px;text-align:center">Or swipe the card: right = I knew it · left = I forgot it</p>';
     } else {
       html += '<p class="muted" style="margin-top:10px">Flip the card first, then choose whether you knew it or forgot it.</p>';
@@ -2000,6 +2044,12 @@ function startRound(cards){
               drug: state.drug || '', at: Date.now() };
   writeLastSec(lastSec);
   var saved = posMap[_dk];
+  /* coming back to a book he was in: the deck key can differ once the selection is cleared,
+     so fall back to the position saved for that book */
+  if(!saved && cards.length){
+    var firstKey = chapKey(cards[0]);
+    saved = posMap['chapter:' + firstKey] || posMap['kind:' + state.kind];
+  }
   if(saved && (saved.id || typeof saved.i === 'number')){
     var at = saved.id ? state.queue.indexOf(saved.id) : -1;
     if(at < 0 && typeof saved.i === 'number') at = Math.min(Math.max(0, saved.i), Math.max(0, state.queue.length - 1));
@@ -2008,6 +2058,8 @@ function startRound(cards){
   state.total = cards.length;
   state.flipped = false; state.repeats = 0; state.note = ''; state.hist = []; state.acc = false; state.back = []; state.i = 0;
   var _sk = skipLog[_dk]; state.skipList = Array.isArray(_sk) ? _sk.slice() : [];
+  /* resuming: the counter must show the number he stopped on, not 1 */
+  if(saved && typeof saved.i === 'number' && saved.i > 0){ state.i = saved.i; }
 }
 function roundCards(){
   var cards = allCards();
