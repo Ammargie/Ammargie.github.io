@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f6f2e9">
 <title>Exam revision cards — MARO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/maro-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/maro-16.png">
+<link rel="apple-touch-icon" href="icons/maro-180.png">
+<link rel="mask-icon" href="icons/maro-32.png" color="#1a1813">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -53,6 +58,9 @@ p{margin:0 0 10px}
 #topnote{white-space:nowrap;font-size:12px;line-height:1.2}
 @media (max-width:560px){#topnote{flex-basis:100%;text-align:start;margin-top:-2px}}
 .brand{font-weight:900;font-size:15px;color:var(--teal-d);letter-spacing:.3px}
+.brand{display:inline-flex;align-items:center;gap:7px}
+.brandmark{width:22px;height:22px;border-radius:6px;display:block;flex:none;box-shadow:0 0 0 1px rgba(26,24,19,.12)}
+[data-theme="dark"] .brandmark{box-shadow:0 0 0 1px rgba(214,178,92,.38)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin:20px 0;box-shadow:var(--shadow)}
 .panel>h2{display:flex;align-items:center;gap:8px}
 .panel>h2::before{content:"";width:4px;height:20px;border-radius:2px;background:var(--teal);display:inline-block}
@@ -437,7 +445,7 @@ body.selon{padding-bottom:84px}
     <button class="hbtn" type="button" data-act="home" aria-label="Home" title="Home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg>
     </button>
-    <span class="brand">عمار / MARO</span>
+    <span class="brand"><img class="brandmark" src="icons/maro-180.png" alt="" width="22" height="22" decoding="async"><span>عمار / MARO</span></span>
     <span class="tctl"><button class="timerpill" id="focusBtn" type="button" aria-label="Focus timer" title="Focus timer — tap to start">⏱ <span id="focusT">Focus</span></button><button class="btn ghost" id="themeBtn" type="button" aria-label="Theme">ليلي</button></span><span class="muted" id="topnote"></span>
   </div>
   <div id="view"></div>
