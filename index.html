@@ -66,7 +66,21 @@ h2{font-size:20px;margin:0 0 4px;font-weight:700}
 p{margin:0 0 10px}
 .muted{color:var(--muted);font-size:15px}
 .fact{display:inline-block;background:var(--teal-soft);color:var(--teal-d);font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px;margin-bottom:10px}
-.topbar{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:6px}
+.topbar{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin-bottom:6px}
+.topbar .brand{flex:0 0 auto}
+.topbar .brand>span{white-space:nowrap}
+@media (max-width:430px){
+  .bname{display:none}
+  .topbar{gap:4px 5px}
+  .tctl{gap:4px}
+  .hbtn{width:34px;height:34px;flex:0 0 34px}
+  .sndbtn{width:28px;height:28px;font-size:15px}
+  .timerpill{padding:7px 9px;font-size:13px;gap:4px}
+  .timerpill.icn{width:30px;min-width:30px;font-size:15px}
+  .tctl .btn{padding:7px 8px;font-size:13px}
+  .brand{font-size:13.5px;gap:5px}
+  .brandmark{width:20px;height:20px}
+}
 .topbar .brand{margin-inline-end:auto}
 .tctl{display:flex;align-items:center;gap:8px}
 #topnote{white-space:nowrap;font-size:12px;line-height:1.2}
@@ -74,6 +88,14 @@ p{margin:0 0 10px}
 .brand{font-weight:900;font-size:15px;color:var(--teal-d);letter-spacing:.3px}
 .brand{display:inline-flex;align-items:center;gap:7px}
 .brandmark{width:22px;height:22px;border-radius:6px;display:block;flex:none}
+.timerpill.restart{border-color:var(--teal);color:var(--teal-d);font-weight:800}
+.sndbtn{flex:none;width:30px;height:30px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:16px;line-height:1;cursor:pointer;font-family:inherit;padding:0;margin-inline-start:2px}
+.sndbtn.on{border-color:var(--teal);color:var(--teal-d);background:var(--amber-soft)}
+.sndpop{position:absolute;z-index:60;top:56px;inset-inline-end:10px;max-width:calc(100% - 20px);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 34px rgba(58,47,20,.16);padding:10px 12px}
+.sndpop[hidden]{display:none}
+.sndpop .soundbar{margin:0;flex-wrap:nowrap}
+.wrap{position:relative}
+.timerpill.restart[hidden]{display:none}
 .brandmark.bm-dark{display:none}
 [data-theme="dark"] .brandmark.bm-light{display:none}
 [data-theme="dark"] .brandmark.bm-dark{display:block;box-shadow:0 0 0 1px rgba(214,178,92,.38)}
@@ -481,9 +503,10 @@ body.selon{padding-bottom:84px}
     <button class="hbtn" type="button" data-act="home" aria-label="Home" title="Home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg>
     </button>
-    <span class="brand"><img class="brandmark bm-light" src="icons/maro-gold-180.png" alt="" width="22" height="22" decoding="async"><img class="brandmark bm-dark" src="icons/maro-180.png" alt="" width="22" height="22" decoding="async"><span>عمار / MARO</span></span>
-    <span class="tctl"><button class="timerpill" id="focusBtn" type="button" aria-label="Focus timer" title="Focus timer — tap to start">⏱ <span id="focusT">Focus</span></button><button class="btn ghost" id="themeBtn" type="button" aria-label="Theme">ليلي</button></span><span class="muted" id="topnote"></span>
+    <span class="brand"><img class="brandmark bm-light" src="icons/maro-gold-180.png" alt="" width="22" height="22" decoding="async"><img class="brandmark bm-dark" src="icons/maro-180.png" alt="" width="22" height="22" decoding="async"><span><span class="bname">عمار / </span>MARO</span></span><button class="sndbtn" id="sndBtn" type="button" aria-label="Sounds" title="الأصوات">♪</button>
+    <span class="tctl"><button class="timerpill" id="focusBtn" type="button" aria-label="Focus timer" title="Focus timer — tap to start">⏱ <span id="focusT">Focus</span></button><button class="timerpill icn" id="focusRestart" type="button" aria-label="Start the focus over" title="ابدأ من الأول">↺</button><button class="btn ghost" id="themeBtn" type="button" aria-label="Theme">ليلي</button></span><span class="muted" id="topnote"></span>
   </div>
+  <div id="sndPop" class="sndpop" hidden></div>
   <div id="appbar" class="appbar noprint" hidden>
     <span class="atxt" id="atxt"></span>
     <button class="abtn" type="button" id="ainstall" hidden>ثبّت</button>
@@ -1392,7 +1415,7 @@ function renderKind(){
       (state.acc ? '<div class="accbox"><div class="row" style="margin-bottom:8px">' +
         '<button class="btn ' + (isDone(dkey) ? 'sel' : 'ghost') + '" data-act="toggle-done">' + (isDone(dkey) ? '✓ Done' : 'Mark done') + '</button>' +
         '<button class="btn ghost" data-act="restart">From the start</button></div>' + grpRow + '</div>' : '') +
-      '<div class="progress"><span style="width:' + pct + '%"></span></div>' + pinBar(current) + soundBar();
+      '<div class="progress"><span style="width:' + pct + '%"></span></div>' + pinBar(current);
     var kk = kindInfo(current.kind);
     var ans = answerHTML(current);
     if(state.flipped){
@@ -1632,6 +1655,47 @@ function paintSound(){
   if(m) m.textContent = snd.muted ? '🔇' : '🔊';
   var v = document.getElementById('sndvol');
   if(v && snd.vol != null) v.value = String(snd.vol);
+  var sb = document.getElementById('sndBtn');
+  if(sb){
+    sb.classList.toggle('on', !!snd.cur);
+    sb.textContent = '♪';
+    sb.title = snd.cur ? 'الأصوات — شغال' : 'الأصوات';
+  }
+}
+
+/* the sounds live in the header: one button, a small popup, and the audio keeps playing
+   while he moves around the site */
+function sndPopToggle(force){
+  var pop = document.getElementById('sndPop');
+  if(!pop) return;
+  var open = (typeof force === 'boolean') ? force : pop.hidden;
+  if(!open){ pop.hidden = true; return; }
+  pop.innerHTML = soundBar();
+  pop.hidden = false;
+  var tb = document.querySelector('.topbar'), wrap = document.querySelector('.wrap');
+  if(tb && wrap){
+    var top = tb.getBoundingClientRect().bottom - wrap.getBoundingClientRect().top + 8;
+    pop.style.top = Math.max(8, Math.round(top)) + 'px';
+  }
+  bindSound();
+  paintSound();
+}
+function sndBindHeader(){
+  var b = document.getElementById('sndBtn');
+  if(b && !b.dataset.bound){
+    b.dataset.bound = '1';
+    b.addEventListener('click', function(ev){ ev.stopPropagation(); sndPopToggle(); });
+  }
+  if(!document.body.dataset.sndOut){
+    document.body.dataset.sndOut = '1';
+    document.addEventListener('click', function(ev){
+      var pop = document.getElementById('sndPop');
+      if(!pop || pop.hidden) return;
+      if(ev.target.closest('#sndPop') || ev.target.closest('#sndBtn')) return;
+      pop.hidden = true;
+    });
+  }
+  paintSound();
 }
 function bindSound(){
   var bar = document.querySelector('.soundbar');
@@ -1716,6 +1780,11 @@ function focusInit(){
     });
     b.addEventListener('contextmenu', function(ev){ ev.preventDefault(); focusReset(); });
   }
+  var rb = document.getElementById('focusRestart');
+  if(rb){
+    rb.addEventListener('click', function(){ focusReset(); focusStart(); });
+  }
+  sndBindHeader();
   focusPaint();
 }
 function sndLoad(){
