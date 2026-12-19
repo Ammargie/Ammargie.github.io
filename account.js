@@ -46,7 +46,7 @@ function addMeBtn(uid){
   return '<button class="btn primary addme" data-a="add-friend" data-id="' + esc(uid) + '">أضفني</button>';
 }
 window.MARO_ADDFRIEND = function(){
-  if(!session){ go('account'); toast('سجل دخول الأول عشان تضيفني.'); return; }
+  if(!session){ go('account'); toast('Sign in first so you can add me.'); return; }
   go('friends');
   loadOwnerProf().then(function(o){
     setTimeout(function(){
@@ -477,7 +477,7 @@ function savePvAll(v){
   if(!session) return;
   pvAll = v;
   sb.from('profile_privacy').upsert({ user_id: session.user.id, hide_all: v, updated_at: new Date().toISOString() })
-    .then(function(r){ if(r.error) toast(errText(r.error)); else toast(v ? 'أرقامك بقت مخفية عن كل الأصحاب.' : 'الأصحاب يقدروا يشوفوا أرقامك.'); },
+    .then(function(r){ if(r.error) toast(errText(r.error)); else toast(v ? 'Your numbers are now hidden from all friends.' : 'Your friends can see your numbers.'); },
           function(e){ toast(errText(e)); });
   MARO.render();
 }
@@ -712,25 +712,25 @@ function loadSent(){
 function takeSent(uid){
   sb.rpc('friends_sent').then(function(r){
     var row = (r.data || []).filter(function(x){ return x.from_user === uid; })[0];
-    if(!row || !row.ids || !row.ids.length){ toast('مفيش كروت.'); return; }
+    if(!row || !row.ids || !row.ids.length){ toast('No cards.'); return; }
     var review = (MARO.local().review || []).slice();
     var added = 0;
     row.ids.forEach(function(id){ if(review.indexOf(id) < 0){ review.push(id); added++; } });
     MARO.setLocal({ review: review });
     queuePush();
-    toast('اتضاف ' + ar(added) + ' كارت لأخطائي.');
+    toast(added + ' cards added to My mistakes.');
     loadSent();
   });
 }
 
 function sendHard(uid, name){
   var hard = MARO.local().hard || [];
-  if(!hard.length){ toast('مفيش عندك كروت معلّمة صعب.'); return; }
+  if(!hard.length){ toast('You have no cards marked hard.'); return; }
   var sent = getSent();
   sent[uid] = { ids: hard.slice(), at: Date.now() };
   setSent(sent);
   queuePush();
-  toast('اتبعت ' + ar(hard.length) + ' كارت صعب' + (name ? ' لـ' + name : '') + '.');
+  toast(hard.length + ' hard cards sent' + (name ? ' to ' + name : '') + '.');
 }
 
 /* ---- one friend, chapter by chapter ---- */
@@ -828,10 +828,10 @@ function publishNews(){
   var t = (byId('nw-title') || {}).value || '';
   var b = (byId('nw-body') || {}).value || '';
   t = t.trim();
-  if(!t){ toast('اكتب عنوان الأول.'); return; }
+  if(!t){ toast('Write a title first.'); return; }
   sb.from('announcements').insert({ title: t, body: b.trim() || null }).then(function(r){
     if(r.error){ toast(errText(r.error)); return; }
-    toast('اتنشر.');
+    toast('Published.');
     loadNews().then(function(){ MARO.render(); });
   });
 }
@@ -1043,9 +1043,9 @@ function signOut(){
 
 function searchFriends(){
   var q = ((byId('fr-q') || {}).value || '').trim();
-  if(q.length < 2){ toast('اكتب حرفين على الأقل.'); return; }
+  if(q.length < 2){ toast('Type at least two letters.'); return; }
   sb.from('profiles').select('id,username,avatar').ilike('username', '%' + q + '%').neq('id', session.user.id).limit(12).then(function(r){
-    if(r.error){ toast('حصلت مشكلة في البحث.'); return; }
+    if(r.error){ toast('Something went wrong with the search.'); return; }
     paintResults(r.data || [], q);
   });
 }
@@ -1055,7 +1055,7 @@ function addFriend(uid){
   if(mine){ setFriendStatus(mine.id, 'accepted'); return; }
   sb.from('friendships').insert({ requester: session.user.id, addressee: uid, status: 'pending' }).then(function(r){
     if(r.error){ toast(errText(r.error)); return; }
-    toast('اتبعت الطلب.');
+    toast('Request sent.');
     loadFriends();
     var q = ((byId('fr-q') || {}).value || '').trim();
     if(q) searchFriends();
@@ -1065,7 +1065,7 @@ function addFriend(uid){
 function setFriendStatus(id, status){
   sb.from('friendships').update({ status: status }).eq('id', id).then(function(r){
     if(r.error){ toast(errText(r.error)); return; }
-    toast(status === 'accepted' ? 'بقيتوا أصحاب.' : 'اتشال.');
+    toast(status === 'accepted' ? 'You are friends now.' : 'Removed.');
     loadFriends();
   });
 }
@@ -1073,7 +1073,7 @@ function setFriendStatus(id, status){
 function removeFriend(id){
   sb.from('friendships').delete().eq('id', id).then(function(r){
     if(r.error){ toast(errText(r.error)); return; }
-    toast('اتشال من أصحابك.');
+    toast('Removed from your friends.');
     loadFriends();
   });
 }
@@ -1119,8 +1119,8 @@ document.addEventListener('click', function(ev){
     try{
       if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(nm);
       else { var t = document.createElement('textarea'); t.value = nm; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); }
-      toast('اتنسخ الاسم: ' + nm);
-    }catch(e){ toast('الاسم: ' + nm); }
+      toast('Username copied: ' + nm);
+    }catch(e){ toast('Username: ' + nm); }
     return;
   }
   if(a === 'pick-av'){
@@ -1145,7 +1145,7 @@ document.addEventListener('click', function(ev){
   if(a === 'publish-news'){ publishNews(); return; }
   if(a === 'owner'){ go('owner'); return; }
   if(a === 'owner-refresh'){ loadOwner(); return; }
-  if(a === 'sync'){ pullSync(true).then(function(){ toast('اتزامن.'); }); return; }
+  if(a === 'sync'){ pullSync(true).then(function(){ toast('Synced.'); }); return; }
   if(a === 'search-friends'){ searchFriends(); return; }
   if(a === 'add-friend'){ addFriend(el.getAttribute('data-id')); return; }
   if(a === 'accept'){ setFriendStatus(el.getAttribute('data-id'), 'accepted'); return; }

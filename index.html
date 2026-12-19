@@ -340,7 +340,7 @@ function pSrcLabel(){ return pSrcInfo(state.psrc).label; }
 function pChip(src){
   var info = pSrcInfo(src.id), on = state.psrc === src.id;
   return '<button class="btn ' + (on ? 'sel' : 'ghost') + ' impchip' + (info.ready ? '' : ' dim') + '" data-act="pick-psrc" data-psrc="' + esc(src.id) + '">' +
-    esc(info.label) + (info.ready ? '' : ' <span class="cnum">قريباً</span>') + '</button>';
+    esc(info.label) + (info.ready ? '' : ' <span class="cnum">soon</span>') + '</button>';
 }
 function pSrcRow(){
   return '<div class="improw">' + PSOURCES.map(pChip).join('') + '</div>';
@@ -697,7 +697,7 @@ function renderDoctor(){
   var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button>' +
     '<span class="chip">' + ar(cards.length) + ' كارت</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
-    '<p class="muted">اختار الجزء اللي عايز تذاكره.</p><div class="sections">';
+    '<p class="muted">Choose the part you want to study.</p><div class="sections">';
   ['explain','moa','uses'].forEach(function(k){
     var list = cards.filter(function(c){ return c.kind === k; });
     if(!list.length) return;
@@ -986,7 +986,7 @@ function pushHist(){
 }
 function undoStep(){
   var h = state.hist.pop();
-  if(!h){ toast('مفيش سؤال ترجع له.'); return; }
+  if(!h){ toast('Nothing to go back to.'); return; }
   state.queue = h.queue.slice();
   if(h.had){ status[h.id] = h.st; } else { delete status[h.id]; }
   if(h.hadAt){ statusAt[h.id] = h.atv; } else { delete statusAt[h.id]; }
@@ -1127,7 +1127,7 @@ view.addEventListener('click', function(ev){
   }
   if(act === 'pick-psrc'){
     var pid = el.getAttribute('data-psrc') || 'mapoma';
-    if(!pSrcInfo(pid).ready){ toast('ملف ' + pSrcInfo(pid).label + ' لسه موصلش.'); return; }
+    if(!pSrcInfo(pid).ready){ toast(pSrcInfo(pid).label + ' has not sent his file yet.'); return; }
     state.psrc = pid; store.set('maro.psrc.v1', pid); render(); return;
   }
   if(act === 'pick-imp'){
@@ -1150,7 +1150,7 @@ view.addEventListener('click', function(ev){
   if(act === 'start'){ state.view = 'kind'; state.note = ''; startRound(roundCards()); render(); return; }
   if(act === 'only-hard-setup'){ state.onlyHard = !state.onlyHard; render(); return; }
   if(act === 'review-start'){
-    if(!reviewCards().length){ toast('أخطائي فاضية.'); return; }
+    if(!reviewCards().length){ toast('My mistakes list is empty.'); return; }
     state.kind = 'review'; state.mode = 'repeat'; state.year = ''; state.onlyHard = false;
     state.view = 'kind'; startRound(reviewCards()); render(); return;
   }
@@ -1158,7 +1158,7 @@ view.addEventListener('click', function(ev){
     var rid = el.getAttribute('data-id');
     reviewIds = reviewIds.filter(function(x){ return x !== rid; }); saveReview(); render(); return;
   }
-  if(act === 'review-clear'){ reviewIds = []; saveReview(); toast('اتمسحت القائمة — تمام.'); render(); return; }
+  if(act === 'review-clear'){ reviewIds = []; saveReview(); toast('List cleared.'); render(); return; }
   if(act === 'open'){
     state.pendingKind = el.getAttribute('data-kind');
     state.kind = state.pendingKind;
@@ -1197,10 +1197,10 @@ view.addEventListener('click', function(ev){
   if(act === 'zoom'){ var cid = state.queue.length ? state.queue[0] : ''; openZoom(el.getAttribute('data-src'), cid); return; }
   if(act === 'zoom-big'){
     var z = modal.querySelector('.zoom');
-    if(z){ z.classList.toggle('big'); el.textContent = z.classList.contains('big') ? 'صغّر' : 'كبّر'; }
+    if(z){ z.classList.toggle('big'); el.textContent = z.classList.contains('big') ? 'Shrink' : 'Zoom'; }
     return;
   }
-  if(act === 'add-me'){ if(window.MARO_ADDFRIEND) window.MARO_ADDFRIEND(); else toast('سجل دخول الأول عشان تضيفني.'); return; }
+  if(act === 'add-me'){ if(window.MARO_ADDFRIEND) window.MARO_ADDFRIEND(); else toast('Sign in first so you can add me.'); return; }
   if(act === 'pick-group'){
     state.grp = el.getAttribute('data-grp') || 'p1';
     state.year = '';
@@ -1228,19 +1228,19 @@ view.addEventListener('click', function(ev){
     return;
   }
   if(act === 'reset-stats'){
-    if(confirm('تصفر كل الإحصائيات؟')){ status = {}; statusAt = {}; saveStatus(); render(); }
+    if(confirm('Reset all stats?')){ status = {}; statusAt = {}; saveStatus(); render(); }
     return;
   }
   if(act === 'add-card'){
     var q = document.getElementById('f-q').value.trim();
     var a = document.getElementById('f-a').value.trim();
     var k = document.getElementById('f-k').value;
-    if(!q || !a){ toast('اكتب السؤال والإجابة الأول.'); return; }
+    if(!q || !a){ toast('Write the question and the answer first.'); return; }
     var yEl = document.getElementById('f-y');
     var card = {id:'mine-' + Date.now() + '-' + Math.random().toString(36).slice(2,7), kind:k, q:q, a:a, year:(yEl ? yEl.value.trim() : '')};
     mine.push(card); saveMine();
     document.getElementById('f-q').value = ''; document.getElementById('f-a').value = '';
-    toast('اتضاف كارت في قسم ' + kindInfo(k).label + '.');
+    toast('Card added to ' + kindInfo(k).label + '.');
     render(); return;
   }
   if(act === 'del-card'){
@@ -1248,7 +1248,7 @@ view.addEventListener('click', function(ev){
     mine = mine.filter(function(c){ return c.id !== did; });
     saveMine();
     hardIds = hardIds.filter(function(x){ return x !== did; }); saveHard();
-    toast('اتمسح الكارت.'); render(); return;
+    toast('Card deleted.'); render(); return;
   }
   if(act === 'copy-text'){ copyText(); return; }
   if(act === 'pdf-hard'){ makePDF(hardCards(), 'MARO-hard-cards'); return; }
@@ -1270,9 +1270,9 @@ function hlHTML(id){
 function openZoom(src, id){
 
   if(!src) return;
-  modal.innerHTML = '<div class="zoom"><div class="zbar"><span>صفحة الكتاب</span>' +
-    '<span style="display:flex;gap:8px"><button class="btn ghost" data-act="zoom-big">كبّر</button>' +
-    '<button class="btn ghost" data-act="close-modal">اقفل</button></span></div>' +
+  modal.innerHTML = '<div class="zoom"><div class="zbar"><span>Book page</span>' +
+    '<span style="display:flex;gap:8px"><button class="btn ghost" data-act="zoom-big">Zoom</button>' +
+    '<button class="btn ghost" data-act="close-modal">Close</button></span></div>' +
     '<span class="zwrap"><img src="' + esc(src) + '" alt="">' + hlHTML(id || '') + '</span></div>';
   modal.hidden = false;
   if(window.MARO_I18N) window.MARO_I18N(modal);
@@ -1280,11 +1280,11 @@ function openZoom(src, id){
 
 function showReminder(card){
   var html = '<div class="dialog" data-act="close-modal"><div class="box" onclick="event.stopPropagation()">' +
-    '<span class="kick">تذكار</span><h3 class="en">' + esc(card.name) + '</h3>';
+    '<span class="kick">Reminder</span><h3 class="en">' + esc(card.name) + '</h3>';
   card.comps.forEach(function(c){
     html += '<div class="block"><span class="lab">' + kindInfo(c.kind).label + ' — ' + kindInfo(c.kind).ar + '</span><p>' + esc(c.text) + '</p></div>';
   });
-  html += '<div class="row" style="margin-top:16px"><button class="btn secondary" data-act="close-modal">اقفل</button></div></div></div>';
+  html += '<div class="row" style="margin-top:16px"><button class="btn secondary" data-act="close-modal">Close</button></div></div></div>';
   modal.innerHTML = html;
   modal.hidden = false;
   if(window.MARO_I18N) window.MARO_I18N(modal);
@@ -1296,7 +1296,7 @@ modal.addEventListener('click', function(ev){
 });
 
 function textOf(list){
-  var out = ['عمار / MARO — كروت مراجعة', ''];
+  var out = ['عمار / MARO — Revision cards', ''];
   KINDS.forEach(function(k){
     var items = list.filter(function(c){ return c.kind === k.kind; });
     if(!items.length) return;
@@ -1308,17 +1308,17 @@ function textOf(list){
 }
 function copyText(){
   var list = hardCards();
-  if(!list.length){ toast('مفيش كروت معلّمة صعب.'); return; }
+  if(!list.length){ toast('No cards marked hard.'); return; }
   var txt = textOf(list);
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(function(){ toast('تم النسخ'); }, function(){ fallbackCopy(txt); });
+    navigator.clipboard.writeText(txt).then(function(){ toast('Copied'); }, function(){ fallbackCopy(txt); });
   } else fallbackCopy(txt);
 }
 function fallbackCopy(txt){
   var ta = document.createElement('textarea');
   ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
   document.body.appendChild(ta); ta.select();
-  try{ document.execCommand('copy'); toast('تم النسخ'); }catch(e){ toast('مش قادر ينسخ، علّم الكارت يدوي.'); }
+  try{ document.execCommand('copy'); toast('Copied'); }catch(e){ toast('Cannot copy — mark the card by hand.'); }
   document.body.removeChild(ta);
 }
 
@@ -1388,9 +1388,9 @@ function buildPdfPages(list){
 }
 
 function makePDF(list, fname){
-  if(!list || !list.length){ toast('\u0645\u0641\u064a\u0634 \u0643\u0631\u0648\u062a.'); return; }
-  if(!window.html2canvas || !window.jspdf){ toast('\u0647\u062c\u0647\u0632 \u0646\u0633\u062e\u0629 \u0644\u0644\u0637\u0628\u0627\u0639\u0629.'); printSheet(list); return; }
-  toast('\u0628\u064a\u062c\u0647\u0632 \u0627\u0644\u0640 PDF\u2026');
+  if(!list || !list.length){ toast('No cards.'); return; }
+  if(!window.html2canvas || !window.jspdf){ toast('Preparing a printable copy.'); printSheet(list); return; }
+  toast('Preparing the PDF…');
   var pages = buildPdfPages(list);
   var stage = document.getElementById('pdfstage');
   var pdf = new window.jspdf.jsPDF({unit:'mm', format:'a4', orientation:'portrait'});
@@ -1399,7 +1399,7 @@ function makePDF(list, fname){
     if(idx >= pages.length){
       pdf.save(fname + '.pdf');
       stage.innerHTML = '';
-      toast('\u0627\u0644\u0640 PDF \u0646\u0632\u0644.');
+      toast('PDF downloaded.');
       return;
     }
     window.html2canvas(pages[idx], {scale:2, backgroundColor:'#ffffff', useCORS:true, logging:false}).then(function(canvas){
@@ -1408,7 +1408,7 @@ function makePDF(list, fname){
       pdf.addImage(img, 'JPEG', 0, 0, 210, 297);
       idx++;
       step();
-    }).catch(function(){ stage.innerHTML = ''; toast('\u062d\u0635\u0644\u062a \u0645\u0634\u0643\u0644\u0629\u060c \u0647\u062c\u0647\u0632 \u0646\u0633\u062e\u0629 \u0644\u0644\u0637\u0628\u0627\u0639\u0629.'); printSheet(list); });
+    }).catch(function(){ stage.innerHTML = ''; toast('Something went wrong — preparing a printable copy.'); printSheet(list); });
   }
   step();
 }
@@ -1422,7 +1422,7 @@ function printSheet(list){
   var page = document.createElement('div');
   page.className = 'pdfpage';
   page.style.height = 'auto';
-  page.innerHTML = '<p class="ph en">MARO Flashcards</p><p class="psub">كروت مراجعة — عمار / MARO</p>';
+  page.innerHTML = '<p class="ph en">MARO Flashcards</p><p class="psub">Revision cards — عمار / MARO</p>';
   pdfBlocks(list).forEach(function(b){ page.appendChild(b); });
   var f = document.createElement('div');
   f.className = 'pf';
