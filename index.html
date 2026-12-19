@@ -558,8 +558,9 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 body.selon{padding-bottom:84px}
 .chapbtn .cb{order:1;position:static;width:16px;height:16px;border:1.5px solid var(--line);border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;line-height:1;flex:0 0 16px;background:transparent}
 .chapbtn .cn{padding-right:0}
-.chapbtn.sel{background:transparent}
-.chapbtn.sel .cn{color:var(--ink);font-weight:700}
+.chapbtn.sel{background:var(--sel-bg);border-radius:10px;box-shadow:inset 0 0 0 2px var(--teal)}
+.chapbtn.sel .cn{color:var(--ink);font-weight:800}
+.chapbtn.sel .cc{color:var(--teal);font-weight:900}
 .chapbtn .cb.on{background:var(--teal);border-color:var(--teal);color:#fff}
 /* one calm card per group: title and count on one line, then plain rows under hairlines */
 .section.doc,.section.patho{grid-column:1/-1;flex-direction:column;align-items:stretch;gap:0;
@@ -934,12 +935,24 @@ function bigChapterOf(c){
     if(m) return m;
     return ['', secTitle(c.sec || '')];
   }
-  if(c.src === 'yasser') return ['Dr. Yasser', secTitle(c.chapter || c.sec || '')];
+  if(c.src === 'yasser'){
+    /* his own Explain book keeps its own numbering: 1.1, 1.2, 2.3 and so on, one row per section */
+    if(c.kind === 'explain') return ['Dr. Yasser', secTitle(c.sec || c.chapter || '')];
+    return ['Dr. Yasser', secTitle(c.chapter || c.sec || '')];
+  }
   if(c.kind === 'tarek') return ['Repeated Questions', c.chapter || ''];
   if(c.kind === 'patho') return ['Pathology', c.chapter || ''];
   return ['', c.chapter || ''];
 }
-function chapKey(c){ var b = bigChapterOf(c); return b[0] || b[1] || ''; }
+function chapKey(c){
+  var b = bigChapterOf(c);
+  /* his Explain book's rows carry the book's own number in front of them */
+  if(b[0] && b[1] && String(b[0]).indexOf('Dr. Yasser') === 0 && c && c.kind === 'explain') return b[0] + ' \u00b7 ' + b[1];
+  return b[0] || b[1] || '';
+}
+/* the row shows the book's own numbering, without the doctor's name repeated in front of it */
+function chapLabel(k){ return String(k).replace(/^Dr\. Yasser \u00b7 /, ''); }
+function secNum(k){ var m = /^(\d+)\.(\d+)/.exec(chapLabel(k)); return m ? (+m[1]) * 1000 + (+m[2]) : 999999; }
 function pageNo(c){ var m = /p\.\s*(\d+)/.exec(String((c && c.book) || '')); return m ? +m[1] : 0; }
 function bookRank(c){ var b = bigChapterOf(c); return BOOK_ORDER[b[0]] || 50; }
 function chaptersOf(list){
@@ -995,8 +1008,10 @@ function selTotals(){
 function syncChapRows(){
   var btns = view.querySelectorAll('.chapbtn');
   for(var i=0;i<btns.length;i++){
-    var b = btns[i], v = b.getAttribute('data-year') || '';
-    var on = v ? isSel(v) : selList().length === 0;
+    var b = btns[i];
+    /* a book row carries its name in data-book; the old chip rows carried data-year */
+    var bk = b.getAttribute('data-book') || '', v = b.getAttribute('data-year') || '';
+    var on = bk ? isSel(bk) : (v ? isSel(v) : selList().length === 0);
     if(on) b.classList.add('sel'); else b.classList.remove('sel');
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     var cb = b.querySelector('.cb');
@@ -1125,10 +1140,14 @@ function chapterRows(fullList, cnt, sel){
   }
   /* books only: no chapters, no per-topic labels between his questions */
   var order = Object.keys(cnt).sort(function(a, b){
-    return (BOOK_ORDER[a] || 50) - (BOOK_ORDER[b] || 50) || String(a).localeCompare(String(b));
+    var d = (BOOK_ORDER[a] || 50) - (BOOK_ORDER[b] || 50);
+    if(d) return d;
+    /* inside one doctor, the book's own numbering decides the order: 1.1 before 1.2 before 1.10 */
+    if(String(a).indexOf('Dr. Yasser') === 0 && String(b).indexOf('Dr. Yasser') === 0) return secNum(a) - secNum(b);
+    return String(a).localeCompare(String(b));
   });
   return order.map(function(b){
-    return chapRow(b, b, cnt[b] || 0, picked.indexOf(b) > -1, null);
+    return chapRow(b, chapLabel(b), cnt[b] || 0, picked.indexOf(b) > -1, null);
   }).join('');
 }
 
@@ -2454,6 +2473,8 @@ view.addEventListener('click', function(ev){
   if(act === 'open'){
     state.pendingKind = el.getAttribute('data-kind');
     state.kind = state.pendingKind;
+    /* a section opens on every doctor's cards; he narrows to one doctor himself if he wants */
+    state.src = '';
     state.onlyHard = false; state.skipOnly = false;
     state.sel = [];
     state.drug = '';
