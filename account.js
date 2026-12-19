@@ -150,7 +150,7 @@ var pickAv = 'a1';
 var note = { text: '', kind: '' };
 var busy = false;
 var friendsCache = { friends: [], incoming: [], outgoing: [], profiles: {} };
-var draft = { email: '', pass: '', name: '' };
+var draft = { email: '', pass: '', name: '', year: '' };
 var news = [];
 var seenAt = '';
 try{ seenAt = localStorage.getItem('maro.news.v1') || ''; }catch(e){}
@@ -283,7 +283,8 @@ function localSnap(){
   return { v: 1, cards: l.cards || [], hard: l.hard || [], review: l.review || [],
            status: l.status || {}, at: l.at || {}, sent: getSent(),
            done: l.done || [], pos: l.pos || {},
-           year: (window.MARO_YEAR ? window.MARO_YEAR() : 'y3'), updated: Date.now() };
+           year: (window.MARO_YEAR ? window.MARO_YEAR() : 'y3'),
+           theme: (window.MARO.themeNow ? window.MARO.themeNow() : ''), updated: Date.now() };
 }
 function uniq(a){
   var seen = {}, out = [];
@@ -335,7 +336,9 @@ function mergeSnaps(remote, local){
     review: uniq((local.review || []).concat(remote.review || [])),
     done: uniq((local.done || []).concat(remote.done || [])),
     pos: pos,
-    year: local.year || remote.year || 'y3',
+    /* the year chosen in Settings is the account's, so the server copy wins on a fresh device */
+    year: (remote && remote.year) || local.year || 'y3',
+    theme: (remote && remote.theme) || local.theme || '',
     status: status, at: at, sent: sent, updated: Date.now()
   };
 }
@@ -345,6 +348,7 @@ function applySnap(snap){
   applying = true;
   setSent(snap.sent || {});
   if(window.MARO_SET_YEAR && snap.year) window.MARO_SET_YEAR(snap.year);
+  if(snap.theme && window.MARO.theme){ try{ window.MARO.theme(snap.theme); }catch(e){} }
   try{
     MARO.setLocal({ cards: snap.cards || [], hard: snap.hard || [], review: snap.review || [], status: snap.status || {}, at: snap.at || {}, done: snap.done || [], pos: snap.pos || {} });
   } finally { applying = false; }
@@ -424,13 +428,14 @@ document.addEventListener('visibilitychange', function(){
 /* ---------------- views ---------------- */
 window.MARO_VIEW = function(v, el){
   if(v === 'home') setTimeout(decorateHome, 0);
-  var mine = (v === 'account' || v === 'friends' || v === 'owner');
+  var mine = (v === 'account' || v === 'friends' || v === 'owner' || v === 'settings');
   document.body.classList.toggle('acctview', mine);
   if(v === 'account'){
     el.innerHTML = accountHTML();
     if(session && !pvLoaded) loadPrivacy().then(function(){ if(MARO.state.view === 'account') MARO.render(); });
     return true;
   }
+  if(v === 'settings'){ el.innerHTML = settingsHTML(); return true; }
   if(v === 'friends'){ el.innerHTML = friendsHTML(); loadFriends(); return true; }
   if(v === 'owner'){ el.innerHTML = ownerHTML(); loadOwner(); return true; }
   if(v === 'news'){ el.innerHTML = newsHTML(); markNewsSeen(); return true; }
@@ -565,6 +570,9 @@ function accountHTML(){
            '<label class="field" for="au-pass">الباسورد</label><input class="inp" id="au-pass" type="password" autocomplete="new-password" placeholder="٦ حروف على الأقل" value="' + esc(draft.pass) + '">' +
            '<label class="field" for="au-name">اسمك في الموقع</label><input class="inp" id="au-name" type="text" autocomplete="username" placeholder="مثال: ammar" style="direction:rtl;text-align:right" value="' + esc(draft.name) + '">' +
            '<label class="field">اختار صورتك</label>' + avatarGrid(pickAv) + customizerHTML(pickAv) + customizerHTML(pickAv) +
+           '<label class="field">Your year</label>' +
+           (window.MARO_YEAR_CHOICES ? window.MARO_YEAR_CHOICES(draft.year || (window.MARO_YEAR ? window.MARO_YEAR() : 'y3'), 'draft-year') : '') +
+           '<p class="muted" style="margin-top:8px">The site shows only the year you pick. You can change it any time in Settings.</p>' +
            '<div class="row" style="margin-top:14px"><button class="btn primary" data-a="signup" ' + (busy ? 'disabled' : '') + '>اعمل حساب</button></div>' +
            '<p class="muted" style="margin-top:10px">بعد ما تعمل الحساب، كروتك اللي على الجهاز ده هتترفع معاك تلقائي.</p>';
     } else {
@@ -600,6 +608,7 @@ function accountHTML(){
   h += studyModeHTML();
   h += privacyHTML();
   h += '<div class="row" style="margin-top:16px">' +
+    '<button class="btn secondary" data-a="settings">Settings</button>' +
     '<button class="btn secondary" data-a="friends">أصدقائي</button>' +
     (profile && profile.is_owner ? '<button class="btn secondary" data-a="owner">صفحة الأونر</button>' : '') +
     '<button class="btn ghost" data-a="sync">زامن دلوقتي</button>' +
@@ -609,6 +618,76 @@ function accountHTML(){
   h += '</div>';
   h += '<div class="row"><button class="btn ghost" data-act="home">رجوع للرئيسية</button></div>';
   return h;
+}
+
+/* ---- settings ---- */
+function yearChoicesHTML(sel){
+  return window.MARO_YEAR_CHOICES ? window.MARO_YEAR_CHOICES(sel, 'set-year') : '';
+}
+function settingsHTML(){
+  var h = '<h1>Settings</h1>';
+  if(!session){
+    h += '<div class="panel"><p class="muted">Sign in first, then your settings live on your account and follow you to any phone.</p>' +
+      '<button class="btn primary" data-a="account">Sign in / new account</button></div>';
+    return h;
+  }
+  var y = window.MARO_YEAR ? window.MARO_YEAR() : 'y3';
+  h += '<div class="panel"><h2>Year</h2>' +
+    '<p class="muted">The site shows only this year: its modules, its cards and its progress. Change it here and it changes on every device you sign in on.</p>' +
+    yearChoicesHTML(y) + '</div>';
+
+  h += '<div class="panel"><h2>Username</h2>' +
+    '<label class="field" for="st-name">Your username</label>' +
+    '<input class="inp" id="st-name" type="text" autocomplete="username" value="' + esc((profile && profile.username) || '') + '">' +
+    '<div class="row" style="margin-top:12px"><button class="btn secondary" data-a="save-username" ' + (busy ? 'disabled' : '') + '>Save username</button></div>' +
+    '<p class="muted" style="margin-top:10px">2 to 20 letters, numbers, _ and . — this is the name your friends add you by.</p></div>';
+
+  h += '<div class="panel"><h2>Password</h2>' +
+    '<label class="field" for="st-p1">New password</label><input class="inp" id="st-p1" type="password" autocomplete="new-password" placeholder="6 characters or more">' +
+    '<label class="field" for="st-p2">Type it again</label><input class="inp" id="st-p2" type="password" autocomplete="new-password">' +
+    '<div class="row" style="margin-top:12px"><button class="btn secondary" data-a="save-pass" ' + (busy ? 'disabled' : '') + '>Change password</button></div>' +
+    '<p class="muted" style="margin-top:10px">You stay signed in on this device after the change.</p></div>';
+
+  h += '<div class="panel"><h2>Account</h2>' +
+    '<p class="muted">Signed in as <b style="direction:ltr;unicode-bidi:isolate">' + esc(session.user.email || '') + '</b></p>' +
+    '<div class="row" style="margin-top:12px"><button class="btn ghost" data-a="signout">Sign out</button></div></div>';
+
+  h += '<div class="row"><button class="btn ghost" data-a="account">Back to account</button></div>';
+  return h;
+}
+function changeYear(id){
+  if(!id) return;
+  if(window.MARO_SET_YEAR) window.MARO_SET_YEAR(id);
+  if(window.MARO_ONCHANGE) window.MARO_ONCHANGE();
+  setNote('Year saved on your account.', 'ok');
+  MARO.render();
+}
+function saveUsername(){
+  if(!session) return;
+  var name = ((byId('st-name') || {}).value || '').trim();
+  if(!/^[\u0600-\u06FFa-zA-Z0-9_. ]{2,20}$/.test(name)){ setNote('2 to 20 letters, numbers, _ and . only.', 'err'); MARO.render(); return; }
+  busy = true;
+  sb.from('profiles').update({ username: name }).eq('id', session.user.id).then(function(r){
+    if(r.error) throw r.error;
+    return loadProfile();
+  }).then(function(){
+    busy = false; setNote('Username saved.', 'ok'); paintButton(); MARO.render();
+  }).catch(function(e){ busy = false; setNote(errText(e), 'err'); MARO.render(); });
+}
+function savePassword(){
+  if(!session) return;
+  var p1 = ((byId('st-p1') || {}).value || '');
+  var p2 = ((byId('st-p2') || {}).value || '');
+  if(p1.length < 6){ setNote('The password needs 6 characters or more.', 'err'); MARO.render(); return; }
+  if(p1 !== p2){ setNote('The two passwords are not the same.', 'err'); MARO.render(); return; }
+  busy = true; setNote('Saving the new password...', ''); MARO.render();
+  sb.auth.updateUser({ password: p1 }).then(function(r){
+    busy = false;
+    if(r.error) throw r.error;
+    var a = byId('st-p1'), b = byId('st-p2');
+    if(a) a.value = ''; if(b) b.value = '';
+    setNote('Password changed.', 'ok'); MARO.render();
+  }).catch(function(e){ busy = false; setNote(errText(e), 'err'); MARO.render(); });
 }
 
 /* ---- friends ---- */
@@ -964,6 +1043,7 @@ function signUp(){
       tab = 'signin'; MARO.render(); return;
     }
     session = r.data.session;
+    if(draft.year && window.MARO_SET_YEAR) window.MARO_SET_YEAR(draft.year);
     return sb.from('profiles').update({ username: name || null, avatar: pickAv, last_seen: new Date().toISOString() }).eq('id', session.user.id)
       .then(function(u){
         if(u.error) throw u.error;
@@ -1167,6 +1247,11 @@ document.addEventListener('click', function(ev){
   if(a === 'signin'){ signIn(); return; }
   if(a === 'save-name'){ saveName(); return; }
   if(a === 'signout'){ signOut(); return; }
+  if(a === 'settings'){ note = { text: '', kind: '' }; go('settings'); return; }
+  if(a === 'set-year'){ changeYear(el.getAttribute('data-year')); return; }
+  if(a === 'draft-year'){ draft.year = el.getAttribute('data-year') || ''; MARO.render(); return; }
+  if(a === 'save-username'){ saveUsername(); return; }
+  if(a === 'save-pass'){ savePassword(); return; }
   if(a === 'friends'){ go('friends'); return; }
   if(a === 'news'){ go('news'); return; }
   if(a === 'publish-news'){ publishNews(); return; }

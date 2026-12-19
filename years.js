@@ -1,16 +1,16 @@
 /* MARO — the year layer.
    A year holds modules, a module holds sections, and every card belongs to a year through its section.
-   Third year carries everything that exists today, unchanged. Second year has no modules yet:
-   it stays empty until the material and the module names arrive. Nothing is invented here. */
+   The order is the order he sees at sign-up and in Settings: first, second, third.
+   Third year carries everything that exists today, unchanged. Second year has his four modules,
+   each empty until its material arrives. First year is on the list with no material yet.
+   Nothing is invented here. */
 window.YEARS = [
   {
-    id: 'y3',
-    name: 'Third year',
-    ar: 'السنة التالتة',
-    modules: [
-      { id: 'pharma', name: 'Pharmacology', ar: 'الفارماكولوجي', sections: ['moussa', 'yasser'] },
-      { id: 'patho',  name: 'Pathology',    ar: 'الباثولوجي',   sections: ['patho', 'tarek'] }
-    ]
+    id: 'y1',
+    name: 'First year',
+    ar: 'السنة الأولى',
+    /* first year is on the list now; its material comes later, nothing is invented here */
+    modules: []
   },
   {
     id: 'y2',
@@ -24,8 +24,18 @@ window.YEARS = [
       { id: 'm207', name: 'Module 207', ar: 'موديول 207', sections: [] },
       { id: 'm208', name: 'Module 208', ar: 'موديول 208', sections: [] }
     ]
+  },
+  {
+    id: 'y3',
+    name: 'Third year',
+    ar: 'السنة التالتة',
+    modules: [
+      { id: 'pharma', name: 'Pharmacology', ar: 'الفارماكولوجي', sections: ['moussa', 'yasser'] },
+      { id: 'patho',  name: 'Pathology',    ar: 'الباثولوجي',   sections: ['patho', 'tarek'] }
+    ]
   }
 ];
+
 window.YEARS_BY = function(id){
   for(var i = 0; i < window.YEARS.length; i++){ if(window.YEARS[i].id === id) return window.YEARS[i]; }
   return window.YEARS[0];

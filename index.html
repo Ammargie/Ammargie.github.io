@@ -518,6 +518,9 @@ body.selon{padding-bottom:84px}
 .mcqnum.hasn{box-shadow:inset 0 -3px 0 var(--teal)}
 
 .mcqwrap{display:flex;flex-direction:column;gap:10px;padding-bottom:132px}
+.mcqempty{display:flex;flex-direction:column;gap:8px;padding:20px 16px;border:1px dashed var(--line);border-radius:16px;background:var(--card-2)}
+.mcqempty b{font-size:16px}
+.mcqempty span{font-size:13.5px;line-height:1.6;color:var(--muted)}
 .mcqhead{display:flex;align-items:center;gap:10px}
 .mcqback{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;width:38px;height:38px;font-size:17px;font-family:inherit;cursor:pointer}
 .mcqtitle{font-weight:900;font-size:17px}
@@ -572,6 +575,7 @@ body.selon{padding-bottom:84px}
 .ysheet{position:fixed;inset:0;z-index:90;background:rgba(26,24,19,.34);display:flex;align-items:flex-end;justify-content:center}
 .ybox{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:16px 14px 22px}
 .ybox h3{margin:2px 0 10px;font-size:16px}
+.ysel{display:flex;flex-direction:column;gap:8px}
 .yopt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:8px;font-family:inherit;color:inherit;cursor:pointer;text-align:start}
 .yopt.on{border-color:var(--teal);background:var(--teal-soft)}
 .yopt .yname{font-weight:800;font-size:15px}
@@ -813,11 +817,14 @@ function selBarFloat(){
 function chapCountsNow(){ return window.__chapCounts || {}; }
 function selTotals(){
   var cnt = chapCountsNow(), all = window.__chapAll || 0;
-  var n = selList().length;
-  if(!n) return { chapters:0, cards:all };
-  var cards = 0;
-  selList().forEach(function(ch){ cards += (cnt[ch] || 0); });
-  return { chapters:n, cards:cards };
+  var picked = selList();
+  if(!picked.length) return { chapters:0, cards:all, chaptersAll:Object.keys(cnt).filter(function(k){ return cnt[k] > 0; }).length };
+  var cards = 0, chapters = 0;
+  picked.forEach(function(ch){
+    var n = cnt[ch] || 0;
+    if(n > 0){ chapters++; cards += n; }   /* a chapter with no card in it is not a chapter in the round */
+  });
+  return { chapters:chapters, cards:cards, chaptersAll:chapters };
 }
 function syncChapRows(){
   var btns = view.querySelectorAll('.chapbtn');
@@ -835,6 +842,8 @@ function updateSelUI(){
   var t = selTotals();
   var chip = document.getElementById('cntchip');
   if(chip) chip.textContent = ar(t.cards) + ' كارت';
+  var sum = document.getElementById('sumcards');
+  if(sum) sum.textContent = ar(t.cards);
   var lab = document.getElementById('selcount');
   if(lab) lab.textContent = t.chapters ? ar(t.chapters) + ' picked' : 'All chapters';
   var bar = document.getElementById('selstart');
@@ -939,6 +948,11 @@ function chapOpenSet(){ if(!state.openChaps) state.openChaps = {}; return state.
 function chapterRows(fullList, cnt, sel){
   var picked = sel || [];
   var list = shownList(fullList);
+  /* the Show pills change the list, so the counts must come from the shown list too,
+     otherwise the header and the Start bar disagree with the chapters */
+  cnt = chapterCounts(list);
+  window.__chapCounts = cnt;
+  window.__chapAll = list.length;
   var chapters = [];
   list.forEach(function(c){ if(c.chapter && chapters.indexOf(c.chapter) < 0) chapters.push(c.chapter); });
   chapters.sort(sectionSort);
@@ -1006,7 +1020,7 @@ function selSummary(order, groups, picked, cnt){
   var chosen = picked.length ? picked : chapters;
   var n = chosen.reduce(function(a, ch){ return a + (cnt[ch] || 0); }, 0);
   var names = picked.length ? order.filter(function(name){ return groups[name].some(function(ch){ return picked.indexOf(ch) > -1; }); }) : order;
-  return '<div class="summary"><div class="sbig">' + ar(n) + '</div><div class="slab">cards in your set</div>' +
+  return '<div class="summary"><div class="sbig" id="sumcards">' + ar(n) + '</div><div class="slab">cards in your set</div>' +
     '<div class="sfacts">' +
     '<div class="sfact"><span>Mode</span><b>Repeat until known</b></div>' +
     '<div class="sfact"><span>Chapters</span><b>' + esc(names.length ? names.join(', ') : 'None yet') + '</b></div>' +
@@ -1055,7 +1069,7 @@ function allCardsRaw(){
   });
   mine.forEach(function(c){
     var k = kindInfo(c.kind);
-    out.push({id:c.id, kind:c.kind, name:c.q, prompt:k.prompt, answer:c.a, comps:[], mine:true, year:c.year||''});
+    out.push({id:c.id, kind:c.kind, name:c.q, prompt:k.prompt, answer:c.a, comps:[], mine:true, year:c.year||'', yr:c.yr||'y3'});
   });
   var en = out.filter(function(c){ return c.lang === 'en'; });
   var rest = out.filter(function(c){ return c.lang !== 'en'; });
@@ -1142,6 +1156,7 @@ function hardCards(){ return allCards().filter(function(c){ return isHard(c.id);
 function themeNow(){ return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
 function applyTheme(t){
   document.documentElement.setAttribute('data-theme', t);
+  try{ localStorage.setItem('maro.theme.v1', JSON.stringify(t)); }catch(e){}
   var b = document.getElementById('themeBtn');
   if(b) b.textContent = (t === 'dark' ? 'نهاري' : 'ليلي');
   var m = document.querySelector('meta[name="theme-color"]');
@@ -1196,22 +1211,23 @@ function statsPanel(cards){
       '<div class="num"><b>' + ar(s.hard) + '</b><span>صعب</span></div></div>' +
       '<div class="mini"><span style="width:' + pct + '%"></span></div></div>';
   });
-  html += '</div><p class="muted" style="margin-top:10px">«معروف» آخر نتيجة لكل كارت، و«باقي» الكروت اللي لسه ما اتقفلتش بمعروف. الأرقام محفوظة على الجهاز ده.</p>' +
+  html += '</div><p class="muted" style="margin-top:10px">«معروف» آخر نتيجة لكل كارت، و«باقي» الكروت اللي لسه ما اتقفلتش بمعروف. الأرقام بتتسجل على حسابك، وبتفضل زي ما هي على أي موبايل تدخل منه.</p>' +
     '<div class="row"><button class="btn ghost" data-act="reset-stats">صفر الإحصائيات</button></div></div>';
   return html;
 }
 
-function addPanel(){
+function addPanel(yCards){
+  var listCards = (yCards || allCards()).filter(function(c){ return c.mine; });
   var opts = KINDS.map(function(k){ return '<option value="' + k.kind + '">' + k.label + ' — ' + k.ar + '</option>'; }).join('');
   var list = '';
-  if(mine.length){
-    list = '<ul class="mine">' + mine.map(function(c){
+  if(listCards.length){
+    list = '<ul class="mine">' + listCards.map(function(c){
       return '<li><span class="t"><b>' + esc(kindInfo(c.kind).label) + '</b>' + esc(c.q) + (c.year ? ' <span class="muted">· ' + esc(c.year) + '</span>' : '') + '</span>' +
         '<button class="btn ghost" data-act="del-card" data-id="' + esc(c.id) + '">امسح</button></li>';
     }).join('') + '</ul>';
   }
   return '<div class="panel"><h2>ضيف كروتك</h2>' +
-    '<p class="muted">اكتب السؤال والإجابة واختار القسم. كروتك بتفضل محفوظة على الجهاز ده.</p>' +
+    '<p class="muted">اكتب السؤال والإجابة واختار القسم. كروتك بتتحفط على حسابك، وبتفضل معاك على أي موبايل تدخل منه.</p>' +
     '<label class="field" for="f-q">السؤال / اسم الدواء</label><input type="text" id="f-q" placeholder="مثال: Metronidazole">' +
     '<label class="field" for="f-a">الإجابة</label><textarea id="f-a" placeholder="اكتب الإجابة بصيغة قصيرة تتكتب في الامتحان"></textarea>' +
     '<label class="field" for="f-k">القسم</label><select id="f-k">' + opts + '</select>' +
@@ -1233,6 +1249,13 @@ function drugChapters(){
 }
 
 function currentYear(){ return (window.YEARS_BY ? window.YEARS_BY(state.year) : {id:'y3', name:'Third year', ar:'السنة التالتة', modules:[]}); }
+/* a card belongs to the year on screen: his own cards by the year they were written in,
+   everything else by the section it sits in */
+function cardInYear(c){
+  if(!c) return false;
+  if(c.mine) return (c.yr || 'y3') === state.year;
+  return sectionInYear(cardSection(c));
+}
 function yearModules(){ var y = currentYear(); return (y.modules || []); }
 function sectionInYear(sec){
   var mods = yearModules();
@@ -1240,31 +1263,29 @@ function sectionInYear(sec){
   for(var i = 0; i < mods.length; i++){ if((mods[i].sections || []).indexOf(sec) > -1) return true; }
   return false;
 }
-var yearOpen = false;
 window.MARO_YEAR = function(){ return state.year || 'y3'; };
 window.MARO_SET_YEAR = function(id){
   if(!id || id === state.year) return;
   state.year = id; store.set('maro.year.v1', id);
 };
+/* the year picker: shown at sign-up and in Settings, never on the home page */
+window.MARO_YEAR_CHOICES = function(sel, act){
+  act = act || 'set-year';
+  return '<div class="ysel">' + (window.YEARS || []).map(function(y){
+    var n = 0;
+    (y.modules || []).forEach(function(m){ n += (m.sections || []).length; });
+    var on = (y.id === sel);
+    return '<button type="button" class="yopt' + (on ? ' on' : '') + '" data-act="' + act + '" data-year="' + y.id + '">' +
+      '<span class="yname">' + esc(y.name) + '</span>' +
+      '<span class="ycount">' + (n ? (n + ' sections') : ((y.modules || []).length ? ((y.modules || []).length + ' modules') : 'no material yet')) + '</span></button>';
+  }).join('') + '</div>';
+};
 function setYear(id){
   state.year = id;
   store.set('maro.year.v1', id);
   if(window.MARO_YEAR_CHANGED) window.MARO_YEAR_CHANGED(id);
+  if(window.MARO_ONCHANGE) window.MARO_ONCHANGE();   /* the year lives on the account too */
   render();
-}
-function yearSheetHTML(){
-  var h = '<div class="ysheet" data-act="ysheet-close"><div class="ybox" data-act="ysheet-stop">';
-  h += '<h3>Year</h3>';
-  (window.YEARS || []).forEach(function(y){
-    var n = 0;
-    (y.modules || []).forEach(function(m){ n += (m.sections || []).length; });
-    var on = (y.id === state.year);
-    h += '<button class="yopt' + (on ? ' on' : '') + '" data-act="pick-study-year" data-year="' + y.id + '">' +
-      '<span class="yname">' + esc(y.name) + '</span>' +
-      '<span class="ycount">' + (n ? (ar(n) + ' sections') : ((y.modules || []).length ? (ar((y.modules || []).length) + ' modules') : 'no material yet')) + '</span></button>';
-  });
-  h += '<p class="muted" style="margin:10px 2px 0">You only see the material of your own year.</p></div></div>';
-  return h;
 }
 function cardSection(c){
   if(c.kind === 'patho') return 'patho';
@@ -1273,7 +1294,8 @@ function cardSection(c){
 }
 function renderHome(){
   var cards = allCards();
-  var yCards = cards.filter(function(c){ return sectionInYear(cardSection(c)); });
+  var yCards = cards.filter(cardInYear);
+  var yearReview = reviewIds.filter(function(id){ var c = byId(cards, id); return c && cardInYear(c); });
   var yMods = yearModules();
   var yHasContent = false;
   SOURCES.forEach(function(sx){ if(sectionInYear(sx.id)) yHasContent = true; });
@@ -1283,7 +1305,6 @@ function renderHome(){
   var html = '<div class="banner"><div class="bmark">MARO</div>' +
     '<h1 class="btitle">كروت مراجعة الامتحان</h1>' +
     '<div class="bsub">FLASH CARD</div>' +
-    '<button class="yearchip" type="button" data-act="year-sheet"><span>' + esc(currentYear().name) + '</span><b>\u25be</b></button>' +
     '<div class="bmeta"><span>' + ar(yCards.length) + ' كارت</span><i>·</i><span>' + ar(yHasContent ? chapters : 0) + ' فصول</span><i>·</i><span>' + ar(yHasContent ? DRUGS.length : 0) + ' أدوية</span></div>' +
     '</div>' +
     '<p class="muted">اختار قسم، واقلب كل كارت تشوف الإجابة. اللي تنساه بيرجع آخر القسم تاني، والقسم مش بيخلص غير لما تعرف كل كروته.</p>' +
@@ -1311,8 +1332,8 @@ function renderHome(){
       '<span class="count">' + ar(own.length) + ' كارت' + '</span></button>';
   });
   var mcqN = (window.MCQ_COUNT ? window.MCQ_COUNT(state.year) : 0);
-  if(mcqN || state.year !== 'y3'){
-    html += '<button class="section mcqsec" data-act="mcq-open"><span class="ptop"><span class="name">Multiple choice</span><span class="badge-important">' + ar(mcqN) + '</span></span>' +
+  if(mcqN || state.year === 'y2'){
+    html += '<button class="section mcqsec" data-act="mcq-open"><span class="ptop"><span class="name">Multiple choice</span>' + (mcqN ? '<span class="badge-important">' + ar(mcqN) + '</span>' : '') + '</span>' +
       '<span class="ar">MCQ — each question with its answer and explanation from his own material</span>' +
       '<span class="count">' + (mcqN ? ar(mcqN) + ' questions' : 'no questions yet') + '</span></button>';
   }
@@ -1320,11 +1341,10 @@ function renderHome(){
   if(sectionInYear('patho')) html += '<button class="section patho" data-act="open" data-kind="patho"><span class="ptop"><span class="name">' + kp.label + '</span><span class="badge-important">مهم</span></span>' +
     '<span class="ar">' + kp.ar + ' — بالفصول</span><span class="count">' + ar(sp.total) + ' كارت' + (sp.hard ? ' · ' + ar(sp.hard) + ' صعب' : '') + '</span></button>';
   html += '</div><p class="muted" style="margin-top:12px">جوه كل كارت زرار «تذكار» بيفتح الجزء التاني من نفس الدواء (MOA ↔ Uses).</p>' +
-    (reviewIds.length ? '<button class="section mistakes" data-act="open" data-kind="review"><span class="ptop"><span class="name">أخطائي</span><span class="badge-mistake">' + ar(reviewIds.length) + '</span></span>' +
+    (yearReview.length ? '<button class="section mistakes" data-act="open" data-kind="review"><span class="ptop"><span class="name">أخطائي</span><span class="badge-mistake">' + ar(yearReview.length) + '</span></span>' +
       '<span class="ar">اللي غلطت فيه — راجعه وامسحه لما تعرفه</span></button>' : '') +
     '</div>' +
     '<div class="row"><button class="btn ghost" data-act="sheet">ورقة الصعب + PDF</button></div></div>';
-  if(yearOpen) html += yearSheetHTML();
   html += '<div class="panel"><h2>تواصل مع المطور</h2><div class="clinks">' +
     '<a class="clink wa" href="https://wa.me/201118963260" target="_blank" rel="noopener">' + ICON_WA +
     '<span><b>واتساب</b><i dir="ltr">+20 111 896 3260</i></span></a>' +
@@ -1334,10 +1354,10 @@ function renderHome(){
     '<span><b>أضفني</b><i>ابعتلي طلب صداقة على الموقع</i></span></button>' +
     '</div></div>';
 
-  html += statsPanel(cards) + addPanel();
+  html += statsPanel(yCards) + addPanel(yCards);
   view.innerHTML = html;
   updateSelUI();
-  document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
+  document.getElementById('topnote').textContent = ar(yCards.filter(function(c){ return isHard(c.id); }).length) + ' كارت معلّم صعب';
 }
 
 function drugsPanel(cards){
@@ -2149,9 +2169,6 @@ view.addEventListener('click', function(ev){
     return;
   }
   if(act === 'mcq-open'){ state.view = 'mcq'; render(); return; }
-  if(act === 'year-sheet'){ yearOpen = true; render(); return; }
-  if(act === 'ysheet-close'){ yearOpen = false; render(); return; }
-  if(act === 'pick-study-year'){ var yb = (el && el.closest) ? el.closest('[data-year]') : el; yearOpen = false; setYear((yb && yb.getAttribute('data-year')) || 'y3'); return; }
   if(act === 'add-me'){ if(window.MARO_ADDFRIEND) window.MARO_ADDFRIEND(); else toast('Sign in first so you can add me.'); return; }
   if(act === 'pick-group'){
     state.grp = el.getAttribute('data-grp') || 'p1';
@@ -2215,15 +2232,15 @@ view.addEventListener('click', function(ev){
     var k = document.getElementById('f-k').value;
     if(!q || !a){ toast('Write the question and the answer first.'); return; }
     var yEl = document.getElementById('f-y');
-    var card = {id:'mine-' + Date.now() + '-' + Math.random().toString(36).slice(2,7), kind:k, q:q, a:a, year:(yEl ? yEl.value.trim() : '')};
-    mine.push(card); saveMine();
+    var card = {id:'mine-' + Date.now() + '-' + Math.random().toString(36).slice(2,7), kind:k, q:q, a:a, year:(yEl ? yEl.value.trim() : ''), yr:state.year};
+    mine.push(card); _cardsCache = null; saveMine();
     document.getElementById('f-q').value = ''; document.getElementById('f-a').value = '';
     toast('Card added to ' + kindInfo(k).label + '.');
     render(); return;
   }
   if(act === 'del-card'){
     var did = el.getAttribute('data-id');
-    mine = mine.filter(function(c){ return c.id !== did; });
+    mine = mine.filter(function(c){ return c.id !== did; }); _cardsCache = null;
     saveMine();
     hardIds = hardIds.filter(function(x){ return x !== did; }); saveHard();
     toast('Card deleted.'); render(); return;
@@ -2475,7 +2492,7 @@ function paintLangBtn(){
 }
 function toggleLang(){ setLang(langNow() === 'en' ? 'ar' : 'en'); }
 
-window.MARO = {cards: allCards, hard: hardCards, buildPages: buildPdfPages, pdf: makePDF, theme: applyTheme,
+window.MARO = {cards: allCards, themeNow: themeNow, hard: hardCards, buildPages: buildPdfPages, pdf: makePDF, theme: applyTheme,
   lang: langNow, setLang: setLang,
   state: state, render: render, toast: toast, kindInfo: kindInfo,
   local: function(){ return {cards: mine, hard: hardIds, status: status, at: statusAt, review: reviewIds, done: doneIds, pos: posMap}; },

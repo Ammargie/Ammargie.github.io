@@ -69,12 +69,17 @@ window.MCQ = window.MCQ || [];
     var qs = list(state.year);
     if(st.notesView) return notesHTML(qs);
     var q = qs[Math.min(st.i, qs.length - 1)];
-    if(!q) return '<p class="muted">مفيش أسئلة في السنة دي لسه.</p>';
+    if(!q){
+      return '<div class="mcqwrap"><div class="mcqhead"><button class="mcqback" data-act="mcq-close" aria-label="Back">\u2192</button>' +
+        '<span class="mcqtitle">Multiple choice</span></div>' +
+        '<div class="mcqempty"><b>No questions in this year yet.</b>' +
+        '<span>The mode is ready. Each question will appear here with its options, the correct answer and an explanation taken from his own material.</span></div></div>';
+    }
     var removed = st.removed[st.i] || {};
     var h = '<div class="mcqwrap">';
     h += '<div class="mcqhead"><button class="mcqback" data-act="mcq-close" aria-label="Back">→</button>' +
          '<span class="mcqtitle">Multiple choice</span>' +
-         '<button class="mcqnotes" data-act="mcq-notes-view">ملاحظاتي' + (Object.keys(notes).length ? ' (' + arNum(Object.keys(notes).length) + ')' : '') + '</button>' +
+         '<button class="mcqnotes" data-act="mcq-notes-view">My notes' + (Object.keys(notes).length ? ' (' + arNum(Object.keys(notes).length) + ')' : '') + '</button>' +
          '<span class="mcqcount">' + arNum(st.i + 1) + ' / ' + arNum(qs.length) + '</span></div>';
     h += '<div class="mcqbody"><div class="mcqstrip">';
     qs.forEach(function(_, k){
@@ -88,8 +93,8 @@ window.MCQ = window.MCQ || [];
          '<span class="mcqchap2">' + esc(q.chapter) + '</span>' +
          (q.sample ? '' : '') + '</div>';
     h += '<p class="mcqstem" id="mcqstem"><b>' + arNum(st.i + 1) + '.</b> ' + stemHTML(q) + '</p>';
-    if(st.hlMode) h += '<div class="mcqhint">وضع التظليل شغال — دوس على أي كلمة في السؤال تلوّنها، ودوس تاني تشيلها.</div>';
-    if(hls[q.id] && Object.keys(hls[q.id]).length) h += '<button class="mcqclearhl" data-act="mcq-hl-clear">امسح كل التظليل</button>';
+    if(st.hlMode) h += '<div class="mcqhint">Highlighter is on — tap any word in the question to mark it, tap again to clear it.</div>';
+    if(hls[q.id] && Object.keys(hls[q.id]).length) h += '<button class="mcqclearhl" data-act="mcq-hl-clear">Clear all highlights</button>';
     h += '<div class="mcqopts">';
     q.options.forEach(function(o){
       if(removed[o.k]) return;
@@ -112,7 +117,7 @@ window.MCQ = window.MCQ || [];
          '<span class="mcqdot"></span>' + (lvName || 'Level: from the class') + '</button>';
     if(tr && tr.n){
       var right = tr.first === 'right';
-      h += '<span class="mcqpill try' + (right ? ' ok' : ' bad') + '" title="From the class's real attempts">' +
+      h += '<span class="mcqpill try' + (right ? ' ok' : ' bad') + '" title="From the class real attempts">' +
            (right ? '✓ right first try' : '✕ missed first try') +
            '<i>' + arNum(tr.n) + (tr.n === 1 ? ' try' : ' tries') + '</i></span>';
     }
@@ -122,52 +127,52 @@ window.MCQ = window.MCQ || [];
         ['easy', 'medium', 'hard'].map(function(k){
           return '<button class="mcqtool' + (lv === k ? ' on' : '') + '" data-act="mcq-level-set" data-lv="' + k + '">' + ({ easy: 'Easy', medium: 'Medium', hard: 'Hard' })[k] + '</button>';
         }).join('') +
-        '<button class="mcqtool" data-act="mcq-level-clear">امسح</button></div>';
+        '<button class="mcqtool" data-act="mcq-level-clear">Delete</button></div>';
     }
     if(st.submitted){
-      h += '<div class="mcqans"><div class="mcqright">الإجابة الصح: <b>' + q.correct + '</b> — ' +
+      h += '<div class="mcqans"><div class="mcqright">Correct answer: <b>' + q.correct + '</b> — ' +
         esc((q.options.filter(function(o){ return o.k === q.correct; })[0] || {}).t || '') + '</div>' +
-        '<div class="mcqexp"><span class="mcqlab">الشرح — من مادته هو</span><p>' + esc(q.explain) + '</p>' +
+        '<div class="mcqexp"><span class="mcqlab">Explanation — from his own material</span><p>' + esc(q.explain) + '</p>' +
         '<span class="mcqsrc">' + esc(q.src) + '</span></div></div>';
     }
     if(st.noteOpen){
-      h += '<div class="mcqnote"><span class="mcqlab">ملاحظتك على السؤال ده</span>' +
-        '<textarea id="mcqnotearea" rows="4" placeholder="اكتب اللي عايز تراجعه بعدين…">' + esc(notes[q.id] || '') + '</textarea>' +
-        '<div class="mcqnoterow"><button class="mcqbtn primary" data-act="mcq-note-save">احفظ الملاحظة</button>' +
-        '<button class="mcqbtn ghost" data-act="mcq-note-cancel">إلغاء</button></div></div>';
+      h += '<div class="mcqnote"><span class="mcqlab">Your note on this question</span>' +
+        '<textarea id="mcqnotearea" rows="4" placeholder="What you want to come back to…">' + esc(notes[q.id] || '') + '</textarea>' +
+        '<div class="mcqnoterow"><button class="mcqbtn primary" data-act="mcq-note-save">Save note</button>' +
+        '<button class="mcqbtn ghost" data-act="mcq-note-cancel">Cancel</button></div></div>';
     }
     h += '</div></div>';
     if(st.tools){
       h += '<div class="mcqtools"><button class="mcqtool' + (st.hlMode ? ' on' : '') + '" data-act="mcq-hlmode">' + (st.hlMode ? 'Highlighter on' : 'Highlighter off') + '</button>' +
-        '<button class="mcqtool" data-act="mcq-note">ملاحظة</button>' +
+        '<button class="mcqtool" data-act="mcq-note">Note</button>' +
         '<button class="mcqtool" data-act="mcq-remove"' + (st.submitted || Object.keys(removed).length >= 2 ? ' disabled' : '') + '>Remove 2 choices</button>' +
-        '<button class="mcqtool" data-act="mcq-report">بلّغ عن السؤال</button></div>';
+        '<button class="mcqtool" data-act="mcq-report">Report question</button></div>';
     }
     h += '<div class="mcqbar">' +
-      '<button class="mcqbtn ghost" data-act="mcq-done">خلصت دلوقتي</button>' +
-      '<button class="mcqbtn primary" data-act="mcq-submit"' + (st.picked && !st.submitted ? '' : ' disabled') + '>تأكيد</button>' +
+      '<button class="mcqbtn ghost" data-act="mcq-done">Done for now</button>' +
+      '<button class="mcqbtn primary" data-act="mcq-submit"' + (st.picked && !st.submitted ? '' : ' disabled') + '>Submit</button>' +
       '<button class="mcqbtn ghost' + (marked[q.id] ? ' on' : '') + '" data-act="mcq-mark">' + (marked[q.id] ? 'Bookmarked ✓' : 'Bookmark') + '</button>' +
-      '<button class="mcqbtn ghost' + (st.hlMode ? ' on' : '') + '" data-act="mcq-hlmode" title="التظليل">🖍</button>' +
-      '<button class="mcqbtn ghost' + (st.tools ? ' on' : '') + '" data-act="mcq-tools">أدوات</button>' +
+      '<button class="mcqbtn ghost' + (st.hlMode ? ' on' : '') + '" data-act="mcq-hlmode" title="highlighter">🖍</button>' +
+      '<button class="mcqbtn ghost' + (st.tools ? ' on' : '') + '" data-act="mcq-tools">Tools</button>' +
       '</div></div>';
     return h;
   }
 
   function notesHTML(qs){
     var h = '<div class="mcqwrap"><div class="mcqhead"><button class="mcqback" data-act="mcq-notes-back" aria-label="Back">→</button>' +
-      '<span class="mcqtitle">ملاحظاتي</span></div>';
+      '<span class="mcqtitle">My notes</span></div>';
     var any = false;
     qs.forEach(function(q, k){
       var n = notes[q.id];
       if(!n) return;
       any = true;
-      h += '<div class="mcqnoteitem"><span class="mcqnotewhere">سؤال ' + arNum(k + 1) + ' · ' + esc(q.subject) + '</span>' +
+      h += '<div class="mcqnoteitem"><span class="mcqnotewhere">Question ' + arNum(k + 1) + ' · ' + esc(q.subject) + '</span>' +
         '<p class="mcqnotestem">' + esc(q.stem.slice(0, 110)) + (q.stem.length > 110 ? '…' : '') + '</p>' +
         '<div class="mcqnotetext">' + esc(n) + '</div>' +
-        '<div class="mcqnoterow"><button class="mcqbtn ghost" data-act="mcq-jump" data-i="' + k + '">افتح السؤال</button>' +
-        '<button class="mcqbtn ghost" data-act="mcq-note-del" data-q="' + esc(q.id) + '">امسح</button></div></div>';
+        '<div class="mcqnoterow"><button class="mcqbtn ghost" data-act="mcq-jump" data-i="' + k + '">Open question</button>' +
+        '<button class="mcqbtn ghost" data-act="mcq-note-del" data-q="' + esc(q.id) + '">Delete</button></div></div>';
     });
-    if(!any) h += '<p class="muted">مفيش ملاحظات لسه. افتح سؤال، اضغط «أدوات» وبعدها «ملاحظة».</p>';
+    if(!any) h += '<p class="muted">No notes yet. Open a question, tap Tools, then Note.</p>';
     h += '</div>';
     return h;
   }
@@ -221,7 +226,7 @@ window.MCQ = window.MCQ || [];
     if(a === 'mcq-hlmode'){
       st.hlMode = !st.hlMode;
       if(st.hlMode) st.tools = false;
-      try{ MARO.toast(st.hlMode ? 'التظليل شغال — دوس على الكلمات.' : 'التظليل اتقفل.'); }catch(e){}
+      try{ MARO.toast(st.hlMode ? 'Highlighter on — tap the words.' : 'Highlighter off.'); }catch(e){}
       MARO.render(); return true;
     }
     if(a === 'mcq-word'){
@@ -246,7 +251,7 @@ window.MCQ = window.MCQ || [];
         save(LS.notes, notes);
       }
       st.noteOpen = false;
-      try{ MARO.toast(val ? 'الملاحظة اتحفظت.' : 'اتمسحت الملاحظة.'); }catch(e){}
+      try{ MARO.toast(val ? 'Note saved.' : 'Note deleted.'); }catch(e){}
       MARO.render(); return true;
     }
     if(a === 'mcq-notes-view'){ st.notesView = true; MARO.render(); return true; }
