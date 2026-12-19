@@ -76,6 +76,7 @@ var pickAv = 'a1';
 var note = { text: '', kind: '' };
 var busy = false;
 var friendsCache = { friends: [], incoming: [], outgoing: [], profiles: {} };
+var draft = { email: '', pass: '', name: '' };
 var applying = false;
 
 function setNote(text, kind){ note = { text: text || '', kind: kind || '' }; }
@@ -150,6 +151,11 @@ function loadProfile(){
 /* ---------------- sync ---------------- */
 var pushTimer = null, dirty = false, lastPull = 0;
 
+function acctTag(){ try{ return localStorage.getItem('maro.acct.v1') || ''; }catch(e){ return ''; } }
+function setAcctTag(uid){ try{ localStorage.setItem('maro.acct.v1', uid); }catch(e){} }
+function stashLocal(uid){ try{ localStorage.setItem('maro.stash.' + uid, JSON.stringify(localSnap())); }catch(e){} }
+function unstash(uid){ try{ var raw = localStorage.getItem('maro.stash.' + uid); return raw ? JSON.parse(raw) : null; }catch(e){ return null; } }
+
 function localSnap(){
   var l = MARO.local ? MARO.local() : {};
   return { v: 1, cards: l.cards || [], hard: l.hard || [], review: l.review || [],
@@ -200,12 +206,18 @@ function pullSync(force){
   var now = Date.now();
   if(!force && now - lastPull < 45000) return Promise.resolve();
   lastPull = now;
-  return sb.from('study_state').select('data').eq('user_id', session.user.id).maybeSingle()
+  var uid = session.user.id;
+  var tag = acctTag();
+  var foreign = !!tag && tag !== uid;   /* someone else's cards are on this device */
+  if(foreign) stashLocal(tag);
+  return sb.from('study_state').select('data').eq('user_id', uid).maybeSingle()
     .then(function(r){
       if(r.error) throw r.error;
       var remote = (r.data && r.data.data) || null;
-      var merged = mergeSnaps(remote, localSnap());
+      var base = foreign ? (unstash(uid) || {}) : localSnap();
+      var merged = mergeSnaps(remote, base);
       applySnap(merged);
+      setAcctTag(uid);
       queuePush(merged);
       if(MARO.state.view !== 'kind') MARO.render();
     })
@@ -221,6 +233,7 @@ function queuePush(snap){
 
 function doPush(snap){
   if(!session) return;
+  setAcctTag(session.user.id);
   var data = snap || mergeSnaps(null, localSnap());
   dirty = false;
   sb.from('study_state').upsert({ user_id: session.user.id, data: data, updated_at: new Date().toISOString() }, { onConflict: 'user_id' })
@@ -260,15 +273,15 @@ function accountHTML(){
       '</div>';
     h += noteHTML();
     if(tab === 'signup'){
-      h += '<label class="field" for="au-email">الإيميل</label><input class="inp" id="au-email" type="email" autocomplete="email" placeholder="you@example.com">' +
-           '<label class="field" for="au-pass">الباسورد</label><input class="inp" id="au-pass" type="password" autocomplete="new-password" placeholder="٦ حروف على الأقل">' +
-           '<label class="field" for="au-name">اسمك في الموقع</label><input class="inp" id="au-name" type="text" autocomplete="username" placeholder="مثال: ammar" style="direction:rtl;text-align:right">' +
+      h += '<label class="field" for="au-email">الإيميل</label><input class="inp" id="au-email" type="email" autocomplete="email" placeholder="you@example.com" value="' + esc(draft.email) + '">' +
+           '<label class="field" for="au-pass">الباسورد</label><input class="inp" id="au-pass" type="password" autocomplete="new-password" placeholder="٦ حروف على الأقل" value="' + esc(draft.pass) + '">' +
+           '<label class="field" for="au-name">اسمك في الموقع</label><input class="inp" id="au-name" type="text" autocomplete="username" placeholder="مثال: ammar" style="direction:rtl;text-align:right" value="' + esc(draft.name) + '">' +
            '<label class="field">اختار صورتك</label>' + avatarGrid(pickAv) +
            '<div class="row" style="margin-top:14px"><button class="btn primary" data-a="signup" ' + (busy ? 'disabled' : '') + '>اعمل حساب</button></div>' +
            '<p class="muted" style="margin-top:10px">بعد ما تعمل الحساب، كروتك اللي على الجهاز ده هتترفع معاك تلقائي.</p>';
     } else {
-      h += '<label class="field" for="au-email">الإيميل</label><input class="inp" id="au-email" type="email" autocomplete="email" placeholder="you@example.com">' +
-           '<label class="field" for="au-pass">الباسورد</label><input class="inp" id="au-pass" type="password" autocomplete="current-password">' +
+      h += '<label class="field" for="au-email">الإيميل</label><input class="inp" id="au-email" type="email" autocomplete="email" placeholder="you@example.com" value="' + esc(draft.email) + '">' +
+           '<label class="field" for="au-pass">الباسورد</label><input class="inp" id="au-pass" type="password" autocomplete="current-password" value="' + esc(draft.pass) + '">' +
            '<div class="row" style="margin-top:14px"><button class="btn primary" data-a="signin" ' + (busy ? 'disabled' : '') + '>دخول</button></div>' +
            '<p class="muted" style="margin-top:10px">لو نسيت الباسورد، قولّي وأنا أعملك لينك تغييره.</p>';
     }
@@ -285,7 +298,7 @@ function accountHTML(){
     noteHTML();
 
   if(!name){
-    h += '<label class="field" for="au-name">اختار اسمك في الموقع</label><input class="inp" id="au-name" type="text" placeholder="مثال: ammar" style="direction:rtl;text-align:right">' +
+    h += '<label class="field" for="au-name">اختار اسمك في الموقع</label><input class="inp" id="au-name" type="text" placeholder="مثال: ammar" style="direction:rtl;text-align:right" value="' + esc(draft.name) + '">' +
       '<label class="field">اختار صورتك</label>' + avatarGrid(pickAv) +
       '<div class="row" style="margin-top:14px"><button class="btn primary" data-a="save-name">تمام</button></div>';
   } else {
@@ -343,9 +356,9 @@ function loadFriends(){
 }
 
 function personRow(p, uid, actions){
-  p = p || { username: '؟', avatar: 'a1' };
+  p = p || { username: 'مستخدم جديد', avatar: 'a1' };
   return '<div class="lrow"><img class="av" src="' + avSrc(p.avatar) + '" alt="">' +
-    '<div class="who"><b>' + esc(p.username || 'من غير اسم') + '</b><span>' + (uid && uid === session.user.id ? 'أنت' : '') + '</span></div>' + actions + '</div>';
+    '<div class="who"><b>' + esc(p.username || 'مستخدم جديد') + '</b><span>' + (uid && uid === session.user.id ? 'أنت' : '') + '</span></div>' + actions + '</div>';
 }
 
 function paintFriends(opt){
@@ -458,7 +471,7 @@ function loadOwner(){
     if(us){
       us.innerHTML = users.length ? users.map(function(u){
         return '<div class="lrow"><img class="av" src="' + avSrc(u.avatar) + '" alt="">' +
-          '<div class="who"><b>' + esc(u.username || 'من غير اسم') + (u.is_owner ? '<span class="badge-owner">أونر</span>' : '') + '</b>' +
+          '<div class="who"><b>' + esc(u.username || 'مستخدم جديد') + (u.is_owner ? '<span class="badge-owner">أونر</span>' : '') + '</b>' +
           '<span>معروف ' + ar(u._k) + ' · منسي ' + ar(u._f) + ' · صعب ' + ar(u._h) + ' · كروته ' + ar(u._c) + '</span>' +
           '<span style="display:block;font-size:12px;color:var(--muted)">' + (u._seen ? 'آخر مذاكرة ' + when(u._seen) : 'لسه ما ذاكرش') + ' · سجل ' + when(u.created_at) + '</span></div></div>';
       }).join('') : '<p class="muted">مفيش حسابات لسه.</p>';
@@ -505,6 +518,7 @@ function signUp(){
         if(u.error) throw u.error;
         return loadProfile();
       }).then(function(){
+        draft = { email: '', pass: '', name: '' };
         setNote('أهلاً! حسابك جاهز، وبياناتك على الجهاز اترفعت معاك.', 'ok');
         paintButton(); pullSync(true);
         MARO.render();
@@ -525,6 +539,7 @@ function signIn(){
     if(r.error) throw r.error;
     busy = false;
     session = r.data.session;
+    draft = { email: '', pass: '', name: '' };
     setNote('أهلاً بيك تاني.', 'ok');
     return loadProfile().then(function(){ paintButton(); pullSync(true); MARO.render(); });
   }).catch(function(e){
@@ -593,6 +608,14 @@ function removeFriend(id){
   });
 }
 
+document.addEventListener('input', function(ev){
+  var t = ev.target;
+  if(!t || !t.id) return;
+  if(t.id === 'au-email') draft.email = t.value;
+  else if(t.id === 'au-pass') draft.pass = t.value;
+  else if(t.id === 'au-name') draft.name = t.value;
+});
+
 /* one delegated listener for everything this layer adds */
 document.addEventListener('click', function(ev){
   var el = ev.target.closest ? ev.target.closest('[data-a]') : null;
@@ -602,13 +625,16 @@ document.addEventListener('click', function(ev){
   if(a === 'tab'){ tab = el.getAttribute('data-tab') || 'signup'; note = { text: '', kind: '' }; MARO.render(); return; }
   if(a === 'pick-av'){
     pickAv = el.getAttribute('data-av') || 'a1';
+    var grid = el.parentNode;
+    if(grid && grid.querySelectorAll){
+      Array.prototype.forEach.call(grid.querySelectorAll('.avopt'), function(b){ b.classList.toggle('sel', b === el); });
+    }
     if(session && profile && profile.username){
       profile.avatar = pickAv;
+      paintButton();
       sb.from('profiles').update({ avatar: pickAv }).eq('id', session.user.id).then(function(r){
-        if(r.error) toast(errText(r.error)); else { paintButton(); MARO.render(); }
+        if(r.error) toast(errText(r.error));
       });
-    } else {
-      MARO.render();
     }
     return;
   }
