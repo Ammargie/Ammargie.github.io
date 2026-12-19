@@ -502,6 +502,18 @@ function privacyHTML(){
   return h + '</div>';
 }
 
+function studyModeHTML(){
+  var mm = 'repeat';
+  try{ mm = JSON.parse(localStorage.getItem('maro.mistmode.v1') || '"repeat"'); }catch(e){}
+  if(mm !== 'repeat' && mm !== 'log') mm = 'repeat';
+  return '<div class="panel"><h2>طريقة الأسئلة</h2>' +
+    '<p class="muted">اختار اللي يحصل لما تغلط في سؤال.</p>' +
+    '<button class="modeopt ' + (mm === 'repeat' ? 'sel' : '') + '" data-a="mm-repeat"><span class="mt">كرر لحد ما أعرف</span>' +
+      '<span class="md">السؤال اللي تغلط فيه يرجع آخر الدور ويفضل يرجع لحد ما تعرفه.</span></button>' +
+    '<button class="modeopt ' + (mm === 'log' ? 'sel' : '') + '" data-a="mm-collect"><span class="mt">اجمعهم في «أخطائي»</span>' +
+      '<span class="md">السؤال اللي تغلط فيه يتسجل في قسم «أخطائي»، ويفضل ظاهر في الرئيسية لحد ما تعرفه وتمسحه.</span></button></div>';
+}
+
 function accountHTML(){
   var h = '<h1>حسابك</h1>';
 
@@ -549,6 +561,7 @@ function accountHTML(){
       '<div class="row" style="margin-top:12px"><button class="btn secondary" data-a="save-name">حفظ التغييرات</button></div>';
   }
 
+  h += studyModeHTML();
   h += privacyHTML();
   h += '<div class="row" style="margin-top:16px">' +
     '<button class="btn secondary" data-a="friends">أصدقائي</button>' +
@@ -696,7 +709,7 @@ function takeSent(uid){
     row.ids.forEach(function(id){ if(review.indexOf(id) < 0){ review.push(id); added++; } });
     MARO.setLocal({ review: review });
     queuePush();
-    toast('اتضاف ' + ar(added) + ' كارت لقائمة المراجعة.');
+    toast('اتضاف ' + ar(added) + ' كارت لأخطائي.');
     loadSent();
   });
 }
@@ -1064,6 +1077,12 @@ document.addEventListener('click', function(ev){
     repaintAvatar();
     if(session && profile && profile.username) saveAvatar(pickAv);
     return;
+  }
+  if(a === 'mm-repeat' || a === 'mm-collect'){
+    var mmv = (a === 'mm-repeat') ? 'repeat' : 'log';
+    try{ localStorage.setItem('maro.mistmode.v1', JSON.stringify(mmv)); }catch(e){}
+    try{ if(window.MARO_SETMODE) window.MARO_SETMODE(mmv); }catch(e){}
+    MARO.render(); return;
   }
   if(a === 'pv-all'){ savePvAll(!pvAll); return; }
   if(a === 'pv-friend'){ var pid = el.getAttribute('data-id'); savePvFriend(pid, !pvMap[pid]); return; }

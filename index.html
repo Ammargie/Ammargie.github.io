@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
 <title>كروت مراجعة الامتحان — عمار / MARO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +27,14 @@
   --gloss-bg:#16150f; --gloss-line:#2a2721; --gloss-ink:#ded5c3; --btn2-bg:#131315;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden;overscroll-behavior-x:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{touch-action:pan-y pinch-zoom}
+.btn,.modeopt,.chip,.section,.clink,.drow,.chaprow,.modeopt,.pimg{min-height:44px}
+.btn,.section,.clink,.modeopt,.drow,.chip{transition:transform .09s ease,background .15s ease,border-color .15s ease,opacity .15s ease}
+.btn:active,.section:active,.clink:active,.modeopt:active,.drow:active,.chip:active{transform:scale(.985)}
+.card{touch-action:pan-y}
+.chapwrap,.zoom{-webkit-overflow-scrolling:touch}
+.pimg img{content-visibility:auto;background:var(--card-2)}
 html,body{margin:0;padding:0}
 body{
   background:var(--bg); color:var(--ink); font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -68,6 +76,10 @@ p{margin:0 0 10px}
 .section.patho .ptop{display:flex;align-items:center;gap:8px}
 .section.patho .count{margin:0}
 .badge-important{background:#b3261e;color:#fff;border-radius:8px;padding:1px 9px;font-size:12px;font-weight:800;letter-spacing:.3px}
+.section.mistakes{grid-column:1/-1;background:var(--card);border-color:#e9bdb6;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+.section.mistakes .name{font-size:20px;color:#9f1c12}
+.section.mistakes .ptop{display:flex;align-items:center;gap:8px}
+.section.mistakes .badge-mistake{font-size:12px;font-weight:900;color:#fff;background:#b3261e;border-radius:999px;padding:2px 9px}
 .card .kind.k-patho{background:#fbe3e0;color:#9f1c12}
 .card .impdot{position:absolute;top:14px;right:76px;font-size:12px;font-weight:800;color:#fff;background:#b3261e;border-radius:8px;padding:2px 9px}
 .card .impdot.imp-red{background:#b3261e}
@@ -301,6 +313,7 @@ var KINDS = [
 ];
 var ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.55-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.73 2.65 4.2 3.71.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>';
 var ICON_IG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.96.24 2.65.51.71.28 1.31.65 1.9 1.25.6.59.97 1.19 1.25 1.9.27.69.46 1.48.51 2.65.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.96-.51 2.65-.28.71-.65 1.31-1.25 1.9-.59.6-1.19.97-1.9 1.25-.69.27-1.48.46-2.65.51-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.96-.24-2.65-.51a5.3 5.3 0 0 1-1.9-1.25 5.3 5.3 0 0 1-1.25-1.9c-.27-.69-.46-1.48-.51-2.65C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.24-1.96.51-2.65.28-.71.65-1.31 1.25-1.9.59-.6 1.19-.97 1.9-1.25.69-.27 1.48-.46 2.65-.51C8.42 2.17 8.8 2.16 12 2.16zm0 1.8c-3.15 0-3.5.01-4.73.07-.9.04-1.39.19-1.71.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.13.32-.28.81-.32 1.71-.06 1.23-.07 1.58-.07 4.73s.01 3.5.07 4.73c.04.9.19 1.39.32 1.71.17.43.37.74.69 1.06.32.32.63.52 1.06.69.32.13.81.28 1.71.32 1.23.06 1.58.07 4.73.07s3.5-.01 4.73-.07c.9-.04 1.39-.19 1.71-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.13-.32.28-.81.32-1.71.06-1.23.07-1.58.07-4.73s-.01-3.5-.07-4.73c-.04-.9-.19-1.39-.32-1.71a2.9 2.9 0 0 0-.69-1.06 2.9 2.9 0 0 0-1.06-.69c-.32-.13-.81-.28-1.71-.32-1.23-.06-1.58-.07-4.73-.07zm0 3.06a4.98 4.98 0 1 1 0 9.96 4.98 4.98 0 0 1 0-9.96zm0 1.8a3.18 3.18 0 1 0 0 6.36 3.18 3.18 0 0 0 0-6.36zm6.34-2.02a1.16 1.16 0 1 1-2.33 0 1.16 1.16 0 0 1 2.33 0z"/></svg>';
+function thumbOf(src){ return String(src || '').replace('pages/', 'pages/t/'); }
 var ICON_ADD = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.87 0-7 1.79-7 4v3h11.35A6.5 6.5 0 0 1 13 15.5c0-1.1.28-2.14.77-3.05A15.6 15.6 0 0 0 9 13zm8.5 0a1 1 0 0 1 1 1v2.5H21a1 1 0 1 1 0 2h-2.5V21a1 1 0 1 1-2 0v-2.5H14a1 1 0 1 1 0-2h2.5V14a1 1 0 0 1 1-1z"/></svg>';
 var ARD = '٠١٢٣٤٥٦٧٨٩';
 function langNow(){ return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'ar'; }
@@ -322,10 +335,15 @@ var view = document.getElementById('view');
 var modal = document.getElementById('modal');
 var toastEl = document.getElementById('toast');
 
-var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:'repeat', pendingKind:'moa', drug:'' };
+var mistakeMode = store.get('maro.mistmode.v1', 'repeat'); if(mistakeMode !== 'repeat' && mistakeMode !== 'log') mistakeMode = 'repeat';
+var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[] };
 
+window.MARO_SETMODE = function(m){
+  if(m !== 'repeat' && m !== 'log') return;
+  mistakeMode = m; store.set('maro.mistmode.v1', m); state.mode = m;
+};
 function fireChange(){ try{ if(window.MARO_ONCHANGE) window.MARO_ONCHANGE(); }catch(e){} }
-function saveMine(){ store.set('maro.cards.v1', mine); fireChange(); }
+function saveMine(){ _cardsCache = null; store.set('maro.cards.v1', mine); fireChange(); }
 function saveHard(){ store.set('maro.hard.v1', hardIds); fireChange(); }
 function saveStatus(){ store.set('maro.status.v1', status); store.set('maro.statusAt.v1', statusAt); fireChange(); }
 function saveReview(){ store.set('maro.review.v1', reviewIds); fireChange(); }
@@ -390,7 +408,9 @@ function chipHTML(isSel, act, val, text, count){
     esc(text) + (count == null ? '' : ' <span class="cnum">' + ar(count) + '</span>') + '</button>';
 }
 
-function allCards(){
+var _cardsCache = null;
+function allCards(){ if(!_cardsCache) _cardsCache = allCardsRaw(); return _cardsCache; }
+function allCardsRaw(){
   var out = [];
   DRUGS.forEach(function(d){
     KINDS.forEach(function(k){
@@ -554,9 +574,11 @@ function renderHome(){
   html += '<button class="section secondary" data-act="open" data-kind="explain"><span><span class="name">' + k3.label + ' — Pharma</span><span class="ar" style="display:block">' + k3.ar + ' · Dr. Moussa / VIP Academy</span></span>' +
     '<span class="count">' + ar(s3.total) + ' كارت' + (s3.hard ? ' · ' + ar(s3.hard) + ' صعب' : '') + '</span></button>';
   html += '</div><p class="muted" style="margin-top:12px">جوه كل كارت زرار «تذكار» بيفتح الجزء التاني من نفس الدواء (MOA ↔ Uses).</p>' +
+    (reviewIds.length ? '<button class="section mistakes" data-act="open" data-kind="review"><span class="ptop"><span class="name">أخطائي</span><span class="badge-mistake">' + ar(reviewIds.length) + '</span></span>' +
+      '<span class="ar">اللي غلطت فيه — راجعه وامسحه لما تعرفه</span></button>' : '') +
+    '</div>' +
     '<div class="row"><button class="btn secondary" data-act="open" data-kind="all">ذاكر التلاتة مع بعض</button>' +
-    '<button class="btn ghost" data-act="sheet">ورقة الصعب + PDF</button>' +
-    '<button class="btn ghost" data-act="review">قائمة المراجعة (' + ar(reviewIds.length) + ')</button></div></div>';
+    '<button class="btn ghost" data-act="sheet">ورقة الصعب + PDF</button></div></div>';
   html += '<div class="panel"><h2>تواصل مع المطور</h2><div class="clinks">' +
     '<a class="clink wa" href="https://wa.me/201118963260" target="_blank" rel="noopener">' + ICON_WA +
     '<span><b>واتساب</b><i dir="ltr">+20 111 896 3260</i></span></a>' +
@@ -596,7 +618,7 @@ function renderSetup(){
   if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
   var label = kind === 'all' ? 'التلاتة مع بعض'
     : (kind === 'explain' ? 'Explain — Pharma'
-    : (kind === 'review' ? 'قائمة المراجعة' : kindInfo(kind).label + ' — ' + kindInfo(kind).ar));
+    : (kind === 'review' ? 'أخطائي' : kindInfo(kind).label + ' — ' + kindInfo(kind).ar));
   if(state.drug) label = state.drug;
   var chapters = [];
   list.forEach(function(c){ if(c.chapter && chapters.indexOf(c.chapter) < 0) chapters.push(c.chapter); });
@@ -626,7 +648,7 @@ function renderSetup(){
     '<button class="modeopt ' + (state.mode === 'repeat' ? 'sel' : '') + '" data-act="mode" data-mode="repeat">' +
       '<span class="mt">كرر لحد ما أحفظ</span><span class="md">اللي تغلط فيه يرجع آخر الدور، ويفضل يرجع تاني لحد ما تعرفه. القسم ما يخلصش غير لما كل كروته تبقى معروفة.</span></button>' +
     '<button class="modeopt ' + (state.mode === 'log' ? 'sel' : '') + '" data-act="mode" data-mode="log">' +
-      '<span class="mt">سجّل وراجع بعدين</span><span class="md">بتعدي على الكروت مرة واحدة. اللي تغلط فيه بيتسجل في «قائمة المراجعة» وترجع له وقت ما تحب.</span></button>' +
+      '<span class="mt">سجّل وراجع بعدين</span><span class="md">بتعدي على الكروت مرة واحدة. اللي تغلط فيه بيتسجل في «أخطائي» وترجع له وقت ما تحب.</span></button>' +
     '<div class="row" style="margin-top:12px"><button class="btn ' + (state.onlyHard ? 'sel' : 'ghost') + '" data-act="only-hard-setup">الصعب بس</button>' +
       '<span class="muted" style="align-self:center">' + ar(list.filter(function(c){ return isHard(c.id); }).length) + ' كارت معلّم صعب</span></div>' +
     '<div class="row" style="margin-top:14px"><button class="btn primary" data-act="start" style="flex:1">ابدأ</button>' +
@@ -638,7 +660,7 @@ function renderSetup(){
 function renderReview(){
   var list = reviewCards();
   var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button><span class="chip">' + ar(list.length) + ' كارت</span></div>' +
-    '<h1>قائمة المراجعة</h1><p class="muted">كل كارت غلطت فيه في وضع «سجّل وراجع بعدين» بيتسجل هنا. راجعهم وقت ما تحب، ولما تعرف الكارت امسحه.</p>';
+    '<h1>أخطائي</h1><p class="muted">كل كارت غلطت فيه في وضع «سجّل وراجع بعدين» بيتسجل هنا. راجعهم وقت ما تحب، ولما تعرف الكارت امسحه.</p>';
   if(!list.length){
     html += '<div class="panel"><p><b>القائمة فاضية.</b></p><p class="muted">ابدأ قسم باختيار «سجّل وراجع بعدين»، واللي تغلط فيه هيتجمع هنا.</p></div>';
   } else {
@@ -671,7 +693,7 @@ function renderKind(){
   }
   var label = state.kind === 'all' ? 'التلاتة مع بعض'
     : (state.kind === 'explain' ? 'Explain — Pharma'
-    : (state.kind === 'review' ? 'قائمة المراجعة' : kindInfo(state.kind).label + ' — ' + kindInfo(state.kind).ar));
+    : (state.kind === 'review' ? 'أخطائي' : kindInfo(state.kind).label + ' — ' + kindInfo(state.kind).ar));
   var hardCount = list.filter(function(c){ return isHard(c.id); }).length;
   var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button>' +
     '<span class="chip">' + ar(list.length) + ' كارت</span></div>' +
@@ -704,15 +726,17 @@ function renderKind(){
   if(done){
     html += '<div class="panel done"><span class="tick">✓</span><div class="big">خلصت ' + esc(state.kind === 'all' ? 'الدور' : 'قسم ' + kindInfo(state.kind).label) + '</div>' +
       '<p class="muted">' + (state.mode === 'log'
-        ? 'عديت على ' + ar(state.total) + ' كارت. اللي غلطت فيه اتسجل في قائمة المراجعة (' + ar(reviewIds.length) + ' كارت).'
+        ? 'عديت على ' + ar(state.total) + ' كارت. اللي غلطت فيه اتسجل في أخطائي (' + ar(reviewIds.length) + ' كارت).'
         : 'عرفت ' + ar(state.total) + ' كارت من ' + ar(state.total) + '.' + (state.repeats ? ' ورجعت ' + ar(state.repeats) + ' كارت تاني.' : ' كلهم من أول مرة.')) + '</p>' +
       '<div class="row two" style="margin-top:12px"><button class="btn primary" data-act="restart">ابدأ من جديد</button>' +
-      '<button class="btn secondary" data-act="home">قسم تاني</button></div></div>';
+      '<button class="btn secondary" data-act="home">قسم تاني</button></div>' +
+      (state.hist.length ? '<div class="row" style="margin-top:8px"><button class="btn ghost" data-act="undo">↩ رجّع آخر سؤال</button></div>' : '') + '</div>';
   } else if(current){
     var pct = state.total ? Math.round(((state.total - state.queue.length) / state.total) * 100) : 0;
     var dkey = currentDeckKey();
     html += '<div class="bar"><span class="chip">باقي ' + ar(state.queue.length) + ' من ' + ar(state.total) + '</span>' +
-      '<span style="display:flex;gap:8px"><button class="btn ' + (isDone(dkey) ? 'sel' : 'ghost') + '" data-act="toggle-done">' + (isDone(dkey) ? '✓ خلصت' : 'علّم خلصت') + '</button>' +
+      '<span style="display:flex;gap:8px">' + (state.hist.length ? '<button class="btn ghost" data-act="undo">↩ السابق</button>' : '') +
+      '<button class="btn ' + (isDone(dkey) ? 'sel' : 'ghost') + '" data-act="toggle-done">' + (isDone(dkey) ? '✓ خلصت' : 'علّم خلصت') + '</button>' +
       '<button class="btn ghost" data-act="restart">من الأول</button></span></div>' +
       '<div class="progress"><span style="width:' + pct + '%"></span></div>';
     var kk = kindInfo(current.kind);
@@ -727,7 +751,7 @@ function renderKind(){
           if(!m.length) return '';
           return '<div class="mnem"><span class="mlab">بصمة MARO</span>' +
             m.map(function(l){ return '<b>' + l + '</b>'; }).join('<i>·</i>') + '</div>';
-        })() + (current.img ? '<button class="pimg" data-act="zoom" data-src="' + esc(current.img) + '"><img src="' + esc(current.img) + '" alt=""><span>صفحة الكتاب · اضغط للتكبير</span></button>' : '') + '</div>' +
+        })() + (current.img ? '<button class="pimg" data-act="zoom" data-src="' + esc(current.img) + '"><img src="' + esc(thumbOf(current.img)) + '" width="760" height="538" decoding="async" alt=""><span>صفحة الكتاب · اضغط للتكبير</span></button>' : '') + '</div>' +
         '<span class="hint">دوس تاني ترجع للسؤال</span></div>';
     } else {
       html += '<div class="card fade" data-act="flip"><div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
@@ -758,6 +782,7 @@ function renderKind(){
   html += addPanel();
   view.innerHTML = html;
   bindSwipe();
+  prefetchThumbs();
   document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
 }
 
@@ -789,6 +814,37 @@ function renderSheet(){
   document.getElementById('topnote').textContent = ar(hard.length) + ' كارت معلّم صعب';
 }
 
+function prefetchThumbs(){
+  try{
+    var all = allCards();
+    for(var i = 0; i < Math.min(3, state.queue.length); i++){
+      var c = byId(all, state.queue[i]);
+      if(c && c.img){ var im = new Image(); im.decoding = 'async'; im.src = thumbOf(c.img); }
+    }
+  }catch(e){}
+}
+function pushHist(){
+  if(!state.queue.length) return;
+  var id = state.queue[0];
+  state.hist.push({ queue: state.queue.slice(), id: id,
+    had: Object.prototype.hasOwnProperty.call(status, id), st: status[id],
+    hadAt: Object.prototype.hasOwnProperty.call(statusAt, id), atv: statusAt[id],
+    rev: reviewIds.indexOf(id) > -1, rep: state.repeats });
+  if(state.hist.length > 60) state.hist.shift();
+}
+function undoStep(){
+  var h = state.hist.pop();
+  if(!h){ toast('مفيش سؤال ترجع له.'); return; }
+  state.queue = h.queue.slice();
+  if(h.had){ status[h.id] = h.st; } else { delete status[h.id]; }
+  if(h.hadAt){ statusAt[h.id] = h.atv; } else { delete statusAt[h.id]; }
+  saveStatus();
+  if(h.rev){ if(reviewIds.indexOf(h.id) < 0){ reviewIds.push(h.id); saveReview(); } }
+  else if(reviewIds.indexOf(h.id) > -1){ reviewIds = reviewIds.filter(function(x){ return x !== h.id; }); saveReview(); }
+  state.repeats = h.rep || 0;
+  state.flipped = false; state.note = '';
+  render();
+}
 function startRound(cards){
   state.queue = cards.map(function(c){ return c.id; });
   var saved = posMap[deckKey(state.kind, state.year, state.drug)];
@@ -797,7 +853,7 @@ function startRound(cards){
     if(at > 0) state.queue = state.queue.slice(at).concat(state.queue.slice(0, at));
   }
   state.total = cards.length;
-  state.flipped = false; state.repeats = 0; state.note = '';
+  state.flipped = false; state.repeats = 0; state.note = ''; state.hist = [];
 }
 function roundCards(){
   var cards = allCards();
@@ -816,6 +872,7 @@ function flyOut(dir, after){
 }
 function markKnew(){
   flyOut('right', function(){
+    pushHist();
     if(state.queue.length){ status[state.queue[0]] = 'known'; statusAt[state.queue[0]] = Date.now(); saveStatus(); state.queue.shift(); }
     state.flipped = false; state.note = ''; render();
   });
@@ -824,13 +881,14 @@ function markForgot(){
   flyOut('left', function(){ markForgotNow(); });
 }
 function markForgotNow(){
+  pushHist();
   var id = state.queue[0];
   if(id){ status[id] = 'forgot'; statusAt[id] = Date.now(); saveStatus(); }
   if(state.mode === 'log'){
     addReview(id);
     if(state.queue.length) state.queue.shift();
     state.flipped = false;
-    state.note = 'اتسجل في قائمة المراجعة، هتلاقيه فيها.';
+    state.note = 'اتسجل في أخطائي، هتلاقيه فيها.';
     render(); return;
   }
   if(state.queue.length <= 1){ state.note = 'ده آخر كارت في القسم، لازم تعرفه عشان تخلص.'; state.flipped = false; render(); return; }
@@ -872,11 +930,12 @@ view.addEventListener('click', function(ev){
   if(act === 'home'){ state.view = 'home'; state.queue = []; state.total = 0; state.note=''; state.drug = ''; state.year = ''; render(); return; }
   if(act === 'sheet'){ state.view = 'sheet'; render(); return; }
   if(act === 'review'){ state.view = 'review'; render(); return; }
-  if(act === 'mode'){ state.mode = el.getAttribute('data-mode'); render(); return; }
+  if(act === 'undo'){ undoStep(); return; }
+  if(act === 'mode'){ state.mode = el.getAttribute('data-mode'); mistakeMode = state.mode; store.set('maro.mistmode.v1', mistakeMode); render(); return; }
   if(act === 'start'){ state.view = 'kind'; state.note = ''; startRound(roundCards()); render(); return; }
   if(act === 'only-hard-setup'){ state.onlyHard = !state.onlyHard; render(); return; }
   if(act === 'review-start'){
-    if(!reviewCards().length){ toast('قائمة المراجعة فاضية.'); return; }
+    if(!reviewCards().length){ toast('أخطائي فاضية.'); return; }
     state.kind = 'review'; state.mode = 'repeat'; state.year = ''; state.onlyHard = false;
     state.view = 'kind'; startRound(reviewCards()); render(); return;
   }
