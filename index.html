@@ -11,6 +11,19 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/maro-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/maro-16.png">
 <link rel="apple-touch-icon" href="icons/maro-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MARO">
+<meta property="og:title" content="MARO — كروت مراجعة الامتحان">
+<meta property="og:description" content="كروت مراجعة الفارما والباثولوجي من كتب الدكتور موسى والدكتور ياسر. 2,104 cards, works offline.">
+<meta property="og:url" content="https://ammargie.github.io/">
+<meta property="og:image" content="https://ammargie.github.io/icons/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MARO — كروت مراجعة الامتحان">
+<meta name="twitter:description" content="كروت مراجعة الفارما والباثولوجي — تشتغل أوفلاين.">
+<meta name="twitter:image" content="https://ammargie.github.io/icons/og-1200x630.png">
 <link rel="mask-icon" href="icons/maro-32.png" color="#1a1813">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
@@ -59,8 +72,16 @@ p{margin:0 0 10px}
 @media (max-width:560px){#topnote{flex-basis:100%;text-align:start;margin-top:-2px}}
 .brand{font-weight:900;font-size:15px;color:var(--teal-d);letter-spacing:.3px}
 .brand{display:inline-flex;align-items:center;gap:7px}
-.brandmark{width:22px;height:22px;border-radius:6px;display:block;flex:none;box-shadow:0 0 0 1px rgba(26,24,19,.12)}
-[data-theme="dark"] .brandmark{box-shadow:0 0 0 1px rgba(214,178,92,.38)}
+.brandmark{width:22px;height:22px;border-radius:6px;display:block;flex:none}
+.brandmark.bm-dark{display:none}
+[data-theme="dark"] .brandmark.bm-light{display:none}
+[data-theme="dark"] .brandmark.bm-dark{display:block;box-shadow:0 0 0 1px rgba(214,178,92,.38)}
+.appbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:var(--amber-soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0 0}
+.appbar[hidden]{display:none}
+.appbar .atxt{flex:1 1 190px;min-width:150px;font-size:13px;font-weight:700;line-height:1.45;color:var(--ink)}
+.appbar .abtn{flex:none;font-size:13px;font-weight:800;border-radius:11px;padding:9px 13px;border:1px solid var(--teal);background:var(--teal);color:var(--on-teal);cursor:pointer;font-family:inherit}
+.appbar .abtn.ghost{background:transparent;color:var(--teal-d);border-color:var(--line)}
+.appbar .aclose{flex:none;background:none;border:0;color:var(--muted);font-size:17px;line-height:1;padding:6px;cursor:pointer;font-family:inherit}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin:20px 0;box-shadow:var(--shadow)}
 .panel>h2{display:flex;align-items:center;gap:8px}
 .panel>h2::before{content:"";width:4px;height:20px;border-radius:2px;background:var(--teal);display:inline-block}
@@ -445,8 +466,14 @@ body.selon{padding-bottom:84px}
     <button class="hbtn" type="button" data-act="home" aria-label="Home" title="Home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg>
     </button>
-    <span class="brand"><img class="brandmark" src="icons/maro-180.png" alt="" width="22" height="22" decoding="async"><span>عمار / MARO</span></span>
+    <span class="brand"><img class="brandmark bm-light" src="icons/maro-gold-180.png" alt="" width="22" height="22" decoding="async"><img class="brandmark bm-dark" src="icons/maro-180.png" alt="" width="22" height="22" decoding="async"><span>عمار / MARO</span></span>
     <span class="tctl"><button class="timerpill" id="focusBtn" type="button" aria-label="Focus timer" title="Focus timer — tap to start">⏱ <span id="focusT">Focus</span></button><button class="btn ghost" id="themeBtn" type="button" aria-label="Theme">ليلي</button></span><span class="muted" id="topnote"></span>
+  </div>
+  <div id="appbar" class="appbar noprint" hidden>
+    <span class="atxt" id="atxt"></span>
+    <button class="abtn" type="button" id="ainstall" hidden>ثبّت</button>
+    <button class="abtn ghost" type="button" id="aoffline">نزّل الكروت أوفلاين</button>
+    <button class="aclose" type="button" id="aclose" aria-label="إغلاق">✕</button>
   </div>
   <div id="view"></div>
 </div>
@@ -2181,5 +2208,77 @@ render();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="account.js"></script>
+<script>
+(function(){
+  var KEY_HIDE = 'maro.appbar.hide', KEY_FULL = 'maro.offline.full';
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  var bar = document.getElementById('appbar');
+  var txt = document.getElementById('atxt');
+  var bInst = document.getElementById('ainstall');
+  var bOff = document.getElementById('aoffline');
+  var bClose = document.getElementById('aclose');
+  var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var deferred = null, reg = null;
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').then(function(r){ reg = r; }).catch(function(){});
+    });
+  }
+  if(!bar) return;
+  function show(){ bar.hidden = false; }
+  function hide(){ bar.hidden = true; }
+  if(get(KEY_HIDE) === '1' || standalone){ return; }
+
+  function baseText(){
+    if(isIOS) return 'على الآيفون: دوس «مشاركة» ↗ وبعدها «إضافة إلى الشاشة الرئيسية» — الموقع يفتح بعدها أوفلاين زي أي أب.';
+    return 'ثبّت الموقع على شاشتك: يفتح على طول من غير نت.';
+  }
+  txt.textContent = baseText();
+  show();
+  if(!isIOS) bInst.hidden = false;
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e;
+    if(!bar.hidden || !get(KEY_HIDE)) { txt.textContent = baseText(); bInst.hidden = false; show(); }
+  });
+  window.addEventListener('appinstalled', function(){ set(KEY_HIDE,'1'); hide(); });
+
+  bInst.addEventListener('click', function(){
+    if(!deferred){ txt.textContent = 'من قائمة المتصفح: «إضافة إلى الشاشة الرئيسية».'; return; }
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred = null; });
+  });
+  bClose.addEventListener('click', function(){ set(KEY_HIDE,'1'); hide(); });
+
+  if(navigator.serviceWorker){
+    navigator.serviceWorker.addEventListener('message', function(ev){
+      var d = ev.data || {};
+      if(d.type !== 'prefetch-progress') return;
+      if(d.finished){
+        txt.textContent = 'الكروت والصور كلها متخزنة — الموقع شغال أوفلاين.';
+        set(KEY_FULL,'1'); bOff.hidden = true;
+      } else {
+        txt.textContent = 'بننزّل الكروت للطبع أوفلاين… ' + Math.round(100 * d.done / Math.max(1, d.total)) + '%';
+      }
+    });
+  }
+  if(get(KEY_FULL) === '1') bOff.hidden = true;
+  bOff.addEventListener('click', function(){
+    if(get(KEY_FULL) === '1'){ txt.textContent = 'الكروت متخزنة بالفعل — شغالة أوفلاين.'; return; }
+    if(!navigator.serviceWorker || !navigator.serviceWorker.controller){
+      txt.textContent = 'استنى ثانية وحاول تاني — بنجهّز التخزين.';
+      return;
+    }
+    bOff.disabled = true;
+    txt.textContent = 'بننزّل الكروت للطبع أوفلاين… 0%';
+    fetch('offline-list.json').then(function(r){ return r.json(); }).then(function(list){
+      navigator.serviceWorker.controller.postMessage({type:'prefetch-all', urls: list});
+    }).catch(function(){ bOff.disabled = false; txt.textContent = 'مش قادر أنزّل القائمة — جرّب تاني.'; });
+  });
+})();
+</script>
 </body>
 </html>
