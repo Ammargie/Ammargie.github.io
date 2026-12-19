@@ -1144,7 +1144,7 @@ function allCardsRaw(){
       chapter:e.ch || '', chapterFull:e.ch || '', lang:'en', gloss:'', img:e.img || '', page:e.page, src:'patho', grp:'tarek'});
   });
   PATHO.forEach(function(e){
-    out.push({id:e.id, kind:'patho', name:e.q, prompt:'Explain', answer:e.a, comps:[],
+    out.push({id:e.id, kind:'patho', name:e.q, prompt:(e.head ? 'Section heading in the book' : 'Explain'), head:!!e.head, answer:e.a, comps:[],
       chapter:e.ch || '', chapterFull:e.ch || '', imp:e.imp || '', lang:'en', gloss:'', img:e.img || '', grp:e.grp || 'p1', src:'patho'});
   });
   EXPLAIN.forEach(function(e, i){
