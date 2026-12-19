@@ -1559,5 +1559,45 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Praziquantel is the drug of choice for schistosomiasis. (Department)",
   "a": "Effective against all Schistosoma species and all stages (adult, immature, eggs); one-day regimen.",
   "imp": false
+ },
+ {
+  "n": 196,
+  "src": "yasser",
+  "sec": "Explain Why · 1.1 Diabetes Mellitus",
+  "q": "Sulfonylureas are contraindicated in pregnancy and lactation. (Department)",
+  "a": "Cross the placenta and are excreted in breast milk → teratogenicity and neonatal hypoglycemia.",
+  "imp": false
+ },
+ {
+  "n": 197,
+  "src": "yasser",
+  "sec": "Explain Why · 1.1 Diabetes Mellitus",
+  "q": "SGLT2 inhibitors may cause hypotension. (Department)",
+  "a": "Block renal glucose reabsorption → glycosuria → hypotension, especially in the elderly or with diuretics.",
+  "imp": false
+ },
+ {
+  "n": 198,
+  "src": "yasser",
+  "sec": "Explain Why · 1.3 Adrenocorticosteroids",
+  "q": "Glucocorticoids are contraindicated in glaucoma. (Department)",
+  "a": "They raise intraocular pressure.",
+  "imp": false
+ },
+ {
+  "n": 199,
+  "src": "yasser",
+  "sec": "Explain Why · 3.3 Cephalosporins",
+  "q": "Ceftaroline is active against MRSA. (Department)",
+  "a": "First cephalosporin with MRSA activity.",
+  "imp": false
+ },
+ {
+  "n": 200,
+  "src": "yasser",
+  "sec": "Explain Why · 3.10 Antifungal Drugs",
+  "q": "Nystatin is used only topically. (Department)",
+  "a": "Too toxic for parenteral use.",
+  "imp": false
  }
 ]);
