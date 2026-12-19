@@ -280,6 +280,7 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 .docparts .pc{display:inline-flex;align-items:center;gap:5px;background:rgba(127,127,127,.16);border-radius:999px;padding:2px 8px;font-size:11px;line-height:1.5}
 .docparts .pc b{font-weight:600}
 .section.doc .name{font-size:17px}
+.impchip.dim{opacity:.55}
 .section.doc{grid-column:1 / -1}
 .docparts{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px;justify-content:flex-end}
 .section.doc .count{margin-top:2px}
@@ -328,6 +329,22 @@ var SOURCES = [
   {id:'yasser', label:'Dr. Yasser', note:'MOA, Uses, Explain Why'}
 ];
 function srcLabel(id){ for(var i=0;i<SOURCES.length;i++){ if(SOURCES[i].id===id) return SOURCES[i].label; } return ''; }
+/* Pathology booklets: the cards and questions are the same either way; only the page under the answer changes.
+   To add Dr. Al-Nemr: set ready:true, give each PATHO card an imgN (its page) and drop its crops in pages/n/c/<id>.webp. */
+var PSOURCES = [
+  {id:'mapoma', label:'Dr. Tarek (Mapoma)', ready:true},
+  {id:'nemr', label:'Dr. Al-Nemr', ready:false}
+];
+function pSrcInfo(id){ for(var i=0;i<PSOURCES.length;i++){ if(PSOURCES[i].id===id) return PSOURCES[i]; } return PSOURCES[0]; }
+function pSrcLabel(){ return pSrcInfo(state.psrc).label; }
+function pChip(src){
+  var info = pSrcInfo(src.id), on = state.psrc === src.id;
+  return '<button class="btn ' + (on ? 'sel' : 'ghost') + ' impchip' + (info.ready ? '' : ' dim') + '" data-act="pick-psrc" data-psrc="' + esc(src.id) + '">' +
+    esc(info.label) + (info.ready ? '' : ' <span class="cnum">قريباً</span>') + '</button>';
+}
+function pSrcRow(){
+  return '<div class="improw">' + PSOURCES.map(pChip).join('') + '</div>';
+}
 var DRUGS = (window.DECK || []).concat(window.PHARM || []);
 var EXPLAIN = window.EXPLAIN || [];
 var PATHO = (window.PATHO || []).slice().sort(function(a, b){
@@ -367,7 +384,8 @@ var modal = document.getElementById('modal');
 var toastEl = document.getElementById('toast');
 
 var mistakeMode = store.get('maro.mistmode.v1', 'repeat'); if(mistakeMode !== 'repeat' && mistakeMode !== 'log') mistakeMode = 'repeat';
-var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imp:'', src:'' };
+var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imp:'', src:'', psrc:(store.get('maro.psrc.v1', 'mapoma') || 'mapoma') };
+if(!pSrcInfo(state.psrc).ready) state.psrc = 'mapoma';
 
 window.MARO_SETMODE = function(m){
   if(m !== 'repeat' && m !== 'log') return;
@@ -728,7 +746,7 @@ function renderSetup(){
   if(kind === 'patho'){
     var ic = { red: 0, yellow: 0, green: 0, '': 0 };
     list.forEach(function(c){ ic[c.imp || ''] = (ic[c.imp || ''] || 0) + 1; });
-    impRow = '<div class="improw">' +
+    impRow = pSrcRow() + '<div class="improw">' +
       impChip('', 'All', list.length) +
       impChip('red', 'A · Red', ic.red || 0) +
       impChip('yellow', 'B · Yellow', ic.yellow || 0) +
@@ -809,7 +827,7 @@ function renderKind(){
   if(state.kind === 'patho' && (!current || state.acc)){
     var cnt = { red: 0, yellow: 0, green: 0, '': 0 };
     srcList.forEach(function(c){ cnt[c.imp || ''] = (cnt[c.imp || ''] || 0) + 1; });
-    grpRow = '<div class="improw">' +
+    grpRow = pSrcRow() + '<div class="improw">' +
       impChip('', 'All', srcList.length) +
       impChip('red', 'A · Red', cnt.red || 0) +
       impChip('yellow', 'B · Yellow', cnt.yellow || 0) +
@@ -881,7 +899,7 @@ function renderKind(){
           if(!m.length) return '';
           return '<div class="mnem"><span class="mlab">بصمة MARO</span>' +
             m.map(function(l){ return '<b>' + l + '</b>'; }).join('<i>·</i>') + '</div>';
-        })() + (current.img ? '<button class="pimg" data-act="zoom" data-src="' + esc(current.img) + '"><span class="pwrap"><img src="' + esc(cropOf(current.id)) + '" loading="lazy" decoding="async" alt="">' + '</span><span>Book page · tap to zoom the whole page</span></button>' : '') + '</div>' +
+        })() + (pageOf(current) ? '<button class="pimg" data-act="zoom" data-src="' + esc(pageOf(current)) + '"><span class="pwrap"><img src="' + esc(cropOf(current.id)) + '" loading="lazy" decoding="async" alt="">' + '</span><span>' + esc(pSrcLabel()) + ' · tap to zoom the whole page</span></button>' : '') + '</div>' +
         '<span class="hint">دوس تاني ترجع للسؤال</span></div>';
     } else {
       html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
@@ -1107,6 +1125,11 @@ view.addEventListener('click', function(ev){
     state.pendingKind = state.kind; state.view = 'kind';
     render(); return;
   }
+  if(act === 'pick-psrc'){
+    var pid = el.getAttribute('data-psrc') || 'mapoma';
+    if(!pSrcInfo(pid).ready){ toast('ملف ' + pSrcInfo(pid).label + ' لسه موصلش.'); return; }
+    state.psrc = pid; store.set('maro.psrc.v1', pid); render(); return;
+  }
   if(act === 'pick-imp'){
     state.imp = el.getAttribute('data-imp') || '';
     state.pendingKind = 'patho'; state.kind = 'patho'; state.year = ''; state.acc = false;
@@ -1233,7 +1256,8 @@ view.addEventListener('click', function(ev){
   if(act === 'close-modal'){ modal.hidden = true; return; }
 });
 
-function cropOf(id){ return 'pages/c/' + String(id) + '.webp'; }
+function cropOf(id){ return (state.psrc === 'nemr' ? 'pages/n/c/' : 'pages/c/') + String(id) + '.webp'; }
+function pageOf(card){ if(!card) return ''; return state.psrc === 'nemr' ? (card.imgN || '') : (card.img || ''); }
 function hlRect(id){
   var m = window.PATHO_HL || {};
   return m[id] || null;
