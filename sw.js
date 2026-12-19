@@ -1,9 +1,10 @@
 /* MARO offline shell: core cached on install, the rest cached as used, plus an optional full download. */
-var V = 'maro-v3';
+var V = 'maro-v5';
 var CORE = ['./', 'index.html', 'manifest.webmanifest', 'offline-list.json',
   'deck.js', 'explain2.js', 'explain3.js', 'pharm.js', 'pharm2.js', 'patho.js', 'patho-hl.js',
   'tarek.js', 'i18n.js', 'account.js', 'avatars.js',
-  'icons/maro-16.png', 'icons/maro-32.png', 'icons/maro-180.png', 'icons/maro-192.png', 'icons/maro-512.png', 'icons/favicon.ico'];
+  'icons/maro-16.png', 'icons/maro-32.png', 'icons/maro-180.png', 'icons/maro-192.png', 'icons/maro-512.png', 'icons/favicon.ico',
+  'avatars/me-photo.jpg', 'icons/maro-gold-180.png'];
 
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(V).then(function(c){
@@ -23,7 +24,33 @@ self.addEventListener('fetch', function(e){
   var req = e.request;
   if(req.method !== 'GET') return;
   var url = new URL(req.url);
-  if(url.origin !== self.location.origin) return;
+  var external = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)$/.test(url.hostname);
+  if(url.origin !== self.location.origin && !external) return;
+  if(external){
+    /* the font and the supabase script: cache first, so the type and the account panel survive offline */
+    e.respondWith(caches.open(V).then(function(c){
+      return c.match(req).then(function(hit){
+        if(hit) return hit;
+        return fetch(req).then(function(res){ c.put(req, res.clone()).catch(function(){}); return res; });
+      });
+    }));
+    return;
+  }
+  /* the page itself always tries the network first, so a new version shows up at once;
+     everything else is cache first. Offline, both fall back to the cache. */
+  if(req.mode === 'navigate'){
+    e.respondWith(
+      caches.open(V).then(function(c){
+        return fetch(req).then(function(res){
+          if(res && res.ok){ c.put('index.html', res.clone()).catch(function(){}); }
+          return res;
+        }).catch(function(){
+          return c.match(req, {ignoreSearch:true}).then(function(hit){ return hit || c.match('index.html'); });
+        });
+      })
+    );
+    return;
+  }
   e.respondWith(
     caches.open(V).then(function(c){
       return c.match(req, {ignoreSearch: req.mode === 'navigate'}).then(function(hit){
