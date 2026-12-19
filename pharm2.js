@@ -1356,7 +1356,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Insulin",
   "book": "book p.2",
   "img": "pages/m/en/p-02.webp",
-  "moa": "tyrosine kinase receptor → GLUT-4 translocation SULFONYLUREAS",
+  "moa": "tyrosine kinase receptor → GLUT-4 translocation",
   "uses": "all cases of insulin-dependent (type 1) DM; type 2 DM temporarily during stress (infection, operation, pregnancy); type 2 DM permanently after failure of diet + exercise + oral hypoglycemics, in renal impairment, post-DKA; emergency treatment of DKA & non-ketotic hyperosmolar coma; hyperkalemia due to renal failure"
  },
  {

@@ -431,7 +431,11 @@ p{margin:0 0 10px}
 [data-theme="light"] .answer .snum,[data-theme="light"] .answer .sname{color:#8a6a12}
 .answer .sdesc{font-size:18px;line-height:1.8;margin:0}
 .answer .sbul{margin:9px 0 0;padding-inline-start:20px}
-.answer .sbul li{font-size:17.5px;line-height:1.75;margin:5px 0}
+.answer .sbul{list-style:none;padding-inline-start:2px}
+.answer .sbul li{position:relative;font-size:17.5px;line-height:1.75;margin:7px 0;padding-inline-start:18px}
+.answer .sbul li::before{content:'';position:absolute;inset-inline-start:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:rgba(214,178,92,.85)}
+[data-theme="light"] .answer .sbul li::before{background:#b08a24}
+.answer .sname::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:rgba(214,178,92,.9);margin-inline-end:8px;vertical-align:middle}
 .fade{animation:fade .22s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .stats{display:grid;gap:12px}
@@ -1167,7 +1171,11 @@ function ansHead(card){
   var main = '', sub = '';
   if(card.lang === 'en'){
     if(card.kind === 'patho'){ main = card.name || ''; sub = card.chapterFull || card.chapter || ''; }
-    else { main = card.name ? (card.name + ' \u00b7 ' + (card.chapterFull || card.chapter)) : (card.chapterFull || card.chapter || ''); }
+    else {
+      main = card.name || card.chapterFull || card.chapter || '';
+      var ch = card.chapterFull || card.chapter || '';
+      sub = (ch && ch.toLowerCase() !== String(main).toLowerCase()) ? ch : '';
+    }
   } else { main = card.name || ''; }
   return '<p class="sm-name en">' + esc(main) + '</p>' + (sub ? '<p class="ssub en">' + esc(sub) + '</p>' : '');
 }
@@ -1726,7 +1734,7 @@ function renderKind(){
         (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') +
         (ans.key.length ? '<div class="mnem"><span class="mlab">MARO fingerprint</span>' +
             ans.key.map(function(x){ return '<b class="mc' + x.ci + '">' + x.l + '</b>'; }).join('<i>·</i>') + '</div>' : '') +
-        (pageOf(current) ? '<button class="pimg" data-act="zoom" data-src="' + esc(pageOf(current)) + '"><span class="pwrap"><img src="' + esc(cropOf(current.id)) + '" loading="lazy" decoding="async" alt="">' + '</span><span>' + esc(current.book ? (srcLabel(current.src) + ' · ' + current.book) : pSrcLabel()) + ' · tap to zoom the whole page</span></button>' : '') + '</div>' +
+        (pageOf(current) ? '<button class="pimg" data-act="zoom" data-src="' + esc(pageOf(current)) + '" data-page="' + esc(current.book || '') + '"><span class="pwrap"><img src="' + esc(cropOf(current.id)) + '" loading="lazy" decoding="async" alt="">' + '</span><span>' + esc(current.book ? (srcLabel(current.src) + ' · ' + current.book) : pSrcLabel()) + ' · tap to zoom the whole page</span></button>' : '') + '</div>' +
         '<span class="hint">Tap again to go back to the question</span></div>';
     } else {
       html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
@@ -2284,7 +2292,7 @@ view.addEventListener('click', function(ev){
   }
   if(act === 'restart'){ startRound(roundCards()); render(); return; }
   if(act === 'toggle-done'){ toggleDone(currentDeckKey()); render(); return; }
-  if(act === 'zoom'){ var cid = state.queue.length ? state.queue[0] : ''; openZoom(el.getAttribute('data-src'), cid); return; }
+  if(act === 'zoom'){ var cid = state.queue.length ? state.queue[0] : ''; openZoom(el.getAttribute('data-src'), cid, el.getAttribute('data-page')); return; }
   if(act === 'zoom-big'){
     var z = modal.querySelector('.zoom');
     if(z){ z.classList.toggle('big'); el.textContent = z.classList.contains('big') ? 'Shrink' : 'Zoom'; }
@@ -2384,10 +2392,10 @@ function hlHTML(id){
   if(!r) return '';
   return '<span class="hlbox" style="left:' + r[0] + '%;top:' + r[1] + '%;width:' + r[2] + '%;height:' + r[3] + '%"></span>';
 }
-function openZoom(src, id){
+function openZoom(src, id, label){
 
   if(!src) return;
-  modal.innerHTML = '<div class="zoom"><div class="zbar"><span>Book page</span>' +
+  modal.innerHTML = '<div class="zoom"><div class="zbar"><span>' + esc(label ? 'Book page \u00b7 ' + label : 'Book page') + '</span>' +
     '<span style="display:flex;gap:8px"><button class="btn ghost" data-act="zoom-big">Zoom</button>' +
     '<button class="btn ghost" data-act="close-modal">Close</button></span></div>' +
     '<span class="zwrap"><img src="' + esc(src) + '" alt="">' + hlHTML(id || '') + '</span></div>';
