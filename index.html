@@ -682,6 +682,7 @@ body.selon{padding-bottom:84px}
 <div id="toast" class="toast" hidden></div>
 <div id="pdfstage" aria-hidden="true"></div>
 <script src="years.js"></script>
+<script src="exams.js"></script>
 <script src="mcq.js"></script>
 <script src="deck.js"></script>
 <script src="explain2.js"></script>
@@ -1254,6 +1255,7 @@ function render(){
   if(window.MARO_VIEW && window.MARO_VIEW(state.view, view)){ try{ window.scrollTo(0,0); }catch(e){} if(window.MARO_I18N) window.MARO_I18N(document.body); return; }
   if(state.view === 'mcq'){ view.innerHTML = window.MCQ_RENDER(state); if(window.MARO_I18N) window.MARO_I18N(view); return; }
   if(state.view === 'home') renderHome();
+  if(state.view === 'home' && window.MARO_DECORATE){ try{ window.MARO_DECORATE(); }catch(e){} }
   else if(state.view === 'doctor') renderDoctor();
   else if(state.view === 'sheet') renderSheet();
   else if(state.view === 'setup') renderSetup();

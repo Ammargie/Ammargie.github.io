@@ -103,6 +103,23 @@ function tierOf(p){
   }
   return { cur: cur, next: next };
 }
+function progressNow(){
+  var cards = yearCards(), st = statusOf(), known = 0;
+  cards.forEach(function(c){ if(st[c.id] === 'known') known++; });
+  var total = cards.length;
+  return { known: known, total: total, pct: total ? Math.round(known * 100 / total) : 0 };
+}
+/* ten stages, and the summit only when every card is known */
+function stageOf(pct){
+  var n = TIERS.length;
+  return Math.max(0, Math.min(n - 1, Math.floor(pct * n / 100)));
+}
+function cardsToNextStage(pr){
+  var idx = stageOf(pr.pct);
+  if(idx >= TIERS.length - 1) return 0;
+  var need = Math.ceil(pr.total * (idx + 1) / TIERS.length);
+  return Math.max(0, need - pr.known);
+}
 function goalProgress(g){
   if(!g) return null;
   var st = statusOf();
@@ -253,6 +270,16 @@ var css = ''
 + '.target .tk{font-size:11px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}'
 + '.target .tbtn{min-height:32px;padding:4px 12px;font-size:12.5px}'
 + '.target .tname{font-size:19px;font-weight:900;letter-spacing:-.3px;margin:8px 0 2px}'
++ '.target .tkind{font-size:10.5px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:var(--teal-d);background:var(--teal-soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px}'
++ '.target .twhere{display:block;margin-top:8px;font-size:12px;line-height:1.5;color:var(--muted)}'
++ '.target.tnext{padding:14px 16px}'
++ '.climbcard{flex-direction:column;align-items:stretch;gap:9px;margin:0 0 12px}'
++ '.climbcard .cbar{height:8px;border-radius:999px;background:var(--card-2);border:1px solid var(--line);overflow:hidden}'
++ '.climbcard .cbar span{display:block;height:100%;background:linear-gradient(90deg,#c9a23f,#e2c16e);border-radius:999px;transition:width .4s ease}'
++ '.climbcard .cnote{font-size:12.5px;color:var(--muted);font-weight:700}'
++ '.target .tline{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}'
++ '.target .tline b{font-weight:700;color:var(--ink);min-width:0}'
++ '.target .tline span{color:var(--muted);white-space:nowrap;font-size:12.5px;font-weight:700}'
 + '.tcd{display:flex;gap:8px;margin-top:8px}'
 + '.tcd .tn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:12px;background:var(--card-2);border:1px solid var(--line)}'
 + '.tcd .tn b{font-size:22px;font-weight:900;letter-spacing:-.6px;animation:tin .5s ease}'
@@ -614,12 +641,12 @@ function mountainSVG(tierIndex, frac){
   '</svg>';
 }
 function rankView(){
-  var p = pointsNow(), t = tierOf(p);
-  var idx = TIERS.indexOf(t.cur);
-  var span = t.next ? (t.next.at - t.cur.at) : 1;
-  var frac = t.next ? Math.max(0, Math.min(1, (p - t.cur.at) / span)) : 1;
-  stepUp = lastPoints !== null && p > lastPoints;
-  lastPoints = p;
+  var pr = progressNow();
+  var idx = stageOf(pr.pct);
+  var frac = Math.max(0, Math.min(1, pr.pct / 100));
+  stepUp = lastPoints !== null && pr.pct > lastPoints;
+  lastPoints = pr.pct;
+  var toNext = cardsToNextStage(pr);
   var line = LINES[Math.floor(Date.now() / 3600000) % LINES.length];
   var mv = MOTI[Math.floor(Date.now() / 86400000) % MOTI.length];
   var h = '<div class="ayah">' +
@@ -629,11 +656,11 @@ function rankView(){
     '<div class="arule b" aria-hidden="true"><span class="adia"></span></div>' +
     '</div>';
   h += '<div class="rankhead"><span class="lab">Your climb</span>' +
-    '<div class="rrow"><span class="tier">' + esc(stageLabel(idx)) + '</span><span class="pts">' + p + ' points</span></div>' +
+    '<div class="rrow"><span class="tier">' + esc(stageLabel(idx)) + '</span><span class="pts">' + pr.pct + '%</span></div>' +
     mountainSVG(idx, frac) +
     '<div class="rbar"><span style="width:' + Math.max(3, Math.round(frac * 100)) + '%"></span></div>' +
-    '<span class="muted" style="font-size:13px">' + (t.next ? (t.next.at - p) + ' points to Stage ' + (idx + 2) + ' \u00b7 ' + esc(t.next.name) : 'The summit. You are here.') + '</span>' +
-    '<span class="muted" style="font-size:12.5px">' + esc(yearName()) + ' climb</span></div>';
+    '<span class="muted" style="font-size:13px">' + (idx < TIERS.length - 1 ? (pr.known + ' of ' + pr.total + ' cards · ' + toNext + ' to Stage ' + (idx + 2) + ' · ' + esc(TIERS[idx + 1].name)) : ('All ' + pr.total + ' cards known. The summit.')) + '</span>' +
+    '<span class="muted" style="font-size:12.5px">' + esc(yearName()) + ' · finishing every module is the summit</span></div>';
   var g = goalProgress(goal);
   if(g) h += '<div style="margin-top:14px">' + goalLine(goal) + '</div>';
   h += '<div class="panel"><h2>Stations</h2><div class="stlist">' + TIERS.map(function(x, i){
@@ -922,8 +949,8 @@ function totalsNow(){
 function statCell(k, v, lbl){
   return '<div class="scell"><b>' + v + '</b><span>' + lbl + '</span></div>';
 }
-function countdown(dateStr){
-  var end = new Date(dateStr + 'T21:00:00').getTime();
+function countdown(dateStr, timeStr){
+  var end = new Date(dateStr + 'T' + (timeStr || '21:00') + ':00').getTime();
   var ms = end - Date.now();
   if(isNaN(end)) return null;
   if(ms <= 0) return { past: true };
@@ -944,6 +971,15 @@ function prettyDate(d){
   var ap = hh >= 12 ? 'PM' : 'AM'; hh = hh % 12; if(!hh) hh = 12;
   return m + ' ' + dt.getDate() + ', ' + dt.getFullYear() + ', ' + hh + ':' + (mm < 10 ? '0' + mm : mm) + ' ' + ap;
 }
+function prettyWhen(t){
+  var dt = new Date(t.date + 'T' + (t.start || '00:00') + ':00');
+  if(isNaN(dt.getTime())) return t.date;
+  var m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()];
+  var wd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getDay()];
+  var hh = dt.getHours(), mm = dt.getMinutes();
+  var ap = hh >= 12 ? 'PM' : 'AM'; hh = hh % 12; if(!hh) hh = 12;
+  return wd + ' ' + dt.getDate() + ' ' + m + ' ' + dt.getFullYear() + ', ' + hh + ':' + (mm < 10 ? '0' + mm : mm) + ' ' + ap;
+}
 function runnerSVG(){
   /* a small climber hanging from the track: hands gripping the line, feet pushing up */
   return '<svg viewBox="0 0 24 28" width="24" height="26" aria-hidden="true">' +
@@ -956,7 +992,7 @@ function runnerSVG(){
   '</svg>';
 }
 function targetCard(t, first){
-  var c = countdown(t.date);
+  var c = countdown(t.date, t.start);
   var known = totalsNow().known;
   var total = +t.cards || 0;
   var pct = total ? Math.min(100, Math.round(known * 100 / total)) : 0;
@@ -964,15 +1000,19 @@ function targetCard(t, first){
   var daysLeft = c && !c.past ? Math.max(1, Math.ceil(left / 1440)) : 0;
   var remaining = total ? Math.max(0, total - known) : 0;
   var todayN = daysLeft ? Math.ceil(remaining / daysLeft) : 0;
-  var h = '<div class="target">' +
-    '<div class="thead"><span class="tk">' + (first ? 'Your next target' : 'Target') + '</span></div>' +
+  var exam = !!t.exam;
+  var h = '<div class="target en" data-date="' + esc(t.date) + '" data-time="' + esc(t.start || '21:00') + '">' +
+    '<div class="thead"><span class="tk">' + (exam ? (first ? 'Next exam' : 'Exam') : (first ? 'Your next target' : 'Target')) + '</span>' +
+    (exam && t.kind === 'practical' ? '<span class="tkind">practical</span>' : '') +
+    (exam && t.kind === 'hall' ? '<span class="tkind">in hall</span>' : '') + '</div>' +
     '<div class="tname">' + esc(t.name || 'The target') + '</div>';
   if(c && !c.past){
     h += '<div class="tcd">' +
       '<span class="tn"><b>' + c.d + '</b><i>days</i></span>' +
       '<span class="tn"><b>' + c.h + '</b><i>hours</i></span>' +
       '<span class="tn"><b>' + c.m + '</b><i>minutes</i></span></div>' +
-      '<span class="tleft">left until the exam \u00b7 ' + esc(prettyDate(t.date)) + '</span>';
+      '<span class="tleft">left until ' + (exam ? 'the exam' : 'the target') + ' \u00b7 ' + esc(exam ? prettyWhen(t) : prettyDate(t.date)) + '</span>' +
+      (exam && t.note ? '<span class="twhere">' + esc(t.note) + '</span>' : '');
   } else if(c && c.past){
     h += '<span class="tpast">The date has passed.</span>';
   }
@@ -990,14 +1030,42 @@ function targetCard(t, first){
   h += '</div>';
   return h;
 }
+function examTargets(n){
+  if(!window.MARO_EXAMS) return [];
+  return window.MARO_EXAMS.upcoming(null, n || 1).map(function(x){
+    var o = {}; for(var k in x) if(Object.prototype.hasOwnProperty.call(x, k)) o[k] = x[k];
+    o.exam = true; o.cards = 0;
+    return o;
+  });
+}
+/* the two after the next one, kept to a line each so the page stays calm */
+function examSoonHTML(){
+  if(!window.MARO_EXAMS) return '';
+  var rest = window.MARO_EXAMS.upcoming(null, 3).slice(1);
+  if(!rest.length) return '';
+  return '<div class="target tnext en"><div class="thead"><span class="tk">Then</span></div>' +
+    rest.map(function(x){
+      return '<div class="tline"><b>' + esc(x.name) + '</b><span>' + esc(shortWhen(x)) + '</span></div>';
+    }).join('') + '</div>';
+}
+function shortWhen(t){
+  var dt = new Date(t.date + 'T' + (t.start || '00:00') + ':00');
+  if(isNaN(dt.getTime())) return t.date;
+  var m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()];
+  var wd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getDay()];
+  var hh = dt.getHours(), mm = dt.getMinutes();
+  var ap = hh >= 12 ? 'PM' : 'AM'; hh = hh % 12; if(!hh) hh = 12;
+  return wd + ' ' + dt.getDate() + ' ' + m + ' \u00b7 ' + hh + ':' + (mm < 10 ? '0' + mm : mm) + ' ' + ap;
+}
 function targetHTML(){
-  var list = targetsOf();
+  var list = examTargets(1).concat(targetsOf());
   if(!list.length){
     return '<div class="target" id="targetbox"><div class="thead"><span class="tk">Your next target</span>' +
       '<button class="btn ghost tbtn" type="button" data-b="tgt-settings">Settings</button></div>' +
       '<p class="muted" style="margin:8px 0 0">No target set yet. Set one in Settings and its countdown lives here.</p></div>';
   }
-  return '<div id="targetbox">' + list.map(function(t, i){ return targetCard(t, i === 0); }).join('') + '</div>';
+  return '<div id="targetbox">' + list.map(function(t, i){ return targetCard(t, i === 0); }).join('') +
+    (list[0] && list[0].exam ? examSoonHTML() : '') + '</div>';
 }
 function decorate(){
   if(MARO.state.view !== 'home') return;
@@ -1015,6 +1083,21 @@ function decorate(){
     '<button class="hcard' + (rs ? '' : ' off') + '" type="button" data-b="cont"' + (rs ? '' : ' disabled') + '>' +
       '<span class="hk">Continue</span><span class="hs">' + (rs ? (esc(rs.label || 'Pick up where you stopped') + (rs.i ? ' \u00b7 card ' + (rs.i + 1) + (rs.total ? ' of ' + rs.total : '') : '')) : 'Nothing to continue yet.') + '</span></button>' +
     '</div>';
+  var pr = progressNow();
+  var cidx = stageOf(pr.pct);
+  var toNext = cardsToNextStage(pr);
+  h += '<div class="goalcard climbcard">' +
+    '<div style="display:flex;align-items:center;gap:10px">' +
+      '<span class="st" style="flex:1"><span class="gt">Your climb · finish everything</span>' +
+      '<span class="gv">' + esc(stageLabel(cidx)) + ' · ' + pr.known + ' of ' + pr.total + ' cards</span></span>' +
+      '<button class="btn ghost" style="min-height:34px;padding:6px 12px" data-view="rank" data-b="home-rank">Open</button>' +
+    '</div>' +
+    '<div class="cbar"><span style="width:' + Math.max(2, pr.pct) + '%"></span></div>' +
+    '<span class="cnote">' + (cidx < TIERS.length - 1 ? (pr.pct + '% of the year · ' + toNext + ' cards to ' + esc(TIERS[cidx + 1].name)) : 'Every card known. The summit.') + '</span>' +
+    '</div>';
+  h += targetHTML();
+  var g = goalProgress(goal);
+  if(g) h += goalLine(goal);
   h += '<div class="totals">' +
     statCell('known', t.known, 'cards known') +
     statCell('answers', t.answers, 'answers') +
@@ -1022,12 +1105,6 @@ function decorate(){
     statCell('questions', t.questions, 'questions') +
     statCell('modules', t.modules, 'modules') +
     '</div>';
-  h += targetHTML();
-  var g = goalProgress(goal);
-  if(g) h += goalLine(goal);
-  h += '<div class="goalcard" style="flex-direction:row;align-items:center;gap:10px">' +
-    '<span class="st" style="flex:1"><span class="gt">Your climb</span><span class="gv">' + esc(stageLabel(TIERS.indexOf(tierOf(pointsNow()).cur))) + ' · ' + pointsNow() + ' points</span></span>' +
-    '<button class="btn ghost" style="min-height:34px;padding:6px 12px" data-view="rank" data-b="home-rank">Open</button></div>';
   box.innerHTML = h;
   banner.parentNode.insertBefore(box, banner.nextSibling);
 
@@ -1054,14 +1131,18 @@ var _cdTimer = null;
 function startCountdown(){
   if(_cdTimer) clearInterval(_cdTimer);
   _cdTimer = setInterval(function(){
-    if(MARO.state.view !== 'home' || !goal || !goal.date) return;
-    var c = countdown(goal.date);
-    var box = document.querySelector('#targetbox .tcd');
-    if(!box || !c || c.past) return;
-    var bs = box.querySelectorAll('.tn b');
-    if(bs.length === 3){ bs[0].textContent = c.d; bs[1].textContent = c.h; bs[2].textContent = c.m; }
+    if(MARO.state.view !== 'home') return;
+    var cards = document.querySelectorAll('#targetbox .target[data-date]');
+    for(var i = 0; i < cards.length; i++){
+      var el = cards[i];
+      var c = countdown(el.getAttribute('data-date'), el.getAttribute('data-time'));
+      if(!c || c.past) continue;
+      var bs = el.querySelectorAll('.tcd .tn b');
+      if(bs.length === 3){ bs[0].textContent = c.d; bs[1].textContent = c.h; bs[2].textContent = c.m; }
+    }
   }, 30000);
 }
+window.MARO_DECORATE = decorate;
 var _render = MARO.render;
 MARO.render = function(){
   var r = _render.apply(MARO, arguments);

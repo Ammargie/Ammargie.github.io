@@ -538,6 +538,7 @@ function mergeSnaps(remote, local){
     year: (remote && remote.year) || local.year || 'y3',
     theme: (remote && remote.theme) || local.theme || '',
     prefs: (remote && remote.prefs) || local.prefs || null,
+    group: (remote && remote.group) || (window.MARO_EXAMS ? window.MARO_EXAMS.group() : 'B'),
     goal: (remote && remote.goal) || local.goal || null,
     status: status, at: at, sent: sent, updated: Date.now()
   };
@@ -550,6 +551,7 @@ function applySnap(snap){
   if(window.MARO_SET_YEAR && snap.year) window.MARO_SET_YEAR(snap.year);
   if(snap.theme && window.MARO.theme){ try{ window.MARO.theme(snap.theme); }catch(e){} }
   if(snap.prefs && window.MARO_SET_PREFS){ try{ window.MARO_SET_PREFS(snap.prefs); }catch(e){} }
+  if(snap.group && window.MARO_EXAMS){ try{ window.MARO_EXAMS.setGroup(snap.group); }catch(e){} }
   if(window.MARO_SET_GOAL){ try{ window.MARO_SET_GOAL(snap.goal || null); }catch(e){} }
   try{
     MARO.setLocal({ cards: snap.cards || [], hard: snap.hard || [], review: snap.review || [], status: snap.status || {}, at: snap.at || {}, done: snap.done || [], pos: snap.pos || {}, last: snap.last || null });
@@ -831,6 +833,17 @@ function accountHTML(){
 function yearChoicesHTML(sel){
   return window.MARO_YEAR_CHOICES ? window.MARO_YEAR_CHOICES(sel, 'set-year') : '';
 }
+/* the group decides which practical sittings are his, so the countdown shows the right ones */
+function groupChoicesHTML(){
+  if(!window.MARO_EXAMS) return '';
+  var cur = window.MARO_EXAMS.group();
+  return '<div class="ysel">' + window.MARO_EXAMS.groups.map(function(g){
+    var n = window.MARO_EXAMS.list(g).filter(function(x){ return x.kind !== 'theory'; }).length;
+    return '<button type="button" class="yopt' + (g === cur ? ' on' : '') + '" data-a="pick-group" data-group="' + g + '">' +
+      '<span class="yname">' + (g === 'IPKA' ? 'IPKA' : 'Group ' + g) + '</span>' +
+      '<span class="ycount">' + n + ' practical sittings</span></button>';
+  }).join('') + '</div>';
+}
 function settingsHTML(){
   var h = '<h1>Settings</h1>';
   if(!session){
@@ -842,6 +855,10 @@ function settingsHTML(){
   h += '<div class="panel"><h2>Year</h2>' +
     '<p class="muted">The site shows only this year: its modules, its cards and its progress. Change it here and it changes on every device you sign in on.</p>' +
     yearChoicesHTML(y) + '</div>';
+
+  h += '<div class="panel"><h2>Your group</h2>' +
+    '<p class="muted">Your practical dates follow your group. Pick it here and the home page counts down to the right sittings.</p>' +
+    groupChoicesHTML() + '</div>';
 
   h += '<div class="panel"><h2>Username</h2>' +
     '<label class="field" for="st-name">Your username</label>' +
@@ -1478,6 +1495,12 @@ document.addEventListener('click', function(ev){
   if(a === 'signout'){ signOut(); return; }
   if(a === 'settings'){ note = { text: '', kind: '' }; go('settings'); return; }
   if(a === 'set-year'){ changeYear(el.getAttribute('data-year')); return; }
+  if(a === 'pick-group'){
+    if(window.MARO_EXAMS) window.MARO_EXAMS.setGroup(el.getAttribute('data-group'));
+    setNote('Group saved. Your practical dates follow it.', 'ok');
+    MARO.render();
+    return;
+  }
   if(a === 'draft-year'){ draft.year = el.getAttribute('data-year') || ''; MARO.render(); return; }
   if(a === 'save-username'){ saveUsername(); return; }
   if(a === 'save-pass'){ savePassword(); return; }
