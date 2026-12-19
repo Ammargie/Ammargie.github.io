@@ -413,7 +413,7 @@ window.addEventListener('online', function(){
   pullSync(true).then(function(){ doPush(); });
 });
 window.addEventListener('offline', function(){
-  setNote('من غير نت: كل حاجة بتتسجل على الجهاز وهتتزامن لوحدها لما النت يرجع.', 'warn');
+  setNote('Offline: everything is saved on this device and syncs by itself when the connection returns.', 'warn');
   if(MARO.state.view !== 'kind') MARO.render();
 });
 document.addEventListener('visibilitychange', function(){

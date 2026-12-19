@@ -7,28 +7,7 @@
    the explanation is the same printed sentence in full, and every option is a drug printed in the
    same chapter. It carries a "sample" badge and is replaced the moment his question bank arrives.
    Nothing else is written here. */
-window.MCQ = (window.MCQ || []).concat([
-  {
-    id: 'mcq-1',
-    year: 'y2',
-    module: 'm205',
-    chapter: '1.1 Diabetes Mellitus',
-    subject: 'Pharmacology / Antidiabetic Drugs & Insulin',
-    doctor: 'Dr. Yasser',
-    sample: true,
-    stem: 'Which drug blocks ATP-sensitive K⁺ channels (KATP) of β-cells → membrane depolarization → Ca²⁺ influx → insulin exocytosis?',
-    options: [
-      { k: 'A', t: 'Metformin' },
-      { k: 'B', t: 'Insulin' },
-      { k: 'C', t: 'Sulphonylureas' },
-      { k: 'D', t: 'Pioglitazone' },
-      { k: 'E', t: 'Empagliflozin' }
-    ],
-    correct: 'C',
-    explain: 'Block ATP-sensitive K⁺ channels (KATP) of β-cells → membrane depolarization → Ca²⁺ influx → insulin exocytosis. Require ~30% functional β-cells → ineffective in type 1 DM.',
-    src: 'Dr. Yasser · MOA & Uses · Chapter 1.1 Diabetes Mellitus'
-  }
-]);
+window.MCQ = window.MCQ || [];
 
 (function(){
   'use strict';
@@ -94,7 +73,7 @@ window.MCQ = (window.MCQ || []).concat([
     var removed = st.removed[st.i] || {};
     var h = '<div class="mcqwrap">';
     h += '<div class="mcqhead"><button class="mcqback" data-act="mcq-close" aria-label="Back">→</button>' +
-         '<span class="mcqtitle">اختيار من متعدد</span>' +
+         '<span class="mcqtitle">Multiple choice</span>' +
          '<button class="mcqnotes" data-act="mcq-notes-view">ملاحظاتي' + (Object.keys(notes).length ? ' (' + arNum(Object.keys(notes).length) + ')' : '') + '</button>' +
          '<span class="mcqcount">' + arNum(st.i + 1) + ' / ' + arNum(qs.length) + '</span></div>';
     h += '<div class="mcqbody"><div class="mcqstrip">';
@@ -107,7 +86,7 @@ window.MCQ = (window.MCQ || []).concat([
     h += '<div class="mcqsrc-top"><span class="mcqchap">' + esc(q.subject) + '</span>' +
          '<span class="mcqdoc">' + esc(q.doctor) + '</span>' +
          '<span class="mcqchap2">' + esc(q.chapter) + '</span>' +
-         (q.sample ? '<b class="mcqsample">نموذج</b>' : '') + '</div>';
+         (q.sample ? '' : '') + '</div>';
     h += '<p class="mcqstem" id="mcqstem"><b>' + arNum(st.i + 1) + '.</b> ' + stemHTML(q) + '</p>';
     if(st.hlMode) h += '<div class="mcqhint">وضع التظليل شغال — دوس على أي كلمة في السؤال تلوّنها، ودوس تاني تشيلها.</div>';
     if(hls[q.id] && Object.keys(hls[q.id]).length) h += '<button class="mcqclearhl" data-act="mcq-hl-clear">امسح كل التظليل</button>';
@@ -127,21 +106,21 @@ window.MCQ = (window.MCQ || []).concat([
     /* difficulty (his own, or the file's) and the first-try figure, only from real attempts */
     var lv = q.level || levels[q.id] || '';
     var tr = tries[q.id] || null;
-    var lvName = { easy: 'سهل', medium: 'متوسط', hard: 'صعب' }[lv] || '';
+    var lvName = { easy: 'Easy', medium: 'Medium', hard: 'Hard' }[lv] || '';
     h += '<div class="mcqstats">';
     h += '<button class="mcqpill lvl' + (lv ? ' ' + lv : '') + '" data-act="mcq-level">' +
-         '<span class="mcqdot"></span>' + (lvName || 'حدّد المستوى') + '</button>';
+         '<span class="mcqdot"></span>' + (lvName || 'Level: from the class') + '</button>';
     if(tr && tr.n){
       var right = tr.first === 'right';
-      h += '<span class="mcqpill try' + (right ? ' ok' : ' bad') + '" title="من محاولاتك انت على الجهاز ده">' +
-           (right ? '✓ أول محاولة صح' : '✕ أول محاولة غلط') +
-           '<i>' + arNum(tr.n) + (tr.n === 1 ? ' محاولة' : ' محاولات') + '</i></span>';
+      h += '<span class="mcqpill try' + (right ? ' ok' : ' bad') + '" title="From the class's real attempts">' +
+           (right ? '✓ right first try' : '✕ missed first try') +
+           '<i>' + arNum(tr.n) + (tr.n === 1 ? ' try' : ' tries') + '</i></span>';
     }
     h += '</div>';
     if(st.levelOpen){
       h += '<div class="mcqlvlrow">' +
         ['easy', 'medium', 'hard'].map(function(k){
-          return '<button class="mcqtool' + (lv === k ? ' on' : '') + '" data-act="mcq-level-set" data-lv="' + k + '">' + ({ easy: 'سهل', medium: 'متوسط', hard: 'صعب' })[k] + '</button>';
+          return '<button class="mcqtool' + (lv === k ? ' on' : '') + '" data-act="mcq-level-set" data-lv="' + k + '">' + ({ easy: 'Easy', medium: 'Medium', hard: 'Hard' })[k] + '</button>';
         }).join('') +
         '<button class="mcqtool" data-act="mcq-level-clear">امسح</button></div>';
     }
@@ -159,15 +138,15 @@ window.MCQ = (window.MCQ || []).concat([
     }
     h += '</div></div>';
     if(st.tools){
-      h += '<div class="mcqtools"><button class="mcqtool' + (st.hlMode ? ' on' : '') + '" data-act="mcq-hlmode">' + (st.hlMode ? 'اقفل التظليل' : 'شغّل التظليل') + '</button>' +
+      h += '<div class="mcqtools"><button class="mcqtool' + (st.hlMode ? ' on' : '') + '" data-act="mcq-hlmode">' + (st.hlMode ? 'Highlighter on' : 'Highlighter off') + '</button>' +
         '<button class="mcqtool" data-act="mcq-note">ملاحظة</button>' +
-        '<button class="mcqtool" data-act="mcq-remove"' + (st.submitted || Object.keys(removed).length >= 2 ? ' disabled' : '') + '>اشيل اختيارين</button>' +
+        '<button class="mcqtool" data-act="mcq-remove"' + (st.submitted || Object.keys(removed).length >= 2 ? ' disabled' : '') + '>Remove 2 choices</button>' +
         '<button class="mcqtool" data-act="mcq-report">بلّغ عن السؤال</button></div>';
     }
     h += '<div class="mcqbar">' +
       '<button class="mcqbtn ghost" data-act="mcq-done">خلصت دلوقتي</button>' +
       '<button class="mcqbtn primary" data-act="mcq-submit"' + (st.picked && !st.submitted ? '' : ' disabled') + '>تأكيد</button>' +
-      '<button class="mcqbtn ghost' + (marked[q.id] ? ' on' : '') + '" data-act="mcq-mark">' + (marked[q.id] ? 'محفوظ ✓' : 'محفوظ') + '</button>' +
+      '<button class="mcqbtn ghost' + (marked[q.id] ? ' on' : '') + '" data-act="mcq-mark">' + (marked[q.id] ? 'Bookmarked ✓' : 'Bookmark') + '</button>' +
       '<button class="mcqbtn ghost' + (st.hlMode ? ' on' : '') + '" data-act="mcq-hlmode" title="التظليل">🖍</button>' +
       '<button class="mcqbtn ghost' + (st.tools ? ' on' : '') + '" data-act="mcq-tools">أدوات</button>' +
       '</div></div>';
@@ -230,7 +209,7 @@ window.MCQ = (window.MCQ || []).concat([
     }
     if(a === 'mcq-report'){
       st.tools = false;
-      try{ MARO.toast('تم التبليغ عن السؤال — هيتراجع.'); }catch(e){}
+      try{ MARO.toast('Question reported — it will be reviewed.'); }catch(e){}
       MARO.render(); return true;
     }
     if(a === 'mcq-remove'){

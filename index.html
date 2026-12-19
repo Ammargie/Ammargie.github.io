@@ -598,14 +598,14 @@ body.selon{padding-bottom:84px}
     <button class="hbtn" type="button" data-act="home" aria-label="Home" title="Home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg>
     </button>
-    <span class="brand"><img class="brandmark bm-light" src="icons/maro-gold-180.png" alt="" width="22" height="22" decoding="async"><img class="brandmark bm-dark" src="icons/maro-180.png" alt="" width="22" height="22" decoding="async"><span><span class="bname">عمار / </span>MARO</span></span><button class="sndbtn" id="sndBtn" type="button" aria-label="Sounds" title="الأصوات">♪</button>
-    <span class="tctl"><button class="timerpill" id="focusBtn" type="button" aria-label="Focus timer" title="Focus timer — tap to start">⏱ <span id="focusT">Focus</span></button><button class="timerpill icn" id="focusRestart" type="button" aria-label="Start the focus over" title="ابدأ من الأول">↺</button><button class="btn ghost" id="themeBtn" type="button" aria-label="Theme">ليلي</button></span><span class="muted" id="topnote"></span>
+    <span class="brand"><img class="brandmark bm-light" src="icons/maro-gold-180.png" alt="" width="22" height="22" decoding="async"><img class="brandmark bm-dark" src="icons/maro-180.png" alt="" width="22" height="22" decoding="async"><span><span class="bname">Ammar / </span>MARO</span></span><button class="sndbtn" id="sndBtn" type="button" aria-label="Sounds" title="Sounds">♪</button>
+    <span class="tctl"><button class="timerpill" id="focusBtn" type="button" aria-label="Focus timer" title="Focus timer — tap to start">⏱ <span id="focusT">Focus</span></button><button class="timerpill icn" id="focusRestart" type="button" aria-label="Start the focus over" title="Start over">↺</button><button class="btn ghost" id="themeBtn" type="button" aria-label="Theme">ليلي</button></span><span class="muted" id="topnote"></span>
   </div>
   <div id="sndPop" class="sndpop" hidden></div>
   <div id="appbar" class="appbar noprint" hidden>
     <span class="atxt" id="atxt"></span>
-    <button class="abtn" type="button" id="ainstall" hidden>ثبّت</button>
-    <button class="abtn ghost" type="button" id="aoffline">نزّل الكروت أوفلاين</button>
+    <button class="abtn" type="button" id="ainstall" hidden>Install</button>
+    <button class="abtn ghost" type="button" id="aoffline">Download for offline</button>
     <button class="aclose" type="button" id="aclose" aria-label="إغلاق">✕</button>
   </div>
   <div id="view"></div>
@@ -693,7 +693,7 @@ var KINDS = [
   {kind:'uses', label:'Uses', ar:'الاستخدامات', prompt:'بيستخدم في إيه؟'},
   {kind:'explain', label:'Explain', ar:'اشرح', prompt:'اشرح'},
   {kind:'patho', label:'PATHO', ar:'باثولوجي', prompt:'اشرح', important:true},
-  {kind:'tarek', label:'Repeated Questions', ar:'أسئلة متكررة', prompt:'Answer', star:true}
+  {kind:'tarek', label:'Repeated Questions', ar:'', prompt:'Answer', star:true}
 ];
 var BULB_ICON = '<svg class="bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .9 1.6l.1.6h5.2l.1-.6c.1-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z"/></svg>';
 var ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.55-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.73 2.65 4.2 3.71.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>';
@@ -1254,16 +1254,16 @@ function setYear(id){
 }
 function yearSheetHTML(){
   var h = '<div class="ysheet" data-act="ysheet-close"><div class="ybox" data-act="ysheet-stop">';
-  h += '<h3>السنة</h3>';
+  h += '<h3>Year</h3>';
   (window.YEARS || []).forEach(function(y){
     var n = 0;
     (y.modules || []).forEach(function(m){ n += (m.sections || []).length; });
     var on = (y.id === state.year);
     h += '<button class="yopt' + (on ? ' on' : '') + '" data-act="pick-study-year" data-year="' + y.id + '">' +
-      '<span class="yname">' + esc(y.ar) + '<i>' + esc(y.name) + '</i></span>' +
-      '<span class="ycount">' + (n ? (ar(n) + ' أقسام') : ((y.modules || []).length ? (ar((y.modules || []).length) + ' موديولات') : 'المادة لسه ما نزلتش')) + '</span></button>';
+      '<span class="yname">' + esc(y.name) + '</span>' +
+      '<span class="ycount">' + (n ? (ar(n) + ' sections') : ((y.modules || []).length ? (ar((y.modules || []).length) + ' modules') : 'no material yet')) + '</span></button>';
   });
-  h += '<p class="muted" style="margin:10px 2px 0">انت شايف مادة السنة اللي انت فيها بس.</p></div></div>';
+  h += '<p class="muted" style="margin:10px 2px 0">You only see the material of your own year.</p></div></div>';
   return h;
 }
 function cardSection(c){
@@ -1283,19 +1283,19 @@ function renderHome(){
   var html = '<div class="banner"><div class="bmark">MARO</div>' +
     '<h1 class="btitle">كروت مراجعة الامتحان</h1>' +
     '<div class="bsub">FLASH CARD</div>' +
-    '<button class="yearchip" type="button" data-act="year-sheet"><span>' + esc(currentYear().ar) + '</span><i>' + esc(currentYear().name) + '</i><b>\u25be</b></button>' +
+    '<button class="yearchip" type="button" data-act="year-sheet"><span>' + esc(currentYear().name) + '</span><b>\u25be</b></button>' +
     '<div class="bmeta"><span>' + ar(yCards.length) + ' كارت</span><i>·</i><span>' + ar(yHasContent ? chapters : 0) + ' فصول</span><i>·</i><span>' + ar(yHasContent ? DRUGS.length : 0) + ' أدوية</span></div>' +
     '</div>' +
     '<p class="muted">اختار قسم، واقلب كل كارت تشوف الإجابة. اللي تنساه بيرجع آخر القسم تاني، والقسم مش بيخلص غير لما تعرف كل كروته.</p>' +
     '<div class="panel"><h2>الأقسام</h2><div class="sections">';
   if(yMods.length && !yHasContent){
     yMods.forEach(function(m){
-      html += '<div class="ymod"><span class="ymname">' + esc(m.ar || m.name) + '<i>' + esc(m.name) + '</i></span>' +
-        '<span class="ymempty">لسه فاضي</span></div>';
+      html += '<div class="ymod"><span class="ymname">' + esc(m.name) + '</span>' +
+        '<span class="ymempty">Empty</span></div>';
     });
   }
   if(!yMods.length){
-    html += '<div class="yempty"><b>' + esc(currentYear().ar) + '</b><span>مادة السنة دي لسه ما نزلتش. أول ما تنزل هتلاقيها هنا لوحدها، من غير أي حاجة من سنة تانية.</span></div>';
+    html += '<div class="yempty"><b>' + esc(currentYear().name) + '</b><span>The material for this year has not arrived yet. Once it does it appears here on its own, with nothing from another year.</span></div>';
   }
   SOURCES.forEach(function(sx){
     if(!sectionInYear(sx.id)) return;
@@ -1311,10 +1311,10 @@ function renderHome(){
       '<span class="count">' + ar(own.length) + ' كارت' + '</span></button>';
   });
   var mcqN = (window.MCQ_COUNT ? window.MCQ_COUNT(state.year) : 0);
-  if(mcqN){
-    html += '<button class="section mcqsec" data-act="mcq-open"><span class="ptop"><span class="name">اختيار من متعدد</span><span class="badge-important">' + ar(mcqN) + '</span></span>' +
-      '<span class="ar">أسئلة MCQ — كل سؤال بإجابته وشرحه من مادته</span>' +
-      '<span class="count">' + ar(mcqN) + ' سؤال</span></button>';
+  if(mcqN || state.year !== 'y3'){
+    html += '<button class="section mcqsec" data-act="mcq-open"><span class="ptop"><span class="name">Multiple choice</span><span class="badge-important">' + ar(mcqN) + '</span></span>' +
+      '<span class="ar">MCQ — each question with its answer and explanation from his own material</span>' +
+      '<span class="count">' + (mcqN ? ar(mcqN) + ' questions' : 'no questions yet') + '</span></button>';
   }
   var sp = statsFor(cards, 'patho'), kp = kindInfo('patho');
   if(sectionInYear('patho')) html += '<button class="section patho" data-act="open" data-kind="patho"><span class="ptop"><span class="name">' + kp.label + '</span><span class="badge-important">مهم</span></span>' +
@@ -1819,7 +1819,7 @@ function paintSound(){
   if(sb){
     sb.classList.toggle('on', !!snd.cur);
     sb.textContent = '♪';
-    sb.title = snd.cur ? 'الأصوات — شغال' : 'الأصوات';
+    sb.title = snd.cur ? 'Sounds — playing' : 'Sounds';
   }
 }
 
@@ -2533,8 +2533,8 @@ render();
   if(get(KEY_HIDE) === '1' || standalone){ return; }
 
   function baseText(){
-    if(isIOS) return 'على الآيفون: دوس «مشاركة» ↗ وبعدها «إضافة إلى الشاشة الرئيسية» — الموقع يفتح بعدها أوفلاين زي أي أب.';
-    return 'ثبّت الموقع على شاشتك: يفتح على طول من غير نت.';
+    if(isIOS) return 'On iPhone: tap Share, then Add to Home Screen. It then opens offline like any app.';
+    return 'Install on your phone — it opens straight away without a connection.';
   }
   txt.textContent = baseText();
   show();
@@ -2547,7 +2547,7 @@ render();
   window.addEventListener('appinstalled', function(){ set(KEY_HIDE,'1'); hide(); });
 
   bInst.addEventListener('click', function(){
-    if(!deferred){ txt.textContent = 'من قائمة المتصفح: «إضافة إلى الشاشة الرئيسية».'; return; }
+    if(!deferred){ txt.textContent = 'From the browser menu: Add to Home Screen.'; return; }
     deferred.prompt();
     deferred.userChoice.then(function(){ deferred = null; });
   });
@@ -2558,25 +2558,25 @@ render();
       var d = ev.data || {};
       if(d.type !== 'prefetch-progress') return;
       if(d.finished){
-        txt.textContent = 'الكروت والصور كلها متخزنة — الموقع شغال أوفلاين.';
+        txt.textContent = 'Everything is stored — the site works offline.';
         set(KEY_FULL,'1'); bOff.hidden = true;
       } else {
-        txt.textContent = 'بننزّل الكروت للطبع أوفلاين… ' + Math.round(100 * d.done / Math.max(1, d.total)) + '%';
+        txt.textContent = 'Downloading for offline… ' + Math.round(100 * d.done / Math.max(1, d.total)) + '%';
       }
     });
   }
   if(get(KEY_FULL) === '1') bOff.hidden = true;
   bOff.addEventListener('click', function(){
-    if(get(KEY_FULL) === '1'){ txt.textContent = 'الكروت متخزنة بالفعل — شغالة أوفلاين.'; return; }
+    if(get(KEY_FULL) === '1'){ txt.textContent = 'Already downloaded — works offline.'; return; }
     if(!navigator.serviceWorker || !navigator.serviceWorker.controller){
-      txt.textContent = 'استنى ثانية وحاول تاني — بنجهّز التخزين.';
+      txt.textContent = 'One second, then try again — setting up storage.';
       return;
     }
     bOff.disabled = true;
     txt.textContent = 'بننزّل الكروت للطبع أوفلاين… 0%';
     fetch('offline-list.json').then(function(r){ return r.json(); }).then(function(list){
       navigator.serviceWorker.controller.postMessage({type:'prefetch-all', urls: list});
-    }).catch(function(){ bOff.disabled = false; txt.textContent = 'مش قادر أنزّل القائمة — جرّب تاني.'; });
+    }).catch(function(){ bOff.disabled = false; txt.textContent = 'Could not download the list — try again.'; });
   });
 })();
 </script>
