@@ -1,5 +1,5 @@
 /* MARO offline shell: core cached on install, the rest cached as used, plus an optional full download. */
-var V = 'maro-v6';
+var V = 'maro-v7';
 var CORE = ['./', 'index.html', 'manifest.webmanifest', 'offline-list.json',
   'deck.js', 'explain2.js', 'explain3.js', 'pharm.js', 'pharm2.js', 'patho.js', 'patho-hl.js',
   'tarek.js', 'years.js', 'mcq.js', 'i18n.js', 'account.js', 'avatars.js',
@@ -51,8 +51,24 @@ self.addEventListener('fetch', function(e){
     );
     return;
   }
+  /* the code itself (scripts, styles, the manifest) always tries the network first, so an
+     installed app picks up a new build on its next open instead of running an old one forever.
+     images, fonts and the rest stay cache first, and everything falls back to the cache offline. */
+  var isCode = /\.(js|css|webmanifest)$/.test(url.pathname) || url.pathname.slice(-1) === '/';
   e.respondWith(
     caches.open(V).then(function(c){
+      if(isCode){
+        return fetch(req).then(function(res){
+          if(res && res.ok && res.type === 'basic'){ var copy = res.clone(); c.put(req, copy).catch(function(){}); }
+          return res;
+        }).catch(function(){
+          return c.match(req, {ignoreSearch:true}).then(function(hit){
+            if(hit) return hit;
+            if(req.mode === 'navigate') return c.match('index.html');
+            return new Response('', {status: 504, statusText: 'offline'});
+          });
+        });
+      }
       return c.match(req, {ignoreSearch: req.mode === 'navigate'}).then(function(hit){
         if(hit) return hit;
         return fetch(req).then(function(res){

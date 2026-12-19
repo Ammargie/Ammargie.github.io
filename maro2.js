@@ -26,7 +26,7 @@ var TIERS = [
 function stageLabel(i){ return 'Stage ' + (i + 1) + ' \u00b7 ' + TIERS[i].name; }
 var BOARD_MIN = 5;          /* no leaderboard until this many real accounts share the year */
 
-var DEF = { ghost: false, theme: 'dark', font: 100, tapExplain: false, tapTwice: false, explLang: 'en', repeatMistakes: false };
+var DEF = { ghost: false, theme: 'dark', font: 100, tapExplain: false, tapTwice: false, explLang: 'ar', repeatMistakes: false };
 var prefs = {};
 Object.keys(DEF).forEach(function(k){ prefs[k] = DEF[k]; });
 var goal = null;

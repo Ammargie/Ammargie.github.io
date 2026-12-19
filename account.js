@@ -196,6 +196,10 @@ var GATE_KEY = 'maro.signedin.v1';
 function gateSigned(){ try{ return localStorage.getItem(GATE_KEY) === '1'; }catch(e){ return false; } }
 function gateMark(on){ try{ if(on) localStorage.setItem(GATE_KEY, '1'); else localStorage.removeItem(GATE_KEY); }catch(e){} }
 function gateEl(){ return document.getElementById('authgate'); }
+function inAppBrowser(){
+  var ua = navigator.userAgent || '';
+  return /Telegram|FBAN|FBAV|Instagram|Line\/|MicroMessenger|Twitter/i.test(ua);
+}
 function gateNote(t, kind){
   var n = document.getElementById('gt-note');
   if(n){ n.textContent = t; n.className = 'gnote' + (kind ? ' ' + kind : ''); }
@@ -231,6 +235,7 @@ function gateShow(){
       '<div class="row" style="margin-top:14px"><button type="button" class="btn primary" data-b="gt-go" id="gt-go" style="width:100%">Sign in</button></div>' +
       '<p class="gnote" id="gt-note"></p>' +
       '<p class="gfoot">A signed-in device keeps you in, even with no connection.</p>' +
+      (inAppBrowser() ? '<p class="gfoot gwebview">You are reading this inside another app. Open it in your own browser, or add it to your home screen, so it keeps you signed in.</p>' : '') +
     '</div>';
   document.body.appendChild(d);
   document.documentElement.classList.add('locked');
@@ -313,23 +318,27 @@ function boot(){
   mountButton();
   paintButton();
   var offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
-  if(!(offline && gateSigned())) gateShow();
+  /* a device that has signed in before is let straight through: the site opens and the session
+     is checked behind it. Only a device with no saved session ever sees the sign-in form. */
+  if(gateSigned()){ gateHide(); } else { gateShow(); }
   sb.auth.getSession().then(function(r){
     session = (r && r.data && r.data.session) || null;
     if(session){ gateMark(true); gateHide(); afterSignIn(); }
     else if(offline && gateSigned()){ gateHide(); paintButton(); }
+    else if(gateSigned()){ gateHide(); paintButton(); }
     else { gateShow(); paintButton(); }
   }).catch(function(){
-    if(offline && gateSigned()){ gateHide(); paintButton(); }
-    else gateShow();
+    if(gateSigned()) gateHide(); else gateShow();
     paintButton();
   });
   sb.auth.onAuthStateChange(function(ev, s){
     session = s || null;
     if(session){ gateMark(true); gateHide(); afterSignIn(); }
-    else { profile = null; paintButton(); if(ev === 'SIGNED_OUT'){ gateMark(false); gateShow(); } }
+    else {
+      profile = null; paintButton();
+      if(ev === 'SIGNED_OUT' && deliberateSignOut){ deliberateSignOut = false; gateMark(false); gateShow(); }
+    }
   });
-  setTimeout(function(){ if(gateEl() && session){ gateHide(); } }, 6000);
 }
 
 function loadNews(){
@@ -1272,7 +1281,9 @@ function saveName(){
   }).catch(function(e){ setNote(errText(e), 'err'); MARO.render(); });
 }
 
+var deliberateSignOut = false;
 function signOut(){
+  deliberateSignOut = true;
   sb.auth.signOut().then(function(){
     session = null; profile = null; setNote('Signed out. Your cards are still on this device.', 'ok');
     gateMark(false);
