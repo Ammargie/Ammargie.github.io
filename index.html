@@ -933,7 +933,12 @@ var BOOK_ORDER = { 'Endocrine':1, 'CNS':2, 'Antimicrobials & Chemotherapy':3, 'D
 function bookOf(c){
   if(!c) return '';
   if(c.kind === 'patho' || c.kind === 'tarek') return 'Pathology';
-  if(c.src === 'yasser') return 'Dr. Yasser';
+  if(c.src === 'yasser'){
+    /* the same three parts as the list uses */
+    var yp = /^(?:Explain Why · )?(\d)\./.exec(String(c.sec || c.chapterFull || c.chapter || ''));
+    var ypart = yp ? ({ '1': 'Endocrine Pharmacology', '2': 'CNS Pharmacology', '3': 'Chemotherapy' })[yp[1]] : '';
+    return ypart ? 'Dr. Yasser · ' + ypart : 'Dr. Yasser';
+  }
   var m = /pages\/m\/(am|cn|en)\//.exec(c.img || '');
   if(m) return m[1] === 'am' ? 'Antimicrobial' : (m[1] === 'cn' ? 'CNS' : 'Endocrine');
   var t = String(c.sec || '');
@@ -964,14 +969,20 @@ function bigChapterOf(c){
     return ['', secTitle(c.sec || '')];
   }
   if(c.src === 'yasser'){
-    if(c.kind === 'explain'){
-      /* his book's own index: three parts, nothing finer */
-      var pm = /^(?:Explain Why · )?(\d)\./.exec(String(c.sec || c.chapterFull || c.chapter || ''));
-      var part = pm ? ({ '1': 'Endocrine Pharmacology', '2': 'CNS Pharmacology', '3': 'Chemotherapy' })[pm[1]] : '';
-      if(part) return ['Dr. Yasser · ' + part, part];
-      return ['Dr. Yasser', secTitle(c.sec || c.chapter || '')];
+    /* his books' own index: three parts, nothing finer. The section number can sit in any of
+       these fields, and one of them may already hold the part name, so take the first that matches. */
+    var cands = [c.sec, c.chapter, c.chapterFull];
+    var part = '', secName = '';
+    for(var ci = 0; ci < cands.length; ci++){
+      var pm = /^(?:Explain Why · )?(\d)\.\d+\s*(.*)$/.exec(String(cands[ci] || ''));
+      if(pm){
+        part = ({ '1': 'Endocrine Pharmacology', '2': 'CNS Pharmacology', '3': 'Chemotherapy' })[pm[1]] || '';
+        secName = secTitle(pm[2] || '');
+        break;
+      }
     }
-    return ['Dr. Yasser', secTitle(c.chapter || c.sec || '')];
+    if(part) return ['Dr. Yasser · ' + part, part];
+    return ['Dr. Yasser', secTitle(c.sec || c.chapter || '')];
   }
   if(c.kind === 'tarek') return ['Repeated Questions', c.chapter || ''];
   if(c.kind === 'patho') return ['Pathology', c.chapter || ''];
@@ -1502,10 +1513,22 @@ function applyRoute(){
     window.__restoring = false;
   }
 }
+/* the reset only runs when he has typed the word MARO himself */
+document.addEventListener('input', function(ev){
+  var f = ev.target;
+  if(!f || f.id !== 'resetWord') return;
+  var go = document.getElementById('resetGo');
+  if(!go) return;
+  var ok = String(f.value || '').trim().toUpperCase() === 'MARO';
+  go.disabled = !ok;
+  go.style.opacity = ok ? '1' : '.5';
+});
 document.addEventListener('click', function(ev){
   var b = ev.target && ev.target.closest ? ev.target.closest('[data-act="reset-progress-yes"]') : null;
   if(!b) return;
   ev.preventDefault(); ev.stopPropagation();
+  var f = document.getElementById('resetWord');
+  if(!f || String(f.value || '').trim().toUpperCase() !== 'MARO'){ toast('Type MARO to confirm.'); return; }
   resetProgress();
 }, true);
 window.addEventListener('popstate', function(){
@@ -2508,8 +2531,12 @@ view.addEventListener('click', function(ev){
       '<h3 style="margin:0 0 8px">Reset your progress?</h3>' +
       '<p class="muted" style="margin:0 0 4px">Every mark goes back to zero: what you knew, what you forgot, the numbers you skipped, the bars under each book and where you had got to in each book.</p>' +
       '<p class="muted" style="margin:0 0 10px">The cards and the books themselves are not touched - nothing is deleted.</p>' +
-      '<div class="row two"><button class="btn secondary" data-act="close-modal">Keep my progress</button>' +
-      '<button class="btn primary" data-act="reset-progress-yes">Reset it</button></div></div></div>';
+      '<label class="muted" style="display:block;margin:10px 0 6px;font-size:13px">Type MARO to confirm</label>' +
+      '<input id="resetWord" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" ' +
+      'style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:var(--ink);font:inherit;letter-spacing:2px" ' +
+      'placeholder="MARO">' +
+      '<div class="row two" style="margin-top:10px"><button class="btn secondary" data-act="close-modal">Keep my progress</button>' +
+      '<button class="btn primary" id="resetGo" data-act="reset-progress-yes" disabled style="opacity:.5">Reset it</button></div></div></div>';
     modal.hidden = false;
     return;
   }
