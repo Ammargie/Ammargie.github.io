@@ -200,6 +200,14 @@ function inAppBrowser(){
   var ua = navigator.userAgent || '';
   return /Telegram|FBAN|FBAV|Instagram|Line\/|MicroMessenger|Twitter/i.test(ua);
 }
+function gateBusy(on){
+  var b = document.getElementById('gt-go');
+  if(!b) return;
+  b.disabled = !!on;
+  var g = gateEl();
+  var signup = g && g.getAttribute('data-mode') === 'signup';
+  b.textContent = on ? (signup ? 'Creating the account\u2026' : 'Signing in\u2026') : (signup ? 'Create my account' : 'Sign in');
+}
 function gateNote(t, kind){
   var n = document.getElementById('gt-note');
   if(n){ n.textContent = t; n.className = 'gnote' + (kind ? ' ' + kind : ''); }
@@ -226,7 +234,7 @@ function gateShow(){
         '<button type="button" class="gtab" data-m="signup" data-b="gtab">Create account</button></div>' +
       '<label class="field" for="gt-email">Email or username</label>' +
       '<input class="inp" id="gt-email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">' +
-      '<label class="field" for="gt-pass">Password</label>' +
+      '<label class="field" for="gt-pass">Password <button type="button" class="gshow" data-b="gt-show">Show</button></label>' +
       '<input class="inp" id="gt-pass" type="password" autocomplete="current-password">' +
       '<div id="gt-extra" hidden>' +
         '<label class="field" for="gt-name">Your name on the site</label>' +
@@ -247,8 +255,8 @@ function gateHide(){
 function gateSignIn(){
   var who = ((document.getElementById('gt-email') || {}).value || '').trim();
   var pass = (document.getElementById('gt-pass') || {}).value || '';
-  if(!who || !pass){ gateNote('Type your email or username and password.', 'err'); return; }
-  gateNote('Signing in\u2026', '');
+  if(!who || !pass){ gateNote('Type your email or username and password.', 'err'); gateBusy(false); return; }
+  gateNote('Signing in\u2026', ''); gateBusy(true);
   var emailP;
   if(who.indexOf('@') > -1) emailP = Promise.resolve(who);
   else emailP = sb.rpc('login_email', { uname: who, pass: pass }).then(function(r){
@@ -263,25 +271,42 @@ function gateSignIn(){
     .then(function(r){
       if(r.error) throw r.error;
       session = r.data.session;
+      if(!session) throw { message: 'no-session' };
       gateMark(true);
-      return loadProfile().then(function(){
-        gateHide(); paintButton(); pullSync(true); MARO.render();
-        try{ toast('Welcome back, ya doctor.'); }catch(e){}
-      });
+      /* the door opens on the session itself; the profile loads behind it and can never
+         keep him standing outside */
+      gateHide(); gateBusy(false); paintButton();
+      try{ toast('Welcome back, ya doctor.'); }catch(e){}
+      var behind = loadProfile().then(function(){ paintButton(); pullSync(true); MARO.render(); });
+      Promise.resolve(behind).catch(function(){});
+      return true;
     })
     .catch(function(e){
-      if(e && e.message === 'no-username') gateNote('No account with that username.', 'err');
-      else if(e && e.message === 'bad-password') gateNote('Wrong password.', 'err');
-      else gateNote(errText(e), 'err');
+      gateBusy(false);
+      gateMark(false);
+      gateNote(gateError(e), 'err');
     });
 }
+function gateError(e){
+  var m = (e && (e.message || e.error_description || e.msg)) ? String(e.message || e.error_description || e.msg) : '';
+  var code = (e && (e.code || e.error_code)) ? String(e.code || e.error_code) : '';
+  if(m === 'no-username') return 'No account with that username. Check the spelling, or sign in with your email instead.';
+  if(m === 'bad-password') return 'That username exists, but the password does not match it. Check the password (tap Show to see it), or sign in with your email instead.';
+  if(m === 'no-session') return 'The password was accepted but no session came back. Try once more; if it repeats, the account may need its password reset.';
+  if(/invalid login credentials/i.test(m) || code === 'invalid_credentials') return 'Wrong email or password.';
+  if(/email not confirmed/i.test(m)) return 'This account still needs its email confirmed before it can sign in.';
+  if(/failed to fetch|networkerror|load failed|network request failed/i.test(m)) return 'No connection to the account server. Check the connection and try again.';
+  if(/rate limit|too many/i.test(m)) return 'Too many tries just now. Wait a minute and try again.';
+  return m ? ('Could not sign in: ' + m) : 'Could not sign in, and the server gave no reason. Try once more.';
+}
+
 function gateSignUp(){
   var email = ((document.getElementById('gt-email') || {}).value || '').trim();
   var pass = (document.getElementById('gt-pass') || {}).value || '';
   var name = ((document.getElementById('gt-name') || {}).value || '').trim();
-  if(!email || email.indexOf('@') < 0){ gateNote('Type your email.', 'err'); return; }
-  if(pass.length < 6){ gateNote('The password needs 6 characters or more.', 'err'); return; }
-  gateNote('Creating the account\u2026', '');
+  if(!email || email.indexOf('@') < 0){ gateNote('Type your email.', 'err'); gateBusy(false); return; }
+  if(pass.length < 6){ gateNote('The password needs 6 characters or more.', 'err'); gateBusy(false); return; }
+  gateNote('Creating the account\u2026', ''); gateBusy(true);
   sb.auth.signUp({ email: email, password: pass }).then(function(r){
     if(r.error) throw r.error;
     if(!r.data.session) throw { message: 'needs-confirm' };
@@ -293,14 +318,20 @@ function gateSignUp(){
         gateHide(); paintButton(); pullSync(true); MARO.render();
       });
   }).catch(function(e){
+    gateBusy(false);
     if(e && e.message === 'needs-confirm') gateNote('The account is made, but the email needs confirming before you can sign in.', 'err');
-    else gateNote(errText(e), 'err');
+    else gateNote(gateError(e), 'err');
   });
 }
 document.addEventListener('click', function(ev){
   var t = ev.target; if(!t || !t.getAttribute) return;
   var b = t.getAttribute('data-b');
   if(b === 'gtab'){ gateMode(t.getAttribute('data-m')); return; }
+  if(b === 'gt-show'){
+    var pi = document.getElementById('gt-pass');
+    if(pi){ var show = pi.type === 'password'; pi.type = show ? 'text' : 'password'; t.textContent = show ? 'Hide' : 'Show'; }
+    return;
+  }
   if(b === 'gt-go'){
     var g = gateEl(); var m = g ? g.getAttribute('data-mode') : 'signin';
     var ex = document.getElementById('gt-extra');
