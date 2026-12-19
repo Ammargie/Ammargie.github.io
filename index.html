@@ -1327,7 +1327,7 @@ window.MARO_YEAR_CHOICES = function(sel, act){
     var n = 0;
     (y.modules || []).forEach(function(m){ n += (m.sections || []).length; });
     var on = (y.id === sel);
-    return '<button type="button" class="yopt' + (on ? ' on' : '') + '" data-act="' + act + '" data-year="' + y.id + '">' +
+    return '<button type="button" class="yopt' + (on ? ' on' : '') + '" data-act="' + act + '" data-a="' + act + '" data-year="' + y.id + '">' +
       '<span class="yname">' + esc(y.name) + '</span>' +
       '<span class="ycount">' + (n ? (n + ' sections') : ((y.modules || []).length ? ((y.modules || []).length + ' modules') : 'no material yet')) + '</span></button>';
   }).join('') + '</div>';
