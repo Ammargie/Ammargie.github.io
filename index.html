@@ -2393,10 +2393,35 @@ function showReminder(card){
   if(window.MARO_I18N) window.MARO_I18N(modal);
 }
 modal.addEventListener('click', function(ev){
+  /* The card body inside the dialog stops the click from bubbling, so the buttons are
+     read here in the capture phase: a tap on Close closes the dialog, and a tap on
+     "Study <drug>" closes it and opens that drug's round. */
+  var btn = ev.target.closest ? ev.target.closest('button[data-act]') : null;
+  if(btn){
+    var bact = btn.getAttribute('data-act');
+    if(bact === 'close-modal'){ modal.hidden = true; return; }
+    if(bact === 'open-drug'){
+      var dname = btn.getAttribute('data-drug') || '';
+      modal.hidden = true;
+      state.drug = dname;
+      state.pendingKind = 'all';
+      state.kind = 'all';
+      state.onlyHard = false;
+      state.sel = [];
+      state.view = 'setup';
+      render();
+      return;
+    }
+    if(bact === 'zoom-big'){
+      var z = modal.querySelector('.zoom');
+      if(z){ z.classList.toggle('big'); btn.textContent = z.classList.contains('big') ? 'Shrink' : 'Zoom'; }
+      return;
+    }
+  }
   var el = ev.target.closest('[data-act]');
   if(el && el.getAttribute('data-act') === 'close-modal'){ modal.hidden = true; return; }
   if(ev.target === modal) modal.hidden = true;
-});
+}, true);
 
 function textOf(list){
   var out = ['عمار / MARO - Revision cards', ''];
