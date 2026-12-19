@@ -4003,8 +4003,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Inflammatory & Anti-Rheumatic",
   "book": "book p.90",
   "img": "pages/m/cn/p-32.webp",
-  "moa": "antifolate antimetabolite",
-  "uses": "RA (first-line csDMARD), psoriasis"
+  "moa": "Antifolate antimetabolite → ↓ purine/pyrimidine synthesis → suppresses T and B lymphocytes.",
+  "uses": "First-line csDMARD for RA and psoriasis; supplement folic acid; monitor for megaloblastic anaemia, hepatic fibrosis, pneumonitis."
  },
  {
   "id": "mm-leflunomide",
@@ -4013,8 +4013,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Inflammatory & Anti-Rheumatic",
   "book": "book p.90",
   "img": "pages/m/cn/p-32.webp",
-  "moa": "↓ pyrimidine synthesis",
-  "uses": "RA"
+  "moa": "Inhibits dihydro-orotate dehydrogenase → ↓ pyrimidine synthesis → ↓ T-lymphocyte proliferation.",
+  "uses": "Oral; used in RA; long t½ (active metabolite teriflunomide). Monitor LFTs; hepatotoxic."
  },
  {
   "id": "mm-sulfasalazine-2",
@@ -4023,8 +4023,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Inflammatory & Anti-Rheumatic",
   "book": "book p.90",
   "img": "pages/m/cn/p-32.webp",
-  "moa": "↓ neutrophil chemotaxis",
-  "uses": "RA, inflammatory bowel disease (ulcerative colitis)"
+  "moa": "Cleaved by colon bacteria → 5-aminosalicylic acid → anti-LTB₄ (↓ neutrophil chemotaxis).",
+  "uses": "Oral; used in RA and inflammatory bowel disease (ulcerative colitis)."
  },
  {
   "id": "mm-hydroxychloroquine-t-lymphocyte-function",
@@ -4033,7 +4033,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Inflammatory & Anti-Rheumatic",
   "book": "book p.90",
   "img": "pages/m/cn/p-32.webp",
-  "uses": "mild RA, SLE"
+  "uses": "Used in mild RA and SLE; annual ophthalmology review (retinal toxicity).",
+  "moa": "Antimalarial; anti-inflammatory; inhibits APC function; ↓ RNA synthesis; ↓ T-lymphocytes; stabilises lysosomes."
  },
  {
   "id": "mm-azathioprine-cyclophosphamide-cyclospori",
@@ -4042,8 +4043,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Inflammatory & Anti-Rheumatic",
   "book": "book p.90",
   "img": "pages/m/cn/p-32.webp",
-  "moa": "cytotoxic immunosuppression",
-  "uses": "severe RA, SLE, vasculitis"
+  "moa": "Cytotoxic immunosuppressants → suppress T and B lymphocytes.",
+  "uses": "Severe RA, SLE, vasculitis; significant toxicity profile; monitor CBC and LFTs."
  },
  {
   "id": "mm-mycophenolate-mofetil",
@@ -4052,8 +4053,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Inflammatory & Anti-Rheumatic",
   "book": "book p.90",
   "img": "pages/m/cn/p-32.webp",
-  "moa": "↓ purine synthesis",
-  "uses": "lupus nephritis, transplant rejection"
+  "moa": "Inhibits de novo purine synthesis → immunosuppression.",
+  "uses": "Lupus nephritis; transplant rejection; monitor for GIT side effects."
  },
  {
   "id": "mm-tsdmards-tofacitinib-jak-and-bdmards-ant",
@@ -4062,7 +4063,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Inflammatory & Anti-Rheumatic",
   "book": "book p.91",
   "img": "pages/m/cn/p-33.webp",
-  "moa": "TARGETED AND BIOLOGICAL DMARDs"
+  "moa": "Targeted synthetic DMARDs inhibit JAK kinases; biologic DMARDs are monoclonal antibodies against cytokines or their receptors.",
+  "uses": "RA, psoriatic arthritis, inflammatory bowel disease (tsDMARDs); RA, SLE and other autoimmune disease (bDMARDs)."
  },
  {
   "id": "mm-tofacitinib",
@@ -4071,8 +4073,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Inflammatory & Anti-Rheumatic",
   "book": "book p.91",
   "img": "pages/m/cn/p-33.webp",
-  "moa": "JAK-1 / JAK-3 inhibitor",
-  "uses": "RA, psoriatic arthritis, ulcerative colitis"
+  "moa": "Inhibits JAK-1 and JAK-3 → blocks JAK-STAT signalling → ↓ pro-inflammatory cytokine production.",
+  "uses": "Oral; used in RA, psoriatic arthritis, and ulcerative colitis. Risk of serious infections, thromboembolism, and malignancy; not used in combination with biologic DMARDs."
  },
  {
   "id": "mm-adalimumab-infliximab-etanercept",
@@ -4081,8 +4083,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Inflammatory & Anti-Rheumatic",
   "book": "book p.91",
   "img": "pages/m/cn/p-33.webp",
-  "moa": "TNF-α blockers",
-  "uses": "RA: reduce signs and symptoms, retard structural joint damage"
+  "moa": "Block TNF-α → ↓ inflammation, ↓ joint destruction.",
+  "uses": "Reduce signs/symptoms of RA; retard structural joint damage. Screen for latent TB before use."
  },
  {
   "id": "mm-rituximab",
@@ -4091,8 +4093,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Inflammatory & Anti-Rheumatic",
   "book": "book p.91",
   "img": "pages/m/cn/p-33.webp",
-  "moa": "anti-CD20, depletes B cells",
-  "uses": "RA: controls symptoms, inhibits structural joint damage"
+  "moa": "Depletes B cells (CD20) → ↓ autoantibody production.",
+  "uses": "Controls symptoms; inhibits structural joint damage in RA."
  },
  {
   "id": "mm-abatacept",
@@ -4101,8 +4103,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Inflammatory & Anti-Rheumatic",
   "book": "book p.91",
   "img": "pages/m/cn/p-33.webp",
-  "moa": "blocks T-cell co- stimulation",
-  "uses": "RA"
+  "moa": "Blocks CD28–CD80 T-cell co-stimulation (CD80/CD86 on APCs) → ↓ T-cell activation and autoimmunity.",
+  "uses": "RA — inhibits structural joint damage."
  },
  {
   "id": "mm-tocilizumab",
@@ -4111,8 +4113,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Inflammatory & Anti-Rheumatic",
   "book": "book p.91",
   "img": "pages/m/cn/p-33.webp",
-  "moa": "IL-6 receptor blocker",
-  "uses": "RA; cytokine release syndrome"
+  "moa": "Anti-IL-6R → ↓ macrophage and osteoclast activation → ↓ inflammation and bone erosion.",
+  "uses": "RA; also used in cytokine release syndrome."
  },
  {
   "id": "mm-anakinra-rilonacept-canakinumab",
@@ -4121,8 +4123,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Inflammatory & Anti-Rheumatic",
   "book": "book p.91",
   "img": "pages/m/cn/p-33.webp",
-  "moa": "IL-1 blockers",
-  "uses": "RA, CAPS, periodic fever syndromes"
+  "moa": "IL-1 inhibition → ↓ immune activation.",
+  "uses": "Used in: RA, CAPS, and periodic fever syndromes."
  },
  {
   "id": "mm-any-nsaid-not-aspirin-other-salicylates-",
