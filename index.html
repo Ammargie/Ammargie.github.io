@@ -276,6 +276,13 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 .clink.addme-link svg{color:var(--teal-d)}
 .clink.addme-link b{color:var(--teal-d)}
 .clink.ig svg{color:#c13584}
+.docparts{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.docparts .pc{display:inline-flex;align-items:center;gap:5px;background:rgba(127,127,127,.16);border-radius:999px;padding:2px 8px;font-size:11px;line-height:1.5}
+.docparts .pc b{font-weight:600}
+.section.doc .name{font-size:17px}
+.section.doc{grid-column:1 / -1}
+.docparts{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px;justify-content:flex-end}
+.section.doc .count{margin-top:2px}
 </style>
 <script>
 (function(){
@@ -316,6 +323,11 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 <script>
 (function(){
 'use strict';
+var SOURCES = [
+  {id:'moussa', label:'Dr. Moussa', note:'Explain'},
+  {id:'yasser', label:'Dr. Yasser', note:'MOA, Uses, Explain Why'}
+];
+function srcLabel(id){ for(var i=0;i<SOURCES.length;i++){ if(SOURCES[i].id===id) return SOURCES[i].label; } return ''; }
 var DRUGS = (window.DECK || []).concat(window.PHARM || []);
 var EXPLAIN = window.EXPLAIN || [];
 var PATHO = (window.PATHO || []).slice().sort(function(a, b){
@@ -355,7 +367,7 @@ var modal = document.getElementById('modal');
 var toastEl = document.getElementById('toast');
 
 var mistakeMode = store.get('maro.mistmode.v1', 'repeat'); if(mistakeMode !== 'repeat' && mistakeMode !== 'log') mistakeMode = 'repeat';
-var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imp:'' };
+var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imp:'', src:'' };
 
 window.MARO_SETMODE = function(m){
   if(m !== 'repeat' && m !== 'log') return;
@@ -419,9 +431,19 @@ function chapterRows(list, cnt, sel){
   var chapters = [];
   list.forEach(function(c){ if(c.chapter && chapters.indexOf(c.chapter) < 0) chapters.push(c.chapter); });
   chapters.sort(sectionSort);
+  var srcOf = {};
+  list.forEach(function(c){ if(c.chapter && c.src) srcOf[c.chapter] = c.src; });
+  function lab(ch){
+    var t = chapterLabel(ch), src = srcOf[ch];
+    return (src && srcLabel(src)) ? t + ' · ' + srcLabel(src) : t;
+  }
   var html = chapRow('', 'كل الفصول', list.length, sel === '', deckKey('explain', '', ''));
-  chapters.forEach(function(ch){ html += chapRow(ch, chapterLabel(ch), cnt[ch] || 0, sel === ch, deckKey('explain', ch, '')); });
+  chapters.forEach(function(ch){ html += chapRow(ch, lab(ch), cnt[ch] || 0, sel === ch, deckKey('explain', ch, '')); });
   return html;
+}
+function srcChip(val, text, n){
+  return '<button class="btn ' + (state.src === val ? 'sel' : 'ghost') + ' impchip" data-act="pick-src" data-src="' + esc(val) + '">' +
+    esc(text) + ' <span class="cnum">' + ar(n) + '</span></button>';
 }
 function impChip(val, text, n){
   return '<button class="btn ' + (state.imp === val ? 'sel' : 'ghost') + ' impchip" data-act="pick-imp" data-imp="' + esc(val) + '">' +
@@ -443,17 +465,17 @@ function allCardsRaw(){
       if(!ans) return;
       var comps = ['moa','uses'].filter(function(o){ return o !== k.kind && d[o]; }).map(function(o){ return {kind:o, text:d[o]}; });
       out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps, gloss:(d[k.kind + '_g'] || ''), lang:'en',
-        chapter:(d.sec ? d.sec : (k.kind === 'explain' ? 'كيمو' : '')), chapterFull:(d.sec ? d.sec : (k.kind === 'explain' ? 'كيمو — الأدوية الستة' : ''))});
+        chapter:(d.sec ? d.sec : (k.kind === 'explain' ? 'كيمو' : '')), chapterFull:(d.sec ? d.sec : (k.kind === 'explain' ? 'كيمو — الأدوية الستة' : '')), src:(d.src || 'moussa')});
     });
   });
   PATHO.forEach(function(e){
     out.push({id:e.id, kind:'patho', name:e.q, prompt:'اشرح', answer:e.a, comps:[],
-      chapter:e.ch || '', chapterFull:e.ch || '', imp:e.imp || '', lang:'en', gloss:'', img:e.img || '', grp:e.grp || 'p1'});
+      chapter:e.ch || '', chapterFull:e.ch || '', imp:e.imp || '', lang:'en', gloss:'', img:e.img || '', grp:e.grp || 'p1', src:'patho'});
   });
   EXPLAIN.forEach(function(e, i){
     var m = /SECTION\s+(\d+)/.exec(e.sec || '');
     out.push({id:'ex-' + (i + 1), kind:'explain', name:e.q, prompt:'اشرح', answer:e.a, comps:[],
-      chapter:(m ? 'SECTION ' + m[1] : (e.sec || '')), chapterFull:(e.sec || ''), important:!!e.imp, lang:'en', gloss:e.g || ''});
+      chapter:(m ? 'SECTION ' + m[1] : (e.sec || '')), chapterFull:(e.sec || ''), important:!!e.imp, lang:'en', gloss:e.g || '', src:(e.src || 'moussa')});
   });
   mine.forEach(function(c){
     var k = kindInfo(c.kind);
@@ -519,6 +541,7 @@ function render(){
   modal.hidden = true;
   if(window.MARO_VIEW && window.MARO_VIEW(state.view, view)){ try{ window.scrollTo(0,0); }catch(e){} if(window.MARO_I18N) window.MARO_I18N(document.body); return; }
   if(state.view === 'home') renderHome();
+  else if(state.view === 'doctor') renderDoctor();
   else if(state.view === 'sheet') renderSheet();
   else if(state.view === 'setup') renderSetup();
   else if(state.view === 'review') renderReview();
@@ -587,23 +610,26 @@ function renderHome(){
     '</div>' +
     '<p class="muted">اختار قسم، واقلب كل كارت تشوف الإجابة. اللي تنساه بيرجع آخر القسم تاني، والقسم مش بيخلص غير لما تعرف كل كروته.</p>' +
     '<div class="panel"><h2>الأقسام</h2><div class="sections">';
-  ['moa','uses'].forEach(function(k){
-    var s = statsFor(cards, k), kk = kindInfo(k);
-    html += '<button class="section primary" data-act="open" data-kind="' + k + '"><span class="name">' + kk.label + '</span>' +
-      '<span class="ar">' + kk.ar + '</span><span class="count">' + ar(s.total) + ' كارت' + (s.hard ? ' · ' + ar(s.hard) + ' صعب' : '') + '</span></button>';
+  SOURCES.forEach(function(sx){
+    var own = cards.filter(function(c){ return c.kind !== 'patho' && (c.src || 'moussa') === sx.id; });
+    var parts = ['explain','moa','uses'].map(function(k){
+      var n = own.filter(function(c){ return c.kind === k; }).length;
+      if(!n) return '';
+      var lbl = (sx.id === 'yasser' && k === 'explain') ? 'Explain Why' : kindInfo(k).label;
+      return '<span class="pc"><b>' + esc(lbl) + '</b>' + ar(n) + '</span>';
+    }).join('');
+    html += '<button class="section primary doc" data-act="open-doctor" data-src="' + sx.id + '"><span class="name">' + esc(sx.label) + '</span>' +
+      '<span class="ar">' + esc(sx.note) + '</span><span class="docparts">' + parts + '</span>' +
+      '<span class="count">' + ar(own.length) + ' كارت' + '</span></button>';
   });
   var sp = statsFor(cards, 'patho'), kp = kindInfo('patho');
   html += '<button class="section patho" data-act="open" data-kind="patho"><span class="ptop"><span class="name">' + kp.label + '</span><span class="badge-important">مهم</span></span>' +
     '<span class="ar">' + kp.ar + ' — بالفصول</span><span class="count">' + ar(sp.total) + ' كارت' + (sp.hard ? ' · ' + ar(sp.hard) + ' صعب' : '') + '</span></button>';
-  var s3 = statsFor(cards, 'explain'), k3 = kindInfo('explain');
-  html += '<button class="section secondary" data-act="open" data-kind="explain"><span><span class="name">' + k3.label + ' — Pharma</span><span class="ar" style="display:block">' + k3.ar + ' · Dr. Moussa / VIP Academy</span></span>' +
-    '<span class="count">' + ar(s3.total) + ' كارت' + (s3.hard ? ' · ' + ar(s3.hard) + ' صعب' : '') + '</span></button>';
   html += '</div><p class="muted" style="margin-top:12px">جوه كل كارت زرار «تذكار» بيفتح الجزء التاني من نفس الدواء (MOA ↔ Uses).</p>' +
     (reviewIds.length ? '<button class="section mistakes" data-act="open" data-kind="review"><span class="ptop"><span class="name">أخطائي</span><span class="badge-mistake">' + ar(reviewIds.length) + '</span></span>' +
       '<span class="ar">اللي غلطت فيه — راجعه وامسحه لما تعرفه</span></button>' : '') +
     '</div>' +
-    '<div class="row"><button class="btn secondary" data-act="open" data-kind="all">ذاكر التلاتة مع بعض</button>' +
-    '<button class="btn ghost" data-act="sheet">ورقة الصعب + PDF</button></div></div>';
+    '<div class="row"><button class="btn ghost" data-act="sheet">ورقة الصعب + PDF</button></div></div>';
   html += '<div class="panel"><h2>تواصل مع المطور</h2><div class="clinks">' +
     '<a class="clink wa" href="https://wa.me/201118963260" target="_blank" rel="noopener">' + ICON_WA +
     '<span><b>واتساب</b><i dir="ltr">+20 111 896 3260</i></span></a>' +
@@ -613,25 +639,59 @@ function renderHome(){
     '<span><b>أضفني</b><i>ابعتلي طلب صداقة على الموقع</i></span></button>' +
     '</div></div>';
 
-  var groups = drugChapters();
-  if(groups.length){
-    html += '<div class="panel"><h2>الأدوية</h2>';
-    groups.forEach(function(g){
-      html += '<div class="dgroup"><div class="dhead"><span class="dname">' + esc(chapterLabel(g.chapter)) + '</span>' +
-        '<span class="dcount">' + ar(g.drugs.length) + ' دواء</span></div>';
-      g.drugs.forEach(function(d){
-        var n = KINDS.filter(function(k){ return !!d[k.kind]; }).length;
-        var dk = deckKey('all', '', d.name);
-        html += '<button class="drow' + (isDone(dk) ? ' done' : '') + '" data-act="open-drug" data-drug="' + esc(d.name) + '">' +
-          '<span class="dn en">' + esc(d.name) + '</span>' +
-          '<span class="dc">' + ar(n) + ' كارت' + (isDone(dk) ? ' <b class="dtick">✓</b>' : '') + '</span></button>';
-      });
-      html += '</div>';
-    });
-    html += '<p class="muted" style="margin-top:10px">كل دواء تحت فصله، ومرتب بالحروف. دوس على الدواء تذاكره لوحده.</p></div>';
-  }
-
   html += statsPanel(cards) + addPanel();
+  view.innerHTML = html;
+  document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
+}
+
+function drugsPanel(cards){
+  var have = {};
+  cards.forEach(function(c){ if(c.name) have[c.name] = 1; });
+  var groups = [], seen = {};
+  DRUGS.forEach(function(d){
+    if(!have[d.name]) return;
+    var ch = d.chapter || d.sec || 'كيمو';
+    if(!seen[ch]){ seen[ch] = { chapter:ch, drugs:[] }; groups.push(seen[ch]); }
+    seen[ch].drugs.push(d);
+  });
+  if(!groups.length) return '';
+  groups.forEach(function(g){ g.drugs.sort(function(a, b){ return String(a.name).localeCompare(String(b.name)); }); });
+  var html = '<div class="panel"><h2>الأدوية</h2>';
+  groups.forEach(function(g){
+    html += '<div class="dgroup"><div class="dhead"><span class="dname">' + esc(chapterLabel(g.chapter)) + '</span>' +
+      '<span class="dcount">' + ar(g.drugs.length) + ' دواء</span></div>';
+    g.drugs.forEach(function(d){
+      var n = KINDS.filter(function(k){ return !!d[k.kind]; }).length;
+      var dk = deckKey('all', '', d.name);
+      html += '<button class="drow' + (isDone(dk) ? ' done' : '') + '" data-act="open-drug" data-drug="' + esc(d.name) + '">' +
+        '<span class="dn en">' + esc(d.name) + '</span>' +
+        '<span class="dc">' + ar(n) + ' كارت' + (isDone(dk) ? ' <b class="dtick">✓</b>' : '') + '</span></button>';
+    });
+    html += '</div>';
+  });
+  html += '<p class="muted" style="margin-top:10px">كل دواء تحت فصله، ومرتب بالحروف. دوس على الدواء تذاكره لوحده.</p></div>';
+  return html;
+}
+
+function renderDoctor(){
+  var cards = allCards().filter(function(c){ return c.kind !== 'patho' && (c.src || 'moussa') === state.src; });
+  var label = srcLabel(state.src) || 'Doctor';
+  var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button>' +
+    '<span class="chip">' + ar(cards.length) + ' كارت</span></div>' +
+    '<h1>' + esc(label) + '</h1>' +
+    '<p class="muted">اختار الجزء اللي عايز تذاكره.</p><div class="sections">';
+  ['explain','moa','uses'].forEach(function(k){
+    var list = cards.filter(function(c){ return c.kind === k; });
+    if(!list.length) return;
+    var kk = kindInfo(k);
+    var lbl = (state.src === 'yasser' && k === 'explain') ? 'Explain Why' : kk.label;
+    html += '<button class="section secondary" data-act="open" data-kind="' + k + '"><span><span class="name">' + esc(lbl) + '</span>' +
+      '<span class="ar" style="display:block">' + esc(kk.ar) + ' · ' + esc(label) + '</span></span>' +
+      '<span class="count">' + ar(list.length) + ' كارت</span></button>';
+  });
+  html += '</div><div class="row" style="margin-top:10px">' +
+    '<button class="btn secondary" data-act="open" data-kind="all">ذاكر التلاتة مع بعض</button></div></div>';
+  html += drugsPanel(cards);
   view.innerHTML = html;
   document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
 }
@@ -640,6 +700,8 @@ function renderSetup(){
   var kind = state.pendingKind;
   var cards = allCards();
   var list = kind === 'all' ? cards : (kind === 'review' ? reviewCards() : ofKind(cards, kind));
+  var srcAll = list.slice();
+  if(state.src) list = list.filter(function(c){ return (c.src || '') === state.src; });
   if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
   var label = kind === 'all' ? 'التلاتة مع بعض'
     : (kind === 'explain' ? 'Explain — Pharma'
@@ -652,6 +714,16 @@ function renderSetup(){
     if(na && nb) return (+na[1]) - (+nb[1]);
     if(na) return -1; if(nb) return 1; return 0;
   });
+  var srcRow2 = '';
+  if(!state.src && (kind === 'moa' || kind === 'uses' || kind === 'explain')){
+    var hv = {};
+    srcAll.forEach(function(c){ hv[c.src || 'moussa'] = (hv[c.src || 'moussa'] || 0) + 1; });
+    var lv = SOURCES.filter(function(x){ return hv[x.id]; });
+    if(lv.length > 1){
+      srcRow2 = '<div class="improw">' + srcChip('', 'All doctors', srcAll.length) +
+        lv.map(function(x){ return srcChip(x.id, x.label, hv[x.id]); }).join('') + '</div>';
+    }
+  }
   var impRow = '';
   if(kind === 'patho'){
     var ic = { red: 0, yellow: 0, green: 0, '': 0 };
@@ -665,7 +737,7 @@ function renderSetup(){
   }
   var chips = '';
   if(chapters.length){
-    var lab = (/SECTION/.test(chapters[0]) || kind === 'patho') ? 'الفصل' : 'السنة';
+    var lab = (kind === 'patho' || kind === 'explain' || kind === 'moa' || kind === 'uses' || /SECTION/.test(chapters[0] || '')) ? 'الفصل' : 'السنة';
     var cnt = chapterCounts(list);
     if(lab === 'الفصل'){
       chips = '<div class="chapwrap">' + chapterRows(list, cnt, state.year) + '</div>';
@@ -679,7 +751,7 @@ function renderSetup(){
   var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button><span class="chip">' + ar(list.length) + ' كارت</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
     (state.drug ? '<div class="row" style="margin:-2px 0 8px"><button class="btn ghost" data-act="all-drugs">كل الأدوية</button></div>' : '') +
-    '<p class="muted">اختار طريقة المذاكرة قبل ما تبدأ.</p>' + impRow + chips +
+    '<p class="muted">اختار طريقة المذاكرة قبل ما تبدأ.</p>' + srcRow2 + impRow + chips +
     '<div class="panel"><h2>طريقة المذاكرة</h2>' +
     '<button class="modeopt ' + (state.mode === 'repeat' ? 'sel' : '') + '" data-act="mode" data-mode="repeat">' +
       '<span class="mt">كرر لحد ما أحفظ</span><span class="md">اللي تغلط فيه يرجع آخر الدور، ويفضل يرجع تاني لحد ما تعرفه. القسم ما يخلصش غير لما كل كروته تبقى معروفة.</span></button>' +
@@ -718,15 +790,27 @@ function renderKind(){
   var cards = allCards();
   var list = state.kind === 'review' ? reviewCards() : (state.kind === 'all' ? cards : ofKind(cards, state.kind));
   var allOfKind = list.slice();
+  if(state.src) list = list.filter(function(c){ return (c.src || '') === state.src; });
+  var srcList = list.slice();
   if(state.imp) list = list.filter(function(c){ return (c.imp || '') === state.imp; });
   if(state.year) list = list.filter(function(c){ return c.chapter === state.year || c.year === state.year; });
   var current = state.queue.length ? byId(cards, state.queue[0]) : null;
+  var srcRow = '';
+  if(!state.src && (state.kind === 'moa' || state.kind === 'uses' || state.kind === 'explain')){
+    var have = {};
+    allOfKind.forEach(function(c){ have[c.src || 'moussa'] = (have[c.src || 'moussa'] || 0) + 1; });
+    var liveSrc = SOURCES.filter(function(x){ return have[x.id]; });
+    if(liveSrc.length > 1){
+      srcRow = '<div class="improw">' + srcChip('', 'All doctors', allOfKind.length) +
+        liveSrc.map(function(x){ return srcChip(x.id, x.label, have[x.id]); }).join('') + '</div>';
+    }
+  }
   var grpRow = '';
   if(state.kind === 'patho' && (!current || state.acc)){
     var cnt = { red: 0, yellow: 0, green: 0, '': 0 };
-    allOfKind.forEach(function(c){ cnt[c.imp || ''] = (cnt[c.imp || ''] || 0) + 1; });
+    srcList.forEach(function(c){ cnt[c.imp || ''] = (cnt[c.imp || ''] || 0) + 1; });
     grpRow = '<div class="improw">' +
-      impChip('', 'All', allOfKind.length) +
+      impChip('', 'All', srcList.length) +
       impChip('red', 'A · Red', cnt.red || 0) +
       impChip('yellow', 'B · Yellow', cnt.yellow || 0) +
       impChip('green', 'C · Green', cnt.green || 0) +
@@ -743,23 +827,23 @@ function renderKind(){
     html += '<div class="row" style="margin-bottom:12px"><button class="btn ' + (state.onlyHard ? 'sel' : 'ghost') + '" data-act="only-hard">الصعب بس</button>' +
       '<span class="muted" style="align-self:center">' + ar(hardCount) + ' كارت معلّم صعب</span></div>';
   }
-  html += grpRow;
+  html += srcRow + grpRow;
   var years = [];
-  allOfKind.forEach(function(c){ if(c.chapter && years.indexOf(c.chapter) < 0) years.push(c.chapter); });
+  srcList.forEach(function(c){ if(c.chapter && years.indexOf(c.chapter) < 0) years.push(c.chapter); });
   years.sort(function(a, b){
     var na = /SECTION\s+(\d+)/.exec(a), nb = /SECTION\s+(\d+)/.exec(b);
     if(na && nb) return (+na[1]) - (+nb[1]);
     if(na) return -1; if(nb) return 1; return 0;
   });
   if((!current || state.acc) && (state.kind === 'patho' || years.length)){
-    var chipLab = (years.length && /SECTION/.test(years[0])) || state.kind === 'patho' ? 'الفصل' : 'السنة';
+    var chipLab = (state.kind === 'patho' || state.kind === 'explain' || state.kind === 'moa' || state.kind === 'uses' || (years.length && /SECTION/.test(years[0]))) ? 'الفصل' : 'السنة';
     var chipAll = chipLab === 'الفصل' ? 'كل الفصول' : 'كل السنين';
-    var kcnt = chapterCounts(allOfKind);
+    var kcnt = chapterCounts(srcList);
     if(chipLab === 'الفصل'){
-      html += '<div class="chapwrap" style="margin-bottom:12px">' + chapterRows(allOfKind, kcnt, state.year) + '</div>';
+      html += '<div class="chapwrap" style="margin-bottom:12px">' + chapterRows(srcList, kcnt, state.year) + '</div>';
     } else {
       html += '<div class="row" style="margin-bottom:12px"><span class="muted" style="align-self:center">' + chipLab + ':</span>' +
-        chipHTML(state.year === '', 'pick-year', '', chipAll, allOfKind.length) +
+        chipHTML(state.year === '', 'pick-year', '', chipAll, srcList.length) +
         years.map(function(y){ return chipHTML(state.year === y, 'pick-year', y, chapterLabel(y), kcnt[y] || 0); }).join('') +
         '</div>';
     }
@@ -911,6 +995,7 @@ function roundCards(){
   var list = state.kind === 'review' ? reviewCards() : (state.kind === 'all' ? cards : ofKind(cards, state.kind));
   if(state.kind === 'patho' && state.grp === 'p2') list = list.filter(function(c){ return c.grp === 'p2'; });
   if(state.imp) list = list.filter(function(c){ return (c.imp || '') === state.imp; });
+  if(state.src) list = list.filter(function(c){ return (c.src || '') === state.src; });
   if(state.year) list = list.filter(function(c){ return c.chapter === state.year || c.year === state.year; });
   if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
   return state.onlyHard ? list.filter(function(c){ return isHard(c.id); }) : list;
@@ -1010,11 +1095,18 @@ view.addEventListener('click', function(ev){
   if(!el) return;
   var act = el.getAttribute('data-act');
   var cards = allCards();
-  if(act === 'home'){ state.view = 'home'; state.queue = []; state.total = 0; state.note=''; state.drug = ''; state.year = ''; render(); return; }
+  if(act === 'home'){ state.view = 'home'; state.queue = []; state.total = 0; state.note=''; state.drug = ''; state.year = ''; state.src = ''; state.imp = ''; render(); return; }
+  if(act === 'open-doctor'){ state.src = el.getAttribute('data-src') || ''; state.view = 'doctor'; state.queue = []; state.total = 0; state.note=''; state.drug = ''; state.year = ''; state.imp = ''; render(); return; }
   if(act === 'sheet'){ state.view = 'sheet'; render(); return; }
   if(act === 'review'){ state.view = 'review'; render(); return; }
   if(act === 'undo'){ undoStep(); return; }
   if(act === 'acc'){ state.acc = !state.acc; render(); return; }
+  if(act === 'pick-src'){
+    state.src = el.getAttribute('data-src') || '';
+    state.year = ''; state.acc = false; state.queue = []; state.total = 0;
+    state.pendingKind = state.kind; state.view = 'kind';
+    render(); return;
+  }
   if(act === 'pick-imp'){
     state.imp = el.getAttribute('data-imp') || '';
     state.pendingKind = 'patho'; state.kind = 'patho'; state.year = ''; state.acc = false;
