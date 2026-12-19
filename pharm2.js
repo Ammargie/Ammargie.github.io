@@ -3213,7 +3213,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.60",
   "img": "pages/m/cn/p-22.webp",
-  "moa": "serotonin reuptake block"
+  "moa": "Allosterically inhibit SERT at a site distinct from the serotonin binding site; minimal affinity for H1, muscarinic, or α receptors.",
+  "uses": "Fluoxetine, citalopram, escitalopram, paroxetine, sertraline, fluvoxamine. Uses of antidepressants: MDD, anxiety disorders, pain, OCD, eating disorders, PTSD, PMDD, vasomotor symptoms, smoking cessation. Treatment course: maximum benefit may take 1–2 months or longer; trial at therapeutic dose for 8–12 weeks; 30–40% achieve remission in one trial, 70–80% with sequential augmentation/switching; continuation therapy minimum 6–12 months after achieving response to prevent relapse."
  },
  {
   "id": "mm-snris-venlafaxine-desvenlafaxine-duloxet",
@@ -3222,7 +3223,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.60",
   "img": "pages/m/cn/p-22.webp",
-  "moa": "serotonin + norepinephrine reuptake block"
+  "moa": "Inhibit both SERT and NET. Lack anticholinergic, antihistamine and α-blocking effects. Venlafaxine: weak NET inhibitor at low doses, more balanced at higher doses, converted to desvenlafaxine (active) by CYP2D6, dose-related BP ↑.",
+  "uses": "MDD, anxiety disorders, neuropathic pain (duloxetine)."
  },
  {
   "id": "mm-tcas-imipramine-amitriptyline-clomiprami",
@@ -3231,8 +3233,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.60",
   "img": "pages/m/cn/p-22.webp",
-  "moa": "SERT + NET block + M, H1, α1 block 5-HT2 block",
-  "uses": "MDD, anxiety disorders, pain, OCD, eating disorders, PTSD, PMDD, vasomotor symptoms, smoking cessation"
+  "moa": "Inhibit both SERT and NET (variable ratios). ALSO potently block muscarinic M receptors, H1 receptors and α1 receptors — the source of many adverse effects.",
+  "uses": "Second/third-line for MDD; still first-line for neuropathic pain (low doses). Clomipramine: highest SERT → effective in OCD. Desipramine, nortriptyline (secondary amines): more selective NET, less anticholinergic, better tolerated. Tertiary amines (imipramine, amitriptyline): more SERT + more anticholinergic/sedating."
  },
  {
   "id": "mm-tetracyclic-unicyclic-bupropion-mirtazap",
@@ -3241,7 +3243,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.60",
   "img": "pages/m/cn/p-22.webp",
-  "moa": "NE + DA reuptake block / α2 block"
+  "moa": "Bupropion: modest NE and DA reuptake inhibition with presynaptic catecholamine release, no serotonin effect. Mirtazapine: blocks presynaptic α2 autoreceptors → ↑ NE and 5-HT release; antagonizes 5-HT2 and 5-HT3; potent H1 antagonist.",
+  "uses": "Bupropion: MDD, smoking cessation, ADHD (off-label), augmentation. Mirtazapine: MDD, often as an adjunct, useful when weight gain or improved sleep is needed."
  },
  {
   "id": "mm-maois-phenelzine-tranylcypromine-isocarb",
@@ -3250,7 +3253,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.60",
   "img": "pages/m/cn/p-22.webp",
-  "moa": "MAO-A and/or MAO-B block"
+  "moa": "Inhibit MAO-A (NE, 5-HT, DA metabolism) and/or MAO-B (DA, tyramine metabolism) → ↑ monoamine stores.",
+  "uses": "Current role: third-line, reserved for MDD unresponsive to other agents. Common ADRs: orthostatic hypotension (most common), weight gain, sexual dysfunction (highest rate of anorgasmia of all antidepressants), insomnia/activation, confusion at high doses."
  },
  {
   "id": "mm-nmda-antagonist-ketamine-off-label-iv",
@@ -3259,8 +3263,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.60",
   "img": "pages/m/cn/p-22.webp",
-  "moa": "NMDA block",
-  "uses": "treatment-resistant depression, effect within 24 hours"
+  "moa": "NMDA receptor antagonist.",
+  "uses": "Treatment-resistant depression: rapid antidepressant effect within 24 hours (off-label IV)."
  },
  {
   "id": "mm-gaba-modulator-a-brexanolone",
@@ -3269,8 +3273,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.60",
   "img": "pages/m/cn/p-22.webp",
-  "moa": "GABA positive allosteric A modulation",
-  "uses": "postpartum depression only"
+  "moa": "Synthetic allopregnanolone (progesterone metabolite); positive allosteric modulator of GABAA receptors. Mechanism: resets dysregulated brain function in postpartum depression.",
+  "uses": "Indication: POSTPARTUM DEPRESSION ONLY (PPD). Only drug specifically approved for PPD (FDA approved 2019)."
  },
  {
   "id": "mm-ssris-fluoxetine-citalopram-escitalopram-2",
@@ -3279,8 +3283,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.61",
   "img": "pages/m/cn/p-23.webp",
-  "moa": "SERT block",
-  "uses": "MDD, anxiety disorders, pain, OCD, eating disorders, PTSD, PMDD, vasomotor symptoms, smoking cessation"
+  "moa": "Selective serotonin reuptake inhibition by allosteric inhibition of SERT; minimal affinity for H1, muscarinic and α receptors.",
+  "uses": "MDD, anxiety disorders, OCD, eating disorders, PTSD, PMDD, vasomotor symptoms. Discontinuation syndrome: short t½ SSRIs (paroxetine, sertraline) cause dizziness, paresthesias, 'electric shocks', flu-like symptoms starting 1–2 days after stopping; lasts 1+ weeks; taper slowly or switch to fluoxetine (self-tapering)."
  },
  {
   "id": "mm-fluvoxamine",
@@ -3289,7 +3293,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.61",
   "img": "pages/m/cn/p-23.webp",
-  "uses": "OCD only"
+  "uses": "MDD, OCD and anxiety disorders. CYP1A2 inhibitor — raises levels of drugs such as clozapine and theophylline.",
+  "moa": "SSRI: allosteric inhibition of SERT with minimal affinity for H1, muscarinic or α receptors."
  },
  {
   "id": "mm-snris-venlafaxine-desvenlafaxine-levomil",
@@ -3298,8 +3303,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.61",
   "img": "pages/m/cn/p-23.webp",
-  "moa": "SERT + NET block",
-  "uses": "MDD, anxiety disorders, pain, OCD, eating disorders, PTSD, PMDD, vasomotor symptoms, smoking cessation"
+  "moa": "Inhibit both SERT and NET; no anticholinergic, antihistamine or α-blocking effects.",
+  "uses": "MDD, anxiety disorders, neuropathic pain."
  },
  {
   "id": "mm-duloxetine",
@@ -3308,7 +3313,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.61",
   "img": "pages/m/cn/p-23.webp",
-  "uses": "MDD, GAD, diabetic neuropathy, chronic musculoskeletal pain, fibromyalgia"
+  "uses": "MDD, anxiety, and neuropathic pain.",
+  "moa": "SNRI: inhibits both SERT and NET."
  },
  {
   "id": "mm-milnacipran",
@@ -3317,8 +3323,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.61",
   "img": "pages/m/cn/p-23.webp",
-  "moa": "SERT + NET block, high NET selectivity",
-  "uses": "fibromyalgia (USA only), MDD (widely used in Europe)"
+  "moa": "SNRI: inhibits both SERT and NET.",
+  "uses": "Fibromyalgia and depression."
  },
  {
   "id": "mm-levomilnacipran",
@@ -3327,8 +3333,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.61",
   "img": "pages/m/cn/p-23.webp",
-  "moa": "SERT + NET block, highest NET selectivity TRICYCLIC ANTIDEPRESSANTS (TCAs)",
-  "uses": "MDD"
+  "moa": "SNRI: inhibits both SERT and NET.",
+  "uses": "Major depressive disorder."
  },
  {
   "id": "mm-tcas-imipramine-amitriptyline-desipramin",
@@ -3337,8 +3343,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.62",
   "img": "pages/m/cn/p-23.webp",
-  "moa": "SERT + NET block + M, H1, α1 block",
-  "uses": "MDD (second/third-line), neuropathic pain (low doses), OCD (clomipramine), enuresis"
+  "moa": "Inhibit both SERT and NET (variable ratios); also potently block muscarinic M, H1 and α1 receptors. Well absorbed, long t½ (dosed once nightly), extensively metabolized by CYP2D6.",
+  "uses": "MDD (second/third-line); neuropathic pain at low doses. Key adverse effects: anticholinergic (dry mouth, constipation, urinary retention, blurred vision, confusion — worse with tertiary amines), α1 blockade (orthostatic hypotension), H1 blockade (sedation, weight gain), cardiac arrhythmias — class 1A antiarrhythmic, proarrhythmic at toxic doses, LETHAL IN OVERDOSE."
  },
  {
   "id": "mm-clomipramine",
@@ -3347,8 +3353,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.62",
   "img": "pages/m/cn/p-23.webp",
-  "moa": "strongest SERT block",
-  "uses": "OCD"
+  "moa": "TCA with the highest SERT selectivity.",
+  "uses": "OCD — effective in OCD because of its highest SERT selectivity."
  },
  {
   "id": "mm-desipramine-nortriptyline",
@@ -3357,8 +3363,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.62",
   "img": "pages/m/cn/p-23.webp",
-  "moa": "more NET-selective, less anticholinergic",
-  "uses": "MDD"
+  "moa": "Secondary amine TCAs: more selective NET inhibition → less anticholinergic, better tolerated.",
+  "uses": "MDD and neuropathic pain, with better tolerability than the tertiary amines."
  },
  {
   "id": "mm-imipramine-amitriptyline",
@@ -3367,8 +3373,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.62",
   "img": "pages/m/cn/p-23.webp",
-  "moa": "more SERT + more anticholinergic",
-  "uses": "MDD, neuropathic pain, enuresis"
+  "moa": "Tertiary amine TCAs: more SERT inhibition plus more anticholinergic and sedating.",
+  "uses": "MDD; anticholinergic adverse effects are worse with these (amitriptyline, imipramine, doxepin)."
  },
  {
   "id": "mm-trazodone",
@@ -3377,8 +3383,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.63",
   "img": "pages/m/cn/p-24.webp",
-  "moa": "5-HT2A antagonist + weak SERT/NET block",
-  "uses": "primary current use hypnotic (unlabeled), MDD (largely replaced by SSRIs)"
+  "moa": "Weak SERT inhibitor; primary active metabolite is a potent 5-HT2 antagonist; also α1 blocker, weak H1 antagonist.",
+  "uses": "MDD (largely replaced by SSRIs). Primary current use: HYPNOTIC — highly sedating, non-habit-forming, unlabeled use. ADRs: sedation, orthostatic hypotension, priapism (rare but important)."
  },
  {
   "id": "mm-nefazodone",
@@ -3387,8 +3393,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.63",
   "img": "pages/m/cn/p-24.webp",
-  "moa": "5-HT2 block + weak SERT block",
-  "uses": "MDD (largely replaced by SSRIs)"
+  "moa": "5-HT2A antagonist + weak SERT/NET inhibitor; metabolites also 5-HT2 antagonists.",
+  "uses": "MDD. BLACK BOX WARNING: hepatotoxicity."
  },
  {
   "id": "mm-vortioxetine",
@@ -3397,8 +3403,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.63",
   "img": "pages/m/cn/p-24.webp",
-  "moa": "multimodal serotonin modulator TETRACYCLIC & UNICYCLIC",
-  "uses": "cognitive dysfunction in depression"
+  "moa": "Serotonin modulator: SERT inhibition plus activity at several 5-HT receptors.",
+  "uses": "Major depressive disorder, particularly where cognitive symptoms matter."
  },
  {
   "id": "mm-bupropion",
@@ -3407,8 +3413,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.64",
   "img": "pages/m/cn/p-24.webp",
-  "moa": "NE + DA reuptake block, nicotinic block",
-  "uses": "MDD (including seasonal), smoking cessation, ADHD (off-label), augmentation of other antidepressants"
+  "moa": "Poorly understood: modest NE and DA reuptake inhibition, presynaptic catecholamine release, NO serotonin effect, nicotinic receptor inhibition (smoking cessation).",
+  "uses": "Indications: 1. MDD (including seasonal depression). 2. Smoking cessation (first approved in 1997). 3. ADHD (off-label). 4. Augmentation of other antidepressants. Unique features: NO sexual dysfunction, NO sedation (activating), NO weight gain (can ↓ weight/appetite), NO anticholinergic effects. ADRs: agitation, insomnia, anorexia; LOWERS SEIZURE THRESHOLD (dose-dependent) — CONTRAINDICATED in seizure disorder."
  },
  {
   "id": "mm-mirtazapine",
@@ -3417,8 +3423,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.64",
   "img": "pages/m/cn/p-24.webp",
-  "moa": "α2 autoreceptor block → ↑ NE + 5- HT, 5-HT2/5-HT3 and H1 block MONOAMINE OXIDASE INHIBITORS",
-  "uses": "MDD, adjunct, patients needing weight gain or improved sleep"
+  "moa": "Blocks presynaptic α2 autoreceptors → ↑ NE and 5-HT release. Antagonizes 5-HT2 and 5-HT3 receptors. Potent H1 antagonist.",
+  "uses": "Indications: 1. MDD. 2. Often adjunct. 3. Useful in patients needing weight gain or improved sleep. Unique features: NO sexual dysfunction; strong appetite stimulation and weight gain; sedating (dosed at night)."
  },
  {
   "id": "mm-phenelzine-tranylcypromine-isocarboxazid",
@@ -3427,7 +3433,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.65",
   "img": "pages/m/cn/p-24.webp",
-  "moa": "irreversible MAO-A/B block"
+  "moa": "Irreversible nonselective MAO inhibitors: phenelzine, tranylcypromine (amphetamine-like), isocarboxazid.",
+  "uses": "Third-line for MDD unresponsive to other agents. Tyramine hypertensive crisis: MAOIs prevent gut breakdown of dietary tyramine → absorbed → massive catecholamine release → HYPERTENSIVE CRISIS, stroke, MI. Avoid: aged cheeses, tap beer, soy, dried sausages, fava beans; OTC sympathomimetics (pseudoephedrine, phenylpropanolamine)."
  },
  {
   "id": "mm-selegiline-2",
@@ -3436,8 +3443,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.65",
   "img": "pages/m/cn/p-24.webp",
-  "moa": "MAO-B selective at low dose, nonselective at high dose or transdermal",
-  "uses": "MDD unresponsive to other agents (third- line)"
+  "moa": "Irreversible MAO-B selective at low doses; at high doses or transdermal = nonselective.",
+  "uses": "Depression (transdermal MAOI); Parkinson disease (oral MAO-B inhibition)."
  },
  {
   "id": "mm-moclobemide",
@@ -3446,7 +3453,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.65",
   "img": "pages/m/cn/p-24.webp",
-  "moa": "reversible MAO-A block"
+  "moa": "Reversible MAO-A inhibitor.",
+  "uses": "MDD — a reversible MAOI with a lower tyramine reaction risk than the irreversible agents."
  },
  {
   "id": "mm-ketamine-off-label-iv",
@@ -3455,8 +3463,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.66",
   "img": "pages/m/cn/p-24.webp",
-  "moa": "NMDA receptor block",
-  "uses": "treatment-resistant depression, effect within 24 hours"
+  "moa": "NMDA receptor antagonist.",
+  "uses": "Rapid-acting antidepressant, off-label IV: antidepressant effect is RAPID, within 24 hours; effective in treatment-resistant depression."
  },
  {
   "id": "mm-brexanolone",
@@ -3465,8 +3473,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Antidepressants",
   "book": "book p.66",
   "img": "pages/m/cn/p-24.webp",
-  "moa": "GABA positive allosteric A modulation",
-  "uses": "postpartum depression only (only drug specifically approved for PPD)"
+  "moa": "Synthetic allopregnanolone (progesterone metabolite); positive allosteric modulator of GABAA receptors.",
+  "uses": "Postpartum depression — the only drug specifically approved for PPD (FDA 2019)."
  },
  {
   "id": "mm-morphine-hydromorphone-fentanyl",
