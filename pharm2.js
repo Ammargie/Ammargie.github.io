@@ -686,3 +686,202 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "tinea cruris & corporis"
  }
 ]);
+
+window.PHARM = (window.PHARM || []).concat([
+ {
+  "id": "mm-acyclovir-valacyclovir-famciclovir-oral-",
+  "name": "Acyclovir, valacyclovir, famciclovir (oral nucleoside analogs)",
+  "src": "moussa",
+  "sec": "Hsv, Vzv & Cmv Agents",
+  "book": "book p.73",
+  "img": "pages/m/am/p-28.webp",
+  "moa": "viral thymidine kinase-activated; inhibit viral DNA polymerase + chain termination (valacyclovir = prodrug of acyclovir)",
+  "uses": "HSV & VZV"
+ },
+ {
+  "id": "mm-ganciclovir-valganciclovir-nucleoside-an",
+  "name": "Ganciclovir, valganciclovir (nucleoside analogs)",
+  "src": "moussa",
+  "sec": "Hsv, Vzv & Cmv Agents",
+  "book": "book p.73",
+  "img": "pages/m/am/p-28.webp",
+  "moa": "UL97 kinase-activated; inhibit viral DNA polymerase + chain termination (valganciclovir = prodrug)",
+  "uses": "CMV"
+ },
+ {
+  "id": "mm-foscarnet-inorganic-pyrophosphate-analog",
+  "name": "Foscarnet (inorganic pyrophosphate analog)",
+  "src": "moussa",
+  "sec": "Hsv, Vzv & Cmv Agents",
+  "book": "book p.73",
+  "img": "pages/m/am/p-28.webp",
+  "moa": "no phosphorylation needed; inhibits herpesvirus DNA polymerase, RNA polymerase and HIV reverse transcriptase",
+  "uses": "HSV, VZV, CMV, EBV, HHV-6/8, HIV-1/2"
+ },
+ {
+  "id": "mm-cidofovir-letermovir-maribavir-other-new",
+  "name": "Cidofovir, letermovir, maribavir (other / newer agents)",
+  "src": "moussa",
+  "sec": "Hsv, Vzv & Cmv Agents",
+  "book": "book p.73",
+  "img": "pages/m/am/p-28.webp",
+  "moa": "cidofovir: IV, replaced by valganciclovir; letermovir: prophylaxis; maribavir: refractory disease HIV & HCV DRUG CLASSES",
+  "uses": "herpesviruses (CMV)"
+ },
+ {
+  "id": "mm-nrtis-abacavir-emtricitabine-lamivudine-",
+  "name": "NRTIs: abacavir, emtricitabine, lamivudine, tenofovir, zidovudine",
+  "src": "moussa",
+  "sec": "HIV & HCV Drug Classes",
+  "book": "book p.74",
+  "img": "pages/m/am/p-28.webp",
+  "moa": "competitive reverse transcriptase inhibition + chain termination (need cellular phosphorylation)",
+  "uses": "HIV; tenofovir DF + emtricitabine = the only FDA-approved PrEP"
+ },
+ {
+  "id": "mm-nnrtis-efavirenz",
+  "name": "NNRTIs: efavirenz",
+  "src": "moussa",
+  "sec": "HIV & HCV Drug Classes",
+  "book": "book p.74",
+  "img": "pages/m/am/p-28.webp",
+  "moa": "allosteric reverse transcriptase inhibition (no phosphorylation)",
+  "uses": "HIV"
+ },
+ {
+  "id": "mm-protease-inhibitors-atazanavir-lopinavir",
+  "name": "Protease inhibitors: atazanavir, lopinavir/ritonavir",
+  "src": "moussa",
+  "sec": "HIV & HCV Drug Classes",
+  "book": "book p.74",
+  "img": "pages/m/am/p-28.webp",
+  "moa": "block Gag-Pol cleavage → immature, non-infectious virions",
+  "uses": "HIV"
+ },
+ {
+  "id": "mm-pharmacokinetic-boosters-ritonavir-cobic",
+  "name": "Pharmacokinetic boosters: ritonavir, cobicistat",
+  "src": "moussa",
+  "sec": "HIV & HCV Drug Classes",
+  "book": "book p.74",
+  "img": "pages/m/am/p-28.webp",
+  "moa": "CYP3A4 inhibition → higher PI levels",
+  "uses": "HIV"
+ },
+ {
+  "id": "mm-nirmatrelvir-ritonavir",
+  "name": "Nirmatrelvir/ritonavir",
+  "src": "moussa",
+  "sec": "Covid-19 & Influenza Agents",
+  "book": "book p.75",
+  "img": "pages/m/am/p-29.webp",
+  "moa": "— (most effective oral agent; extensive CYP3A interactions)"
+ },
+ {
+  "id": "mm-molnupiravir",
+  "name": "Molnupiravir",
+  "src": "moussa",
+  "sec": "Covid-19 & Influenza Agents",
+  "book": "book p.75",
+  "img": "pages/m/am/p-29.webp",
+  "moa": "oral prodrug of NHC: incorporated into viral RNA by RNA-dependent RNA polymerase → mutations → lethal mutagenesis",
+  "uses": "COVID-19"
+ },
+ {
+  "id": "mm-remdesivir",
+  "name": "Remdesivir",
+  "src": "moussa",
+  "sec": "Covid-19 & Influenza Agents",
+  "book": "book p.75",
+  "img": "pages/m/am/p-29.webp",
+  "moa": "adenosine nucleotide prodrug: triphosphate competes with ATP and is incorporated into nascent RNA by SARS-CoV-2 RNA polymerase → chain termination"
+ },
+ {
+  "id": "mm-acyclovir",
+  "name": "Acyclovir",
+  "src": "moussa",
+  "sec": "Acyclovir",
+  "book": "book p.77",
+  "img": "pages/m/am/p-30.webp",
+  "moa": "requires 3-step phosphorylation — first by virus-specified thymidine kinase, then to di- and triphosphate by host enzymes; competitive inhibition of viral DNA polymerase + chain termination VALACYCLOVIR & FAMCICLOVIR",
+  "uses": "IV indications: herpes simplex encephalitis; neonatal HSV; serious HSV or VZV infections"
+ },
+ {
+  "id": "mm-valacyclovir",
+  "name": "Valacyclovir",
+  "src": "moussa",
+  "sec": "Valacyclovir & Famciclovir",
+  "book": "book p.78",
+  "img": "pages/m/am/p-30.webp",
+  "moa": "prodrug converted to acyclovir by first-pass enzymatic hydrolysis in liver and intestine",
+  "uses": "suppressive therapy recommended beginning at 36 weeks gestation in patients with recurrent genital herpes"
+ },
+ {
+  "id": "mm-famciclovir",
+  "name": "Famciclovir",
+  "src": "moussa",
+  "sec": "Valacyclovir & Famciclovir",
+  "book": "book p.78",
+  "img": "pages/m/am/p-30.webp",
+  "moa": "same mechanism as acyclovir"
+ },
+ {
+  "id": "mm-ganciclovir",
+  "name": "Ganciclovir",
+  "src": "moussa",
+  "sec": "Ganciclovir",
+  "book": "book p.79",
+  "img": "pages/m/am/p-31.webp",
+  "moa": "phosphorylated by viral UL97 kinase in CMV-infected cells → inhibits viral DNA polymerase and causes chain termination VALGANCICLOVIR & FOSCARNET",
+  "uses": "end-organ disease: retinitis, colitis, esophagitis, CNS disease, pneumonitis"
+ },
+ {
+  "id": "mm-valganciclovir",
+  "name": "Valganciclovir",
+  "src": "moussa",
+  "sec": "Valganciclovir & Foscarnet",
+  "book": "book p.80",
+  "img": "pages/m/am/p-31.webp",
+  "moa": "L-valyl ester prodrug of ganciclovir, converted by intestinal and hepatic esterases",
+  "uses": "CMV retinitis treatment and CMV prophylaxis in high-risk solid organ and bone marrow transplant recipients"
+ },
+ {
+  "id": "mm-foscarnet",
+  "name": "Foscarnet",
+  "src": "moussa",
+  "sec": "Valganciclovir & Foscarnet",
+  "book": "book p.80",
+  "img": "pages/m/am/p-31.webp",
+  "moa": "inorganic pyrophosphate analog: does NOT require phosphorylation; directly inhibits herpesvirus DNA polymerase, RNA polymerase and HIV reverse transcriptase NRTIS",
+  "uses": "HSV, VZV, CMV, EBV, HHV-6, HHV-8, HIV-1, HIV-2"
+ },
+ {
+  "id": "mm-nrtis-abacavir-emtricitabine-lamivudine--2",
+  "name": "NRTIs: abacavir, emtricitabine, lamivudine, tenofovir, zidovudine",
+  "src": "moussa",
+  "sec": "Nrtis",
+  "book": "book p.82",
+  "img": "pages/m/am/p-31.webp",
+  "moa": "competitive inhibition of HIV-1 reverse transcriptase; incorporation into the growing viral DNA chain causes chain termination; require intracytoplasmic phosphorylation",
+  "uses": "backbone of combination ART (INSTI + two NRTIs); tenofovir DF + emtricitabine is the only FDA-approved PrEP formulation"
+ },
+ {
+  "id": "mm-nnrtis-efavirenz-2",
+  "name": "NNRTIs: efavirenz",
+  "src": "moussa",
+  "sec": "Nnrtis",
+  "book": "book p.84",
+  "img": "pages/m/am/p-32.webp",
+  "moa": "bind directly to HIV-1 reverse transcriptase at a site near but distinct from the NRTI binding site → allosteric inhibition; do NOT require phosphorylation PROTEASE INHIBITORS"
+ },
+ {
+  "id": "mm-pis-atazanavir-lopinavir-ritonavir",
+  "name": "PIs: atazanavir, lopinavir/ritonavir",
+  "src": "moussa",
+  "sec": "Protease Inhibitors",
+  "book": "book p.84",
+  "img": "pages/m/am/p-32.webp",
+  "moa": "prevent post-translational cleavage of the Gag-Pol polyprotein → immature, non-infectious viral particles; do NOT require intracellular activation INTEGRASE INHIBITORS",
+  "uses": "boosted atazanavir is recommended in pregnancy"
+ }
+]);
