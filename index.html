@@ -1786,7 +1786,9 @@ function renderKind(){
     var dkey = currentDeckKey();
     html += '<div class="bar"><button class="btn ghost" data-act="back-chapters">← Back</button>' +
       '<span style="display:flex;gap:8px;align-items:center">' +
-      (state.hist.length ? '<button class="btn ghost" data-act="undo" aria-label="Previous question">↩</button>' : '') +
+      '<button class="btn ghost" data-act="prev-card" aria-label="The question before" title="The question before">\u2039</button>' +
+      '<button class="btn ghost" data-act="next-card" aria-label="Skip to the next question" title="Skip to the next question">\u203a</button>' +
+      (state.hist.length ? '<button class="btn ghost" data-act="undo" aria-label="Undo the last answer">\u21a9</button>' : '') +
       '<span class="chip">' + ar(state.total - state.queue.length + 1) + ' / ' + ar(state.total) + '</span>' +
       '<button class="btn ghost accarrow" data-act="acc" aria-label="Chapters">' + (state.acc ? '▴' : '▾') + '</button></span></div>' +
       (state.acc ? '<div class="accbox"><div class="row" style="margin-bottom:8px">' +
@@ -1927,7 +1929,7 @@ function startRound(cards){
     if(at > 0) state.queue = state.queue.slice(at).concat(state.queue.slice(0, at));
   }
   state.total = cards.length;
-  state.flipped = false; state.repeats = 0; state.note = ''; state.hist = []; state.acc = false;
+  state.flipped = false; state.repeats = 0; state.note = ''; state.hist = []; state.acc = false; state.back = [];
 }
 function roundCards(){
   var cards = allCards();
@@ -1974,6 +1976,7 @@ function flyOut(dir, after){
 }
 function markKnew(){
   flyOut('right', function(){
+    state.back = state.back || []; if(state.queue.length) state.back.push(state.queue[0]);
     pushHist();
     if(state.queue.length){ status[state.queue[0]] = 'known'; statusAt[state.queue[0]] = Date.now(); saveStatus(); state.queue.shift(); }
     state.flipped = false; state.note = ''; render();
@@ -2384,6 +2387,23 @@ view.addEventListener('click', function(ev){
     render(); return;
   }
   if(act === 'flip'){ if(justSwiped) return; state.flipped = !state.flipped; render(); return; }
+  if(act === 'next-card'){
+    if(state.queue.length > 1){
+      state.back = state.back || []; state.back.push(state.queue[0]);
+      state.queue = state.queue.slice(1).concat([state.queue[0]]);
+      state.flipped = false; state.note = '';
+    }
+    render(); return;
+  }
+  if(act === 'prev-card'){
+    var bk = state.back || [];
+    if(bk.length){
+      var backId = bk.pop();
+      state.queue = [backId].concat(state.queue.filter(function(x){ return x !== backId; }));
+      state.flipped = false; state.note = '';
+    }
+    render(); return;
+  }
   if(act === 'knew'){ markKnew(); return; }
   if(act === 'forgot'){ markForgot(); return; }
   if(act === 'toggle-hard'){
