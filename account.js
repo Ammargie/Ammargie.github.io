@@ -386,13 +386,37 @@ function doPush(snap){
   var data = snap || mergeSnaps(null, localSnap());
   dirty = false;
   sb.from('study_state').upsert({ user_id: session.user.id, data: data, updated_at: new Date().toISOString() }, { onConflict: 'user_id' })
-    .then(function(r){ if(r.error) dirty = true; }, function(){ dirty = true; });
+    .then(function(r){ if(r.error){ dirty = true; pushWhenBack(); } }, function(){ dirty = true; pushWhenBack(); });
 }
 
 window.MARO_ONCHANGE = function(){
   if(applying || !session) return;
   queuePush();
 };
+
+/* Offline work is kept in localStorage; when the connection comes back, merge with the account
+   and push once. The merge is by card id and by timestamp, so nothing is lost and nothing doubles. */
+var retryTimer = null;
+function pushWhenBack(){
+  if(!session) return;
+  clearTimeout(retryTimer);
+  retryTimer = setTimeout(function(){
+    if(!navigator.onLine){ pushWhenBack(); return; }
+    pullSync(true).then(function(){ doPush(); });
+  }, 4000);
+}
+window.addEventListener('online', function(){
+  if(!session) return;
+  pullSync(true).then(function(){ doPush(); });
+});
+window.addEventListener('offline', function(){
+  setNote('من غير نت: كل حاجة بتتسجل على الجهاز وهتتزامن لوحدها لما النت يرجع.', 'warn');
+  if(MARO.state.view !== 'kind') MARO.render();
+});
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'visible' && session && navigator.onLine) pullSync(false);
+});
+
 
 /* ---------------- views ---------------- */
 window.MARO_VIEW = function(v, el){
