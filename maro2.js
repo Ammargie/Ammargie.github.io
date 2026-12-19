@@ -129,25 +129,76 @@ var css = ''
 + '.rladder .row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);font-size:13.5px;font-weight:800}'
 + '.rladder .row.on{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-d)}'
 + '.rladder .row .n{margin-inline-start:auto;font-size:12px;color:var(--muted);font-weight:800}'
-+ '.glist{display:flex;flex-direction:column;gap:8px;margin-top:4px}'
-+ '.gitem{border:1px solid var(--line);border-radius:14px;background:var(--card-2);overflow:hidden}'
-+ '.ghead{display:flex;align-items:center;gap:8px;padding:11px 12px}'
-+ '.gchev{width:26px;height:26px;border:0;background:none;color:var(--muted);font-size:17px;font-weight:900;cursor:pointer;line-height:1}'
-+ '.gname{flex:1;min-width:0;border:0;background:none;font-family:inherit;color:inherit;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:2px}'
-+ '.gname b{font-size:14px;font-weight:800}'
-+ '.gname span{font-size:11.5px;color:var(--muted);font-weight:700}'
-+ '.gbox{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--teal-d);font-size:14px;font-weight:900;cursor:pointer;flex:0 0 auto}'
++ '/* goals: one calm card, rows with real padding, no chip wall */'
++ '.glist{display:flex;flex-direction:column;margin-top:6px}'
++ '.gitem{border:0;border-top:1px solid var(--line);background:none;border-radius:0}'
++ '.ghead{display:flex;align-items:center;gap:12px;padding:16px 2px}'
++ '.gchev{width:24px;height:24px;border:0;background:none;color:var(--muted);font-size:16px;font-weight:900;cursor:pointer;line-height:1;flex:0 0 auto}'
++ '.gname{flex:1;min-width:0;border:0;background:none;font-family:inherit;color:inherit;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:3px}'
++ '.gname b{font-size:15.5px;font-weight:800;letter-spacing:-.1px}'
++ '.gname span{font-size:12.5px;color:var(--muted);font-weight:700}'
++ '.gbox{width:30px;height:30px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);color:var(--teal-d);font-size:14px;font-weight:900;cursor:pointer;flex:0 0 auto}'
 + '.gbox.on{background:var(--teal-soft);border-color:var(--teal)}'
-+ '.gbox.some{border-color:var(--teal)}'
-+ '.gchaps{display:flex;flex-direction:column;border-top:1px solid var(--line)}'
-+ '.gchap{display:flex;align-items:center;gap:9px;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:none;font-family:inherit;color:inherit;font-size:13px;font-weight:700;text-align:start;cursor:pointer}'
-+ '.gchap:last-child{border-bottom:0}'
-+ '.gchap .cb{width:18px;height:18px;border-radius:5px;border:1px solid var(--line);background:var(--card);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;color:var(--teal-d);flex:0 0 auto}'
++ '.gbox.some{border-color:var(--teal);background:var(--card-2)}'
++ '.gchaps{display:flex;flex-direction:column;padding:2px 0 10px}'
++ '.gchap{display:flex;align-items:center;gap:12px;padding:12px 2px 12px 36px;border:0;border-top:1px solid var(--line);background:none;font-family:inherit;color:inherit;font-size:14px;font-weight:700;text-align:start;cursor:pointer}'
++ '.gchap .cb{width:20px;height:20px;border-radius:6px;border:1px solid var(--line);background:var(--card-2);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;color:var(--teal-d);flex:0 0 auto}'
 + '.gchap .cb.on{background:var(--teal-soft);border-color:var(--teal)}'
-+ '.gchap .cn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
-+ '.gchap .cc{font-size:11.5px;color:var(--muted);font-weight:800}'
++ '.gchap .cn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}'
++ '.gchap .cc{font-size:12px;color:var(--muted);font-weight:800;flex:0 0 auto}'
++ '/* settings rows: label left, control right, one thing per row */'
++ '.setrow{display:flex;align-items:center;gap:14px;padding:16px 2px;border-bottom:1px solid var(--line)}'
++ '.setrow:last-of-type{border-bottom:0}'
++ '.setrow .st{flex:1;min-width:0}'
++ '.setrow .st b{display:block;font-size:15px;font-weight:800;letter-spacing:-.1px}'
++ '.setrow .st span{display:block;font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:3px}'
++ '.segsm{display:flex;gap:8px;margin-top:10px;max-width:280px}'
++ '.segsm button{flex:1;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);font-family:inherit;font-weight:800;font-size:13.5px;color:inherit;cursor:pointer}'
++ '.segsm button.on{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-d)}'
++ '.frow{display:flex;align-items:center;gap:12px;margin-top:12px}'
++ '.frow input[type=range]{flex:1;min-width:0}'
++ '.frow b{font-size:13.5px;font-weight:900;min-width:46px;text-align:end}'
++ '.sw{width:54px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--track);position:relative;cursor:pointer;flex:0 0 auto}'
++ '.sw i{position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}'
++ '.sw.on{background:var(--teal);border-color:var(--teal)}'
++ '.sw.on i{inset-inline-start:27px}'
++ '/* year picker: quiet rows */'
++ '.ysel{display:flex;flex-direction:column;margin-top:4px}'
++ '.ysel .yopt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 2px;margin:0;font-family:inherit;color:inherit;cursor:pointer;text-align:start}'
++ '.ysel .yopt.on{background:none;color:var(--teal-d)}'
++ '.ysel .yopt .yname{font-size:15.5px;font-weight:800}'
++ '.ysel .yopt .ycount{font-size:12.5px;font-weight:700;color:var(--muted)}'
++ '.ysel .yopt.on .yname::after{content:" \\2713";color:var(--teal)}'
 + '.goalcard{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);margin:0 0 14px}'
 + '.goalcard .st{display:flex;flex-direction:column;gap:2px}'
++ '.vtitle{display:flex;flex-direction:column;align-items:center;gap:2px;margin:2px 0 6px}'
++ '.vtitle .vwrap{font-family:\'Noto Naskh Arabic\',\'Noto Sans Arabic\',\'Geeza Pro\',\'Cairo\',system-ui,sans-serif;font-size:22px;font-weight:800;color:var(--ink);direction:rtl;unicode-bidi:isolate}'
++ '.vtitle .vref{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.4px}'
++ '.mline{text-align:center;font-size:13.5px;font-weight:700;color:var(--muted);margin:0 0 10px}'
++ '.climb{width:100%;height:auto;display:block;margin:2px 0 8px}'
++ '.climb .mnt{fill:var(--card-2);stroke:none}'
++ '.climb .ridge{fill:none;stroke:var(--line);stroke-width:2}'
++ '.climb .ground{fill:var(--track);opacity:.5}'
++ '.climb .stn{fill:var(--track);stroke:var(--line);stroke-width:1.5}'
++ '.climb .stn.on{fill:var(--teal);stroke:var(--teal-d)}'
++ '.climb .flag line{stroke:var(--teal);stroke-width:2.5}'
++ '.climb .flag path{fill:var(--teal)}'
++ '.climb .climber{transition:transform .6s cubic-bezier(.2,.7,.2,1)}'
++ '.climb .climber .head{fill:var(--ink)}'
++ '.climb .climber .body{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}'
++ '.climb .climber.step .head{animation:hop .6s ease}'
++ '@keyframes hop{0%{transform:translateY(0)}45%{transform:translateY(-6px)}100%{transform:translateY(0)}}'
++ '.climb .conf{fill:var(--teal);opacity:.9;animation:fall 1.6s ease-in forwards}'
++ '.climb .conf.c1{animation-delay:.1s}.climb .conf.c2{animation-delay:.2s}.climb .conf.c3{animation-delay:.3s}.climb .conf.c4{animation-delay:.15s}.climb .conf.c5{animation-delay:.25s}'
++ '@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(26px) rotate(160deg);opacity:0}}'
++ '.rankhead .rrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px}'
++ '.stlist{display:flex;flex-direction:column;gap:4px}'
++ '.strow{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;font-size:13.5px;font-weight:800;color:var(--muted)}'
++ '.strow.on{background:var(--teal-soft);color:var(--teal-d)}'
++ '.strow.done{color:var(--ink)}'
++ '.strow .sdot{width:8px;height:8px;border-radius:50%;background:var(--track);flex:0 0 auto}'
++ '.strow.on .sdot,.strow.done .sdot{background:var(--teal)}'
++ '.strow .sn{margin-inline-start:auto;font-size:12px;font-weight:800;color:var(--muted)}'
 + '.goalcard .gt{font-size:12px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}'
 + '.goalcard .gv{font-size:15px;font-weight:900}'
 + '.setrow{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}'
@@ -301,21 +352,72 @@ function goalLine(g){
     '<div class="rbar"><span style="width:' + pct + '%"></span></div>' +
     '<span class="muted" style="font-size:13px">' + p.done + ' of ' + p.total + ' done · ' + pct + '%</span></div>';
 }
+/* the climb: one mountain, ten stations, a character that steps up as points come in */
+var LINES = [
+  'One more station today, ya doctor.',
+  'Small steps, every day.',
+  'You are closer than you were yesterday.',
+  'Keep the pace, do not rush it.',
+  'The summit is a habit, not a night.',
+  'Review what you missed, then climb.'
+];
+var lastPoints = null, stepUp = false;
+function mountainSVG(tierIndex, frac){
+  var W = 340, H = 210, top = 26, base = 190;
+  var n = TIERS.length - 1;
+  var yOf = function(i){ return base - (base - top) * (i / n); };
+  var xOf = function(i){ return 22 + (W - 44) * (i / n); };
+  var pts = [];
+  for(var i = 0; i <= n; i++){ pts.push([xOf(i), yOf(i)]); }
+  var ridge = pts.map(function(p, i){ return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+  var back = 'M6 ' + base + ' L' + (W - 6) + ' ' + base + ' L' + (W - 6) + ' ' + (base + 6) + ' L6 ' + (base + 6) + ' Z';
+  var cy = yOf(tierIndex) - (yOf(tierIndex) - (TIERS[tierIndex + 1] ? yOf(tierIndex + 1) : yOf(tierIndex))) * frac;
+  var cx = xOf(tierIndex) + ((xOf(tierIndex + 1) || xOf(tierIndex)) - xOf(tierIndex)) * frac;
+  var steps = '';
+  for(var k = 0; k <= n; k++){
+    var p = pts[k], on = k <= tierIndex;
+    steps += '<circle class="stn' + (on ? ' on' : '') + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (k === tierIndex ? 5.5 : 3.6) + '"/>';
+  }
+  var flag = (tierIndex >= TIERS.length - 1) ? '<g class="flag"><line x1="' + pts[n][0] + '" y1="' + pts[n][1] + '" x2="' + pts[n][0] + '" y2="' + (pts[n][1] - 26) + '"/><path d="M' + pts[n][0] + ' ' + (pts[n][1] - 26) + ' l18 6 l-18 6 z"/></g>' : '';
+  var conf = '';
+  if(tierIndex >= TIERS.length - 1){
+    for(var c = 0; c < 12; c++){
+      conf += '<rect class="conf c' + c + '" x="' + (pts[n][0] + (c % 6) * 6 - 15) + '" y="' + (pts[n][1] - 40) + '" width="4" height="7" rx="1"/>';
+    }
+  }
+  return '<svg class="climb" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Your climb">' +
+    '<path class="mnt" d="' + ridge + ' L' + (W - 6) + ' ' + (base + 6) + ' L6 ' + (base + 6) + ' Z"/>' +
+    '<path class="ridge" d="' + ridge + '"/>' +
+    '<path class="ground" d="' + back + '"/>' +
+    steps + flag +
+    '<g class="climber' + (stepUp ? ' step' : '') + '" style="transform:translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)">' +
+      '<circle class="head" cx="0" cy="-13" r="4.6"/><path class="body" d="M0 -8 v9 M0 -4 l-5 4 M0 -4 l5 4 M0 1 l-4 7 M0 1 l4 7"/>' +
+    '</g>' + conf +
+  '</svg>';
+}
 function rankView(){
   var p = pointsNow(), t = tierOf(p);
+  var idx = TIERS.indexOf(t.cur);
   var span = t.next ? (t.next.at - t.cur.at) : 1;
-  var into = p - t.cur.at;
-  var pct = t.next ? Math.max(2, Math.min(100, Math.round(into * 100 / span))) : 100;
-  var h = '<h1>Rank</h1>';
-  h += '<div class="rankhead"><span class="lab">Your rank</span><span class="tier">' + t.cur.name + '</span>' +
-    '<span class="pts">' + p + ' points</span>' +
-    '<div class="rbar"><span style="width:' + pct + '%"></span></div>' +
-    '<span class="muted" style="font-size:13px">' + (t.next ? (t.next.at - p) + ' points to ' + t.next.name : 'Top tier reached') + '</span>' +
-    '<span class="muted" style="font-size:12.5px">' + esc(yearName()) + ' board</span></div>';
+  var frac = t.next ? Math.max(0, Math.min(1, (p - t.cur.at) / span)) : 1;
+  stepUp = lastPoints !== null && p > lastPoints;
+  lastPoints = p;
+  var line = LINES[Math.floor(Date.now() / 3600000) % LINES.length];
+  var h = '<div class="vtitle"><span class="vwrap" dir="rtl" lang="ar">\u0644\u0627 \u064a\u0643\u0644\u0641 \u0627\u0644\u0644\u0647 \u0646\u0641\u0633\u064b\u0627 \u0625\u0644\u0627 \u0648\u0633\u0639\u0647\u0627</span>' +
+    '<span class="vref">Qur\'an 2:286</span></div>';
+  h += '<p class="mline">' + esc(line) + '</p>';
+  h += '<div class="rankhead"><span class="lab">Your climb</span>' +
+    mountainSVG(idx, frac) +
+    '<div class="rrow"><span class="tier">' + t.cur.name + '</span><span class="pts">' + p + ' points</span></div>' +
+    '<div class="rbar"><span style="width:' + Math.max(3, Math.round(frac * 100)) + '%"></span></div>' +
+    '<span class="muted" style="font-size:13px">' + (t.next ? (t.next.at - p) + ' points to ' + t.next.name : 'Summit reached') + '</span>' +
+    '<span class="muted" style="font-size:12.5px">' + esc(yearName()) + ' climb</span></div>';
   var g = goalProgress(goal);
   if(g) h += '<div style="margin-top:14px">' + goalLine(goal) + '</div>';
-  h += '<div class="panel"><h2>The ladder</h2><div class="rladder">' + TIERS.map(function(x){
-      return '<div class="row' + (x.name === t.cur.name ? ' on' : '') + '">' + x.name + '<span class="n">' + x.at + '</span></div>';
+  h += '<div class="panel"><h2>Stations</h2><div class="stlist">' + TIERS.map(function(x, i){
+      var on = i === idx, done = i < idx;
+      return '<div class="strow' + (on ? ' on' : '') + (done ? ' done' : '') + '">' +
+        '<span class="sdot"></span><b>' + x.name + '</b><span class="sn">' + x.at + '</span></div>';
     }).join('') + '</div></div>';
   h += '<div class="panel"><h2>Your year board</h2><div id="boardbox"><p class="muted">Loading…</p></div></div>';
   h += '<div class="row"><button class="btn ghost" data-act="home">Back to the cards</button></div>';
@@ -360,7 +462,7 @@ function goalsView(){
   var groups = (window.MARO_CHAPTER_GROUPS && src) ? window.MARO_CHAPTER_GROUPS(src) : [];
   var h = '<h1>Goals</h1>';
   h += '<div class="panel"><h2>Set a goal</h2>' +
-    '<p class="muted">Pick the doctor you are solving from, the chapters you will solve, and the number you are aiming for. Progress is measured against the goal, not against the whole site.</p>' +
+    '<p class="muted">Pick the doctor, the chapters and the number you are aiming for. Progress is measured against the goal, not against the whole site.</p>' +
     '<label class="field" for="g-src">Doctor / source</label><select id="g-src" data-b="g-src">' +
     '<option value="">Choose…</option>' +
     (window.SOURCES || []).map(function(s){ return '<option value="' + esc(s.id) + '"' + (s.id === src ? ' selected' : '') + '>' + esc(s.label) + '</option>'; }).join('') +
