@@ -104,6 +104,25 @@ p{margin:0 0 10px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .chip{background:var(--teal-soft);color:var(--teal-d);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
 .btn .cnum{font-size:12px;font-weight:800;opacity:.6;margin-inline-start:5px}
+.banner{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;padding:20px 18px 16px;margin:6px 0 14px;background:var(--card-grad);box-shadow:var(--shadow)}
+.banner::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--teal)}
+.banner .bmark{font-size:11px;font-weight:900;letter-spacing:2.5px;color:var(--teal);opacity:.9;margin-bottom:6px}
+.banner .btitle{font-size:25px;line-height:1.3;margin:0 0 10px;font-weight:900;color:var(--ink)}
+.banner .bmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);font-weight:700}
+.banner .bmeta i{font-style:normal;opacity:.5}
+.dgroup{margin-top:12px}
+.dgroup .dhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.dgroup .dname{font-size:13px;font-weight:900;letter-spacing:.4px;color:var(--teal-d);direction:ltr;text-align:left;unicode-bidi:isolate}
+.dgroup .dcount{font-size:12px;color:var(--muted);font-weight:700}
+.drow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font-family:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;color:inherit}
+.drow:active{transform:scale(.995)}
+.drow .dn{font-size:15px;font-weight:800;direction:ltr;text-align:left;unicode-bidi:isolate}
+.drow .dc{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.dialog .box h3{font-size:19px;margin:2px 0 10px;color:var(--teal-d);direction:ltr;text-align:left}
+.dialog .box .kick{display:inline-block;font-size:11px;font-weight:900;letter-spacing:1.5px;color:var(--teal);background:var(--teal-soft);border-radius:8px;padding:2px 9px}
+.dialog .box .block{margin-top:12px}
+.dialog .box .lab{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--teal-d);margin-bottom:4px}
+.dialog .box .block p{margin:0;font-size:15.5px;line-height:1.7}
 .chapwrap{display:flex;flex-direction:column;gap:8px;margin:8px 0 6px}
 .chapbtn{display:flex;align-items:center;gap:10px;width:100%;font-family:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;color:inherit;transition:border-color .12s ease,background .12s ease}
 .chapbtn .cc{order:1;font-size:13px;font-weight:800;color:var(--muted);min-width:36px;text-align:center;background:var(--card-2);border-radius:8px;padding:2px 6px;flex:none}
@@ -242,7 +261,7 @@ var view = document.getElementById('view');
 var modal = document.getElementById('modal');
 var toastEl = document.getElementById('toast');
 
-var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', mode:'repeat', pendingKind:'moa' };
+var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', mode:'repeat', pendingKind:'moa', drug:'' };
 
 function fireChange(){ try{ if(window.MARO_ONCHANGE) window.MARO_ONCHANGE(); }catch(e){} }
 function saveMine(){ store.set('maro.cards.v1', mine); fireChange(); }
@@ -391,10 +410,27 @@ function addPanel(){
     '<div class="row" style="margin-top:12px"><button class="btn primary" data-act="add-card">ضيف الكارت</button></div>' + list + '</div>';
 }
 
+function drugChapters(){
+  var groups = [], seen = {};
+  DRUGS.forEach(function(d){
+    var ch = d.chapter || 'كيمو';
+    if(!seen[ch]){ seen[ch] = { chapter:ch, drugs:[] }; groups.push(seen[ch]); }
+    seen[ch].drugs.push(d);
+  });
+  groups.forEach(function(g){
+    g.drugs.sort(function(a, b){ return String(a.name).localeCompare(String(b.name)); });
+  });
+  return groups;
+}
+
 function renderHome(){
   var cards = allCards();
-  var top = cards.length ? '<span class="fact">' + ar(cards.length) + ' كارت · ' + ar(DRUGS.length) + ' أدوية</span>' : '';
-  var html = '<h1>كروت مراجعة الامتحان</h1>' + top +
+  var chapters = 0, seenCh = {};
+  EXPLAIN.forEach(function(e){ if(e.sec && !seenCh[e.sec]){ seenCh[e.sec] = 1; chapters++; } });
+  var html = '<div class="banner"><div class="bmark">MARO</div>' +
+    '<h1 class="btitle">كروت مراجعة الامتحان</h1>' +
+    '<div class="bmeta"><span>' + ar(cards.length) + ' كارت</span><i>·</i><span>' + ar(chapters) + ' فصول</span><i>·</i><span>' + ar(DRUGS.length) + ' أدوية</span></div>' +
+    '</div>' +
     '<p class="muted">اختار قسم، واقلب كل كارت تشوف الإجابة. اللي تنساه بيرجع آخر القسم تاني، والقسم مش بيخلص غير لما تعرف كل كروته.</p>' +
     '<div class="panel"><h2>الأقسام</h2><div class="sections">';
   ['moa','uses'].forEach(function(k){
@@ -412,6 +448,23 @@ function renderHome(){
     '<div class="row"><button class="btn secondary" data-act="open" data-kind="all">ذاكر التلاتة مع بعض</button>' +
     '<button class="btn ghost" data-act="sheet">ورقة الصعب + PDF</button>' +
     '<button class="btn ghost" data-act="review">قائمة المراجعة (' + ar(reviewIds.length) + ')</button></div></div>';
+
+  var groups = drugChapters();
+  if(groups.length){
+    html += '<div class="panel"><h2>الأدوية</h2>';
+    groups.forEach(function(g){
+      html += '<div class="dgroup"><div class="dhead"><span class="dname">' + esc(chapterLabel(g.chapter)) + '</span>' +
+        '<span class="dcount">' + ar(g.drugs.length) + ' دواء</span></div>';
+      g.drugs.forEach(function(d){
+        var n = KINDS.filter(function(k){ return !!d[k.kind]; }).length;
+        html += '<button class="drow" data-act="open-drug" data-drug="' + esc(d.name) + '">' +
+          '<span class="dn en">' + esc(d.name) + '</span><span class="dc">' + ar(n) + ' كارت</span></button>';
+      });
+      html += '</div>';
+    });
+    html += '<p class="muted" style="margin-top:10px">كل دواء تحت فصله، ومرتب بالحروف. دوس على الدواء تذاكره لوحده.</p></div>';
+  }
+
   html += statsPanel(cards) + addPanel();
   view.innerHTML = html;
   document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
@@ -421,9 +474,11 @@ function renderSetup(){
   var kind = state.pendingKind;
   var cards = allCards();
   var list = kind === 'all' ? cards : (kind === 'review' ? reviewCards() : ofKind(cards, kind));
+  if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
   var label = kind === 'all' ? 'التلاتة مع بعض'
     : (kind === 'explain' ? 'Explain — Pharma'
     : (kind === 'review' ? 'قائمة المراجعة' : kindInfo(kind).label + ' — ' + kindInfo(kind).ar));
+  if(state.drug) label = state.drug;
   var chapters = [];
   list.forEach(function(c){ if(c.chapter && chapters.indexOf(c.chapter) < 0) chapters.push(c.chapter); });
   chapters.sort(function(a, b){
@@ -446,6 +501,7 @@ function renderSetup(){
   }
   var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button><span class="chip">' + ar(list.length) + ' كارت</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
+    (state.drug ? '<div class="row" style="margin:-2px 0 8px"><button class="btn ghost" data-act="all-drugs">كل الأدوية</button></div>' : '') +
     '<p class="muted">اختار طريقة المذاكرة قبل ما تبدأ.</p>' + chips +
     '<div class="panel"><h2>طريقة المذاكرة</h2>' +
     '<button class="modeopt ' + (state.mode === 'repeat' ? 'sel' : '') + '" data-act="mode" data-mode="repeat">' +
@@ -605,6 +661,7 @@ function roundCards(){
   var cards = allCards();
   var list = state.kind === 'review' ? reviewCards() : (state.kind === 'all' ? cards : ofKind(cards, state.kind));
   if(state.year) list = list.filter(function(c){ return c.chapter === state.year || c.year === state.year; });
+  if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
   return state.onlyHard ? list.filter(function(c){ return isHard(c.id); }) : list;
 }
 
@@ -669,7 +726,7 @@ view.addEventListener('click', function(ev){
   if(!el) return;
   var act = el.getAttribute('data-act');
   var cards = allCards();
-  if(act === 'home'){ state.view = 'home'; state.queue = []; state.total = 0; state.note=''; render(); return; }
+  if(act === 'home'){ state.view = 'home'; state.queue = []; state.total = 0; state.note=''; state.drug = ''; state.year = ''; render(); return; }
   if(act === 'sheet'){ state.view = 'sheet'; render(); return; }
   if(act === 'review'){ state.view = 'review'; render(); return; }
   if(act === 'mode'){ state.mode = el.getAttribute('data-mode'); render(); return; }
@@ -690,7 +747,22 @@ view.addEventListener('click', function(ev){
     state.kind = state.pendingKind;
     state.onlyHard = false;
     state.year = '';
+    state.drug = '';
     state.view = 'setup';
+    render(); return;
+  }
+  if(act === 'open-drug'){
+    state.drug = el.getAttribute('data-drug') || '';
+    state.pendingKind = 'all';
+    state.kind = 'all';
+    state.onlyHard = false;
+    state.year = '';
+    state.view = 'setup';
+    render(); return;
+  }
+  if(act === 'all-drugs'){
+    state.drug = '';
+    state.view = 'home';
     render(); return;
   }
   if(act === 'pick-year'){
