@@ -284,6 +284,10 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 .docparts .pc b{font-weight:600}
 .section.doc .name{font-size:17px}
 .impchip.dim{opacity:.55}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 36px;padding:0;margin-inline-end:6px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--teal-d);cursor:pointer;transition:border-color .12s ease,transform .12s ease}
+.hbtn:hover{border-color:var(--teal)}
+.hbtn:active{transform:scale(.96)}
+.hbtn svg{width:19px;height:19px}
 .selbar{gap:8px;margin:4px 0 10px;flex-wrap:wrap;align-items:center}
 .selstart{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:60;display:flex;box-shadow:0 -6px 18px rgba(0,0,0,.10)}
 .selstart[hidden]{display:none}
@@ -316,6 +320,9 @@ body.selon{padding-bottom:84px}
 <body>
 <div class="wrap">
   <div class="topbar noprint">
+    <button class="hbtn" type="button" data-act="home" aria-label="Home" title="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg>
+    </button>
     <span class="brand">عمار / MARO</span>
     <span class="tctl"><button class="btn ghost" id="themeBtn" type="button" aria-label="Theme">ليلي</button></span><span class="muted" id="topnote"></span>
   </div>
@@ -360,6 +367,34 @@ function pSrcRow(){
   return '<div class="improw">' + PSOURCES.map(pChip).join('') + '</div>';
 }
 var DRUGS = (window.DECK || []).concat(window.PHARM || []);
+/* Links a question to the drug it is about, so the same drug is reachable across Explain, MOA and Uses.
+   Matching is on the drug's own name only: a card links only when that name appears in it. */
+var DRUG_TOKENS = [];
+var DRUG_STOP = {action:1, actions:1, inhibitors:1, inhibitor:1, agonist:1, agonists:1, glucocorticoids:1,
+  antagonists:1, stimulants:1, agents:1, therapy:1, effect:1, receptor:1, receptors:1};
+function normTxt(x){
+  return ' ' + String(x || '').toLowerCase().replace(/[^a-z0-9\u03b1\u03b2\u03b3\u207a\u207b ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+}
+(function(){
+  DRUGS.forEach(function(d){
+    normTxt(d.name).trim().split(' ').forEach(function(w){
+      if(w.length >= 6 && !DRUG_STOP[w]) DRUG_TOKENS.push({tok: w, drug: d});
+    });
+  });
+  DRUG_TOKENS.sort(function(a, b){ return b.tok.length - a.tok.length; });
+})();
+function drugFor(text){
+  var t = normTxt(text);
+  for(var i = 0; i < DRUG_TOKENS.length; i++){
+    if(t.indexOf(DRUG_TOKENS[i].tok) > -1) return DRUG_TOKENS[i].drug;
+  }
+  return null;
+}
+function compsFor(d, skipKind){
+  if(!d) return [];
+  return ['explain','moa','uses'].filter(function(o){ return o !== skipKind && d[o]; })
+    .map(function(o){ return {kind: o, text: d[o]}; });
+}
 var EXPLAIN = window.EXPLAIN || [];
 var PATHO = (window.PATHO || []).slice().sort(function(a, b){
   var rank = { red: 0, yellow: 1, green: 2 };
@@ -561,8 +596,8 @@ function allCardsRaw(){
     KINDS.forEach(function(k){
       var ans = d[k.kind];
       if(!ans) return;
-      var comps = ['moa','uses'].filter(function(o){ return o !== k.kind && d[o]; }).map(function(o){ return {kind:o, text:d[o]}; });
-      out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps, gloss:(d[k.kind + '_g'] || ''), lang:'en',
+      var comps = compsFor(d, k.kind);
+      out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps, drug:d.name, gloss:(d[k.kind + '_g'] || ''), lang:'en',
         chapter:(d.sec ? d.sec : (k.kind === 'explain' ? 'كيمو' : '')), chapterFull:(d.sec ? d.sec : (k.kind === 'explain' ? 'كيمو — الأدوية الستة' : '')), src:(d.src || 'moussa')});
     });
   });
@@ -572,7 +607,8 @@ function allCardsRaw(){
   });
   EXPLAIN.forEach(function(e, i){
     var m = /SECTION\s+(\d+)/.exec(e.sec || '');
-    out.push({id:'ex-' + (i + 1), kind:'explain', name:e.q, prompt:'اشرح', answer:e.a, comps:[],
+    var dd = drugFor(e.q + ' ' + e.a);
+    out.push({id:'ex-' + (i + 1), kind:'explain', name:e.q, prompt:'اشرح', answer:e.a, comps:compsFor(dd, 'explain'), drug:(dd ? dd.name : ''),
       chapter:(m ? 'SECTION ' + m[1] : (e.sec || '')), chapterFull:(e.sec || ''), important:!!e.imp, lang:'en', gloss:e.g || '', src:(e.src || 'moussa')});
   });
   mine.forEach(function(c){
@@ -1103,7 +1139,17 @@ function roundCards(){
   if(state.src) list = list.filter(function(c){ return (c.src || '') === state.src; });
   if(selList().length) list = list.filter(inSel);
   if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
+  if(state.kind === 'all') list = shuffled(list);
   return state.onlyHard ? list.filter(function(c){ return isHard(c.id); }) : list;
+}
+/* "Study all three together" interleaves the three parts instead of running them one after another. */
+function shuffled(list){
+  var a = list.slice();
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
 }
 
 function flyOut(dir, after){
@@ -1380,9 +1426,11 @@ function showReminder(card){
   var html = '<div class="dialog" data-act="close-modal"><div class="box" onclick="event.stopPropagation()">' +
     '<span class="kick">Reminder</span><h3 class="en">' + esc(card.name) + '</h3>';
   card.comps.forEach(function(c){
-    html += '<div class="block"><span class="lab">' + kindInfo(c.kind).label + ' — ' + kindInfo(c.kind).ar + '</span><p>' + esc(c.text) + '</p></div>';
+    html += '<div class="block"><span class="lab">' + (c.kind === 'uses' ? kindInfo(c.kind).label : kindInfo(c.kind).label + ' — ' + kindInfo(c.kind).ar) + '</span><p>' + esc(c.text) + '</p></div>';
   });
-  html += '<div class="row" style="margin-top:16px"><button class="btn secondary" data-act="close-modal">Close</button></div></div></div>';
+  html += '<div class="row" style="margin-top:16px">' +
+    (card.drug ? '<button class="btn primary" data-act="open-drug" data-drug="' + esc(card.drug) + '">Study ' + esc(card.drug) + '</button>' : '') +
+    '<button class="btn secondary" data-act="close-modal">Close</button></div></div></div>';
   modal.innerHTML = html;
   modal.hidden = false;
   if(window.MARO_I18N) window.MARO_I18N(modal);
@@ -1568,6 +1616,12 @@ window.MARO = {cards: allCards, hard: hardCards, buildPages: buildPdfPages, pdf:
   }};
 applyTheme(themeNow());
 document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+/* Home lives in the top bar, outside the view, so it gets its own listener. Back inside a round stays one step back. */
+document.querySelector('.hbtn').addEventListener('click', function(){
+  state.view = 'home'; state.queue = []; state.total = 0; state.note = '';
+  state.drug = ''; state.sel = []; state.src = ''; state.imp = ''; state.acc = false;
+  render();
+});
 paintLangBtn();
 render();
 })();
