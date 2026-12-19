@@ -1000,10 +1000,10 @@ function savePassword(){
 
 /* ---- friends ---- */
 var frView = 'index';
-function frRow(label, sub, count){
+function frRow(label, sub, count, id){
   return '<button class="frow" type="button" data-a="fr-go" data-sub="' + sub + '">' +
     '<span class="flab">' + esc(label) + '</span>' +
-    (count ? '<span class="fcount">' + esc(count) + '</span>' : '') +
+    '<span class="fcount"' + (id ? ' id="' + id + '"' : '') + '>' + esc(count || '') + '</span>' +
     '<span class="fgo">\u203a</span></button>';
 }
 function frBackRow(){
@@ -1043,8 +1043,8 @@ function friendsHTML(){
     return h + '<div class="panel"><h2>Find a friend</h2>' + findBoxHTML() + '</div>' + frBackRow();
   }
   h += '<div class="panel" style="padding:6px 14px">' +
-    frRow('Requests', 'requests', inc ? ar(inc) + ' waiting' : (outg ? ar(outg) + ' sent' : 'none')) +
-    frRow('Your friends', 'list', fr ? ar(fr) : 'none') +
+    frRow('Requests', 'requests', inc ? ar(inc) + ' waiting' : (outg ? ar(outg) + ' sent' : 'none'), 'fr-count-requests') +
+    frRow('Your friends', 'list', fr ? ar(fr) : 'none', 'fr-count-friends') +
     frRow('Order today', 'rank', '') +
     frRow('Hard cards sent between friends', 'sent', '') +
     frRow('Privacy', 'privacy', pvAll ? 'hidden' : '') +
@@ -1074,6 +1074,10 @@ function loadFriends(){
       ((r2 && r2.data) || []).forEach(function(p){ map[p.id] = p; });
       friendsCache = { friends: fr, incoming: inc, outgoing: outg, profiles: map };
       paintFriends({});
+      var cr = byId('fr-count-requests'), cf = byId('fr-count-friends');
+      if(cr) cr.textContent = inc.length ? ar(inc.length) + ' waiting' : (outg.length ? ar(outg.length) + ' sent' : 'none');
+      if(cf) cf.textContent = fr.length ? ar(fr.length) : 'none';
+      paintButton();
     });
   });
 }
