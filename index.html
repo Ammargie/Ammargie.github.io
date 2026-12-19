@@ -300,10 +300,11 @@ p{margin:0 0 10px}
 .cbtick.on{background:var(--teal);border-color:var(--teal);color:#fff}
 .blab{display:inline-flex;align-items:center;gap:6px}
 .blab .bulb{width:15px;height:15px;flex:none;display:block}
-.pinbar{position:sticky;top:6px;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 10px;
+.pinbar{position:sticky;top:6px;z-index:40;display:flex;flex-wrap:nowrap;align-items:center;gap:9px;margin:0 0 10px;
   background:var(--teal-soft);border:1px solid rgba(138,106,18,.35);border-radius:14px;padding:8px 10px;
   box-shadow:0 6px 16px rgba(58,47,20,.10)}
 .pinbar .pdot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.pinbar .pacts{flex:none;display:flex;align-items:center;gap:9px}
 .pinbar .ptext{flex:1 1 132px;min-width:0;font-size:12.5px;font-weight:700;color:var(--teal-d);line-height:1.3;
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .pinbar .ptext b{font-weight:900}
@@ -447,19 +448,20 @@ p{margin:0 0 10px}
 .cprog i{display:block;height:100%;background:var(--green);border-radius:3px;transition:width .2s ease}
 .cprog.full{background:var(--green)}
 .card{position:relative}
-.navarrow{position:fixed;top:50%;width:40px;height:86px;border-radius:14px;border:1px solid var(--line);
-  background:rgba(127,127,127,.10);color:var(--ink);font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center;
-  padding:0;z-index:6;cursor:pointer}
+.navarrow{position:fixed;top:50%;width:30px;height:64px;border-radius:0 12px 12px 0;border:1px solid var(--line);
+  background:rgba(127,127,127,.10);color:var(--ink);font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;
+  padding:0;margin:0;z-index:60;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .navarrow:active{background:rgba(127,127,127,.22)}
-.nav-l{left:0;border-radius:0 14px 14px 0}
-.nav-r{right:0;border-radius:14px 0 0 14px}
+.nav-l{left:0;border-left:0;border-radius:0 12px 12px 0}
+.nav-r{right:0;border-right:0;border-radius:12px 0 0 12px}
 /* the card's own text keeps clear of the two arrows */
 .card{padding-left:48px;padding-right:48px}
-@media (max-width:430px){.navarrow{width:34px;height:74px;font-size:26px}.card{padding-left:40px;padding-right:40px}}
+@media (max-width:430px){.navarrow{width:28px;height:58px;font-size:22px}.card{padding-left:34px;padding-right:34px}}
 .card .skipdot{font-size:12px;font-weight:800;color:var(--muted,#7a7f8c);background:rgba(127,133,148,.16);border-radius:8px;padding:2px 9px}
 /* the gutter for the skipped column is reserved from the start on a phone,
    so the column appearing never shifts the card */
-@media (max-width:719px){#view{padding-left:0;padding-right:40px}}
+@media (max-width:719px){#view{padding-left:0;padding-right:40px}
+  #view.cardscreen{padding-left:34px;padding-right:34px}}
 .skiprail{position:fixed;left:auto;right:5px;top:78px;bottom:58px;width:38px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;z-index:60;-webkit-overflow-scrolling:touch}
 .skiprail button{flex:0 0 auto;width:29px;height:29px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 12px/1 'Cairo',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}
 .skiprail button.cur{background:var(--gold);border-color:var(--gold);color:#231a00}
@@ -2079,8 +2081,6 @@ function renderKind(){
     var ans = answerHTML(current);
     if(state.flipped){
       html += '<div class="card fade" data-act="flip">' +
-        '<button class="navarrow nav-l" data-act="prev-card" aria-label="The question before">\u2039</button>' +
-        '<button class="navarrow nav-r" data-act="next-card" aria-label="Skip to the next question">\u203a</button>' +
         swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
         '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isSkipped(current.id) ? '<span class="skipdot">Skipped</span>' : '') + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
         '<div>' + ansHead(current) +
@@ -2092,8 +2092,6 @@ function renderKind(){
         '<span class="hint">Tap again to go back to the question</span></div>';
     } else {
       html += '<div class="card fade" data-act="flip">' +
-        '<button class="navarrow nav-l" data-act="prev-card" aria-label="The question before">\u2039</button>' +
-        '<button class="navarrow nav-r" data-act="next-card" aria-label="Skip to the next question">\u203a</button>' +
         swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
         '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isSkipped(current.id) ? '<span class="skipdot">Skipped</span>' : '') + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
         '<div class="front-mid"><p class="drug' + (current.lang === 'en' ? ' long en-block' : ' en') + '">' + esc(current.name) + '</p>' +
@@ -2122,6 +2120,17 @@ function renderKind(){
       '<div class="row"><button class="btn secondary" data-act="home">All sections</button></div></div>';
   }
   view.innerHTML = html;
+  /* the two arrows sit outside the card: the card keeps its whole face as the flip target,
+     and the arrow keeps only its own shape as its target */
+  view.classList.toggle('cardscreen', !!view.querySelector('[data-act="flip"]'));
+  if(view.querySelector('[data-act="flip"]')){
+    var nw = document.createElement('div');
+    nw.className = 'navwrap';
+    nw.innerHTML = '<button class="navarrow nav-l" data-act="prev-card" aria-label="The question before">\u2039</button>' +
+                   '<button class="navarrow nav-r" data-act="next-card" aria-label="Skip to the next question">\u203a</button>';
+    nw.addEventListener('touchstart', function(e){ e.stopPropagation(); }, {passive:true});
+    view.appendChild(nw);
+  }
   bindSwipe();
   bindSound();
   prefetchThumbs();
@@ -2974,9 +2983,10 @@ function pinBar(c){
   return '<div class="pinbar" data-act="pin-open">' +
     '<span class="pdot" aria-hidden="true"></span>' +
     '<span class="ptext"><b>Reminder</b> · ' + esc(uniq.join(' & ')) + ' for ' + esc(shortName(c.name || c.chapter || 'this card')) + '</span>' +
+    '<span class="pacts">' +
     '<button class="pflag' + (flagFor(c) ? ' on' : '') + '" type="button" data-act="pin-flag">' + (flagFor(c) ? 'Flagged' : 'Flag') + '</button>' +
     '<button class="popen" type="button" data-act="pin-open">Open ›</button>' +
-    '<button class="px" type="button" data-act="pin-close" aria-label="Dismiss">×</button></div>';
+    '<button class="px" type="button" data-act="pin-close" aria-label="Dismiss">×</button></span></div>';
 }
 /* "Explain — Explain" is the same word twice; when the two names match, show one. */
 function partLabel(kind){
