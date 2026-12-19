@@ -285,6 +285,11 @@ p{margin:0 0 10px}
 .dialog .box .lab{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--teal-d);margin-bottom:4px}
 .dialog .box .block p{margin:0;font-size:15.5px;line-height:1.7}
 .chapwrap{display:block;margin:8px 0 4px}
+.cgroup{margin:0 0 10px}
+.chead{display:flex;align-items:baseline;gap:8px;padding:7px 2px 6px;border-bottom:2px solid var(--gold-line)}
+.chead .gname{font-size:12px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold)}
+.chead .gnum{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.3px}
+.cgroup .chapbtn:first-of-type{border-top:0}
 .blab{display:inline-flex;align-items:center;gap:6px}
 .blab .bulb{width:15px;height:15px;flex:none;display:block}
 .pinbar{position:sticky;top:6px;z-index:40;display:flex;align-items:center;gap:9px;margin:0 0 10px;
@@ -859,7 +864,36 @@ EXPLAIN.forEach(function(e){
   var m = /^SECTION\s+(\d+)\s*:\s*(.+)$/.exec(e.sec || '');
   if(m) SEC_NAME['SECTION ' + m[1]] = m[2].trim();
 });
-function chapterLabel(ch){ return SEC_NAME[ch] || ch; }
+function chapterLabel(ch){ var s = SEC_NAME[ch]; if(s) return s; return secTitle(ch); }
+/* Dr. Moussa's cards come from three books; Dr. Yasser's from his numbered chapters.
+   The book is read from the card's own page image (am = Antimicrobial, cn = CNS, en = Endocrine),
+   and a page number comes from the card's own "book p.N". Nothing here is guessed. */
+var BOOK_ORDER = { 'CNS':1, 'Endocrine':2, 'Antimicrobial':3, 'Dr. Yasser':4, 'Pathology':5, 'Chapters':6 };
+function bookOf(c){
+  if(!c) return '';
+  if(c.kind === 'patho' || c.kind === 'tarek') return 'Pathology';
+  if(c.src === 'yasser') return 'Dr. Yasser';
+  var m = /pages\/m\/(am|cn|en)\//.exec(c.img || '');
+  if(m) return m[1] === 'am' ? 'Antimicrobial' : (m[1] === 'cn' ? 'CNS' : 'Endocrine');
+  var t = String(c.sec || '');
+  if(/^ANTIMICROBIAL · /.test(t)) return 'Antimicrobial';
+  if(/^CNS · /.test(t)) return 'CNS';
+  if(c.src === 'moussa') return 'Endocrine';
+  return '';
+}
+var SEC_ACR = { 'nsaids':'NSAIDs','nsaid':'NSAID','cns':'CNS','hiv':'HIV','hcv':'HCV','dna':'DNA','rna':'RNA','tb':'TB',
+  'ntm':'NTM','cmv':'CMV','hsv':'HSV','vzv':'VZV','mrsa':'MRSA','gip':'GIP','glp-1':'GLP-1','dpp-4':'DPP-4',
+  'sglt2':'SGLT2','gh':'GH','gnrh':'GnRH','tsh':'TSH','ppar':'PPAR','ampk':'AMPK','atp':'ATP','ii':'II','iii':'III' };
+function secTitle(ch){
+  var t = String(ch || '').replace(/^(CNS|ANTIMICROBIAL) · /, '').replace(/^Explain Why · /, '');
+  if(t && t === t.toUpperCase() && /[A-Z]{4,}/.test(t)){
+    t = t.toLowerCase().replace(/(^|[\s\-\/&(])([a-z])/g, function(m, a, b){ return a + b.toUpperCase(); });
+    t = t.replace(/[A-Za-z0-9-]+/g, function(w){ var k = w.toLowerCase(); return SEC_ACR[k] || w; });
+  }
+  return t;
+}
+function pageNo(c){ var m = /p\.\s*(\d+)/.exec(String((c && c.book) || '')); return m ? +m[1] : 0; }
+function bookRank(c){ var g = bookOf(c); return BOOK_ORDER[g] || 50; }
 function chaptersOf(list){
   var out = [];
   list.forEach(function(c){ if(c.chapter && out.indexOf(c.chapter) < 0) out.push(c.chapter); });
@@ -1040,11 +1074,28 @@ function chapterRows(fullList, cnt, sel){
   if(state.sel && state.sel.length){
     state.sel = state.sel.filter(function(k){ return (cnt[k] || 0) > 0; });
   }
-  var chapters = [];
-  list.forEach(function(c){ if(c.chapter && chapters.indexOf(c.chapter) < 0) chapters.push(c.chapter); });
-  chapters.sort(sectionSort);
-  return chapters.map(function(ch){
-    return chapRow(ch, chapterLabel(ch), cnt[ch] || 0, picked.indexOf(ch) > -1, null);
+  var groups = {}, order = [];
+  list.forEach(function(c){
+    if(!c.chapter) return;
+    var g = bookOf(c) || 'Chapters';
+    if(!groups[g]){ groups[g] = { keys:[], page:{} }; order.push(g); }
+    if(groups[g].keys.indexOf(c.chapter) < 0) groups[g].keys.push(c.chapter);
+    var p = pageNo(c);
+    if(p && (!groups[g].page[c.chapter] || p < groups[g].page[c.chapter])) groups[g].page[c.chapter] = p;
+  });
+  order.sort(function(a, b){ return (BOOK_ORDER[a] || 50) - (BOOK_ORDER[b] || 50) || String(a).localeCompare(String(b)); });
+  return order.map(function(g){
+    var G = groups[g];
+    G.keys.sort(function(a, b){
+      var pa = G.page[a] || 9999, pb = G.page[b] || 9999;
+      if(pa !== pb) return pa - pb;
+      return sectionSort(a, b) || String(secTitle(a)).localeCompare(String(secTitle(b)));
+    });
+    var n = G.keys.reduce(function(a, k){ return a + (cnt[k] || 0); }, 0);
+    return '<div class="cgroup"><div class="chead"><span class="gname">' + esc(g) + '</span>' +
+      '<span class="gnum">' + ar(G.keys.length) + (G.keys.length === 1 ? ' section' : ' sections') + ' · ' + ar(n) + '</span></div>' +
+      G.keys.map(function(ch){ return chapRow(ch, chapterLabel(ch), cnt[ch] || 0, picked.indexOf(ch) > -1, null); }).join('') +
+      '</div>';
   }).join('');
 }
 
@@ -1088,6 +1139,7 @@ function allCardsRaw(){
     });
   });
   (window.TAREK || []).forEach(function(e){
+    if(e.noq) return;   /* a sub-heading with no question of its own stays out of the decks */
     out.push({id:e.id, kind:'tarek', name:e.q, prompt:'Answer', answer:e.a, comps:[],
       chapter:e.ch || '', chapterFull:e.ch || '', lang:'en', gloss:'', img:e.img || '', page:e.page, src:'patho', grp:'tarek'});
   });
@@ -1872,6 +1924,14 @@ function roundCards(){
   if(selList().length) list = list.filter(inSel);
   if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
   if(state.kind === 'all') list = shuffled(list);
+  else list = list.slice().sort(function(a, b){
+    /* book first, then the book's own page order, then the order the cards were written in */
+    var d = bookRank(a) - bookRank(b);
+    if(d) return d;
+    var pa = pageNo(a) || 9999, pb = pageNo(b) || 9999;
+    if(pa !== pb) return pa - pb;
+    return 0;
+  });
   return state.onlyHard ? list.filter(function(c){ return isHard(c.id); }) : list;
 }
 /* "Study all three together" interleaves the three parts instead of running them one after another. */
