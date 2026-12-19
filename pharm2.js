@@ -3483,8 +3483,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.72",
   "img": "pages/m/cn/p-26.webp",
-  "moa": "strong μ agonists IV",
-  "uses": "acute severe pain (first-line), cancer pain (WHO ladder, fixed-interval dosing, PCA), pulmonary edema with myocardial ischemia"
+  "moa": "Strong opioid agonists: full μ agonists producing analgesia at supraspinal, spinal and peripheral sites. Morphine (phenanthrene) is the reference standard.",
+  "uses": "Analgesia: acute severe pain — strong agonists IV (morphine, hydromorphone, fentanyl) are first-line; cancer pain (WHO ladder, fixed-interval dosing more effective than PRN); PCA with demand dose and lockout interval. Also IV morphine in pulmonary edema: ↓ anxiety + ↓ preload (venous dilation) + ↓ afterload."
  },
  {
   "id": "mm-loperamide-diphenoxylate",
@@ -3493,8 +3493,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.72",
   "img": "pages/m/cn/p-26.webp",
-  "moa": "peripheral μ agonists",
-  "uses": "diarrhea control"
+  "moa": "Peripheral μ agonists with limited CNS penetration.",
+  "uses": "Diarrhea control: loperamide (peripheral μ, no CNS) and diphenoxylate (with atropine). Minimal abuse potential."
  },
  {
   "id": "mm-meperidine",
@@ -3503,8 +3503,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.72",
   "img": "pages/m/cn/p-26.webp",
-  "moa": "μ agonist + α2 adrenoceptor mechanism",
-  "uses": "shivering (most effective)"
+  "moa": "Antimuscarinic → tachycardia. Negative inotropic. Normeperidine (active metabolite) → seizures in renal failure or high doses.",
+  "uses": "DECREASING USE. Antishivering at low doses (α₂ mechanism)."
  },
  {
   "id": "mm-remifentanil-fentanyl-sufentanil-alfenta",
@@ -3513,8 +3513,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.72",
   "img": "pages/m/cn/p-26.webp",
-  "moa": "μ agonists",
-  "uses": "premedication of anesthesia, procedural sedation, high-risk cardiac surgery"
+  "moa": "Fentanyl: 100× morphine potency, CYP3A4, no active metabolites. Sufentanil: 5–7× fentanyl potency, parenteral only. Alfentanil: less potent than fentanyl, much shorter duration, IV infusion. Remifentanil: ester → plasma esterase hydrolysis, t½ ~4 min.",
+  "uses": "Anesthesia and procedural analgesia (phenylpiperidine congeners)."
  },
  {
   "id": "mm-p-74-contraindications",
@@ -3523,7 +3523,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.72",
   "img": "pages/m/cn/p-26.webp",
-  "moa": "STRONG AGONISTS"
+  "moa": "STRONG AGONISTS",
+  "uses": "CONTRAINDICATIONS: 1. Head injury — ↑ PaCO₂ → cerebral vasodilation → ↑ ICP → LETHAL; use with extreme caution. 2. Respiratory disease — borderline respiratory reserve → acute respiratory failure; OSA → careful monitoring with continuous pulse oximetry. 3. Renal failure — accumulation of active metabolites (M6G, M3G, normeperidine, H3G); reduce dose or change drug. 4. Pregnancy — neonatal dependence + NAS with chronic maternal use; in labor opioids cross the placenta, so have naloxone ready for the neonate."
  },
  {
   "id": "mm-morphine",
@@ -3532,8 +3533,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.75",
   "img": "pages/m/cn/p-26.webp",
-  "moa": "full μ agonist, reference standard",
-  "uses": "acute severe pain, cancer pain, pulmonary edema"
+  "moa": "Full μ agonist. Reference standard for all strong analgesics.",
+  "uses": "All systemic opioid effects apply. Analgesia for acute severe and cancer pain; IV morphine in pulmonary edema (↓ anxiety, ↓ preload, ↓ afterload), useful with myocardial ischemia + pulmonary edema."
  },
  {
   "id": "mm-hydromorphone-oxymorphone",
@@ -3542,8 +3543,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.75",
   "img": "pages/m/cn/p-26.webp",
-  "moa": "more potent phenanthrene derivatives",
-  "uses": "alternative when morphine is not tolerated"
+  "moa": "More potent phenanthrene derivatives; full μ agonists.",
+  "uses": "Useful alternatives when morphine is not tolerated."
  },
  {
   "id": "mm-methadone",
@@ -3552,8 +3553,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.75",
   "img": "pages/m/cn/p-26.webp",
-  "moa": "μ agonist + NMDA antagonist + NET/SERT inhibitor",
-  "uses": "neuropathic and difficult-to-treat cancer pain, OUD maintenance (oral once daily)"
+  "moa": "μ agonist + NMDA receptor antagonist + NET/SERT inhibitor → effective for neuropathic and difficult-to-treat cancer pain. CYP2B6 (primary) + CYP3A4 metabolism; highly variable PK (t½ 25–52h); variable bioavailability; QTc prolongation risk.",
+  "uses": "OUD treatment: oral once daily for supervised maintenance. Tolerance and dependence develop more slowly; milder but prolonged withdrawal vs. morphine. Cautions: CYP2B6/CYP3A4 inhibitors → ↑ levels; QTc prolongation → arrhythmia; respiratory depression during the loading phase."
  },
  {
   "id": "mm-fentanyl",
@@ -3562,8 +3563,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.75",
   "img": "pages/m/cn/p-26.webp",
-  "moa": "100× morphine potency, CYP3A4, no active metabolites",
-  "uses": "chronic unremitting cancer pain (patch), breakthrough cancer pain (lozenge), anesthesia"
+  "moa": "Phenylpiperidine, 100× morphine potency. CYP3A4 (liver + intestinal mucosa). NO active metabolites. Accumulates in fat with prolonged infusion.",
+  "uses": "Various routes: IV & transdermal. Anesthesia and severe pain."
  },
  {
   "id": "mm-alfentanil",
@@ -3572,8 +3573,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.76",
   "img": "pages/m/cn/p-27.webp",
-  "moa": "5–7× fentanyl potency, parenteral only less potent than fentanyl, much shorter duration ester hydrolysed by plasma esterases, t½ ~4 min",
-  "uses": "premedication of anesthesia, procedural sedation, high-risk cardiac surgery"
+  "moa": "Less potent than fentanyl. Much shorter duration.",
+  "uses": "IV infusion during anesthesia."
  },
  {
   "id": "mm-meperidine-2",
@@ -3582,8 +3583,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.76",
   "img": "pages/m/cn/p-27.webp",
-  "moa": "antimuscarinic, active normeperidine metabolite",
-  "uses": "antishivering at low doses, labor analgesia (now less preferred than morphine)"
+  "moa": "CYP → normeperidine (active), neurotoxic at high concentrations, accumulates in RENAL FAILURE → seizures. Antimuscarinic (tachycardia); negative inotropic.",
+  "uses": "Shivering: meperidine is the most effective opioid (α₂ adrenoceptor mechanism). Decreasing use overall."
  },
  {
   "id": "mm-codeine",
@@ -3592,8 +3593,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.77",
   "img": "pages/m/cn/p-27.webp",
-  "moa": "low μ affinity, CYP2D6 prodrug → morphine",
-  "uses": "antitussive (15 mg), analgesia (30–60 mg), combined with acetaminophen"
+  "moa": "Low μ affinity. Prodrug via CYP2D6 → morphine. CYP2D6 polymorphism clinically critical — poor metabolizers get no analgesia, ultrarapid metabolizers get fatal respiratory depression.",
+  "uses": "Antitussive at 15 mg; analgesic 30–60 mg. Combination with acetaminophen. DECREASING USE in children (FDA)."
  },
  {
   "id": "mm-hydrocodone",
@@ -3602,8 +3603,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.77",
   "img": "pages/m/cn/p-27.webp",
-  "moa": "CYP2D6 → hydromorphone",
-  "uses": "analgesia, combined with acetaminophen"
+  "moa": "CYP2D6 → hydromorphone.",
+  "uses": "Combination with acetaminophen for mild-to-moderate pain."
  },
  {
   "id": "mm-oxycodone",
@@ -3612,8 +3613,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.77",
   "img": "pages/m/cn/p-27.webp",
-  "moa": "CYP2D6 → oxymorphone, more potent",
-  "uses": "analgesia (immediate-release or controlled-release)"
+  "moa": "More potent. CYP2D6 → oxymorphone.",
+  "uses": "Immediate-release or controlled-release formulations for pain."
  },
  {
   "id": "mm-buprenorphine",
@@ -3622,8 +3623,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.77",
   "img": "pages/m/cn/p-27.webp",
-  "moa": "partial μ agonist + κ antagonist",
-  "uses": "opioid dependence (do not stop abruptly before surgery), analgesia"
+  "moa": "Partial μ agonist (low intrinsic activity) + κ antagonist.",
+  "uses": "Ceiling on respiratory depression BUT dangerous with CNS depressants. DO NOT abruptly stop before surgery. OUD treatment."
  },
  {
   "id": "mm-nalbuphine",
@@ -3632,8 +3633,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.77",
   "img": "pages/m/cn/p-27.webp",
-  "moa": "κ agonist / partial μ antagonist, parenteral only",
-  "uses": "analgesia (equipotent to morphine), antipruritic"
+  "moa": "κ agonist / partial μ antagonist.",
+  "uses": "Parenteral only. Ceiling on respiratory depression. Equipotent to morphine. Antipruritic. Limited naloxone reversibility at the μ receptor."
  },
  {
   "id": "mm-pentazocine",
@@ -3642,8 +3643,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.77",
   "img": "pages/m/cn/p-27.webp",
-  "moa": "κ agonist + weak μ antagonist",
-  "uses": "analgesia (precipitates withdrawal in μ-dependent patients)"
+  "moa": "κ agonist + weak μ antagonist.",
+  "uses": "Can precipitate withdrawal in μ-dependent patients. Psychotomimetic."
  },
  {
   "id": "mm-butorphanol",
@@ -3652,8 +3653,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.77",
   "img": "pages/m/cn/p-27.webp",
-  "moa": "predominantly κ agonist",
-  "uses": "analgesia"
+  "moa": "Predominantly κ agonist.",
+  "uses": "Mixed agonist-antagonist analgesia; predominantly κ effects."
  },
  {
   "id": "mm-tramadol",
@@ -3662,8 +3663,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.77",
   "img": "pages/m/cn/p-27.webp",
-  "moa": "weak μ agonist + moderate SERT, weak NET block",
-  "uses": "analgesia (minimally reversed by naloxone)"
+  "moa": "Weak μ agonist + moderate SERT inhibitor + weak NET inhibitor.",
+  "uses": "Analgesic effect minimally reversed by naloxone. SEIZURE RISK. SEROTONIN SYNDROME risk with SSRIs/MAOIs. Schedule IV."
  },
  {
   "id": "mm-tapentadol",
@@ -3672,8 +3673,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.77",
   "img": "pages/m/cn/p-27.webp",
-  "moa": "moderate μ agonist + strong NET block",
-  "uses": "analgesia (lower serotonin syndrome risk than tramadol)"
+  "moa": "Moderate μ agonist + strong NET inhibitor (stronger than tramadol).",
+  "uses": "Lower serotonin syndrome risk vs tramadol."
  },
  {
   "id": "mm-loperamide",
@@ -3682,8 +3683,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.77",
   "img": "pages/m/cn/p-27.webp",
-  "moa": "peripheral μ agonist, limited CNS entry, OTC μ agonist combined with atropine",
-  "uses": "antidiarrheal"
+  "moa": "Peripheral μ agonist only. Limited CNS penetration.",
+  "uses": "OTC antidiarrheal. Very low abuse potential. Potential peripheral analgesic role under investigation."
  },
  {
   "id": "mm-diphenoxylate",
@@ -3692,7 +3693,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.77",
   "img": "pages/m/cn/p-27.webp",
-  "moa": "OPIOID ANTAGONISTS"
+  "moa": "Peripheral opioid agonist, combined with atropine.",
+  "uses": "Oral antidiarrheal; the atropine reduces abuse."
  },
  {
   "id": "mm-naloxone-nalmefene",
@@ -3701,8 +3703,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.78",
   "img": "pages/m/cn/p-27.webp",
-  "moa": "pure antagonist, μ > δ > κ",
-  "uses": "reverse all opioid effects within 1–3 min IV, opioid overdose, neonatal respiratory depression"
+  "moa": "Pure opioid antagonists with high affinity at μ > δ > κ. In the absence of an agonist: nearly inert. Reverse ALL opioid effects within 1–3 min IV.",
+  "uses": "Naloxone: IV/IM/intranasal; t½ 1–2h (SHORTER than most opioids → re-dosing required). Opioid overdose reversal."
  },
  {
   "id": "mm-naltrexone",
@@ -3711,8 +3713,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.78",
   "img": "pages/m/cn/p-27.webp",
-  "moa": "pure antagonist, oral, long-acting (depot monthly)",
-  "uses": "OUD maintenance, alcohol dependence, weight loss (with bupropion)"
+  "moa": "Pure opioid antagonist, oral bioavailable.",
+  "uses": "Depot formulation for monthly injection; FDA-approved for OUD maintenance AND alcohol dependence (↑ β-endorphin release). Combination with bupropion for weight loss."
  },
  {
   "id": "mm-all-nsaids",
