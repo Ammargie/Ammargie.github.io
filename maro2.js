@@ -8,21 +8,22 @@ if(!MARO) return;
 
 /* ------------------------------------------------------------------ */
 /* points: the only place the formula lives. change the numbers here.  */
-var POINTS = { cardKnown: 2, mcqAnswered: 1, mcqCorrect: 5 };
+var POINTS = { cardKnown: 2, mcqAnswered: 1, mcqCorrect: 5, itemDone: 3 };
 /* ------------------------------------------------------------------ */
 
 var TIERS = [
-  { name: 'Orbit',   at: 0 },
-  { name: 'Moon',    at: 100 },
-  { name: 'Mercury', at: 250 },
-  { name: 'Venus',   at: 500 },
-  { name: 'Earth',   at: 900 },
-  { name: 'Mars',    at: 1400 },
-  { name: 'Jupiter', at: 2000 },
-  { name: 'Saturn',  at: 2800 },
-  { name: 'Uranus',  at: 3800 },
-  { name: 'Neptune', at: 5000 }
+  { name: 'First step',         at: 0 },
+  { name: 'Getting going',      at: 100 },
+  { name: 'Finding the rhythm', at: 250 },
+  { name: 'Halfway',            at: 500 },
+  { name: 'The long middle',    at: 900 },
+  { name: 'Steady ground',      at: 1400 },
+  { name: 'High ground',        at: 2000 },
+  { name: 'Almost there',       at: 2800 },
+  { name: 'The last push',      at: 3800 },
+  { name: 'The summit',         at: 5000 }
 ];
+function stageLabel(i){ return 'Stage ' + (i + 1) + ' \u00b7 ' + TIERS[i].name; }
 var BOARD_MIN = 5;          /* no leaderboard until this many real accounts share the year */
 
 var DEF = { ghost: false, theme: 'dark', font: 100, tapExplain: false, tapTwice: false, explLang: 'en', repeatMistakes: false };
@@ -91,7 +92,8 @@ function pointsNow(){
   var st = statusOf(), known = 0;
   Object.keys(st).forEach(function(k){ if(st[k] === 'known') known++; });
   var t = tally();
-  return Math.round(known * POINTS.cardKnown + t.answered * POINTS.mcqAnswered + t.correct * POINTS.mcqCorrect);
+  var done = (MARO.local() || {}).done || [];
+  return Math.round(known * POINTS.cardKnown + t.answered * POINTS.mcqAnswered + t.correct * POINTS.mcqCorrect + done.length * POINTS.itemDone);
 }
 function tierOf(p){
   var cur = TIERS[0], next = null;
@@ -188,6 +190,17 @@ var css = ''
 + '.climb .snow{fill:var(--snow);opacity:.95}'
 + '.climb .tex{fill:none;stroke:var(--rock-line);stroke-width:1.4;stroke-linecap:round;opacity:.75}'
 + '.climb .trail{fill:none;stroke:var(--trail);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}'
++ '.climb .tread{stroke:var(--trail-dash);stroke-linecap:round;opacity:.85}'
++ '.climb .pose .drop{fill:var(--rock-line)}'
++ '.climb .pose.p0{animation:drag 2.4s ease-in-out infinite}'
++ '.climb .pose.p1{animation:bob 1.5s ease-in-out infinite}'
++ '.climb .pose.p2{animation:bob 1.1s ease-in-out infinite}'
++ '.climb .pose.p3{animation:cheer 1.2s ease-in-out infinite}'
++ '.climb .pose.p4{animation:joy .9s ease-in-out infinite}'
++ '@keyframes drag{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(1px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}'
++ '@keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(-2px)}100%{transform:translateY(0)}}'
++ '@keyframes cheer{0%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-3px) rotate(1.5deg)}100%{transform:translateY(0) rotate(-1.5deg)}}'
++ '@keyframes joy{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-5px) scale(1.03)}100%{transform:translateY(0) scale(1)}}'
 + '.climb .traildash{fill:none;stroke:var(--trail-dash);stroke-width:1.6;stroke-dasharray:4 6;stroke-linecap:round;opacity:.9}'
 + '.climb .stn{fill:var(--card);stroke:var(--line);stroke-width:1.6}'
 + '.climb .stn.done{fill:var(--teal);stroke:var(--teal)}'
@@ -456,6 +469,45 @@ function climbAt(f){
   }
   return CLIMB_PTS[CLIMB_PTS.length-1];
 }
+function climberPose(f){
+  if(f >= 0.999) return 4;
+  if(f >= 0.75) return 3;
+  if(f >= 0.45) return 2;
+  if(f >= 0.15) return 1;
+  return 0;
+}
+function climberSVG(pose){
+  var shadow = '<ellipse class="shadow" cx="0" cy="2" rx="9" ry="2.4"/>';
+  if(pose === 0){
+    return '<g class="pose p0">' + shadow +
+      '<rect class="pack" x="-12" y="-24" width="6" height="12" rx="2.6"/>' +
+      '<circle class="head" cx="2" cy="-29" r="5.6"/>' +
+      '<path class="limb" d="M1 -23 Q4 -18 3 -12 M1 -21 L-6 -14 M1 -21 L8 -18 M2 -12 L-6 -3 M2 -12 L7 -1"/>' +
+      '<circle class="drop" cx="10" cy="-30" r="1.9"/></g>';
+  }
+  if(pose === 1){
+    return '<g class="pose p1">' + shadow +
+      '<rect class="pack" x="-11" y="-26" width="6" height="12" rx="2.6"/>' +
+      '<circle class="head" cx="1" cy="-32" r="5.7"/>' +
+      '<path class="limb" d="M1 -26 V-11 M1 -23 L-8 -18 M1 -23 L8 -17 M1 -11 L-4.5 0 M1 -11 L6 0"/></g>';
+  }
+  if(pose === 2){
+    return '<g class="pose p2">' + shadow +
+      '<rect class="pack" x="-11" y="-27" width="6" height="12" rx="2.6"/>' +
+      '<circle class="head" cx="1" cy="-33" r="5.8"/>' +
+      '<path class="limb" d="M1 -27 V-11 M1 -23 L-8 -18 M1 -23 L9 -30 M1 -11 L-4.5 0 M1 -11 L6 0"/></g>';
+  }
+  if(pose === 3){
+    return '<g class="pose p3">' + shadow +
+      '<rect class="pack" x="-11" y="-27" width="6" height="12" rx="2.6"/>' +
+      '<circle class="head" cx="1" cy="-33" r="5.8"/>' +
+      '<path class="limb" d="M1 -27 V-11 M1 -23 L-9 -32 M1 -23 L10 -31 M1 -11 L-4.5 0 M1 -11 L6 0"/></g>';
+  }
+  return '<g class="pose p4">' + shadow +
+    '<rect class="pack" x="-11" y="-27" width="6" height="12" rx="2.6"/>' +
+    '<circle class="head" cx="1" cy="-33" r="5.8"/>' +
+    '<path class="limb" d="M1 -27 V-11 M1 -23 L-10 -34 M1 -23 L11 -34 M1 -11 L-6 -4 M1 -11 L8 -4"/></g>';
+}
 function mountainSVG(tierIndex, frac){
   var n = TIERS.length - 1;
   var f = Math.min(1, (tierIndex + (frac || 0)) / n);
@@ -467,7 +519,21 @@ function mountainSVG(tierIndex, frac){
     var p = climbAt(k / n);
     var cls = k < tierIndex ? ' done' : (k === tierIndex ? ' on' : '');
     if(k === tierIndex) st += '<circle class="halo" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="11"/>';
-    st += '<circle class="stn' + cls + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5"/>';
+    st += '<circle class="stn' + cls + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (5.4 - 1.8 * k / n).toFixed(1) + '"/>';
+  }
+  /* steps across the path, smaller as they climb, so the way up reads as depth */
+  var treads = '', steps = 34;
+  for(var t = 1; t < steps; t++){
+    var ft = t / steps;
+    var a = climbAt(ft - 0.004), b = climbAt(ft + 0.004);
+    var p2 = climbAt(ft);
+    var dx = b[0] - a[0], dy = b[1] - a[1];
+    var len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var nx = -dy / len, ny = dx / len;
+    var half = (7.5 - 4.4 * ft);
+    treads += '<line class="tread" x1="' + (p2[0] - nx * half).toFixed(1) + '" y1="' + (p2[1] - ny * half).toFixed(1) +
+      '" x2="' + (p2[0] + nx * half).toFixed(1) + '" y2="' + (p2[1] + ny * half).toFixed(1) +
+      '" style="stroke-width:' + (2.4 - 1.2 * ft).toFixed(2) + '"/>';
   }
   var atTop = tierIndex >= n;
   var flag = atTop ? '<g class="flag"><line class="flagpole" x1="' + top[0] + '" y1="' + top[1] + '" x2="' + top[0] + '" y2="' + (top[1] - 34) + '"/>' +
@@ -489,13 +555,11 @@ function mountainSVG(tierIndex, frac){
     '<path class="snow" d="M234 54 L250 76 L243 72 L238 84 L231 73 L222 82 L212 88 L204 100 L214 90 L224 96 L230 84 L236 96 L244 84 Z"/>' +
     '<path class="tex" d="M196 110 L176 144 M164 146 L142 182 M120 176 L98 206 M188 192 L166 228 M120 218 L100 250 M270 174 L294 222 M286 238 L306 262 M248 192 L264 228"/>' +
     '<path class="trail" d="' + d + '"/>' +
+    treads +
     '<path class="traildash" d="' + d + '"/>' +
     st + flag +
     '<g class="climber' + (stepUp ? ' step' : '') + '" style="transform:translate(' + c[0].toFixed(1) + 'px,' + c[1].toFixed(1) + 'px) scale(1.35)">' +
-      '<ellipse class="shadow" cx="0" cy="2" rx="9" ry="2.4"/>' +
-      '<rect class="pack" x="-11" y="-26" width="6" height="12" rx="2.6"/>' +
-      '<circle class="head" cx="1" cy="-33" r="5.8"/>' +
-      '<path class="limb" d="M1 -27 V-11 M1 -23 L-8 -17 M1 -23 L9 -15 M1 -11 L-4.5 0 M1 -11 L6 0"/>' +
+      climberSVG(climberPose(f)) +
     '</g>' + conf +
   '</svg>';
 }
@@ -511,17 +575,17 @@ function rankView(){
     '<span class="vref">Qur\'an 2:286</span></div>';
   h += '<p class="mline">' + esc(line) + '</p>';
   h += '<div class="rankhead"><span class="lab">Your climb</span>' +
-    '<div class="rrow"><span class="tier">' + t.cur.name + '</span><span class="pts">' + p + ' points</span></div>' +
+    '<div class="rrow"><span class="tier">' + esc(stageLabel(idx)) + '</span><span class="pts">' + p + ' points</span></div>' +
     mountainSVG(idx, frac) +
     '<div class="rbar"><span style="width:' + Math.max(3, Math.round(frac * 100)) + '%"></span></div>' +
-    '<span class="muted" style="font-size:13px">' + (t.next ? (t.next.at - p) + ' points to ' + t.next.name : 'Summit reached') + '</span>' +
+    '<span class="muted" style="font-size:13px">' + (t.next ? (t.next.at - p) + ' points to Stage ' + (idx + 2) + ' \u00b7 ' + esc(t.next.name) : 'The summit. You are here.') + '</span>' +
     '<span class="muted" style="font-size:12.5px">' + esc(yearName()) + ' climb</span></div>';
   var g = goalProgress(goal);
   if(g) h += '<div style="margin-top:14px">' + goalLine(goal) + '</div>';
   h += '<div class="panel"><h2>Stations</h2><div class="stlist">' + TIERS.map(function(x, i){
       var on = i === idx, done = i < idx;
       return '<div class="strow' + (on ? ' on' : '') + (done ? ' done' : '') + '">' +
-        '<span class="sdot"></span><b>' + x.name + '</b><span class="sn">' + x.at + '</span></div>';
+        '<span class="sdot"></span><b>Stage ' + (i + 1) + ' \u00b7 ' + esc(x.name) + '</b><span class="sn">' + x.at + '</span></div>';
     }).join('') + '</div></div>';
   h += '<div class="panel"><h2>Your year board</h2><div id="boardbox"><p class="muted">Loading…</p></div></div>';
   h += '<div class="row"><button class="btn ghost" data-act="home">Back to the cards</button></div>';
@@ -853,7 +917,7 @@ function decorate(){
   var g = goalProgress(goal);
   if(g) h += goalLine(goal);
   h += '<div class="goalcard" style="flex-direction:row;align-items:center;gap:10px">' +
-    '<span class="st" style="flex:1"><span class="gt">Rank</span><span class="gv">' + tierOf(pointsNow()).cur.name + ' · ' + pointsNow() + ' points</span></span>' +
+    '<span class="st" style="flex:1"><span class="gt">Your climb</span><span class="gv">' + esc(stageLabel(TIERS.indexOf(tierOf(pointsNow()).cur))) + ' · ' + pointsNow() + ' points</span></span>' +
     '<button class="btn ghost" style="min-height:34px;padding:6px 12px" data-view="rank" data-b="home-rank">Open</button></div>';
   box.innerHTML = h;
   banner.parentNode.insertBefore(box, banner.nextSibling);

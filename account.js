@@ -190,18 +190,146 @@ function paintButton(){
   }
 }
 
+
+/* ---------------- the door: the site stays shut until you are signed in ---------------- */
+var GATE_KEY = 'maro.signedin.v1';
+function gateSigned(){ try{ return localStorage.getItem(GATE_KEY) === '1'; }catch(e){ return false; } }
+function gateMark(on){ try{ if(on) localStorage.setItem(GATE_KEY, '1'); else localStorage.removeItem(GATE_KEY); }catch(e){} }
+function gateEl(){ return document.getElementById('authgate'); }
+function gateNote(t, kind){
+  var n = document.getElementById('gt-note');
+  if(n){ n.textContent = t; n.className = 'gnote' + (kind ? ' ' + kind : ''); }
+}
+function gateMode(m){
+  var g = gateEl(); if(!g) return;
+  g.setAttribute('data-mode', m || 'signin');
+  g.querySelectorAll('.gtab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-m') === (m || 'signin')); });
+  var t = document.getElementById('gt-title');
+  if(t) t.textContent = (m === 'signup') ? 'Create your account' : 'Sign in to MARO';
+  gateNote('', '');
+}
+function gateShow(){
+  if(gateEl()) return;
+  var d = document.createElement('div');
+  d.id = 'authgate';
+  d.setAttribute('data-mode', 'signin');
+  d.innerHTML =
+    '<div class="gwrap">' +
+      '<div class="gbrand"><img src="icons/maro-180.png" alt="" width="34" height="34"><span>' + '\u0639\u0645\u0627\u0631' + ' / MARO</span></div>' +
+      '<h1 class="gtitle" id="gt-title">Sign in to MARO</h1>' +
+      '<p class="gsub">The revision cards are private. Sign in and the site opens with your own progress.</p>' +
+      '<div class="gtabs"><button type="button" class="gtab on" data-m="signin" data-b="gtab">Sign in</button>' +
+        '<button type="button" class="gtab" data-m="signup" data-b="gtab">Create account</button></div>' +
+      '<label class="field" for="gt-email">Email or username</label>' +
+      '<input class="inp" id="gt-email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">' +
+      '<label class="field" for="gt-pass">Password</label>' +
+      '<input class="inp" id="gt-pass" type="password" autocomplete="current-password">' +
+      '<div id="gt-extra" hidden>' +
+        '<label class="field" for="gt-name">Your name on the site</label>' +
+        '<input class="inp" id="gt-name" type="text" autocomplete="nickname">' +
+      '</div>' +
+      '<div class="row" style="margin-top:14px"><button type="button" class="btn primary" data-b="gt-go" id="gt-go" style="width:100%">Sign in</button></div>' +
+      '<p class="gnote" id="gt-note"></p>' +
+      '<p class="gfoot">A signed-in device keeps you in, even with no connection.</p>' +
+    '</div>';
+  document.body.appendChild(d);
+  document.documentElement.classList.add('locked');
+}
+function gateHide(){
+  var g = gateEl(); if(g && g.parentNode) g.parentNode.removeChild(g);
+  document.documentElement.classList.remove('locked');
+}
+function gateSignIn(){
+  var who = ((document.getElementById('gt-email') || {}).value || '').trim();
+  var pass = (document.getElementById('gt-pass') || {}).value || '';
+  if(!who || !pass){ gateNote('Type your email or username and password.', 'err'); return; }
+  gateNote('Signing in\u2026', '');
+  var emailP;
+  if(who.indexOf('@') > -1) emailP = Promise.resolve(who);
+  else emailP = sb.rpc('login_email', { uname: who, pass: pass }).then(function(r){
+    if(r.error) throw r.error;
+    var f = r.data; if(Array.isArray(f)) f = f[0];
+    if(f && typeof f === 'object') f = f.email || null;
+    if(!f) throw { message: 'no-username' };
+    if(f === 'BAD') throw { message: 'bad-password' };
+    return f;
+  });
+  emailP.then(function(email){ return sb.auth.signInWithPassword({ email: email, password: pass }); })
+    .then(function(r){
+      if(r.error) throw r.error;
+      session = r.data.session;
+      gateMark(true);
+      return loadProfile().then(function(){
+        gateHide(); paintButton(); pullSync(true); MARO.render();
+        try{ toast('Welcome back, ya doctor.'); }catch(e){}
+      });
+    })
+    .catch(function(e){
+      if(e && e.message === 'no-username') gateNote('No account with that username.', 'err');
+      else if(e && e.message === 'bad-password') gateNote('Wrong password.', 'err');
+      else gateNote(errText(e), 'err');
+    });
+}
+function gateSignUp(){
+  var email = ((document.getElementById('gt-email') || {}).value || '').trim();
+  var pass = (document.getElementById('gt-pass') || {}).value || '';
+  var name = ((document.getElementById('gt-name') || {}).value || '').trim();
+  if(!email || email.indexOf('@') < 0){ gateNote('Type your email.', 'err'); return; }
+  if(pass.length < 6){ gateNote('The password needs 6 characters or more.', 'err'); return; }
+  gateNote('Creating the account\u2026', '');
+  sb.auth.signUp({ email: email, password: pass }).then(function(r){
+    if(r.error) throw r.error;
+    if(!r.data.session) throw { message: 'needs-confirm' };
+    session = r.data.session;
+    return sb.from('profiles').update({ username: name || null, last_seen: new Date().toISOString() }).eq('id', session.user.id)
+      .then(function(u){ if(u.error) throw u.error; return loadProfile(); })
+      .then(function(){
+        gateMark(true);
+        gateHide(); paintButton(); pullSync(true); MARO.render();
+      });
+  }).catch(function(e){
+    if(e && e.message === 'needs-confirm') gateNote('The account is made, but the email needs confirming before you can sign in.', 'err');
+    else gateNote(errText(e), 'err');
+  });
+}
+document.addEventListener('click', function(ev){
+  var t = ev.target; if(!t || !t.getAttribute) return;
+  var b = t.getAttribute('data-b');
+  if(b === 'gtab'){ gateMode(t.getAttribute('data-m')); return; }
+  if(b === 'gt-go'){
+    var g = gateEl(); var m = g ? g.getAttribute('data-mode') : 'signin';
+    var ex = document.getElementById('gt-extra');
+    var go = document.getElementById('gt-go');
+    if(m === 'signup'){
+      if(ex && ex.hidden){ ex.hidden = false; if(go) go.textContent = 'Create my account'; return; }
+      gateSignUp();
+    } else gateSignIn();
+    return;
+  }
+}, true);
+
 /* ---------------- auth bootstrap ---------------- */
 function boot(){
   mountButton();
   paintButton();
+  var offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+  if(!(offline && gateSigned())) gateShow();
   sb.auth.getSession().then(function(r){
     session = (r && r.data && r.data.session) || null;
-    if(session) afterSignIn(); else paintButton();
-  }).catch(function(){ paintButton(); });
+    if(session){ gateMark(true); gateHide(); afterSignIn(); }
+    else if(offline && gateSigned()){ gateHide(); paintButton(); }
+    else { gateShow(); paintButton(); }
+  }).catch(function(){
+    if(offline && gateSigned()){ gateHide(); paintButton(); }
+    else gateShow();
+    paintButton();
+  });
   sb.auth.onAuthStateChange(function(ev, s){
     session = s || null;
-    if(session){ afterSignIn(); } else { profile = null; paintButton(); }
+    if(session){ gateMark(true); gateHide(); afterSignIn(); }
+    else { profile = null; paintButton(); if(ev === 'SIGNED_OUT'){ gateMark(false); gateShow(); } }
   });
+  setTimeout(function(){ if(gateEl() && session){ gateHide(); } }, 6000);
 }
 
 function loadNews(){
@@ -1147,7 +1275,8 @@ function saveName(){
 function signOut(){
   sb.auth.signOut().then(function(){
     session = null; profile = null; setNote('Signed out. Your cards are still on this device.', 'ok');
-    paintButton(); go('account');
+    gateMark(false);
+    paintButton(); go('account'); gateShow(); gateMode('signin');
   });
 }
 
