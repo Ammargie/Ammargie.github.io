@@ -16,7 +16,14 @@ window.YEARS = [
     id: 'y2',
     name: 'Second year',
     ar: 'السنة التانية',
-    modules: []          /* waiting for the module list and the files */
+    /* his module names, in his order. Each module stays empty until its material arrives;
+       sections are added inside the module they belong to. */
+    modules: [
+      { id: 'm205', name: 'Module 205', ar: 'موديول 205', sections: [] },
+      { id: 'm206', name: 'Module 206', ar: 'موديول 206', sections: [] },
+      { id: 'm207', name: 'Module 207', ar: 'موديول 207', sections: [] },
+      { id: 'm208', name: 'Module 208', ar: 'موديول 208', sections: [] }
+    ]
   }
 ];
 window.YEARS_BY = function(id){

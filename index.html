@@ -483,9 +483,13 @@ body.selon{padding-bottom:84px}
 .docparts .dv{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 .section.doc .count{display:none}
 .timerpill.icn{width:36px;min-width:36px;padding:0;justify-content:center;font-size:17px;font-weight:800;color:var(--teal-d);border-color:var(--line)}
-.yearchip{display:flex;width:max-content;align-items:center;gap:7px;margin-top:10px;padding:7px 12px;border-radius:999px;border:1px solid var(--teal);background:var(--teal-soft);color:var(--teal-d);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.yearchip{display:flex;width:max-content;align-items:center;gap:7px;margin-top:12px;margin-bottom:4px;padding:7px 12px;border-radius:999px;border:1px solid var(--teal);background:var(--teal-soft);color:var(--teal-d);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .yearchip i{font-style:normal;font-weight:600;color:var(--muted);font-size:12px}
 .yearchip b{font-size:11px;opacity:.7}
+.ymod{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:8px}
+.ymod .ymname{font-weight:800;font-size:15.5px}
+.ymod .ymname i{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.ymod .ymempty{font-size:12px;font-weight:700;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:5px 10px}
 .yempty{display:flex;flex-direction:column;gap:6px;padding:18px 16px;border:1px dashed var(--line);border-radius:16px;background:var(--card-2)}
 .yempty b{font-size:16px}
 .yempty span{font-size:13.5px;line-height:1.6;color:var(--muted)}
@@ -1179,24 +1183,40 @@ function yearSheetHTML(){
     var on = (y.id === state.year);
     h += '<button class="yopt' + (on ? ' on' : '') + '" data-act="pick-study-year" data-year="' + y.id + '">' +
       '<span class="yname">' + esc(y.ar) + '<i>' + esc(y.name) + '</i></span>' +
-      '<span class="ycount">' + (n ? ar(n) + ' أقسام' : 'المادة لسه ما نزلتش') + '</span></button>';
+      '<span class="ycount">' + (n ? (ar(n) + ' أقسام') : ((y.modules || []).length ? (ar((y.modules || []).length) + ' موديولات') : 'المادة لسه ما نزلتش')) + '</span></button>';
   });
   h += '<p class="muted" style="margin:10px 2px 0">انت شايف مادة السنة اللي انت فيها بس.</p></div></div>';
   return h;
 }
+function cardSection(c){
+  if(c.kind === 'patho') return 'patho';
+  if(c.kind === 'tarek') return 'tarek';
+  return c.src || 'moussa';
+}
 function renderHome(){
   var cards = allCards();
+  var yCards = cards.filter(function(c){ return sectionInYear(cardSection(c)); });
+  var yMods = yearModules();
+  var yHasContent = false;
+  SOURCES.forEach(function(sx){ if(sectionInYear(sx.id)) yHasContent = true; });
+  if(sectionInYear('patho')) yHasContent = true;
   var chapters = 0, seenCh = {};
   EXPLAIN.forEach(function(e){ if(e.sec && !seenCh[e.sec]){ seenCh[e.sec] = 1; chapters++; } });
   var html = '<div class="banner"><div class="bmark">MARO</div>' +
     '<h1 class="btitle">كروت مراجعة الامتحان</h1>' +
     '<div class="bsub">FLASH CARD</div>' +
     '<button class="yearchip" type="button" data-act="year-sheet"><span>' + esc(currentYear().ar) + '</span><i>' + esc(currentYear().name) + '</i><b>\u25be</b></button>' +
-    '<div class="bmeta"><span>' + ar(cards.length) + ' كارت</span><i>·</i><span>' + ar(chapters) + ' فصول</span><i>·</i><span>' + ar(DRUGS.length) + ' أدوية</span></div>' +
+    '<div class="bmeta"><span>' + ar(yCards.length) + ' كارت</span><i>·</i><span>' + ar(yHasContent ? chapters : 0) + ' فصول</span><i>·</i><span>' + ar(yHasContent ? DRUGS.length : 0) + ' أدوية</span></div>' +
     '</div>' +
     '<p class="muted">اختار قسم، واقلب كل كارت تشوف الإجابة. اللي تنساه بيرجع آخر القسم تاني، والقسم مش بيخلص غير لما تعرف كل كروته.</p>' +
     '<div class="panel"><h2>الأقسام</h2><div class="sections">';
-  if(!yearModules().length){
+  if(yMods.length && !yHasContent){
+    yMods.forEach(function(m){
+      html += '<div class="ymod"><span class="ymname">' + esc(m.ar || m.name) + '<i>' + esc(m.name) + '</i></span>' +
+        '<span class="ymempty">لسه فاضي</span></div>';
+    });
+  }
+  if(!yMods.length){
     html += '<div class="yempty"><b>' + esc(currentYear().ar) + '</b><span>مادة السنة دي لسه ما نزلتش. أول ما تنزل هتلاقيها هنا لوحدها، من غير أي حاجة من سنة تانية.</span></div>';
   }
   SOURCES.forEach(function(sx){
