@@ -1139,7 +1139,6 @@ function allCardsRaw(){
     });
   });
   (window.TAREK || []).forEach(function(e){
-    if(e.noq) return;   /* a sub-heading with no question of its own stays out of the decks */
     out.push({id:e.id, kind:'tarek', name:e.q, prompt:'Answer', answer:e.a, comps:[],
       chapter:e.ch || '', chapterFull:e.ch || '', lang:'en', gloss:'', img:e.img || '', page:e.page, src:'patho', grp:'tarek'});
   });
