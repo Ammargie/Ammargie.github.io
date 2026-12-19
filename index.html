@@ -433,6 +433,16 @@ p{margin:0 0 10px}
 .cprog{display:block;width:100%;height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin:4px 0 2px}
 .cprog i{display:block;height:100%;background:var(--green);border-radius:3px;transition:width .2s ease}
 .cprog.full{background:var(--green)}
+.card{position:relative}
+.navarrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:86px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(127,127,127,.10);color:var(--ink);font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center;
+  padding:0;z-index:6;cursor:pointer}
+.navarrow:active{background:rgba(127,127,127,.22)}
+.nav-l{left:-2px}
+.nav-r{right:-2px}
+/* the card's own text keeps clear of the two arrows */
+.card{padding-left:48px;padding-right:48px}
+@media (max-width:430px){.navarrow{width:34px;height:74px;font-size:26px}.card{padding-left:40px;padding-right:40px}}
 .card .skipdot{font-size:12px;font-weight:800;color:var(--muted,#7a7f8c);background:rgba(127,133,148,.16);border-radius:8px;padding:2px 9px}
 .wrap.rail-on{padding-left:46px}
 .skiprail{position:fixed;left:2px;top:78px;bottom:58px;width:38px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;z-index:60;-webkit-overflow-scrolling:touch}
@@ -1952,7 +1962,10 @@ function renderKind(){
     var kk = kindInfo(current.kind);
     var ans = answerHTML(current);
     if(state.flipped){
-      html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
+      html += '<div class="card fade" data-act="flip">' +
+        '<button class="navarrow nav-l" data-act="prev-card" aria-label="The question before">\u2039</button>' +
+        '<button class="navarrow nav-r" data-act="next-card" aria-label="Skip to the next question">\u203a</button>' +
+        swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
         '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isSkipped(current.id) ? '<span class="skipdot">Skipped</span>' : '') + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
         '<div>' + ansHead(current) +
         '<div class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + ans.html + '</div>' +
@@ -1962,7 +1975,10 @@ function renderKind(){
         (pageOf(current) ? '<button class="pimg" data-act="zoom" data-src="' + esc(pageOf(current)) + '" data-page="' + esc(current.book || '') + '"><span class="pwrap"><img src="' + esc(cropOf(current.id)) + '" loading="lazy" decoding="async" alt="">' + '</span><span>' + esc(current.book ? (srcLabel(current.src) + ' · ' + current.book) : pSrcLabel()) + ' · tap to zoom the whole page</span></button>' : '') + '</div>' +
         '<span class="hint">Tap again to go back to the question</span></div>';
     } else {
-      html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
+      html += '<div class="card fade" data-act="flip">' +
+        '<button class="navarrow nav-l" data-act="prev-card" aria-label="The question before">\u2039</button>' +
+        '<button class="navarrow nav-r" data-act="next-card" aria-label="Skip to the next question">\u203a</button>' +
+        swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
         '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isSkipped(current.id) ? '<span class="skipdot">Skipped</span>' : '') + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
         '<div class="front-mid"><p class="drug' + (current.lang === 'en' ? ' long en-block' : ' en') + '">' + esc(current.name) + '</p>' +
         '<p class="prompt">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.prompt) + '</p></div>' +
