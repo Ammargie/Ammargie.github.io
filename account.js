@@ -244,6 +244,15 @@ function paintButton(){
 }
 
 
+/* the reset link has to come back to the site itself: Supabase falls back to its own
+   Site URL (which was a local address) when the redirect it is given is not allowed. */
+var SITE_URL = 'https://ammargie.github.io/';
+function resetRedirect(){
+  var h = location.hostname || '';
+  if(!h || h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0') return location.origin + location.pathname;
+  return SITE_URL;
+}
+
 /* ---------------- signing in: optional, never in the way ---------------- */
 var GATE_KEY = 'maro.signedin.v1';
 /* nothing in the sign-in path may hang: every call ends with an answer */
@@ -395,7 +404,7 @@ document.addEventListener('click', function(ev){
     var em = ((document.getElementById('gt-email') || {}).value || '').trim();
     if(!em || em.indexOf('@') < 0){ gateNote('Type your email first, then tap Forgot your password.', 'err'); return; }
     gateNote('Sending the reset link\u2026', '');
-    withTimeout(sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname }), 20000).then(function(r){
+    withTimeout(sb.auth.resetPasswordForEmail(em, { redirectTo: resetRedirect() }), 20000).then(function(r){
       if(r && r.error) throw r.error;
       gateNote('If an account exists for ' + em + ', a reset link is on its way. Open it, set a new password, then sign in here.', 'ok');
     }).catch(function(e){
@@ -424,6 +433,7 @@ document.addEventListener('click', function(ev){
 function boot(){
   mountButton();
   gateHide();
+  if(startRecovery()) return;
   /* a device that has never signed in lands on the account page. A device that has
      goes straight into the app, even with no connection. */
   if(!gateSigned()){ landing = true; MARO.state.view = 'account'; }
@@ -443,6 +453,89 @@ function boot(){
       if(ev === 'SIGNED_OUT' && deliberateSignOut){ deliberateSignOut = false; gateMark(false); }
     }
   });
+}
+
+/* a reset link lands here with #access_token=...&type=recovery (or an error).
+   Nothing else on the site looked at that, so the link used to do nothing at all. */
+var recovering = false;
+var recoverErr = '';
+function recoveryParams(){
+  var h = location.hash || '';
+  if(!h || h.length < 3) return null;
+  if(h.indexOf('access_token=') < 0 && h.indexOf('type=recovery') < 0 && h.indexOf('error_description=') < 0) return null;
+  var q = {};
+  h.replace(/^#/, '').split('&').forEach(function(pair){
+    var i = pair.indexOf('=');
+    if(i < 0) return;
+    var k = decodeURIComponent(pair.slice(0, i));
+    var v = decodeURIComponent((pair.slice(i + 1) || '').replace(/\+/g, ' '));
+    q[k] = v;
+  });
+  return q;
+}
+function recoverHTML(){
+  if(recoverErr){
+    return '<h1>Set a new password</h1><div class="panel">' +
+      '<p class="muted">This reset link did not work: ' + esc(recoverErr) + '</p>' +
+      '<p class="muted">Links expire, and they only work once. Ask for a fresh one and open it on this phone.</p>' +
+      '<div class="row" style="margin-top:12px"><button class="btn primary" data-a="account">Ask for a new link</button>' +
+      '<button class="btn ghost" data-act="home">Home</button></div></div>';
+  }
+  return '<h1>Set a new password</h1><div class="panel">' +
+    '<p class="muted">You opened a reset link. Type the new password twice and it becomes your password from now on.</p>' +
+    '<label class="field" for="rc-p1">New password</label><input class="inp" id="rc-p1" type="password" autocomplete="new-password" placeholder="6 characters or more">' +
+    '<label class="field" for="rc-p2">Type it again</label><input class="inp" id="rc-p2" type="password" autocomplete="new-password">' +
+    '<div class="row" style="margin-top:14px"><button class="btn primary" data-a="save-recover">Save the new password</button></div>' +
+    noteHTML() +
+    '<p class="muted" style="margin-top:10px">After this you sign in with your username and this password.</p></div>';
+}
+function saveRecover(){
+  var p1 = ((byId('rc-p1') || {}).value || '');
+  var p2 = ((byId('rc-p2') || {}).value || '');
+  if(p1.length < 6){ setNote('The password needs 6 characters or more.', 'err'); MARO.render(); return; }
+  if(p1 !== p2){ setNote('The two passwords are not the same.', 'err'); MARO.render(); return; }
+  busy = true; setNote('Saving\u2026', ''); MARO.render();
+  sb.auth.updateUser({ password: p1 }).then(function(r){
+    if(r && r.error) throw r.error;
+    busy = false; recovering = false;
+    gateMark(true);
+    setNote('Password saved. You are signed in.', 'ok');
+    landing = false;
+    MARO.state.view = 'home';
+    afterSignIn();
+    MARO.render();
+    toast('New password saved.');
+  }).catch(function(e){
+    busy = false;
+    setNote(errText(e), 'err');
+    MARO.render();
+  });
+}
+function startRecovery(){
+  var q = recoveryParams();
+  if(!q) return false;
+  if(q.error_description || q.error){
+    recovering = true; landing = false;
+    recoverErr = q.error_description || q.error || 'the link was not accepted';
+    MARO.state.view = 'recover';
+    MARO.render();
+    try{ history.replaceState(null, '', location.pathname); }catch(e){}
+    return true;
+  }
+  if(!q.access_token) return false;
+  recovering = true; landing = false;
+  MARO.state.view = 'recover';
+  try{ history.replaceState(null, '', location.pathname); }catch(e){}
+  var p = sb.auth.setSession ? sb.auth.setSession({ access_token: q.access_token, refresh_token: q.refresh_token || '' }) : Promise.resolve(null);
+  Promise.resolve(p).then(function(r){
+    if(r && r.error) throw r.error;
+    if(r && r.data && r.data.session){ session = r.data.session; gateMark(true); }
+    MARO.render();
+  }).catch(function(e){
+    recoverErr = errText(e);
+    MARO.render();
+  });
+  return true;
 }
 
 /* signing in from the landing page opens the site itself */
@@ -725,6 +818,7 @@ window.MARO_VIEW = function(v, el){
   if(v === 'friends'){ if(!el.querySelector('.frow')) frView = 'index'; el.innerHTML = friendsHTML(); loadFriends(); return true; }
   if(v === 'owner'){ el.innerHTML = ownerHTML(); loadOwner(); return true; }
   if(v === 'news'){ el.innerHTML = newsHTML(); markNewsSeen(); return true; }
+  if(v === 'recover'){ el.innerHTML = recoverHTML(); return true; }
   return false;
 };
 
@@ -1583,7 +1677,7 @@ document.addEventListener('click', function(ev){
     var fem = ((byId('au-email') || {}).value || '').trim();
     if(!fem || fem.indexOf('@') < 0){ setNote('Type your email first, then tap Forgot your password.', 'err'); MARO.render(); return; }
     setNote('Sending the reset link\u2026', ''); MARO.render();
-    withTimeout(sb.auth.resetPasswordForEmail(fem, { redirectTo: location.origin + location.pathname }), 20000).then(function(r){
+    withTimeout(sb.auth.resetPasswordForEmail(fem, { redirectTo: resetRedirect() }), 20000).then(function(r){
       if(r && r.error) throw r.error;
       setNote('If an account exists for ' + fem + ', a reset link is on its way. Open it, set a new password, then sign in here.', 'ok');
       MARO.render();
@@ -1661,6 +1755,7 @@ document.addEventListener('click', function(ev){
     return;
   }
   if(a === 'fr-back'){ frView = 'index'; MARO.render(); return; }
+  if(a === 'save-recover'){ saveRecover(); return; }
   if(a === 'fr-compare'){
     frView = 'list';
     if(MARO.state.view !== 'friends'){ MARO.state.view = 'friends'; }
