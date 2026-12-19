@@ -305,6 +305,8 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 <div id="pdfstage" aria-hidden="true"></div>
 <script src="deck.js"></script>
 <script src="explain2.js"></script>
+<script src="pharm.js"></script>
+<script src="explain3.js"></script>
 <script src="patho-hl.js"></script>
 <script src="patho.js"></script>
 <script src="avatars.js"></script>
@@ -314,7 +316,7 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 <script>
 (function(){
 'use strict';
-var DRUGS = window.DECK || [];
+var DRUGS = (window.DECK || []).concat(window.PHARM || []);
 var EXPLAIN = window.EXPLAIN || [];
 var PATHO = (window.PATHO || []).slice().sort(function(a, b){
   var rank = { red: 0, yellow: 1, green: 2 };
@@ -441,7 +443,7 @@ function allCardsRaw(){
       if(!ans) return;
       var comps = ['moa','uses'].filter(function(o){ return o !== k.kind && d[o]; }).map(function(o){ return {kind:o, text:d[o]}; });
       out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps, gloss:(d[k.kind + '_g'] || ''), lang:'en',
-        chapter:(k.kind === 'explain' ? 'كيمو' : ''), chapterFull:(k.kind === 'explain' ? 'كيمو — الأدوية الستة' : '')});
+        chapter:(d.sec ? d.sec : (k.kind === 'explain' ? 'كيمو' : '')), chapterFull:(d.sec ? d.sec : (k.kind === 'explain' ? 'كيمو — الأدوية الستة' : ''))});
     });
   });
   PATHO.forEach(function(e){
