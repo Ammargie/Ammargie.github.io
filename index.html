@@ -380,7 +380,8 @@ function currentDeckKey(){ return deckKey(state.kind, state.year, state.drug); }
 function rememberPos(){
   if(state.view !== 'kind' || !state.queue.length) return;
   var key = currentDeckKey();
-  posMap[key] = { id: state.queue[0], at: Date.now() };
+  /* store both the card id and how far into the deck he was, so an edited deck can still resume */
+  posMap[key] = { id: state.queue[0], i: Math.max(0, (state.total || 0) - state.queue.length), at: Date.now() };
   savePos();
 }
 function addReview(id){ if(id && reviewIds.indexOf(id) < 0){ reviewIds.push(id); saveReview(); } }
@@ -894,8 +895,9 @@ function undoStep(){
 function startRound(cards){
   state.queue = cards.map(function(c){ return c.id; });
   var saved = posMap[deckKey(state.kind, state.year, state.drug)];
-  if(saved && saved.id){
-    var at = state.queue.indexOf(saved.id);
+  if(saved && (saved.id || typeof saved.i === 'number')){
+    var at = saved.id ? state.queue.indexOf(saved.id) : -1;
+    if(at < 0 && typeof saved.i === 'number') at = Math.min(Math.max(0, saved.i), Math.max(0, state.queue.length - 1));
     if(at > 0) state.queue = state.queue.slice(at).concat(state.queue.slice(0, at));
   }
   state.total = cards.length;

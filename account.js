@@ -297,6 +297,12 @@ function unionById(a, b){
   });
   return out;
 }
+function marksOf(snap){
+  if(!snap) return 0;
+  return Object.keys(snap.status || {}).length +
+    (snap.hard || []).length + (snap.review || []).length +
+    (snap.done || []).length + (snap.cards || []).length;
+}
 function mergeSnaps(remote, local){
   remote = remote || {}; local = local || {};
   var rs = remote.status || {}, ls = local.status || {}, ra = remote.at || {}, la = local.at || {};
@@ -356,6 +362,9 @@ function pullSync(force){
       var remote = (r.data && r.data.data) || null;
       var base = foreign ? (unstash(uid) || {}) : localSnap();
       var merged = mergeSnaps(remote, base);
+      /* a pull must never throw away a local state that carries more marks than the server copy */
+      if(marksOf(base) > marksOf(merged)) merged = mergeSnaps(merged, base);
+      if(marksOf(base) > marksOf(merged)) merged = base;
       applySnap(merged);
       setAcctTag(uid);
       queuePush(merged);
