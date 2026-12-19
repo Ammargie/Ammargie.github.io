@@ -723,7 +723,7 @@ function renderSetup(){
   if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
   var label = kind === 'all' ? 'التلاتة مع بعض'
     : (kind === 'explain' ? 'Explain — Pharma'
-    : (kind === 'review' ? 'أخطائي' : kindInfo(kind).label + ' — ' + kindInfo(kind).ar));
+    : (kind === 'review' ? 'أخطائي' : (kind === 'uses' ? kindInfo(kind).label : kindInfo(kind).label + ' — ' + kindInfo(kind).ar)));
   if(state.drug) label = state.drug;
   var chapters = [];
   list.forEach(function(c){ if(c.chapter && chapters.indexOf(c.chapter) < 0) chapters.push(c.chapter); });
@@ -836,7 +836,7 @@ function renderKind(){
   }
   var label = state.kind === 'all' ? 'التلاتة مع بعض'
     : (state.kind === 'explain' ? 'Explain — Pharma'
-    : (state.kind === 'review' ? 'أخطائي' : kindInfo(state.kind).label + ' — ' + kindInfo(state.kind).ar));
+    : (state.kind === 'review' ? 'أخطائي' : (state.kind === 'uses' ? kindInfo(state.kind).label : kindInfo(state.kind).label + ' — ' + kindInfo(state.kind).ar)));
   var hardCount = list.filter(function(c){ return isHard(c.id); }).length;
   var html = current ? '' : ('<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button>' +
     '<span class="chip">' + ar(list.length) + ' كارت</span></div>');
@@ -891,7 +891,10 @@ function renderKind(){
     if(state.flipped){
       html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
         '<span class="cright">' + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">مهم</span>' : '')) + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') + '</span></div>' +
-        '<div><p class="sm-name en">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.name) + '</p>' +
+        '<div><p class="sm-name en">' + esc(current.lang === 'en'
+          ? (current.kind === 'patho' ? (current.chapterFull || current.chapter)
+             : (current.name ? current.name + ' · ' + (current.chapterFull || current.chapter) : (current.chapterFull || current.chapter)))
+          : current.name) + '</p>' +
         '<p class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + esc(current.answer) + '</p>' +
         (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') +
         (function(){

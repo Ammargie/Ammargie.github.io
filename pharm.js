@@ -435,3 +435,235 @@ window.PHARM = (window.PHARM || []).concat([
   "src": "yasser"
  }
 ]);
+
+/* Part 3 - Chemotherapy, chapters 3.1 - 3.10, verbatim. */
+window.PHARM = (window.PHARM || []).concat([
+ {
+  "id": "y-penicillins",
+  "name": "Penicillins (β-lactams)",
+  "sec": "3.1 Penicillins",
+  "moa": "Bind penicillin-binding proteins (PBPs) → inhibit transpeptidation (cross-linking) of peptidoglycan → cell dies. Kill bacteria only when they are actively synthesizing a cell wall.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-probenecid",
+  "name": "Probenecid (raising penicillin levels)",
+  "sec": "3.1 Penicillins",
+  "moa": "Blocks tubular secretion of penicillin.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-blactam-res",
+  "name": "Bacterial resistance to β-lactams",
+  "sec": "3.1 Penicillins",
+  "moa": "β-lactamase hydrolysis of the β-lactam ring → inactive penicilloic acid (most common). Altered PBPs (methicillin-resistant staphylococci); impaired penetration and efflux in Gm-ve bacteria.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-benzathine",
+  "name": "Benzathine penicillin G",
+  "sec": "3.1 Penicillins",
+  "moa": "Long-acting IM preparation: single 1.2 million units for streptococcal pharyngitis; every 3–4 weeks to prevent reinfection.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-penicillin-g",
+  "name": "Penicillin G",
+  "sec": "3.1 Penicillins",
+  "uses": "Drug of choice for cocci, spirochetes (syphilis), Clostridium and Actinomyces.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-nafcillin",
+  "name": "Nafcillin / oxacillin",
+  "sec": "3.1 Penicillins",
+  "uses": "Drugs of choice for serious staphylococcal infections, such as endocarditis.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-amoxicillin",
+  "name": "Amoxicillin",
+  "sec": "3.1 Penicillins",
+  "uses": "Otitis and lower respiratory tract infections. Shigella, E. coli, Salmonella and H. influenzae (non-β-lactamase strains).",
+  "src": "yasser"
+ },
+ {
+  "id": "y-cephalosporins",
+  "name": "Cephalosporins",
+  "sec": "3.2 Cephalosporins",
+  "moa": "Like penicillins: bind PBPs → inhibit transpeptidation; more stable to many β-lactamases.",
+  "uses": "Surgical prophylaxis: cefazolin. Skin infections, UTI: cephalexin (oral). Meningitis: ceftriaxone, cefotaxime. Gonorrhea: ceftriaxone IM. Febrile neutropenia (empiric). MRSA skin infection and CAP: ceftaroline.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-ceftazidime",
+  "name": "Ceftazidime",
+  "sec": "3.2 Cephalosporins",
+  "uses": "P. aeruginosa infections. Ceftazidime-avibactam: complicated intra-abdominal infection, complicated UTI, hospital-acquired / ventilator-associated pneumonia.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-ceftaroline",
+  "name": "Ceftaroline",
+  "sec": "3.2 Cephalosporins",
+  "uses": "MRSA skin and soft tissue infections. Community-acquired pneumonia.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-aztreonam",
+  "name": "Aztreonam",
+  "sec": "3.3 Other Cell-Wall Agents",
+  "moa": "Monobactam active only against aerobic Gm-ve bacteria (including P. aeruginosa). Used in Gm-ve infections in patients with penicillin hypersensitivity.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-vancomycin",
+  "name": "Vancomycin",
+  "sec": "3.3 Other Cell-Wall Agents",
+  "moa": "Binds the D-Ala-D-Ala terminus of the peptidoglycan pentapeptide → prevents elongation and cross-linking → lysis.",
+  "uses": "MRSA bloodstream infections and endocarditis. Enterococcal endocarditis (with gentamicin) in penicillin allergy; penicillin-resistant pneumococcal meningitis. Oral: C. difficile colitis only.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-carbapenems",
+  "name": "Carbapenems",
+  "sec": "3.3 Other Cell-Wall Agents",
+  "uses": "Infections caused by organisms resistant to available drugs (P. aeruginosa); mixed aerobic / anaerobic infections. Treatment of choice for serious infections with ESBL-producing Gm-ve bacteria.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-tetracyclines",
+  "name": "Tetracyclines",
+  "sec": "3.4 Protein Synthesis Inhibitors",
+  "moa": "Bind reversibly to the 30S ribosomal subunit → prevent addition of amino acids to the growing peptide chain.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-doxycycline",
+  "name": "Doxycycline (tetracyclines)",
+  "sec": "3.4 Protein Synthesis Inhibitors",
+  "uses": "Rickettsial infections (drug of choice). Chlamydial and Mycoplasma infections; Lyme disease. H. pylori, cholera, acne.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-macrolides",
+  "name": "Macrolides",
+  "sec": "3.4 Protein Synthesis Inhibitors",
+  "uses": "Corynebacterial infections (diphtheria) — drug of choice. Chlamydial infections. Endocarditis prophylaxis in penicillin allergy; gastroparesis.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-aminoglycosides",
+  "name": "Aminoglycosides",
+  "sec": "3.5 Aminoglycosides",
+  "moa": "Bind irreversibly to the 30S ribosomal subunit → irreversible inhibition → bactericidal.",
+  "uses": "Serious Gm-ve infections (with β-lactams). Gm+ve endocarditis (with β-lactams / vancomycin). Tuberculosis (streptomycin, amikacin); bowel preparation (neomycin).",
+  "src": "yasser"
+ },
+ {
+  "id": "y-gentamicin",
+  "name": "Gentamicin",
+  "sec": "3.5 Aminoglycosides",
+  "uses": "Serious Gm-ve infections and endocarditis (in combination). Topical and ocular infections.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-tmp-smx",
+  "name": "Trimethoprim / sulfamethoxazole",
+  "sec": "3.6 Sulfonamides and Trimethoprim",
+  "moa": "Sulfamethoxazole inhibits dihydropteroate synthase (PABA → dihydrofolic acid). Trimethoprim inhibits dihydrofolate reductase. Sequential block of two steps → bactericidal.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-cotrimoxazole",
+  "name": "Co-trimoxazole",
+  "sec": "3.6 Sulfonamides and Trimethoprim",
+  "uses": "Pneumocystis jirovecii pneumonia (IV is drug of choice). UTIs, prostatitis, shigellosis, salmonellosis.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-fluoroquinolones",
+  "name": "Fluoroquinolones",
+  "sec": "3.7 Fluoroquinolones",
+  "moa": "Inhibit DNA gyrase → no relaxation of supercoiled DNA (main target in Gm-ve). Inhibit topoisomerase IV → no separation of replicated DNA (main target in Gm+ve).",
+  "src": "yasser"
+ },
+ {
+  "id": "y-ciprofloxacin",
+  "name": "Ciprofloxacin",
+  "sec": "3.7 Fluoroquinolones",
+  "uses": "Urinary tract infections, including P. aeruginosa. Bacterial diarrhea (Shigella, Salmonella, Campylobacter). Anthrax (drug of choice).",
+  "src": "yasser"
+ },
+ {
+  "id": "y-inh",
+  "name": "Isoniazid (INH)",
+  "sec": "3.8 Antimycobacterial Drugs",
+  "moa": "Inhibits synthesis of mycolic acids of the mycobacterial cell wall.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-rifampicin",
+  "name": "Rifampicin",
+  "sec": "3.8 Antimycobacterial Drugs",
+  "moa": "Binds the β-subunit of bacterial DNA-dependent RNA polymerase → inhibits RNA synthesis.",
+  "uses": "Active TB (with INH and others); latent TB. Meningococcal and H. influenzae type b prophylaxis.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-amphotericin",
+  "name": "Amphotericin B",
+  "sec": "3.9 Antifungal and Antiviral Drugs",
+  "moa": "Binds ergosterol → forms pores → leakage of ions → fungal cell death.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-azoles",
+  "name": "Azoles",
+  "sec": "3.9 Antifungal and Antiviral Drugs",
+  "moa": "Inhibit fungal CYP450 → ↓ ergosterol synthesis.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-acyclovir",
+  "name": "Acyclovir",
+  "sec": "3.9 Antifungal and Antiviral Drugs",
+  "moa": "First phosphorylated by viral thymidine kinase → accumulates only in infected cells. Inhibits viral DNA polymerase and causes chain termination.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-terbinafine",
+  "name": "Terbinafine and griseofulvin",
+  "sec": "3.9 Antifungal and Antiviral Drugs",
+  "moa": "Terbinafine inhibits fungal squalene epoxidase → toxic squalene accumulates → fungicidal. Griseofulvin deposits in newly forming skin and binds keratin → protects from new infection; does not kill the fungus.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-nrtis",
+  "name": "NRTIs",
+  "sec": "3.9 Antifungal and Antiviral Drugs",
+  "moa": "Competitive inhibition of HIV-1 reverse transcriptase; incorporation into the growing viral DNA → chain termination.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-maraviroc",
+  "name": "Maraviroc",
+  "sec": "3.9 Antifungal and Antiviral Drugs",
+  "moa": "Binds the host CCR5 chemokine receptor → blocks HIV entry into CD4⁺ cells (CCR5-tropic HIV-1 only).",
+  "src": "yasser"
+ },
+ {
+  "id": "y-chloroquine",
+  "name": "Chloroquine",
+  "sec": "3.10 Antiparasitic Drugs",
+  "moa": "Inhibits formation of haemozoin from haem released by hemoglobin digestion → toxic haem kills the parasite.",
+  "src": "yasser"
+ },
+ {
+  "id": "y-ivermectin",
+  "name": "Ivermectin",
+  "sec": "3.10 Antiparasitic Drugs",
+  "moa": "Potentiates GABA and blocks neuromuscular transmission in the worm → paralysis.",
+  "src": "yasser"
+ }
+]);
