@@ -954,8 +954,13 @@ function bigChapterOf(c){
     return ['', secTitle(c.sec || '')];
   }
   if(c.src === 'yasser'){
-    /* his own Explain book keeps its own numbering: 1.1, 1.2, 2.3 and so on, one row per section */
-    if(c.kind === 'explain') return ['Dr. Yasser', secTitle(c.sec || c.chapter || '')];
+    if(c.kind === 'explain'){
+      /* his book's own index: three parts, nothing finer */
+      var pm = /^(?:Explain Why · )?(\d)\./.exec(String(c.sec || c.chapterFull || c.chapter || ''));
+      var part = pm ? ({ '1': 'Endocrine Pharmacology', '2': 'CNS Pharmacology', '3': 'Chemotherapy' })[pm[1]] : '';
+      if(part) return ['Dr. Yasser · ' + part, part];
+      return ['Dr. Yasser', secTitle(c.sec || c.chapter || '')];
+    }
     return ['Dr. Yasser', secTitle(c.chapter || c.sec || '')];
   }
   if(c.kind === 'tarek') return ['Repeated Questions', c.chapter || ''];
@@ -1254,7 +1259,7 @@ function allCardsRaw(){
     var m = /SECTION\s+(\d+)/.exec(e.sec || '');
     var dd = drugFor(e.q + ' ' + e.a);
     out.push({id:'ex-' + (i + 1), kind:'explain', name:e.q, prompt:'Explain', answer:e.a, comps:compsFor(dd, 'explain'), drug:(dd ? dd.name : ''),
-      chapter:(m ? 'SECTION ' + m[1] : (e.sec || '')), chapterFull:(e.sec || ''), important:!!e.imp, lang:'en', gloss:e.g || '', src:(e.src || 'moussa'),
+      chapter:(m ? 'SECTION ' + m[1] : (e.sec || '')), chapterFull:((e.src === 'yasser') ? String(e.sec || '').replace(/^Explain Why · \d\.\d+\s*/, '') : (e.sec || '')), important:!!e.imp, lang:'en', gloss:e.g || '', src:(e.src || 'moussa'),
       img:(e.img || ''), book:(e.book || '')});
   });
   mine.forEach(function(c){
@@ -1722,14 +1727,18 @@ function renderDoctor(){
   var html = '<div class="bar"><button class="btn ghost" data-act="home">All sections</button>' +
     '<span class="chip">' + ar(cards.length) + ' cards</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
-    '<p class="muted">Choose the part you want to study.</p><div class="sections">';
+    '<p class="muted">Choose the part you want to study.</p><div class="sections" style="grid-template-columns:1fr;gap:0">';
   if(patho){
     var tk = cards.filter(function(c){ return c.kind === 'tarek'; });
     var pk = cards.filter(function(c){ return c.kind === 'patho'; });
-    html += '<button class="section primary" data-act="open" data-kind="tarek"><span><span class="name">Dr. Tarek \u00b7 repeated questions</span>' +
-      '<span class="ar" style="display:block">Systemic pathology, by system</span></span><span class="count">' + ar(tk.length) + ' cards</span></button>';
-    html += '<button class="section secondary" data-act="open" data-kind="patho"><span><span class="name">Pathology \u00b7 Mapoma</span>' +
-      '<span class="ar" style="display:block">His own book</span></span><span class="count">' + ar(pk.length) + ' cards</span></button>';
+    html += '<button class="section primary" data-act="open" data-kind="tarek" style="display:block;width:100%;text-align:start;margin:0 0 10px">' +
+      '<span class="ptop" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">' +
+      '<span class="name">Dr. Tarek \u00b7 repeated questions</span><span class="count">' + ar(tk.length) + '</span></span>' +
+      '<span class="ar">Systemic pathology, by system</span></button>';
+    html += '<button class="section secondary" data-act="open" data-kind="patho" style="display:block;width:100%;text-align:start;margin:0">' +
+      '<span class="ptop" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">' +
+      '<span class="name">Pathology \u00b7 Mapoma</span><span class="count">' + ar(pk.length) + '</span></span>' +
+      '<span class="ar">His own book</span></button>';
     html += '</div></div>';
     view.innerHTML = html;
     document.getElementById('topnote').textContent = ar(hardCards().length) + ' cards marked hard';
@@ -1875,7 +1884,9 @@ function renderKind(){
   }
   var label = state.kind === 'all' ? 'All three together'
     : (state.kind === 'explain' ? 'Explain — Pharma'
-    : (state.kind === 'review' ? 'My mistakes' : (state.kind === 'uses' ? kindInfo(state.kind).label : kindInfo(state.kind).label + ' — ' + kindInfo(state.kind).ar)));
+    : (state.kind === 'review' ? 'My mistakes'
+    : (state.kind === 'uses' ? kindInfo(state.kind).label
+    : (kindInfo(state.kind).ar ? kindInfo(state.kind).label + ' — ' + kindInfo(state.kind).ar : kindInfo(state.kind).label))));
   var hardCount = list.filter(function(c){ return isHard(c.id); }).length;
   var html = current ? '' : ('<div class="bar"><button class="btn ghost" data-act="home">All sections</button>' +
     '<span class="chip" id="cntchip">' + ar(list.length) + ' cards</span></div>');
@@ -1970,7 +1981,7 @@ function renderKind(){
         '<div class="row" style="margin-top:8px"><button class="btn ghost" data-act="next-card" style="flex:1">Skip \u203a</button></div>' +
         '<p class="muted" style="margin-top:8px;text-align:center">Or swipe the card: right = I knew it · left = I forgot it · down = skip</p>';
     } else {
-      html += '<p class="muted" style="margin-top:10px">Flip the card first, then choose whether you knew it or forgot it.</p>';
+      html += '<p class="muted" style="margin-top:10px">Tap to see the answer, or swipe: right = I knew it, left = I forgot it, down = skip.</p>';
     }
     if(state.note) html += '<p class="muted" style="margin-top:8px">' + esc(state.note) + '</p>';
   } else {
