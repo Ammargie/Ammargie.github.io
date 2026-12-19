@@ -242,6 +242,7 @@ function gateShow(){
       '</div>' +
       '<div class="row" style="margin-top:14px"><button type="button" class="btn primary" data-b="gt-go" id="gt-go" style="width:100%">Sign in</button></div>' +
       '<p class="gnote" id="gt-note"></p>' +
+      '<button type="button" class="gforgot" data-b="gt-forgot">Forgot your password?</button>' +
       '<p class="gfoot">A signed-in device keeps you in, even with no connection.</p>' +
       (inAppBrowser() ? '<p class="gfoot gwebview">You are reading this inside another app. Open it in your own browser, or add it to your home screen, so it keeps you signed in.</p>' : '') +
     '</div>';
@@ -327,6 +328,18 @@ document.addEventListener('click', function(ev){
   var t = ev.target; if(!t || !t.getAttribute) return;
   var b = t.getAttribute('data-b');
   if(b === 'gtab'){ gateMode(t.getAttribute('data-m')); return; }
+  if(b === 'gt-forgot'){
+    var em = ((document.getElementById('gt-email') || {}).value || '').trim();
+    if(!em || em.indexOf('@') < 0){ gateNote('Type your email first, then tap Forgot your password.', 'err'); return; }
+    gateNote('Sending the reset link\u2026', '');
+    sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname }).then(function(r){
+      if(r && r.error) throw r.error;
+      gateNote('If an account exists for ' + em + ', a reset link is on its way. Open it, set a new password, then sign in here.', 'ok');
+    }).catch(function(e){
+      gateNote(gateError(e), 'err');
+    });
+    return;
+  }
   if(b === 'gt-show'){
     var pi = document.getElementById('gt-pass');
     if(pi){ var show = pi.type === 'password'; pi.type = show ? 'text' : 'password'; t.textContent = show ? 'Hide' : 'Show'; }
