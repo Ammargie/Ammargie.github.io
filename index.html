@@ -423,6 +423,11 @@ p{margin:0 0 10px}
 }
 .card .kind{position:absolute;top:14px;left:14px;font-size:12px;font-weight:800;letter-spacing:.4px;color:var(--teal-d);background:var(--teal-soft);border-radius:8px;padding:2px 9px}
 .card .harddot{position:absolute;top:14px;right:14px;font-size:12px;font-weight:800;color:var(--amber);background:var(--amber-soft);border-radius:8px;padding:2px 9px}
+.card .skipdot{font-size:12px;font-weight:800;color:var(--muted,#7a7f8c);background:rgba(127,133,148,.16);border-radius:8px;padding:2px 9px}
+.wrap.rail-on{padding-left:46px}
+.skiprail{position:fixed;left:2px;top:78px;bottom:58px;width:38px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;z-index:60;-webkit-overflow-scrolling:touch}
+.skiprail button{flex:0 0 auto;width:29px;height:29px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 12px/1 'Cairo',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}
+.skiprail button.cur{background:var(--gold);border-color:var(--gold);color:#231a00}
 .card .front-mid{padding-top:26px}
 .drug{font-size:30px;font-weight:900;line-height:1.2;margin:0 0 8px;direction:ltr;text-align:right;unicode-bidi:isolate}
 .prompt{font-size:19px;color:var(--muted);font-weight:600;margin:0}
@@ -504,7 +509,7 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 /* --- card header row: badges never overlap the question --- */
 .card .chead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;min-height:22px}
 .card .chead .cright{display:flex;align-items:center;gap:6px}
-.card .chead .kind,.card .chead .impdot,.card .chead .harddot{position:static;top:auto;left:auto;right:auto}
+.card .chead .kind,.card .chead .impdot,.card .chead .harddot,.card .chead .skipdot{position:static;top:auto;left:auto;right:auto}
 .card .chead .catdot.rep{color:var(--teal);border-color:#cfe3df;background:var(--teal-soft)}
 .card .chead .catdot{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-line);background:var(--gold-soft);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .card .front-mid{padding-top:0}
@@ -814,6 +819,10 @@ var reviewIds = store.get('maro.review.v1', []); if(!Array.isArray(reviewIds)) r
 var statusAt = store.get('maro.statusAt.v1', {}); if(!statusAt || typeof statusAt !== 'object') statusAt = {};
 var doneIds = store.get('maro.done.v1', []); if(!Array.isArray(doneIds)) doneIds = [];
 var posMap = store.get('maro.pos.v1', {}); if(!posMap || typeof posMap !== 'object') posMap = {};
+/* cards he moved past with the arrows: kept so he can find his way back to them */
+var skipped = store.get('maro.skipped.v1', {}); if(!skipped || typeof skipped !== 'object') skipped = {};
+/* the numbers he skipped in each deck, so the column on the left survives a reload */
+var skipLog = store.get('maro.skiplog.v1', {}); if(!skipLog || typeof skipLog !== 'object') skipLog = {};
 function readLastSec(){ try{ var o = JSON.parse(localStorage.getItem('maro.lastsec.v1') || 'null'); return (o && typeof o === 'object') ? o : null; }catch(e){ return null; } }
 function writeLastSec(o){ try{ localStorage.setItem('maro.lastsec.v1', JSON.stringify(o || null)); }catch(e){} }
 var lastSec = readLastSec();
@@ -823,7 +832,7 @@ var modal = document.getElementById('modal');
 var toastEl = document.getElementById('toast');
 
 var mistakeMode = store.get('maro.mistmode.v1', 'repeat'); if(mistakeMode !== 'repeat' && mistakeMode !== 'log') mistakeMode = 'repeat';
-var state = { year:(store.get('maro.year.v1','y3') || 'y3'), show:(store.get('maro.show.v1','all') || 'all'), view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imp:'', src:'', sel:[], psrc:(store.get('maro.psrc.v1', 'mapoma') || 'mapoma') };
+var state = { year:(store.get('maro.year.v1','y3') || 'y3'), show:(store.get('maro.show.v1','all') || 'all'), view:'home', kind:'moa', queue:[], total:0, i:0, skipOnly:false, skipList:[], flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imp:'', src:'', sel:[], psrc:(store.get('maro.psrc.v1', 'mapoma') || 'mapoma') };
 if(!pSrcInfo(state.psrc).ready) state.psrc = 'mapoma';
 
 window.MARO_SETMODE = function(m){
@@ -837,6 +846,15 @@ function saveStatus(){ store.set('maro.status.v1', status); store.set('maro.stat
 function saveReview(){ store.set('maro.review.v1', reviewIds); fireChange(); }
 function saveDone(){ store.set('maro.done.v1', doneIds); fireChange(); }
 function savePos(){ store.set('maro.pos.v1', posMap); fireChange(); }
+function saveSkipped(){ store.set('maro.skipped.v1', skipped); store.set('maro.skiplog.v1', skipLog); fireChange(); }
+function isSkipped(id){ return !!skipped[id]; }
+function skippedCards(){ var ks = Object.keys(skipped); return allCards().filter(function(c){ return ks.indexOf(c.id) > -1; }); }
+function clearSkip(id){
+  if(skipped[id]){ delete skipped[id]; }
+  state.skipList = (state.skipList || []).filter(function(x){ return x.id !== id; });
+  var dk = currentDeckKey(); if(skipLog[dk]) skipLog[dk] = skipLog[dk].filter(function(x){ return x.id !== id; });
+  saveSkipped();
+}
 function deckKey(kind, year, drug){
   if(drug) return 'drug:' + drug;
   if(year) return 'chapter:' + year;
@@ -1414,7 +1432,14 @@ function applyRoute(){
 window.addEventListener('popstate', applyRoute);
 window.addEventListener('hashchange', function(){ if(location.hash !== window.__route) applyRoute(); });
 
+var lastRenderKey = '';
+/* what counts as "the same screen": a tap on it must not move the page; only a move to a new screen goes to the top */
+function screenKey(){
+  return [state.view, state.kind, state.src, state.pendingKind, state.drug, state.grp,
+          (state.view === 'kind' && state.queue.length ? state.queue[0] : '')].join('|');
+}
 function render(){
+  var _y = window.scrollY, _key = screenKey();
   modal.hidden = true;
   if(window.MARO_VIEW && window.MARO_VIEW(state.view, view)){ try{ window.scrollTo(0,0); }catch(e){} if(window.MARO_I18N) window.MARO_I18N(document.body); return; }
   if(state.view === 'mcq'){ view.innerHTML = window.MCQ_RENDER(state); if(window.MARO_I18N) window.MARO_I18N(view); return; }
@@ -1425,6 +1450,7 @@ function render(){
   else if(state.view === 'setup') renderSetup();
   else if(state.view === 'review') renderReview();
   else renderKind();
+  try{ var _w = document.querySelector('.wrap'); if(_w) _w.classList.toggle('rail-on', state.view === 'kind' && state.queue.length > 0 && (state.skipList || []).length > 0); }catch(e){}
   if(state.view === 'kind' && state.queue.length){ rememberPos(); }
   if(window.MARO_I18N) window.MARO_I18N(document.body);
   if(document.getElementById('selstart')) updateSelUI();
@@ -1437,7 +1463,9 @@ function render(){
   }
   if(window.__deep && state.view !== 'home'){ window.__deep = ''; }
   syncRoute();
-  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+  if(_key === lastRenderKey){ window.scrollTo(0, _y); }
+  else { window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'}); }
+  lastRenderKey = _key;
 }
 
 function statsPanel(cards){
@@ -1757,6 +1785,7 @@ function renderSetup(){
       '<span class="mt">Log it and review later</span><span class="md">You go through the cards once. What you miss is saved to My mistakes and you come back to it whenever you like.</span></button>' +
     '<div class="row" style="margin-top:12px"><button class="btn ' + (state.onlyHard ? 'sel' : 'ghost') + '" data-act="only-hard-setup">Hard only</button>' +
       '<span class="muted" style="align-self:center">' + ar(list.filter(function(c){ return isHard(c.id); }).length) + ' cards marked hard</span></div>' +
+    (list.filter(function(c){ return isSkipped(c.id); }).length ? '<div class="row" style="margin-top:8px"><button class="btn ghost" data-act="skip-only-setup">Skipped (' + ar(list.filter(function(c){ return isSkipped(c.id); }).length) + ') — go back to them</button></div>' : '') +
     '<div class="row" style="margin-top:14px"><button class="btn primary" data-act="start" style="flex:1">Start</button>' +
       '<button class="btn ' + (isDone(deckKey(kind, selKey(), state.drug)) ? 'sel' : 'ghost') + '" data-act="toggle-done">' + (isDone(deckKey(kind, selKey(), state.drug)) ? '✓ Finished' : 'Mark finished') + '</button></div></div>' + selBarFloat();
   view.innerHTML = html;
@@ -1873,17 +1902,17 @@ function renderKind(){
       '<button class="btn ghost" data-act="prev-card" aria-label="The question before" title="The question before">\u2039</button>' +
       '<button class="btn ghost" data-act="next-card" aria-label="Skip to the next question" title="Skip to the next question">\u203a</button>' +
       (state.hist.length ? '<button class="btn ghost" data-act="undo" aria-label="Undo the last answer">\u21a9</button>' : '') +
-      '<span class="chip">' + ar(state.total - state.queue.length + 1) + ' / ' + ar(state.total) + '</span>' +
+      '<span class="chip" id="poschip">' + ar(Math.min((state.i || 0) + 1, state.total || 1)) + ' / ' + ar(state.total) + '</span>' +
       '<button class="btn ghost accarrow" data-act="acc" aria-label="Chapters">' + (state.acc ? '▴' : '▾') + '</button></span></div>' +
       (state.acc ? '<div class="accbox"><div class="row" style="margin-bottom:8px">' +
         '<button class="btn ' + (isDone(dkey) ? 'sel' : 'ghost') + '" data-act="toggle-done">' + (isDone(dkey) ? '✓ Done' : 'Mark done') + '</button>' +
         '<button class="btn ghost" data-act="restart">From the start</button></div>' + grpRow + '</div>' : '') +
-      '<div class="progress"><span style="width:' + pct + '%"></span></div>' + pinBar(current);
+      '<div class="progress"><span style="width:' + pct + '%"></span></div>' + skipRail() + pinBar(current);
     var kk = kindInfo(current.kind);
     var ans = answerHTML(current);
     if(state.flipped){
       html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
-        '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
+        '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isSkipped(current.id) ? '<span class="skipdot">Skipped</span>' : '') + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
         '<div>' + ansHead(current) +
         '<div class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + ans.html + '</div>' +
         (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') +
@@ -1893,7 +1922,7 @@ function renderKind(){
         '<span class="hint">Tap again to go back to the question</span></div>';
     } else {
       html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
-        '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
+        '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isSkipped(current.id) ? '<span class="skipdot">Skipped</span>' : '') + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
         '<div class="front-mid"><p class="drug' + (current.lang === 'en' ? ' long en-block' : ' en') + '">' + esc(current.name) + '</p>' +
         '<p class="prompt">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.prompt) + '</p></div>' +
         '<span class="hint">Tap the card to see the answer</span></div>';
@@ -1983,7 +2012,7 @@ function pushHist(){
   state.hist.push({ queue: state.queue.slice(), id: id,
     had: Object.prototype.hasOwnProperty.call(status, id), st: status[id],
     hadAt: Object.prototype.hasOwnProperty.call(statusAt, id), atv: statusAt[id],
-    rev: reviewIds.indexOf(id) > -1, rep: state.repeats });
+    rev: reviewIds.indexOf(id) > -1, rep: state.repeats, i: state.i || 0, sk: !!skipped[id], sl: (state.skipList || []).slice() });
   if(state.hist.length > 60) state.hist.shift();
 }
 function undoStep(){
@@ -1996,8 +2025,23 @@ function undoStep(){
   if(h.rev){ if(reviewIds.indexOf(h.id) < 0){ reviewIds.push(h.id); saveReview(); } }
   else if(reviewIds.indexOf(h.id) > -1){ reviewIds = reviewIds.filter(function(x){ return x !== h.id; }); saveReview(); }
   state.repeats = h.rep || 0;
+  state.i = (typeof h.i === 'number') ? h.i : state.i;
+  if(h.sk){ skipped[h.id] = { n: (h.i || 0) + 1, t: Date.now() }; } else { delete skipped[h.id]; }
+  state.skipList = Array.isArray(h.sl) ? h.sl.slice() : state.skipList;
+  skipLog[currentDeckKey()] = (state.skipList || []).slice();
+  saveSkipped();
   state.flipped = false; state.note = '';
   render();
+}
+/* the column of numbers he skipped, on the left: tap one to go back to that question */
+function skipRail(){
+  var l = state.skipList || [];
+  if(!l.length) return '';
+  var curId = state.queue.length ? state.queue[0] : '';
+  return '<div class="skiprail" aria-label="The questions you skipped">' +
+    l.map(function(x){
+      return '<button data-act="jump-skip" data-id="' + esc(x.id) + '" class="' + (x.id === curId ? 'cur' : '') + '" aria-label="Go back to question ' + esc(x.n) + '">' + ar(x.n) + '</button>';
+    }).join('') + '</div>';
 }
 function startRound(cards){
   state.queue = cards.map(function(c){ return c.id; });
@@ -2013,7 +2057,8 @@ function startRound(cards){
     if(at > 0) state.queue = state.queue.slice(at).concat(state.queue.slice(0, at));
   }
   state.total = cards.length;
-  state.flipped = false; state.repeats = 0; state.note = ''; state.hist = []; state.acc = false; state.back = [];
+  state.flipped = false; state.repeats = 0; state.note = ''; state.hist = []; state.acc = false; state.back = []; state.i = 0;
+  var _sk = skipLog[_dk]; state.skipList = Array.isArray(_sk) ? _sk.slice() : [];
 }
 function roundCards(){
   var cards = allCards();
@@ -2040,6 +2085,7 @@ function roundCards(){
     if(pa !== pb) return pa - pb;
     return 0;
   });
+  if(state.skipOnly) list = list.filter(function(c){ return isSkipped(c.id); });
   return state.onlyHard ? list.filter(function(c){ return isHard(c.id); }) : list;
 }
 /* "Study all three together" interleaves the three parts instead of running them one after another. */
@@ -2062,7 +2108,7 @@ function markKnew(){
   flyOut('right', function(){
     state.back = state.back || []; if(state.queue.length) state.back.push(state.queue[0]);
     pushHist();
-    if(state.queue.length){ status[state.queue[0]] = 'known'; statusAt[state.queue[0]] = Date.now(); saveStatus(); state.queue.shift(); }
+    if(state.queue.length){ status[state.queue[0]] = 'known'; statusAt[state.queue[0]] = Date.now(); saveStatus(); clearSkip(state.queue[0]); state.i = (state.i || 0) + 1; state.queue.shift(); }
     state.flipped = false; state.note = ''; render();
   });
 }
@@ -2072,7 +2118,7 @@ function markForgot(){
 function markForgotNow(){
   pushHist();
   var id = state.queue[0];
-  if(id){ status[id] = 'forgot'; statusAt[id] = Date.now(); saveStatus(); }
+  if(id){ status[id] = 'forgot'; statusAt[id] = Date.now(); saveStatus(); clearSkip(id); state.i = (state.i || 0) + 1; }
   if(state.mode === 'log'){
     addReview(id);
     if(state.queue.length) state.queue.shift();
@@ -2389,6 +2435,12 @@ view.addEventListener('click', function(ev){
   if(act === 'mode'){ state.mode = el.getAttribute('data-mode'); mistakeMode = state.mode; store.set('maro.mistmode.v1', mistakeMode); render(); return; }
   if(act === 'start'){ state.view = 'kind'; state.note = ''; startRound(roundCards()); render(); return; }
   if(act === 'only-hard-setup'){ state.onlyHard = !state.onlyHard; render(); return; }
+  if(act === 'skip-only-setup'){
+    var sk = skippedCards();
+    if(!sk.length){ toast('No cards skipped in this section.'); return; }
+    state.skipOnly = true; state.onlyHard = false; state.mode = 'repeat';
+    state.view = 'kind'; startRound(sk); render(); return;
+  }
   if(act === 'review-start'){
     if(!reviewCards().length){ toast('My mistakes list is empty.'); return; }
     state.kind = 'review'; state.mode = 'repeat'; state.sel = []; state.onlyHard = false;
@@ -2402,7 +2454,7 @@ view.addEventListener('click', function(ev){
   if(act === 'open'){
     state.pendingKind = el.getAttribute('data-kind');
     state.kind = state.pendingKind;
-    state.onlyHard = false;
+    state.onlyHard = false; state.skipOnly = false;
     state.sel = [];
     state.drug = '';
     state.view = 'setup';
@@ -2492,10 +2544,34 @@ view.addEventListener('click', function(ev){
     render(); return;
   }
   if(act === 'flip'){ if(justSwiped) return; state.flipped = !state.flipped; render(); return; }
+  if(act === 'jump-skip'){
+    var jid = el.getAttribute('data-id');
+    var jn = 0, jl = state.skipList || [];
+    for(var ji=0; ji<jl.length; ji++){ if(jl[ji].id === jid){ jn = jl[ji].n; } }
+    if(state.queue.indexOf(jid) > -1){
+      state.queue = [jid].concat(state.queue.filter(function(x){ return x !== jid; }));
+      if(jn) state.i = Math.max(0, jn - 1);
+      state.flipped = false; state.note = '';
+      render();
+    }
+    return;
+  }
   if(act === 'next-card'){
-    if(state.queue.length > 1){
-      state.back = state.back || []; state.back.push(state.queue[0]);
-      state.queue = state.queue.slice(1).concat([state.queue[0]]);
+    /* the counter follows every card he passes, skipped ones included, and the skipped card is marked */
+    if(state.queue.length){
+      var skId = state.queue[0];
+      pushHist();
+      state.i = (state.i || 0) + 1;
+      skipped[skId] = { n: state.i, t: Date.now() };
+      var _dk2 = currentDeckKey();
+      state.skipList = (state.skipList || []).filter(function(x){ return x.id !== skId; });
+      state.skipList.push({ n: state.i, id: skId });
+      skipLog[_dk2] = state.skipList.slice();
+      saveSkipped();
+      if(state.queue.length > 1){
+        state.back = state.back || []; state.back.push(skId);
+        state.queue = state.queue.slice(1).concat([skId]);
+      }
       state.flipped = false; state.note = '';
     }
     render(); return;
@@ -2505,6 +2581,7 @@ view.addEventListener('click', function(ev){
     if(bk.length){
       var backId = bk.pop();
       state.queue = [backId].concat(state.queue.filter(function(x){ return x !== backId; }));
+      state.i = Math.max(0, (state.i || 0) - 1);
       state.flipped = false; state.note = '';
     }
     render(); return;
@@ -2846,7 +2923,7 @@ window.MARO_CONTINUE = function(){
   state.kind = ls.kind || ls.act || 'moa';
   state.src = ls.src || '';
   state.drug = ls.drug || '';
-  state.onlyHard = false; state.sel = []; state.imp = '';
+  state.onlyHard = false; state.skipOnly = false; state.sel = []; state.imp = '';
   state.view = 'kind';
   state.queue = []; state.total = 0; state.note = ''; state.flipped = false;
   var list = roundCards();
@@ -2884,7 +2961,7 @@ function toggleLang(){ setLang(langNow() === 'en' ? 'ar' : 'en'); }
 window.MARO = {cards: allCards, themeNow: themeNow, hard: hardCards, buildPages: buildPdfPages, pdf: makePDF, theme: applyTheme,
   lang: langNow, setLang: setLang,
   state: state, render: render, toast: toast, kindInfo: kindInfo,
-  local: function(){ return {cards: mine, hard: hardIds, status: status, at: statusAt, review: reviewIds, done: doneIds, pos: posMap, last: readLastSec()}; },
+  local: function(){ return {cards: mine, hard: hardIds, status: status, at: statusAt, review: reviewIds, done: doneIds, pos: posMap, last: readLastSec(), skipped: skipped}; },
   setLocal: function(o){
     if(!o) return;
     if(Array.isArray(o.cards)){ mine = o.cards; }
@@ -2892,6 +2969,7 @@ window.MARO = {cards: allCards, themeNow: themeNow, hard: hardCards, buildPages:
     if(Array.isArray(o.review)){ reviewIds = reviewIds.concat(o.review.filter(function(k){ return reviewIds.indexOf(k) < 0; })); }
     /* never lose a mark that is on this device: the account copy is added to it, not put in place of it */
     if(Array.isArray(o.done)){ doneIds = doneIds.concat(o.done.filter(function(k){ return doneIds.indexOf(k) < 0; })); }
+    if(o.skipped && typeof o.skipped === 'object'){ Object.keys(o.skipped).forEach(function(k){ if(!(k in skipped)) skipped[k] = o.skipped[k]; }); }
     if(o.pos && typeof o.pos === 'object'){ posMap = o.pos; }
     if(o.last && typeof o.last === 'object'){ lastSec = o.last; writeLastSec(lastSec); }
     if(o.status && typeof o.status === 'object'){
@@ -2900,7 +2978,7 @@ window.MARO = {cards: allCards, themeNow: themeNow, hard: hardCards, buildPages:
     if(o.at && typeof o.at === 'object'){ statusAt = o.at; }
     store.set('maro.cards.v1', mine); store.set('maro.hard.v1', hardIds);
     store.set('maro.status.v1', status); store.set('maro.statusAt.v1', statusAt); store.set('maro.review.v1', reviewIds);
-    store.set('maro.done.v1', doneIds); store.set('maro.pos.v1', posMap);
+    store.set('maro.done.v1', doneIds); store.set('maro.pos.v1', posMap); store.set('maro.skipped.v1', skipped);
   }};
 applyTheme(themeNow());
 document.getElementById('themeBtn').addEventListener('click', toggleTheme);
