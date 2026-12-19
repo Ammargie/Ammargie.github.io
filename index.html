@@ -162,6 +162,9 @@ p{margin:0 0 10px}
 .dialog .box .lab{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--teal-d);margin-bottom:4px}
 .dialog .box .block p{margin:0;font-size:15.5px;line-height:1.7}
 .chapwrap{display:block;margin:8px 0 4px}
+.subjcard{transition:opacity .18s ease,filter .18s ease}
+.subjcard.dim{opacity:.45;filter:saturate(.55)}
+.subjcard.crisp{opacity:1;filter:none}
 .chapscroll{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;
   -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;
   padding:2px 2px 12px;margin:0 -2px;transition:height .18s ease}
@@ -512,6 +515,10 @@ function sizeStrip(){
     if(d < bestD){ bestD = d; best = cards[i]; }
   }
   if(best) wrap.style.height = best.offsetHeight + 'px';
+  for(var j = 0; j < cards.length; j++){
+    if(cards[j] === best){ cards[j].classList.add('crisp'); cards[j].classList.remove('dim'); }
+    else { cards[j].classList.remove('crisp'); cards[j].classList.add('dim'); }
+  }
 }
 function bindStrip(){
   var wrap = document.querySelector('.chapscroll');
