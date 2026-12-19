@@ -21,9 +21,41 @@ function byId(id){ return document.getElementById(id); }
 function toast(m){ try{ MARO.toast(m); }catch(e){} }
 function go(v){ MARO.state.view = v; MARO.render(); }
 function avSrc(a){
+  if(a === 'mephoto') return 'avatars/me-photo.jpg';
   if(window.AVATAR) return window.AVATAR.uri(a);
   return 'avatars/' + (AVATARS.indexOf(a) > -1 ? a : 'a1') + '.png';
 }
+/* the owner's account: a one-tap add button wherever his name can be seen */
+var ownerProf = null;
+function loadOwnerProf(){
+  if(ownerProf) return Promise.resolve(ownerProf);
+  return sb.from('profiles').select('id,username,is_owner').eq('is_owner', true).limit(1)
+    .then(function(r){ ownerProf = (r.data && r.data[0]) || null; return ownerProf; }, function(){ return null; });
+}
+function pendingWith(uid){
+  if(!friendsCache || !session) return false;
+  var me = session.user.id;
+  var all = (friendsCache.friends || []).concat(friendsCache.outgoing || [], friendsCache.incoming || []);
+  return all.some(function(x){ return (x.requester === me ? x.addressee : x.requester) === uid; });
+}
+function addMeBtn(uid){
+  if(!session || !ownerProf || !ownerProf.id) return '';
+  if(uid !== ownerProf.id) return '';
+  if(uid === session.user.id) return '';
+  if(pendingWith(uid)) return '';
+  return '<button class="btn primary addme" data-a="add-friend" data-id="' + esc(uid) + '">أضفني</button>';
+}
+window.MARO_ADDFRIEND = function(){
+  if(!session){ go('account'); toast('سجل دخول الأول عشان تضيفني.'); return; }
+  go('friends');
+  loadOwnerProf().then(function(o){
+    setTimeout(function(){
+      var q = byId('fr-q');
+      if(q && o && o.username){ q.value = o.username; searchFriends(); }
+    }, 150);
+  });
+};
+
 function enNow(){ return document.documentElement.getAttribute('data-lang') === 'en'; }
 function when(iso){
   if(!iso) return '';
@@ -219,6 +251,14 @@ function loadProfile(){
     })
     .then(function(p){
       sb.from('profiles').update({ last_seen: new Date().toISOString() }).eq('id', uid).then(function(){}, function(){});
+      loadOwnerProf();
+      /* the owner asked for his real photo as his avatar: apply it once */
+      try{
+        if(profile && profile.is_owner && profile.avatar !== 'mephoto' && !localStorage.getItem('maro.photo-once')){
+          localStorage.setItem('maro.photo-once', '1');
+          saveAvatar('mephoto');
+        }
+      }catch(e){}
       return p;
     })
     .catch(function(){ return profile; });
@@ -350,7 +390,11 @@ window.MARO_VIEW = function(v, el){
   if(v === 'home') setTimeout(decorateHome, 0);
   var mine = (v === 'account' || v === 'friends' || v === 'owner');
   document.body.classList.toggle('acctview', mine);
-  if(v === 'account'){ el.innerHTML = accountHTML(); return true; }
+  if(v === 'account'){
+    el.innerHTML = accountHTML();
+    if(session && !pvLoaded) loadPrivacy().then(function(){ if(MARO.state.view === 'account') MARO.render(); });
+    return true;
+  }
   if(v === 'friends'){ el.innerHTML = friendsHTML(); loadFriends(); return true; }
   if(v === 'owner'){ el.innerHTML = ownerHTML(); loadOwner(); return true; }
   if(v === 'news'){ el.innerHTML = newsHTML(); markNewsSeen(); return true; }
@@ -361,8 +405,11 @@ window.MARO_VIEW = function(v, el){
 function avatarGrid(sel){
   var list = (window.AVATAR ? window.AVATAR.presets : AVATARS);
   var cur = window.AVATAR ? window.AVATAR.norm(sel) : sel;
-  return '<div class="avgrid">' + list.map(function(a){
-    return '<button type="button" class="avopt' + (a === cur ? ' sel' : '') + '" data-a="pick-av" data-av="' + a + '" aria-label="أفاتار"><img src="' + avSrc(a) + '" alt=""></button>';
+  /* the owner's own photo — his account only, never in the shared set */
+  var mine = (profile && profile.is_owner) ? ['mephoto'] : [];
+  return '<div class="avgrid">' + mine.concat(list).map(function(a){
+    var on = (a === 'mephoto') ? (sel === a) : (a === cur);
+    return '<button type="button" class="avopt' + (on ? ' sel' : '') + '" data-a="pick-av" data-av="' + a + '" aria-label="أفاتار"><img src="' + avSrc(a) + '" alt=""></button>';
   }).join('') + '</div>';
 }
 
@@ -384,6 +431,75 @@ function customizerHTML(sel){
     '<div class="crow"><span class="clab">لون الشعر</span><div class="swrow">' + colours + '</div></div>' +
     '<div class="crow"><span class="clab">طاقية</span><button type="button" class="btn ghost' + (p.hat === '1' ? ' sel' : '') + '" data-a="av-hat">' + (p.hat === '1' ? 'شيلها' : 'لبّسها') + '</button></div>' +
     '</div>';
+}
+
+/* ---- privacy: what friends are allowed to see ---- */
+var pvAll = false, pvMap = {}, pvFriends = null, pvLoaded = false;
+function loadPvFriends(){
+  if(pvFriends) return Promise.resolve(pvFriends);
+  var uid = session.user.id;
+  return sb.from('friendships').select('id,requester,addressee,status')
+    .eq('status', 'accepted').or('requester.eq.' + uid + ',addressee.eq.' + uid)
+    .then(function(r){
+      var rows = r.data || [];
+      var ids = rows.map(function(x){ return x.requester === uid ? x.addressee : x.requester; });
+      if(!ids.length){ pvFriends = []; return pvFriends; }
+      return sb.from('profiles').select('id,username,avatar').in('id', ids).then(function(r2){
+        pvFriends = (r2.data || []).map(function(p){ return { id: p.id, username: p.username, avatar: p.avatar }; });
+        return pvFriends;
+      });
+    }, function(){ pvFriends = []; return pvFriends; });
+}
+function loadPrivacy(force){
+  if(!session) return Promise.resolve();
+  if(pvLoaded && !force) return Promise.resolve();
+  var uid = session.user.id;
+  return Promise.all([
+    sb.from('profile_privacy').select('hide_all').eq('user_id', uid).maybeSingle(),
+    sb.from('friend_privacy').select('friend_id,hidden').eq('user_id', uid)
+  ]).then(function(r){
+    pvAll = !!(r[0] && r[0].data && r[0].data.hide_all);
+    pvMap = {};
+    ((r[1] && r[1].data) || []).forEach(function(x){ pvMap[x.friend_id] = !!x.hidden; });
+    return loadPvFriends();
+  }).then(function(){ pvLoaded = true; }, function(){ pvLoaded = true; });
+}
+function savePvAll(v){
+  if(!session) return;
+  pvAll = v;
+  sb.from('profile_privacy').upsert({ user_id: session.user.id, hide_all: v, updated_at: new Date().toISOString() })
+    .then(function(r){ if(r.error) toast(errText(r.error)); else toast(v ? 'أرقامك بقت مخفية عن كل الأصحاب.' : 'الأصحاب يقدروا يشوفوا أرقامك.'); },
+          function(e){ toast(errText(e)); });
+  MARO.render();
+}
+function savePvFriend(fid, hidden){
+  if(!session || !fid) return;
+  pvMap[fid] = hidden;
+  sb.from('friend_privacy').upsert({ user_id: session.user.id, friend_id: fid, hidden: hidden, updated_at: new Date().toISOString() })
+    .then(function(r){ if(r.error) toast(errText(r.error)); }, function(e){ toast(errText(e)); });
+  MARO.render();
+}
+function privacyHTML(){
+  var h = '<div class="panel"><h2>الخصوصية</h2>' +
+    '<p class="muted">أنت اللي تحدد مين يشوف أرقامك: اللي عرفته، إنجازاتك، وتقدمك. الصداقة لوحدها مش معناها إن حد يشوف حاجة.</p>' +
+    '<button class="modeopt ' + (pvAll ? 'sel' : '') + '" data-a="pv-all">' +
+      '<span class="mt">' + (pvAll ? 'أرقامك مخفية عن كل الأصحاب' : 'الأصحاب يقدروا يشوفوا أرقامك') + '</span>' +
+      '<span class="md">' + (pvAll ? 'مفيش صاحب شايف تقدمك دلوقتي. دوس تسمح لهم تاني.' : 'دوس تخفي كل أرقامك عن الأصحاب بضغطة واحدة.') + '</span></button>';
+  var list = pvFriends || [];
+  if(pvAll){
+    h += '<p class="muted" style="margin-top:10px">المفتاح فوق مقفول على الكل، فالاختيارات تحت مش شغالة دلوقتي.</p>';
+  }
+  if(list.length){
+    h += '<p class="field">واحد واحد:</p>' + list.map(function(p){
+      var hidden = !!pvMap[p.id];
+      return '<div class="lrow"><img class="av" src="' + avSrc(p.avatar) + '" alt="">' +
+        '<div class="who"><b>' + esc(p.username || 'مستخدم') + '</b><span>' + (hidden ? 'مش شايف أرقامك' : 'شايف أرقامك') + '</span></div>' +
+        '<button class="btn ' + (hidden ? 'secondary' : 'ghost') + '" data-a="pv-friend" data-id="' + esc(p.id) + '">' + (hidden ? 'اسمح له' : 'اخفي عنه') + '</button></div>';
+    }).join('');
+  } else {
+    h += '<p class="muted">لسه مفيش أصحاب. لما تضيف حد هيظهر هنا وتقدر تخفي عنه أرقامك.</p>';
+  }
+  return h + '</div>';
 }
 
 function accountHTML(){
@@ -419,7 +535,9 @@ function accountHTML(){
     '<img class="av lg" src="' + avSrc(profile && profile.avatar) + '" alt="">' +
     '<div class="t"><b>' + esc(name || 'من غير اسم') + (profile && profile.is_owner ? '<span class="badge-owner">أونر</span>' : '') + '</b>' +
     '<span class="muted" style="font-size:14px">' + esc(session.user.email || '') + '</span></div></div>' +
-    noteHTML();
+    noteHTML() +
+    (profile && profile.is_owner && name ? '<p class="muted" style="margin:6px 0 0">اسمك اللي الناس تضيفك بيه: <b style="direction:ltr;unicode-bidi:isolate">' + esc(name) + '</b> ' +
+      '<button class="btn ghost" style="min-height:32px;padding:4px 10px;font-size:13px" data-a="copy-name">انسخ الاسم</button></p>' : '');
 
   if(!name){
     h += '<label class="field" for="au-name">اختار اسمك في الموقع</label><input class="inp" id="au-name" type="text" placeholder="مثال: ammar" style="direction:rtl;text-align:right" value="' + esc(draft.name) + '">' +
@@ -431,6 +549,7 @@ function accountHTML(){
       '<div class="row" style="margin-top:12px"><button class="btn secondary" data-a="save-name">حفظ التغييرات</button></div>';
   }
 
+  h += privacyHTML();
   h += '<div class="row" style="margin-top:16px">' +
     '<button class="btn secondary" data-a="friends">أصدقائي</button>' +
     (profile && profile.is_owner ? '<button class="btn secondary" data-a="owner">صفحة الأونر</button>' : '') +
@@ -546,7 +665,7 @@ function loadRank(){
       return '<div class="lrow"><span class="rank">' + ar(i + 1) + '</span>' +
         '<img class="av sm" src="' + avSrc(u.av) + '" alt="">' +
         '<div class="who"><b>' + esc(u.uname || 'مستخدم جديد') + (u.u_id === me ? ' <span class="chip">أنت</span>' : '') + '</b>' +
-        '<span>النهاردة ' + ar(u.n_today) + ' · معروف ' + ar(u.n_known) + ' · باقي ' + ar(left) + '</span></div></div>';
+        '<span>النهاردة ' + ar(u.n_today) + ' · معروف ' + ar(u.n_known) + ' · باقي ' + ar(left) + '</span></div>' + addMeBtn(u.u_id) + '</div>';
     }).join('');
   });
 }
@@ -836,7 +955,8 @@ function repaintAvatar(){
   var grid = document.querySelector('.avgrid');
   if(grid){
     Array.prototype.forEach.call(grid.querySelectorAll('.avopt'), function(b){
-      b.classList.toggle('sel', window.AVATAR ? (window.AVATAR.norm(b.getAttribute('data-av')) === pickAv) : false);
+      var av = b.getAttribute('data-av');
+      b.classList.toggle('sel', av === 'mephoto' ? (pickAv === 'mephoto') : (window.AVATAR ? (window.AVATAR.norm(av) === pickAv) : false));
     });
   }
   var box = document.querySelector('.cust');
@@ -943,6 +1063,18 @@ document.addEventListener('click', function(ev){
     pickAv = window.AVATAR.build(cur.skin, cur.hair, cur.colour, cur.hat === '1');
     repaintAvatar();
     if(session && profile && profile.username) saveAvatar(pickAv);
+    return;
+  }
+  if(a === 'pv-all'){ savePvAll(!pvAll); return; }
+  if(a === 'pv-friend'){ var pid = el.getAttribute('data-id'); savePvFriend(pid, !pvMap[pid]); return; }
+  if(a === 'copy-name'){
+    var nm = (profile && profile.username) || '';
+    if(!nm) return;
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(nm);
+      else { var t = document.createElement('textarea'); t.value = nm; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); }
+      toast('اتنسخ الاسم: ' + nm);
+    }catch(e){ toast('الاسم: ' + nm); }
     return;
   }
   if(a === 'pick-av'){

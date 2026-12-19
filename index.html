@@ -213,6 +213,37 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
   .noprint{display:none!important}
   #pdfstage{position:static;left:0;width:auto}
 }
+
+/* --- card header row: badges never overlap the question --- */
+.card .chead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;min-height:22px}
+.card .chead .cright{display:flex;align-items:center;gap:6px}
+.card .chead .kind,.card .chead .impdot,.card .chead .harddot{position:static;top:auto;left:auto;right:auto}
+.card .front-mid{padding-top:0}
+/* --- book page thumbnail on the card --- */
+.pimg{display:block;margin-top:14px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card-2);cursor:zoom-in;width:100%;font-family:inherit;text-align:start}
+.pimg img{width:100%;height:112px;object-fit:cover;object-position:center top;border-radius:8px;display:block;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.pimg span{display:block;font-size:13px;color:var(--muted);line-height:1.5;margin-top:6px}
+/* --- full page zoom --- */
+.zoom{position:fixed;inset:0;background:rgba(6,6,8,.97);z-index:70;overflow:auto;-webkit-overflow-scrolling:touch}
+.zoom .zbar{position:sticky;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(6,6,8,.94);color:#fff;font-size:14px;z-index:2;border-bottom:1px solid rgba(255,255,255,.12)}
+.zoom .zbar span{font-weight:700;letter-spacing:.3px}
+.zoom img{display:block;width:100%;max-width:100%;height:auto;margin:0 auto}
+.zoom.big img{width:210%;max-width:none}
+.zoom.big{overflow:auto}
+/* --- contact links --- */
+.clinks{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(max-width:430px){.clinks{grid-template-columns:1fr}}
+.clink{display:flex;align-items:center;gap:11px;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card-2);color:inherit;transition:transform .15s ease,border-color .15s ease}
+.clink:active{transform:scale(.99)}
+.clink:hover{border-color:var(--teal)}
+.clink svg{flex:0 0 auto;width:22px;height:22px}
+.clink b{display:block;font-size:15px;font-weight:800}
+.clink i{font-style:normal;font-size:13px;color:var(--muted)}
+.clink.wa svg{color:#25d366}
+.clink.addme-link{grid-column:1/-1;cursor:pointer;font-family:inherit;border-color:var(--teal);background:var(--teal-soft)}
+.clink.addme-link svg{color:var(--teal-d)}
+.clink.addme-link b{color:var(--teal-d)}
+.clink.ig svg{color:#c13584}
 </style>
 <script>
 (function(){
@@ -264,6 +295,9 @@ var KINDS = [
   {kind:'explain', label:'Explain', ar:'اشرح', prompt:'اشرح'},
   {kind:'patho', label:'PATHO', ar:'باثولوجي', prompt:'اشرح', important:true}
 ];
+var ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.55-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.73 2.65 4.2 3.71.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>';
+var ICON_IG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.96.24 2.65.51.71.28 1.31.65 1.9 1.25.6.59.97 1.19 1.25 1.9.27.69.46 1.48.51 2.65.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.96-.51 2.65-.28.71-.65 1.31-1.25 1.9-.59.6-1.19.97-1.9 1.25-.69.27-1.48.46-2.65.51-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.96-.24-2.65-.51a5.3 5.3 0 0 1-1.9-1.25 5.3 5.3 0 0 1-1.25-1.9c-.27-.69-.46-1.48-.51-2.65C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.24-1.96.51-2.65.28-.71.65-1.31 1.25-1.9.59-.6 1.19-.97 1.9-1.25.69-.27 1.48-.46 2.65-.51C8.42 2.17 8.8 2.16 12 2.16zm0 1.8c-3.15 0-3.5.01-4.73.07-.9.04-1.39.19-1.71.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.13.32-.28.81-.32 1.71-.06 1.23-.07 1.58-.07 4.73s.01 3.5.07 4.73c.04.9.19 1.39.32 1.71.17.43.37.74.69 1.06.32.32.63.52 1.06.69.32.13.81.28 1.71.32 1.23.06 1.58.07 4.73.07s3.5-.01 4.73-.07c.9-.04 1.39-.19 1.71-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.13-.32.28-.81.32-1.71.06-1.23.07-1.58.07-4.73s-.01-3.5-.07-4.73c-.04-.9-.19-1.39-.32-1.71a2.9 2.9 0 0 0-.69-1.06 2.9 2.9 0 0 0-1.06-.69c-.32-.13-.81-.28-1.71-.32-1.23-.06-1.58-.07-4.73-.07zm0 3.06a4.98 4.98 0 1 1 0 9.96 4.98 4.98 0 0 1 0-9.96zm0 1.8a3.18 3.18 0 1 0 0 6.36 3.18 3.18 0 0 0 0-6.36zm6.34-2.02a1.16 1.16 0 1 1-2.33 0 1.16 1.16 0 0 1 2.33 0z"/></svg>';
+var ICON_ADD = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.87 0-7 1.79-7 4v3h11.35A6.5 6.5 0 0 1 13 15.5c0-1.1.28-2.14.77-3.05A15.6 15.6 0 0 0 9 13zm8.5 0a1 1 0 0 1 1 1v2.5H21a1 1 0 1 1 0 2h-2.5V21a1 1 0 1 1-2 0v-2.5H14a1 1 0 1 1 0-2h2.5V14a1 1 0 0 1 1-1z"/></svg>';
 var ARD = '٠١٢٣٤٥٦٧٨٩';
 function langNow(){ return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'ar'; }
 function ar(n){ if(langNow() === 'en') return String(n); return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
@@ -284,7 +318,7 @@ var view = document.getElementById('view');
 var modal = document.getElementById('modal');
 var toastEl = document.getElementById('toast');
 
-var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', mode:'repeat', pendingKind:'moa', drug:'' };
+var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:'repeat', pendingKind:'moa', drug:'' };
 
 function fireChange(){ try{ if(window.MARO_ONCHANGE) window.MARO_ONCHANGE(); }catch(e){} }
 function saveMine(){ store.set('maro.cards.v1', mine); fireChange(); }
@@ -365,7 +399,7 @@ function allCards(){
   });
   PATHO.forEach(function(e){
     out.push({id:e.id, kind:'patho', name:e.q, prompt:'اشرح', answer:e.a, comps:[],
-      chapter:e.ch || '', chapterFull:e.ch || '', imp:e.imp || '', lang:'en', gloss:''});
+      chapter:e.ch || '', chapterFull:e.ch || '', imp:e.imp || '', lang:'en', gloss:'', img:e.img || '', grp:e.grp || 'p1'});
   });
   EXPLAIN.forEach(function(e, i){
     var m = /SECTION\s+(\d+)/.exec(e.sec || '');
@@ -511,7 +545,7 @@ function renderHome(){
   });
   var sp = statsFor(cards, 'patho'), kp = kindInfo('patho');
   html += '<button class="section patho" data-act="open" data-kind="patho"><span class="ptop"><span class="name">' + kp.label + '</span><span class="badge-important">مهم</span></span>' +
-    '<span class="ar">' + kp.ar + ' — بالسنين</span><span class="count">' + ar(sp.total) + ' كارت' + (sp.hard ? ' · ' + ar(sp.hard) + ' صعب' : '') + '</span></button>';
+    '<span class="ar">' + kp.ar + ' — بالفصول</span><span class="count">' + ar(sp.total) + ' كارت' + (sp.hard ? ' · ' + ar(sp.hard) + ' صعب' : '') + '</span></button>';
   var s3 = statsFor(cards, 'explain'), k3 = kindInfo('explain');
   html += '<button class="section secondary" data-act="open" data-kind="explain"><span><span class="name">' + k3.label + ' — Pharma</span><span class="ar" style="display:block">' + k3.ar + ' · Dr. Moussa / VIP Academy</span></span>' +
     '<span class="count">' + ar(s3.total) + ' كارت' + (s3.hard ? ' · ' + ar(s3.hard) + ' صعب' : '') + '</span></button>';
@@ -519,6 +553,14 @@ function renderHome(){
     '<div class="row"><button class="btn secondary" data-act="open" data-kind="all">ذاكر التلاتة مع بعض</button>' +
     '<button class="btn ghost" data-act="sheet">ورقة الصعب + PDF</button>' +
     '<button class="btn ghost" data-act="review">قائمة المراجعة (' + ar(reviewIds.length) + ')</button></div></div>';
+  html += '<div class="panel"><h2>تواصل مع المطور</h2><div class="clinks">' +
+    '<a class="clink wa" href="https://wa.me/201118963260" target="_blank" rel="noopener">' + ICON_WA +
+    '<span><b>واتساب</b><i dir="ltr">+20 111 896 3260</i></span></a>' +
+    '<a class="clink ig" href="https://instagram.com/zqczi" target="_blank" rel="noopener">' + ICON_IG +
+    '<span><b>إنستجرام</b><i dir="ltr">@zqczi</i></span></a>' +
+    '<button class="clink addme-link" type="button" data-act="add-me">' + ICON_ADD +
+    '<span><b>أضفني</b><i>ابعتلي طلب صداقة على الموقع</i></span></button>' +
+    '</div></div>';
 
   var groups = drugChapters();
   if(groups.length){
@@ -615,6 +657,14 @@ function renderKind(){
   var list = state.kind === 'review' ? reviewCards() : (state.kind === 'all' ? cards : ofKind(cards, state.kind));
   var allOfKind = list.slice();
   if(state.year) list = list.filter(function(c){ return c.chapter === state.year || c.year === state.year; });
+  var grpRow = '';
+  if(state.kind === 'patho'){
+    var n1 = allOfKind.filter(function(c){ return c.grp !== 'p2'; }).length;
+    var n2 = allOfKind.filter(function(c){ return c.grp === 'p2'; }).length;
+    grpRow = '<div class="row" style="margin-bottom:10px"><span class="muted" style="align-self:center">المجموعة:</span>' +
+      chipHTML(state.grp !== 'p2', 'pick-group', 'p1', 'Pathology', n1) +
+      chipHTML(state.grp === 'p2', 'pick-group', 'p2', 'Pathology 2', n2) + '</div>';
+  }
   var label = state.kind === 'all' ? 'التلاتة مع بعض'
     : (state.kind === 'explain' ? 'Explain — Pharma'
     : (state.kind === 'review' ? 'قائمة المراجعة' : kindInfo(state.kind).label + ' — ' + kindInfo(state.kind).ar));
@@ -624,6 +674,7 @@ function renderKind(){
     '<h1>' + esc(label) + '</h1>';
   html += '<div class="row" style="margin-bottom:12px"><button class="btn ' + (state.onlyHard ? 'sel' : 'ghost') + '" data-act="only-hard">الصعب بس</button>' +
     '<span class="muted" style="align-self:center">' + ar(hardCount) + ' كارت معلّم صعب</span></div>';
+  html += grpRow;
   var years = [];
   allOfKind.forEach(function(c){ if(c.chapter && years.indexOf(c.chapter) < 0) years.push(c.chapter); });
   years.sort(function(a, b){
@@ -662,8 +713,8 @@ function renderKind(){
       '<div class="progress"><span style="width:' + pct + '%"></span></div>';
     var kk = kindInfo(current.kind);
     if(state.flipped){
-      html += '<div class="card fade" data-act="flip"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
-        (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">مهم</span>' : '')) + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') +
+      html += '<div class="card fade" data-act="flip"><div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
+        '<span class="cright">' + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">مهم</span>' : '')) + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') + '</span></div>' +
         '<div><p class="sm-name en">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.name) + '</p>' +
         '<p class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + esc(current.answer) + '</p>' +
         (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') +
@@ -672,11 +723,11 @@ function renderKind(){
           if(!m.length) return '';
           return '<div class="mnem"><span class="mlab">بصمة MARO</span>' +
             m.map(function(l){ return '<b>' + l + '</b>'; }).join('<i>·</i>') + '</div>';
-        })() + '</div>' +
+        })() + (current.img ? '<button class="pimg" data-act="zoom" data-src="' + esc(current.img) + '"><img src="' + esc(current.img) + '" alt=""><span>صفحة الكتاب · اضغط للتكبير</span></button>' : '') + '</div>' +
         '<span class="hint">دوس تاني ترجع للسؤال</span></div>';
     } else {
-      html += '<div class="card fade" data-act="flip"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
-        (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">مهم</span>' : '')) + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') +
+      html += '<div class="card fade" data-act="flip"><div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
+        '<span class="cright">' + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">مهم</span>' : '')) + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') + '</span></div>' +
         '<div class="front-mid"><p class="drug' + (current.lang === 'en' ? ' long en-block' : ' en') + '">' + esc(current.name) + '</p>' +
         '<p class="prompt">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.prompt) + '</p></div>' +
         '<span class="hint">دوس على الكارت تشوف الإجابة</span></div>';
@@ -747,6 +798,7 @@ function startRound(cards){
 function roundCards(){
   var cards = allCards();
   var list = state.kind === 'review' ? reviewCards() : (state.kind === 'all' ? cards : ofKind(cards, state.kind));
+  if(state.kind === 'patho' && state.grp === 'p2') list = list.filter(function(c){ return c.grp === 'p2'; });
   if(state.year) list = list.filter(function(c){ return c.chapter === state.year || c.year === state.year; });
   if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
   return state.onlyHard ? list.filter(function(c){ return isHard(c.id); }) : list;
@@ -864,6 +916,19 @@ view.addEventListener('click', function(ev){
   }
   if(act === 'restart'){ startRound(roundCards()); render(); return; }
   if(act === 'toggle-done'){ toggleDone(currentDeckKey()); render(); return; }
+  if(act === 'zoom'){ openZoom(el.getAttribute('data-src')); return; }
+  if(act === 'zoom-big'){
+    var z = modal.querySelector('.zoom');
+    if(z){ z.classList.toggle('big'); el.textContent = z.classList.contains('big') ? 'صغّر' : 'كبّر'; }
+    return;
+  }
+  if(act === 'add-me'){ if(window.MARO_ADDFRIEND) window.MARO_ADDFRIEND(); else toast('سجل دخول الأول عشان تضيفني.'); return; }
+  if(act === 'pick-group'){
+    state.grp = el.getAttribute('data-grp') || 'p1';
+    state.year = '';
+    startRound(roundCards());
+    render(); return;
+  }
   if(act === 'flip'){ if(justSwiped) return; state.flipped = !state.flipped; render(); return; }
   if(act === 'knew'){ markKnew(); return; }
   if(act === 'forgot'){ markForgot(); return; }
@@ -912,6 +977,16 @@ view.addEventListener('click', function(ev){
   if(act === 'pdf-all'){ makePDF(allCards(), 'MARO-all-cards'); return; }
   if(act === 'close-modal'){ modal.hidden = true; return; }
 });
+
+function openZoom(src){
+  if(!src) return;
+  modal.innerHTML = '<div class="zoom"><div class="zbar"><span>صفحة الكتاب</span>' +
+    '<span style="display:flex;gap:8px"><button class="btn ghost" data-act="zoom-big">كبّر</button>' +
+    '<button class="btn ghost" data-act="close-modal">اقفل</button></span></div>' +
+    '<img src="' + esc(src) + '" alt=""></div>';
+  modal.hidden = false;
+  if(window.MARO_I18N) window.MARO_I18N(modal);
+}
 
 function showReminder(card){
   var html = '<div class="dialog" data-act="close-modal"><div class="box" onclick="event.stopPropagation()">' +
