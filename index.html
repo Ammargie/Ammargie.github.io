@@ -431,6 +431,8 @@ p{margin:0 0 10px}
 .examline .el-lab{font-weight:900;letter-spacing:.6px;text-transform:uppercase;font-size:10.5px;color:var(--teal)}
 .examline .el-what{font-weight:700;color:var(--ink)}
 .examline .el-in{color:var(--muted);margin-left:auto}
+.examline.next2{padding:5px 10px;font-size:12px;background:transparent;border-style:dashed;opacity:.9}
+.examline.next2 .el-lab{color:var(--muted)}
 .chaprow .contlab{display:inline-block;margin-left:8px;font-size:10.5px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:var(--teal)}
 .cprog{display:block;width:100%;height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin:4px 0 2px}
 .cprog i{display:block;height:100%;background:var(--green);border-radius:3px;transition:width .2s ease}
@@ -1731,14 +1733,37 @@ function renderHome(){
       if(!ex && window.MARO_EXAMS.next) ex = window.MARO_EXAMS.next();
     }
     if(ex){
-      var ms = window.MARO_EXAMS.at(ex) - Date.now();
-      var days = Math.floor(ms / 86400000), hours = Math.floor((ms % 86400000) / 3600000);
-      var when = days >= 1 ? ar(days) + (days === 1 ? ' day' : ' days') : ar(hours) + (hours === 1 ? ' hour' : ' hours');
       var d = new Date(ex.date + 'T' + (ex.start || '00:00') + ':00');
       var dateTxt = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+      /* the sitting after this one: same day counts as one line */
+      var after = [];
+      var afterDate = '';
+      for(var ai = 1; ai < up.length && ai < 8; ai++){
+        if(!up[ai]) continue;
+        if(!afterDate){
+          if(up[ai].date === ex.date) continue;   /* another sitting the same day */
+          afterDate = up[ai].date;
+        }
+        if(up[ai].date !== afterDate) break;
+        after.push(up[ai]);
+      }
+      var afterTxt = '';
+      if(after.length){
+        var seen = {};
+        var names = [];
+        after.forEach(function(a){
+          var nm = String(a.name || a.title || a.sub || '').split('\u00b7')[0].trim();
+          if(nm && !seen[nm]){ seen[nm] = 1; names.push(nm); }
+        });
+        var ad = new Date(after[0].date + 'T' + (after[0].start || '00:00') + ':00');
+        afterTxt = names.join(' and ') + ' \u00b7 ' + ad.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+      }
+      window.__examCfg = { a: ex };
       examLine = '<div class="examline"><span class="el-lab">Next exam</span>' +
         '<span class="el-what">' + esc(ex.name || ex.title || ex.sub || '') + '</span>' +
-        '<span class="el-in">in ' + when + ' \u00b7 ' + esc(dateTxt) + '</span></div>';
+        '<span class="el-in" id="el-in">in ' + ar('0d 00h 00m 00s') + ' \u00b7 ' + esc(dateTxt) + '</span></div>' +
+        (afterTxt ? '<div class="examline next2"><span class="el-lab">Then</span>' +
+          '<span class="el-what">' + esc(afterTxt) + '</span></div>' : '');
     }
   }catch(e){}
   var html = examLine +
@@ -1751,6 +1776,32 @@ function renderHome(){
     '</div>' +
     '<div class="row" style="margin-top:14px"><button class="btn ghost" data-act="reset-progress" style="flex:1">Reset progress</button></div>';
   view.innerHTML = html;
+  startExamTicker();
+}
+
+/* the line counts down live: days, hours, minutes and seconds, once a second */
+function examLeft(ex){
+  var ms = window.MARO_EXAMS.at(ex) - Date.now();
+  if(ms <= 0) return 'now';
+  var d = Math.floor(ms / 86400000);
+  var h = Math.floor((ms % 86400000) / 3600000);
+  var m = Math.floor((ms % 3600000) / 60000);
+  var sec = Math.floor((ms % 60000) / 1000);
+  function two(n){ return (n < 10 ? '0' : '') + n; }
+  return 'in ' + (d ? d + 'd ' : '') + two(h) + 'h ' + two(m) + 'm ' + two(sec) + 's';
+}
+function startExamTicker(){
+  if(window.__examTimer){ clearInterval(window.__examTimer); window.__examTimer = null; }
+  if(!window.__examCfg || !window.MARO_EXAMS) return;
+  var tick = function(){
+    var el = document.getElementById('el-in');
+    if(!el){ if(window.__examTimer){ clearInterval(window.__examTimer); window.__examTimer = null; } return; }
+    var ex = window.__examCfg.a;
+    var dt = new Date(ex.date + 'T' + (ex.start || '00:00') + ':00');
+    el.textContent = ar(examLeft(ex)) + ' \u00b7 ' + dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  };
+  tick();
+  window.__examTimer = setInterval(tick, 1000);
 }
 
 function renderDoctor(){
