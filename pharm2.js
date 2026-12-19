@@ -2313,8 +2313,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.11",
   "img": "pages/m/cn/p-05.webp",
-  "moa": "block Na⁺ channels",
-  "uses": "focal and generalized tonic-clonic seizures"
+  "moa": "Agents: phenytoin, carbamazepine, lamotrigine, lacosamide, oxcarbazepine, zonisamide, eslicarbazepine. Block Na+ channels → ↓ sustained high-frequency firing.",
+  "uses": "Focal seizures, generalized tonic-clonic seizures; status epilepticus (IV formulations)."
  },
  {
   "id": "mm-t-type-ca-blockers-ethosuximide-valproat",
@@ -2323,8 +2323,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.11",
   "img": "pages/m/cn/p-05.webp",
-  "moa": "block T-type Ca²⁺",
-  "uses": "absence seizures"
+  "moa": "Agents: ethosuximide, valproate. Block T-type Ca+2 channels (absence seizures).",
+  "uses": "Absence seizures."
  },
  {
   "id": "mm-2-ligands-gabapentin-pregabalin",
@@ -2333,8 +2333,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.11",
   "img": "pages/m/cn/p-05.webp",
-  "moa": "block α2δ Ca²⁺",
-  "uses": "focal seizures; neuropathic pain"
+  "moa": "Agents: gabapentin, pregabalin (via α2δ subunit) block presynaptic N-type channels → ↓ glutamate release.",
+  "uses": "Focal seizures; neuropathic pain, anxiety, fibromyalgia (gabapentinoids)."
  },
  {
   "id": "mm-gaba-a-modulators-bdzs-phenobarbital-gan",
@@ -2343,8 +2343,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.11",
   "img": "pages/m/cn/p-05.webp",
-  "moa": "potentiate GABA-A",
-  "uses": "seizures; status epilepticus"
+  "moa": "Agents: benzodiazepines, phenobarbital, ganaxolone. Positive allosteric modulation of GABAA receptors.",
+  "uses": "Acute/rescue use and status epilepticus (BDZs); focal and generalized tonic-clonic (phenobarbital)."
  },
  {
   "id": "mm-gaba-availability-vigabatrin-tiagabine",
@@ -2353,8 +2353,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.11",
   "img": "pages/m/cn/p-05.webp",
-  "moa": "raise synaptic GABA",
-  "uses": "focal seizures, as adjuncts"
+  "moa": "Agents: vigabatrin (GABA-T inhibitor), tiagabine (GABA reuptake inhibitor) → ↑ GABA availability.",
+  "uses": "Focal seizures — vigabatrin for refractory focal seizures, tiagabine as adjunctive therapy."
  },
  {
   "id": "mm-glutamate-reduction-perampanel-levetirac",
@@ -2363,8 +2363,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.11",
   "img": "pages/m/cn/p-05.webp",
-  "moa": "AMPA block / SV2A",
-  "uses": "focal and generalized seizures"
+  "moa": "Agents: perampanel — AMPA receptor antagonism. Agents: levetiracetam (SV2A modulation) → ↓ presynaptic glutamate release.",
+  "uses": "Focal and generalized seizures; levetiracetam broad-spectrum including juvenile myoclonic epilepsy."
  },
  {
   "id": "mm-phenytoin",
@@ -2373,8 +2373,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.12",
   "img": "pages/m/cn/p-05.webp",
-  "moa": "Na⁺ channel block",
-  "uses": "focal seizures; generalized tonic-clonic seizures; status epilepticus (IV)"
+  "moa": "Blocks voltage-gated Na+ channels (use-dependent block). Stabilizes inactive state. Nonlinear kinetics: ZERO-ORDER at therapeutic doses; saturable hepatic metabolism (CYP2C9/2C19); SMALL DOSE INCREASES → DISPROPORTIONATELY LARGE ↑ in plasma levels.",
+  "uses": "Focal seizures, generalized tonic-clonic seizures. IV formulation for status epilepticus. History: oldest non-sedating antiseizure medication (1938); now NOT first-line due to adverse effects and drug interactions."
  },
  {
   "id": "mm-fosphenytoin",
@@ -2383,8 +2383,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.12",
   "img": "pages/m/cn/p-05.webp",
-  "moa": "phenytoin prodrug",
-  "uses": "status epilepticus (IV)"
+  "moa": "Water-soluble prodrug of phenytoin → safer IV alternative. Phenytoin itself is poorly water-soluble with a propylene glycol vehicle → cardiac arrhythmias, hypotension, local tissue necrosis.",
+  "uses": "IV use where phenytoin's vehicle would be unsafe — status epilepticus."
  },
  {
   "id": "mm-carbamazepine",
@@ -2393,8 +2393,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.13",
   "img": "pages/m/cn/p-05.webp",
-  "moa": "Na⁺ channel block",
-  "uses": "focal and focal-to-bilateral tonic-clonic seizures, first-line; trigeminal neuralgia, first choice; bipolar disorder, mood stabilizer"
+  "moa": "Blocks voltage-gated Na+ channels in sustained high-frequency firing neurons (use-dependent block). Autoinduction: induces its own metabolism (CYP3A4); t½ initially 25–65h → reduces to 12–17h with chronic use. Toxic metabolite: epoxide metabolite (CBZ-E) contributes to neurotoxicity — diplopia, ataxia.",
+  "uses": "First-line for focal seizures and focal-to-bilateral tonic-clonic. First choice for trigeminal neuralgia. Mood stabilizer in bipolar disorder."
  },
  {
   "id": "mm-oxcarbazepine-eslicarbazepine",
@@ -2403,8 +2403,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.14",
   "img": "pages/m/cn/p-05.webp",
-  "moa": "Na⁺ channel block",
-  "uses": "focal seizures; generalized tonic-clonic seizures"
+  "moa": "Same as carbamazepine: Na+ channel blockade. Weaker CYP inducer than carbamazepine; no autoinduction; no epoxide metabolite; fewer interactions.",
+  "uses": "Focal seizures. Advantage: no autoinduction, no epoxide, fewer interactions."
  },
  {
   "id": "mm-phenobarbital-2",
@@ -2413,8 +2413,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.15",
   "img": "pages/m/cn/p-06.webp",
-  "moa": "GABA-A modulation",
-  "uses": "focal and generalized tonic-clonic seizures; status epilepticus (IV)"
+  "moa": "Positive allosteric modulator of GABAA receptors, which is a separate site from benzodiazepines. Also reduces glutamate release. At anesthetic doses: directly activates GABAA chloride channel.",
+  "uses": "Focal seizures, generalized tonic-clonic. IV for status epilepticus. Still widely used in developing countries due to low cost. History: oldest available antiseizure medication (introduced 1912); no longer first-line due to sedation and interactions."
  },
  {
   "id": "mm-valproate-divalproex",
@@ -2423,8 +2423,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.17",
   "img": "pages/m/cn/p-06.webp",
-  "moa": "↑GABA, Na⁺ and T-type block",
-  "uses": "tonic-clonic, absence, myoclonic, atonic and focal seizures; juvenile myoclonic epilepsy, drug of choice; bipolar mood stabilizer; migraine prophylaxis"
+  "moa": "Multiple: ↑ brain GABA (mechanism unclear). Blocks sustained Na+ channel firing. Blocks T-type Ca+2 channels. May also modulate GABA-T and GAD.",
+  "uses": "BROAD-SPECTRUM first-line antiseizure medication; also mood stabilizer (bipolar), migraine prophylaxis. Seizure types: generalized tonic-clonic, absence, myoclonic, atonic; also focal seizures. DRUG OF CHOICE for juvenile myoclonic epilepsy."
  },
  {
   "id": "mm-ethosuximide",
@@ -2433,8 +2433,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.19",
   "img": "pages/m/cn/p-06.webp",
-  "moa": "T-type Ca²⁺ block",
-  "uses": "absence seizures, drug of choice (childhood absence epilepsy)"
+  "moa": "Blocks T-type (low-threshold) Ca+2 channels in thalamic neurons → interrupts 3-Hz spike-and-wave discharge characteristic of absence seizures.",
+  "uses": "DRUG OF CHOICE for absence seizures (childhood absence epilepsy). Ineffective against tonic-clonic or focal seizures."
  },
  {
   "id": "mm-diazepam-lorazepam",
@@ -2443,7 +2443,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.19",
   "img": "pages/m/cn/p-06.webp",
-  "uses": "acute seizures and status epilepticus (IV, rectal or intranasal)"
+  "uses": "Acute seizures and status epilepticus (IV/rectal/intranasal). Lorazepam preferred (longer CNS duration, less redistribution). Diazepam rectal gel: home use for acute repetitive seizures (seizure clusters), patient/caregiver administered.",
+  "moa": "Positive allosteric modulation of GABAA receptors."
  },
  {
   "id": "mm-clonazepam",
@@ -2452,8 +2453,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.19",
   "img": "pages/m/cn/p-06.webp",
-  "moa": "GABA-A potentiation",
-  "uses": "long-term absence, myoclonic and atonic seizures"
+  "moa": "Positive allosteric modulation of GABAA receptors.",
+  "uses": "Oral long-term use: effective for absence, myoclonic, and atonic seizures. TOLERANCE develops with chronic use."
  },
  {
   "id": "mm-midazolam-2",
@@ -2462,7 +2463,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.19",
   "img": "pages/m/cn/p-06.webp",
-  "uses": "acute seizures (IV, intranasal, buccal or IM); seizure clusters at home (nasal spray)"
+  "uses": "Acute seizures (status epilepticus) IV/intranasal/buccal/intramuscular; intranasal effective when IV access unavailable; midazolam nasal spray for home use in seizure clusters.",
+  "moa": "Positive allosteric modulation of GABAA receptors."
  },
  {
   "id": "mm-lamotrigine",
@@ -2471,8 +2473,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.20",
   "img": "pages/m/cn/p-06.webp",
-  "moa": "Na⁺ channel block",
-  "uses": "focal, generalized tonic-clonic and absence seizures; bipolar disorder"
+  "moa": "Na+ channel blocker (use-dependent). Also may reduce presynaptic glutamate release. Metabolized by glucuronidation, t½ 25h (monotherapy), dramatically altered by interactions.",
+  "uses": "Effective for focal seizures, generalized tonic-clonic, absence (less effective than ethosuximide/valproate). Also used in bipolar disorder."
  },
  {
   "id": "mm-levetiracetam",
@@ -2481,8 +2483,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.21",
   "img": "pages/m/cn/p-07.webp",
-  "moa": "SV2A binding",
-  "uses": "focal, juvenile myoclonic and generalized tonic- clonic seizures; status epilepticus (IV)"
+  "moa": "Binds SV2A (synaptic vesicle protein 2A), ubiquitous presynaptic integral membrane protein → modulates vesicle exocytosis → reduces neurotransmitter release.",
+  "uses": "Broad-spectrum: focal seizures, juvenile myoclonic epilepsy, generalized tonic-clonic. IV formulation for status epilepticus. Pharmacokinetics: rapidly absorbed, minimal protein binding (<10%), NOT hepatically metabolized by CYP system, RENAL excretion."
  },
  {
   "id": "mm-brivaracetam",
@@ -2491,8 +2493,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.21",
   "img": "pages/m/cn/p-07.webp",
-  "moa": "SV2A, higher affinity",
-  "uses": "focal seizures"
+  "moa": "Analog of levetiracetam. Also binds SV2A: higher affinity, may have better tolerability profile.",
+  "uses": "Focal seizures — as an analog of levetiracetam with higher SV2A affinity."
  },
  {
   "id": "mm-gabapentin",
@@ -2501,8 +2503,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.22",
   "img": "pages/m/cn/p-07.webp",
-  "moa": "α2δ ligand",
-  "uses": "focal seizures; neuropathic pain (diabetic neuropathy, postherpetic neuralgia, first- line); anxiety disorders; fibromyalgia"
+  "moa": "Bind α2δ-1 subunit of voltage-gated Ca2+ channels, particularly at presynaptic excitatory terminals → ↓ Ca2+ influx → ↓ glutamate and substance P release. NO effect on GABA synthesis, release, or metabolism.",
+  "uses": "1. Epilepsy use: focal seizures ONLY (not effective for generalized seizures). 2. Non-epilepsy uses: neuropathic pain (first-line for diabetic neuropathy, postherpetic neuralgia); anxiety disorders; fibromyalgia; pregabalin: controlled substance."
  },
  {
   "id": "mm-topiramate",
@@ -2511,8 +2513,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.23",
   "img": "pages/m/cn/p-07.webp",
-  "moa": "Na⁺, GABA-A, AMPA, carbonic anhydrase",
-  "uses": "focal and primary generalized seizures; migraine prophylaxis; obesity with phentermine"
+  "moa": "Multiple: (1) Na+ channel blockade. (2) GABAA positive allosteric modulation. (3) AMPA/kainate receptor antagonism. (4) carbonic anhydrase inhibition (weak).",
+  "uses": "1. Broad-spectrum: focal seizures, primary generalized seizures. 2. Also migraine prophylaxis. 3. Obesity (combined with phentermine)."
  },
  {
   "id": "mm-vigabatrin",
@@ -2521,8 +2523,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.25",
   "img": "pages/m/cn/p-07.webp",
-  "moa": "irreversible GABA transaminase block",
-  "uses": "focal seizures refractory to other drugs"
+  "moa": "Specific, IRREVERSIBLE inhibitor of GABA-T (GABA transaminase) → ↑ brain GABA concentrations.",
+  "uses": "Focal seizures refractory to other treatments. MAJOR adverse effect: IRREVERSIBLE VISUAL FIELD DEFECTS (30–50% of patients) — retinal damage from GABA accumulation in Müller cells, peripheral constriction → tunnel vision, detected by formal perimetry; baseline and periodic ophthalmologic evaluation required."
  },
  {
   "id": "mm-tiagabine",
@@ -2531,8 +2533,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.25",
   "img": "pages/m/cn/p-07.webp",
-  "moa": "GAT-1 reuptake block",
-  "uses": "adjunctive focal seizures; off-label in bipolar disorder and anxiety"
+  "moa": "Blocks GABA reuptake transporter (GAT-1) → ↑ synaptic GABA.",
+  "uses": "Adjunctive therapy for focal seizures; off-label for bipolar disorder and anxiety."
  },
  {
   "id": "mm-zonisamide",
@@ -2541,8 +2543,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-Seizure Drugs",
   "book": "book p.25",
   "img": "pages/m/cn/p-07.webp",
-  "moa": "Na⁺ + T-type block",
-  "uses": "adjunctive focal and myoclonic seizures; off-label in migraine and Parkinson disease"
+  "moa": "Multiple: 1. Na+ channel blockade. 2. T-type Ca+2 channel blockade. 3. carbonic anhydrase inhibition.",
+  "uses": "1. Adjunctive for focal seizures. 2. Also myoclonic seizures, off-label for migraine. 3. Parkinson disease."
  },
  {
   "id": "mm-dantrolene",
