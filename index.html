@@ -1300,6 +1300,7 @@ function renderKind(){
         '<p class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + esc(current.answer) + '</p>' +
         (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') +
         (function(){
+          if(current.kind === 'tarek') return '';
           var m = mnemonicFor(current);
           if(!m.length) return '';
           return '<div class="mnem"><span class="mlab">بصمة MARO</span>' +
