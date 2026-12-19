@@ -2331,8 +2331,14 @@ function markKnew(){
   flyOut('right', function(){
     state.back = state.back || []; if(state.queue.length) state.back.push(state.queue[0]);
     pushHist();
-    if(state.queue.length){ status[state.queue[0]] = 'known'; statusAt[state.queue[0]] = Date.now(); saveStatus(); clearSkip(state.queue[0]); state.i = (state.i || 0) + 1; state.queue.shift(); }
-    state.flipped = false; state.note = ''; render();
+    if(state.queue.length){
+      status[state.queue[0]] = 'known'; statusAt[state.queue[0]] = Date.now(); saveStatus(); clearSkip(state.queue[0]);
+      state.i = (state.i || 0) + 1;
+      /* the last card is not taken away: the deck stays open on it until he taps Back */
+      if(state.queue.length > 1){ state.queue.shift(); state.note = ''; }
+      else { state.note = 'That was the last card in this section. It stays here until you tap Back.'; }
+    }
+    state.flipped = false; render();
   });
 }
 function markForgot(){
@@ -2344,9 +2350,9 @@ function markForgotNow(){
   if(id){ status[id] = 'forgot'; statusAt[id] = Date.now(); saveStatus(); clearSkip(id); state.i = (state.i || 0) + 1; }
   if(state.mode === 'log'){
     addReview(id);
-    if(state.queue.length) state.queue.shift();
+    if(state.queue.length > 1){ state.queue.shift(); state.note = 'Saved to My mistakes - you will find it there.'; }
+    else { state.note = 'Saved to My mistakes. That was the last card; it stays here until you tap Back.'; }
     state.flipped = false;
-    state.note = 'Saved to My mistakes - you will find it there.';
     render(); return;
   }
   if(state.queue.length <= 1){ state.note = 'This is the last card in the section. You need to know it to finish.'; state.flipped = false; render(); return; }

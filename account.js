@@ -436,13 +436,15 @@ function boot(){
   if(startRecovery()) return;
   /* a device that has never signed in lands on the account page. A device that has
      goes straight into the app, even with no connection. */
-  if(!gateSigned()){ landing = true; MARO.state.view = 'account'; }
+  /* never take an open deck away from him: the account page is only a landing screen */
+  var inDeck = MARO.state && MARO.state.view === 'kind' && (MARO.state.queue || []).length > 0;
+  if(!gateSigned() && !inDeck){ landing = true; MARO.state.view = 'account'; }
   paintButton();
   if(landing) MARO.render();
   sb.auth.getSession().then(function(r){
     session = (r && r.data && r.data.session) || null;
     if(session){ gateMark(true); leaveLanding(); afterSignIn(); }
-    else if(!gateSigned()){ landing = true; MARO.state.view = 'account'; MARO.render(); }
+    else if(!gateSigned() && !(MARO.state.view === 'kind' && (MARO.state.queue || []).length)){ landing = true; MARO.state.view = 'account'; MARO.render(); }
     else paintButton();
   }).catch(function(){ paintButton(); });
   sb.auth.onAuthStateChange(function(ev, s){
