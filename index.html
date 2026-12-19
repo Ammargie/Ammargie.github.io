@@ -150,6 +150,20 @@ p{margin:0 0 10px}
 .mnem b{font-size:15px;font-weight:900;color:var(--amber);letter-spacing:.5px;text-shadow:0 0 5px rgba(214,178,92,.85),0 0 14px rgba(214,178,92,.5),0 0 26px rgba(214,178,92,.28)}
 .mnem i{font-style:normal;color:var(--muted);opacity:.45;font-size:12px}
 [data-theme="light"] .mnem b{color:#8a6a12;text-shadow:0 0 4px rgba(138,106,18,.35),0 0 10px rgba(138,106,18,.2)}
+.mnem b[class^="mc"]{text-shadow:none}
+.mnem b.mc1,.answer .mw.mc1{color:#8a6a12}
+.mnem b.mc2,.answer .mw.mc2{color:#1f6b5f}
+.mnem b.mc3,.answer .mw.mc3{color:#8c3a4e}
+.mnem b.mc4,.answer .mw.mc4{color:#3a5a94}
+.mnem b.mc5,.answer .mw.mc5{color:#5f7020}
+.mnem b.mc6,.answer .mw.mc6{color:#a3522a}
+[data-theme="dark"] .mnem b.mc1,[data-theme="dark"] .answer .mw.mc1{color:#d6b25c}
+[data-theme="dark"] .mnem b.mc2,[data-theme="dark"] .answer .mw.mc2{color:#64c2ad}
+[data-theme="dark"] .mnem b.mc3,[data-theme="dark"] .answer .mw.mc3{color:#e08a9c}
+[data-theme="dark"] .mnem b.mc4,[data-theme="dark"] .answer .mw.mc4{color:#94b0e8}
+[data-theme="dark"] .mnem b.mc5,[data-theme="dark"] .answer .mw.mc5{color:#b8cb6d}
+[data-theme="dark"] .mnem b.mc6,[data-theme="dark"] .answer .mw.mc6{color:#e5a072}
+.answer .mw{font-weight:700}
 .gloss{margin-top:12px;background:var(--gloss-bg);border:1px solid var(--gloss-line);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.85;color:var(--gloss-ink);direction:rtl;text-align:right;unicode-bidi:plaintext}
 .pdfpage .pi .pn i b.imp,.sheet .item .n span b.imp{font-weight:800;color:#b3261e;background:#fbe3e0;border-radius:6px;padding:0 5px;margin-inline-start:4px;direction:rtl;unicode-bidi:isolate;display:inline-block}
 .card .answer{font-size:17px;line-height:1.75}
@@ -946,6 +960,60 @@ function mnemonicFor(card){
   return letters.length >= 3 ? letters : [];
 }
 
+/* Key letters each carry their own colour, and the word each letter stands for carries the same colour.
+   Pharma decks only: the pathology cards keep no key. */
+var KEY_COLORS = 6;
+function keyKind(card){ return !!card && (card.kind === 'moa' || card.kind === 'uses' || card.kind === 'explain' || card.kind === 'mine'); }
+function segRanges(txt, mode){
+  var re = mode === 'nl' ? /\n+/g : (mode === 'sent' ? /[.;]\s+/g : /[,·]/g);
+  var out = [], last = 0, m;
+  re.lastIndex = 0;
+  while((m = re.exec(txt))){ out.push({s:last, e:m.index}); last = m.index + m[0].length; }
+  out.push({s:last, e:txt.length});
+  return out;
+}
+function keyPlan(card){
+  var txt = String((card && card.answer) || '');
+  if(!txt || !keyKind(card)) return {marks:[], key:[]};
+  var segs = segRanges(txt, 'nl').filter(function(r){ return txt.slice(r.s, r.e).trim().length > 8; });
+  if(segs.length < 3) segs = segRanges(txt, 'sent').filter(function(r){ return txt.slice(r.s, r.e).trim().length > 8; });
+  if(segs.length < 3){
+    var cs = segRanges(txt, 'comma').filter(function(r){ return txt.slice(r.s, r.e).trim().length > 2; });
+    if(cs.length > 8) return {marks:[], key:[]};
+    segs = cs;
+  }
+  if(segs.length < 3) return {marks:[], key:[]};
+  var marks = [], key = [], seen = {};
+  segs.forEach(function(r){
+    var piece = txt.slice(r.s, r.e);
+    var m = /[A-Za-z]/.exec(piece);
+    if(!m) return;
+    var L = m[0].toUpperCase();
+    if(seen[L]) return;
+    seen[L] = 1;
+    var ci = key.length % KEY_COLORS + 1;
+    key.push({l:L, ci:ci});
+    var a = r.s + m.index, b = a;
+    while(b < txt.length && !/\s/.test(txt.charAt(b))) b++;
+    while(b > a + 1 && /[.,;:)\]"»]/.test(txt.charAt(b - 1))) b--;
+    marks.push({s:a, e:b, ci:ci});
+  });
+  if(key.length < 3) return {marks:[], key:[]};
+  return {marks:marks, key:key};
+}
+function answerHTML(card){
+  var txt = String((card && card.answer) || '');
+  var plan = keyPlan(card);
+  if(!plan.marks.length) return {html: esc(txt), key: []};
+  var html = '', pos = 0;
+  plan.marks.forEach(function(m){
+    html += esc(txt.slice(pos, m.s)) + '<span class="mw mc' + m.ci + '">' + esc(txt.slice(m.s, m.e)) + '</span>';
+    pos = m.e;
+  });
+  html += esc(txt.slice(pos));
+  return {html: html, key: plan.key};
+}
+
 function byId(cards, id){ for(var i=0;i<cards.length;i++){ if(cards[i].id===id) return cards[i]; } return null; }
 function ofKind(cards, k){ return cards.filter(function(c){ return c.kind===k; }); }
 function hardCards(){ return allCards().filter(function(c){ return isHard(c.id); }); }
@@ -1325,6 +1393,7 @@ function renderKind(){
         '<button class="btn ghost" data-act="restart">From the start</button></div>' + grpRow + '</div>' : '') +
       '<div class="progress"><span style="width:' + pct + '%"></span></div>' + pinBar(current) + soundBar();
     var kk = kindInfo(current.kind);
+    var ans = answerHTML(current);
     if(state.flipped){
       html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
         '<span class="cright">' + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">مهم</span>' : '')) + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') + '</span></div>' +
@@ -1332,15 +1401,11 @@ function renderKind(){
           ? (current.kind === 'patho' ? (current.chapterFull || current.chapter)
              : (current.name ? current.name + ' · ' + (current.chapterFull || current.chapter) : (current.chapterFull || current.chapter)))
           : current.name) + '</p>' +
-        '<p class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + esc(current.answer) + '</p>' +
+        '<p class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + ans.html + '</p>' +
         (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') +
-        (function(){
-          if(current.kind === 'tarek') return '';
-          var m = mnemonicFor(current);
-          if(!m.length) return '';
-          return '<div class="mnem"><span class="mlab">بصمة MARO</span>' +
-            m.map(function(l){ return '<b>' + l + '</b>'; }).join('<i>·</i>') + '</div>';
-        })() + (pageOf(current) ? '<button class="pimg" data-act="zoom" data-src="' + esc(pageOf(current)) + '"><span class="pwrap"><img src="' + esc(cropOf(current.id)) + '" loading="lazy" decoding="async" alt="">' + '</span><span>' + esc(current.book ? (srcLabel(current.src) + ' · ' + current.book) : pSrcLabel()) + ' · tap to zoom the whole page</span></button>' : '') + '</div>' +
+        (ans.key.length ? '<div class="mnem"><span class="mlab">بصمة MARO</span>' +
+            ans.key.map(function(x){ return '<b class="mc' + x.ci + '">' + x.l + '</b>'; }).join('<i>·</i>') + '</div>' : '') +
+        (pageOf(current) ? '<button class="pimg" data-act="zoom" data-src="' + esc(pageOf(current)) + '"><span class="pwrap"><img src="' + esc(cropOf(current.id)) + '" loading="lazy" decoding="async" alt="">' + '</span><span>' + esc(current.book ? (srcLabel(current.src) + ' · ' + current.book) : pSrcLabel()) + ' · tap to zoom the whole page</span></button>' : '') + '</div>' +
         '<span class="hint">دوس تاني ترجع للسؤال</span></div>';
     } else {
       html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
