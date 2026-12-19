@@ -20,7 +20,10 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ re
 function byId(id){ return document.getElementById(id); }
 function toast(m){ try{ MARO.toast(m); }catch(e){} }
 function go(v){ MARO.state.view = v; MARO.render(); }
-function avSrc(a){ return 'avatars/' + (AVATARS.indexOf(a) > -1 ? a : 'a1') + '.png'; }
+function avSrc(a){
+  if(window.AVATAR) return window.AVATAR.uri(a);
+  return 'avatars/' + (AVATARS.indexOf(a) > -1 ? a : 'a1') + '.png';
+}
 function enNow(){ return document.documentElement.getAttribute('data-lang') === 'en'; }
 function when(iso){
   if(!iso) return '';
@@ -58,6 +61,15 @@ var css = ''
 + '.avopt{padding:0;border:2px solid transparent;border-radius:50%;background:none;cursor:pointer;line-height:0}'
 + '.avopt img{width:100%;height:auto;border-radius:50%;display:block}'
 + '.avopt.sel{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}'
++ '.cust{margin:10px 0 4px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card-2)}'
++ '.cust .crow{display:flex;align-items:center;gap:10px;padding:6px 0}'
++ '.cust .clab{font-size:13px;font-weight:700;color:var(--muted);min-width:66px}'
++ '.cust .swrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}'
++ '.cust .sw{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}'
++ '.cust .sw.sel{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft)}'
++ '.cust .swimg{width:34px;height:34px;border-radius:50%;border:2px solid transparent;background:none;padding:0;cursor:pointer;line-height:0}'
++ '.cust .swimg img{width:100%;height:100%;border-radius:50%;display:block}'
++ '.cust .swimg.sel{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft)}'
 + '.seg{display:flex;gap:8px;margin:6px 0 14px}'
 + '.seg button{flex:1;font-family:inherit;font-size:16px;font-weight:700;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}'
 + '.seg button.sel{background:var(--sel-bg);color:var(--teal-d);border-color:var(--teal)}'
@@ -295,9 +307,31 @@ window.MARO_VIEW = function(v, el){
 
 /* ---- account / sign-up / profile ---- */
 function avatarGrid(sel){
-  return '<div class="avgrid">' + AVATARS.map(function(a){
-    return '<button type="button" class="avopt' + (a === sel ? ' sel' : '') + '" data-a="pick-av" data-av="' + a + '" aria-label="أفاتار"><img src="avatars/' + a + '.png" alt=""></button>';
+  var list = (window.AVATAR ? window.AVATAR.presets : AVATARS);
+  var cur = window.AVATAR ? window.AVATAR.norm(sel) : sel;
+  return '<div class="avgrid">' + list.map(function(a){
+    return '<button type="button" class="avopt' + (a === cur ? ' sel' : '') + '" data-a="pick-av" data-av="' + a + '" aria-label="أفاتار"><img src="' + avSrc(a) + '" alt=""></button>';
   }).join('') + '</div>';
+}
+
+function customizerHTML(sel){
+  if(!window.AVATAR) return '';
+  var p = window.AVATAR.parts(sel);
+  var skins = window.AVATAR.skins.map(function(k){
+    return '<button type="button" class="sw' + (k === p.skin ? ' sel' : '') + '" data-a="av-skin" data-v="' + k + '" style="background:' + window.AVATAR.swatch('skin', k) + '" aria-label="لون الجلد"></button>';
+  }).join('');
+  var styles = window.AVATAR.styles.map(function(k){
+    var code = window.AVATAR.build(p.skin, k, p.colour, p.hat === '1');
+    return '<button type="button" class="swimg' + (k === p.hair ? ' sel' : '') + '" data-a="av-style" data-v="' + k + '"><img src="' + avSrc(code) + '" alt=""></button>';
+  }).join('');
+  var colours = window.AVATAR.colours.map(function(k){
+    return '<button type="button" class="sw' + (k === p.colour ? ' sel' : '') + '" data-a="av-colour" data-v="' + k + '" style="background:' + window.AVATAR.swatch('hair', k) + '" aria-label="لون الشعر"></button>';
+  }).join('');
+  return '<div class="cust"><div class="crow"><span class="clab">لون الجلد</span><div class="swrow">' + skins + '</div></div>' +
+    '<div class="crow"><span class="clab">الشعر</span><div class="swrow">' + styles + '</div></div>' +
+    '<div class="crow"><span class="clab">لون الشعر</span><div class="swrow">' + colours + '</div></div>' +
+    '<div class="crow"><span class="clab">طاقية</span><button type="button" class="btn ghost' + (p.hat === '1' ? ' sel' : '') + '" data-a="av-hat">' + (p.hat === '1' ? 'شيلها' : 'لبّسها') + '</button></div>' +
+    '</div>';
 }
 
 function accountHTML(){
@@ -314,7 +348,7 @@ function accountHTML(){
       h += '<label class="field" for="au-email">الإيميل</label><input class="inp" id="au-email" type="email" autocomplete="email" placeholder="you@example.com" value="' + esc(draft.email) + '">' +
            '<label class="field" for="au-pass">الباسورد</label><input class="inp" id="au-pass" type="password" autocomplete="new-password" placeholder="٦ حروف على الأقل" value="' + esc(draft.pass) + '">' +
            '<label class="field" for="au-name">اسمك في الموقع</label><input class="inp" id="au-name" type="text" autocomplete="username" placeholder="مثال: ammar" style="direction:rtl;text-align:right" value="' + esc(draft.name) + '">' +
-           '<label class="field">اختار صورتك</label>' + avatarGrid(pickAv) +
+           '<label class="field">اختار صورتك</label>' + avatarGrid(pickAv) + customizerHTML(pickAv) + customizerHTML(pickAv) +
            '<div class="row" style="margin-top:14px"><button class="btn primary" data-a="signup" ' + (busy ? 'disabled' : '') + '>اعمل حساب</button></div>' +
            '<p class="muted" style="margin-top:10px">بعد ما تعمل الحساب، كروتك اللي على الجهاز ده هتترفع معاك تلقائي.</p>';
     } else {
@@ -337,10 +371,10 @@ function accountHTML(){
 
   if(!name){
     h += '<label class="field" for="au-name">اختار اسمك في الموقع</label><input class="inp" id="au-name" type="text" placeholder="مثال: ammar" style="direction:rtl;text-align:right" value="' + esc(draft.name) + '">' +
-      '<label class="field">اختار صورتك</label>' + avatarGrid(pickAv) +
+      '<label class="field">اختار صورتك</label>' + avatarGrid(pickAv) + customizerHTML(pickAv) + customizerHTML(pickAv) +
       '<div class="row" style="margin-top:14px"><button class="btn primary" data-a="save-name">تمام</button></div>';
   } else {
-    h += '<label class="field">صورتك</label>' + avatarGrid(profile.avatar || 'a1') +
+    h += '<label class="field">صورتك</label>' + avatarGrid(profile.avatar || 'a1') + customizerHTML(profile.avatar || 'a1') +
       '<label class="field" for="au-name">اسمك</label><input class="inp" id="au-name" type="text" value="' + esc(name) + '" style="direction:rtl;text-align:right">' +
       '<div class="row" style="margin-top:12px"><button class="btn secondary" data-a="save-name">حفظ التغييرات</button></div>';
   }
@@ -700,6 +734,33 @@ function signIn(){
   });
 }
 
+function repaintAvatar(){
+  var grid = document.querySelector('.avgrid');
+  if(grid){
+    Array.prototype.forEach.call(grid.querySelectorAll('.avopt'), function(b){
+      b.classList.toggle('sel', window.AVATAR ? (window.AVATAR.norm(b.getAttribute('data-av')) === pickAv) : false);
+    });
+  }
+  var box = document.querySelector('.cust');
+  if(box){
+    var html = customizerHTML(pickAv);
+    var tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    box.parentNode.replaceChild(tmp.firstChild, box);
+  }
+  var big = document.querySelector('.av.lg');
+  if(big) big.src = avSrc(pickAv);
+  paintButton();
+}
+
+function saveAvatar(code){
+  if(!session) return;
+  sb.from('profiles').update({ avatar: code }).eq('id', session.user.id).then(function(r){
+    if(r.error) toast(errText(r.error));
+    else { profile.avatar = code; paintButton(); }
+  });
+}
+
 function saveName(){
   if(!session) return;
   var name = ((byId('au-name') || {}).value || '').trim();
@@ -774,6 +835,18 @@ document.addEventListener('click', function(ev){
   var a = el.getAttribute('data-a');
   if(a === 'account'){ note = { text: '', kind: '' }; go('account'); return; }
   if(a === 'tab'){ tab = el.getAttribute('data-tab') || 'signup'; note = { text: '', kind: '' }; MARO.render(); return; }
+  if(a === 'av-skin' || a === 'av-style' || a === 'av-colour' || a === 'av-hat'){
+    if(!window.AVATAR) return;
+    var cur = window.AVATAR.parts(pickAv);
+    if(a === 'av-skin') cur.skin = el.getAttribute('data-v');
+    if(a === 'av-style') cur.hair = el.getAttribute('data-v');
+    if(a === 'av-colour') cur.colour = el.getAttribute('data-v');
+    if(a === 'av-hat') cur.hat = (cur.hat === '1' ? '0' : '1');
+    pickAv = window.AVATAR.build(cur.skin, cur.hair, cur.colour, cur.hat === '1');
+    repaintAvatar();
+    if(session && profile && profile.username) saveAvatar(pickAv);
+    return;
+  }
   if(a === 'pick-av'){
     pickAv = el.getAttribute('data-av') || 'a1';
     var grid = el.parentNode;
@@ -783,9 +856,7 @@ document.addEventListener('click', function(ev){
     if(session && profile && profile.username){
       profile.avatar = pickAv;
       paintButton();
-      sb.from('profiles').update({ avatar: pickAv }).eq('id', session.user.id).then(function(r){
-        if(r.error) toast(errText(r.error));
-      });
+      saveAvatar(pickAv);
     }
     return;
   }
