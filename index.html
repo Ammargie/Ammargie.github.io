@@ -901,8 +901,16 @@ EXPLAIN.forEach(function(e){
 function gradeChips(c){
   var out = '';
   if(!c) return out;
-  if(c.cat) out += '<span class="catdot">Written ' + esc(c.cat) + ' \u00b7 Ehsan</span>';
-  if(c.rep && c.rep >= 2) out += '<span class="catdot rep">Repeated ' + ar(c.rep) + '\u00d7 \u00b7 Tarek</span>';
+  var byEhsan = !!c.cat, byTarek = !!(c.rep && c.rep >= 2);
+  if(byEhsan || byTarek){
+    /* one importance per question: the letter if Ehsan gave one, then how often Dr. Tarek repeated it,
+       with both names behind the single mark */
+    var parts = [];
+    if(byEhsan) parts.push('Written ' + esc(c.cat));
+    if(byTarek) parts.push('Repeated ' + ar(c.rep) + '\u00d7');
+    out += '<span class="catdot' + (byEhsan ? '' : ' rep') + '">' + parts.join(' \u00b7 ') +
+      ' \u00b7 ' + (byEhsan && byTarek ? 'Ehsan & Tarek' : (byEhsan ? 'Ehsan' : 'Tarek')) + '</span>';
+  }
   return out;
 }
 function chapterLabel(ch){ var s = SEC_NAME[ch]; if(s) return s; return secTitle(String(ch).split('|').pop()); }
@@ -1667,7 +1675,12 @@ function renderHome(){
   /* one thin line for the next exam, nothing else around it */
   var examLine = '';
   try{
-    var ex = window.MARO_EXAMS && window.MARO_EXAMS.next ? window.MARO_EXAMS.next() : null;
+    var ex = null;
+    if(window.MARO_EXAMS){
+      var up = window.MARO_EXAMS.upcoming ? window.MARO_EXAMS.upcoming(null, 8) : [];
+      for(var ui = 0; ui < up.length; ui++){ if(up[ui] && (up[ui].name || up[ui].title || up[ui].sub)){ ex = up[ui]; break; } }
+      if(!ex && window.MARO_EXAMS.next) ex = window.MARO_EXAMS.next();
+    }
     if(ex){
       var ms = window.MARO_EXAMS.at(ex) - Date.now();
       var days = Math.floor(ms / 86400000), hours = Math.floor((ms % 86400000) / 3600000);
@@ -1675,7 +1688,7 @@ function renderHome(){
       var d = new Date(ex.date + 'T' + (ex.start || '00:00') + ':00');
       var dateTxt = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
       examLine = '<div class="examline"><span class="el-lab">Next exam</span>' +
-        '<span class="el-what">' + esc(ex.title) + '</span>' +
+        '<span class="el-what">' + esc(ex.name || ex.title || ex.sub || '') + '</span>' +
         '<span class="el-in">in ' + when + ' \u00b7 ' + esc(dateTxt) + '</span></div>';
     }
   }catch(e){}
@@ -1684,20 +1697,34 @@ function renderHome(){
     '<h1 style="margin:2px 0 4px">All sections</h1>' +
     '<p class="muted" style="margin:0 0 14px">Three doctors. Open one and solve.</p>' +
     '<div class="panel">' +
-      door('Dr. Moussa', 'Explain · MOA · Uses', n.moussa, 'open-doctor', 'moussa') +
-      door('Dr. Tarek', 'Repeated questions \u00b7 Pathology', n.tarek, 'open', '') +
-      door('Dr. Yasser', 'Explain Why · MOA · Uses', n.yasser, 'open-doctor', 'yasser') +
+      door('Pharma', 'Dr. Moussa and Dr. Yasser · Explain · MOA · Uses', n.moussa + n.yasser, 'open-pharma', '') +
+      door('Patho', 'Dr. Tarek and Mapoma · repeated questions and pathology', n.tarek, 'open-patho', '') +
     '</div>';
   view.innerHTML = html;
 }
 
 function renderDoctor(){
-  var cards = allCards().filter(function(c){ return c.kind !== 'patho' && (c.src || 'moussa') === state.src; });
-  var label = srcLabel(state.src) || 'Doctor';
+  var patho = state.pGroup === 'patho';
+  var cards = patho
+    ? allCards().filter(function(c){ return c.kind === 'tarek' || c.kind === 'patho'; })
+    : allCards().filter(function(c){ return c.kind !== 'patho' && c.kind !== 'tarek'; });
+  var label = patho ? 'Patho' : 'Pharma';
   var html = '<div class="bar"><button class="btn ghost" data-act="home">All sections</button>' +
     '<span class="chip">' + ar(cards.length) + ' cards</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
     '<p class="muted">Choose the part you want to study.</p><div class="sections">';
+  if(patho){
+    var tk = cards.filter(function(c){ return c.kind === 'tarek'; });
+    var pk = cards.filter(function(c){ return c.kind === 'patho'; });
+    html += '<button class="section primary" data-act="open" data-kind="tarek"><span><span class="name">Dr. Tarek \u00b7 repeated questions</span>' +
+      '<span class="ar" style="display:block">Systemic pathology, by system</span></span><span class="count">' + ar(tk.length) + ' cards</span></button>';
+    html += '<button class="section secondary" data-act="open" data-kind="patho"><span><span class="name">Pathology \u00b7 Mapoma</span>' +
+      '<span class="ar" style="display:block">His own book</span></span><span class="count">' + ar(pk.length) + ' cards</span></button>';
+    html += '</div></div>';
+    view.innerHTML = html;
+    document.getElementById('topnote').textContent = ar(hardCards().length) + ' cards marked hard';
+    return;
+  }
   ['explain','moa','uses'].forEach(function(k){
     var list = cards.filter(function(c){ return c.kind === k; });
     if(!list.length) return;
@@ -1732,7 +1759,7 @@ function renderSetup(){
     if(na) return -1; if(nb) return 1; return 0;
   });
   var srcRow2 = '';
-  if(!state.src && (kind === 'moa' || kind === 'uses' || kind === 'explain')){
+  if(kind === 'moa' || kind === 'uses' || kind === 'explain'){
     var hv = {};
     srcAll.forEach(function(c){ hv[c.src || 'moussa'] = (hv[c.src || 'moussa'] || 0) + 1; });
     var lv = SOURCES.filter(function(x){ return hv[x.id]; });
@@ -2398,6 +2425,16 @@ view.addEventListener('click', function(ev){
   if(window.MCQ_ACT && window.MCQ_ACT(act, el)) return;
   var cards = allCards();
   if(act === 'home'){ state.view = 'home'; state.queue = []; state.total = 0; state.note=''; state.drug = ''; state.sel = []; state.src = ''; state.imp = ''; render(); return; }
+  if(act === 'open-pharma'){
+    state.pGroup = 'pharma'; state.src = ''; state.view = 'doctor'; state.queue = []; state.total = 0;
+    state.note = ''; state.drug = ''; state.sel = []; state.imp = '';
+    render(); return;
+  }
+  if(act === 'open-patho'){
+    state.pGroup = 'patho'; state.src = ''; state.view = 'doctor'; state.queue = []; state.total = 0;
+    state.note = ''; state.drug = ''; state.sel = []; state.imp = '';
+    render(); return;
+  }
   if(act === 'open-doctor'){ state.src = el.getAttribute('data-src') || ''; state.view = 'doctor'; state.queue = []; state.total = 0; state.note=''; state.drug = ''; state.sel = []; state.imp = ''; render(); return; }
   if(act === 'sheet'){ state.view = 'sheet'; render(); return; }
   if(act === 'review'){ state.view = 'review'; render(); return; }
@@ -2985,7 +3022,8 @@ window.MARO = {cards: allCards, themeNow: themeNow, hard: hardCards, buildPages:
     if(Array.isArray(o.hard)){ hardIds = hardIds.concat(o.hard.filter(function(k){ return hardIds.indexOf(k) < 0; })); }
     if(Array.isArray(o.review)){ reviewIds = reviewIds.concat(o.review.filter(function(k){ return reviewIds.indexOf(k) < 0; })); }
     /* never lose a mark that is on this device: the account copy is added to it, not put in place of it */
-    if(Array.isArray(o.done)){ doneIds = doneIds.concat(o.done.filter(function(k){ return doneIds.indexOf(k) < 0; })); }
+    /* the finished tick is his own mark on this device: it is never imported from the account copy,
+       so a tick from an older state cannot reappear */
     if(o.skipped && typeof o.skipped === 'object'){ Object.keys(o.skipped).forEach(function(k){ if(!(k in skipped)) skipped[k] = o.skipped[k]; }); }
     if(o.pos && typeof o.pos === 'object'){ posMap = o.pos; }
     if(o.last && typeof o.last === 'object'){ lastSec = o.last; writeLastSec(lastSec); }
