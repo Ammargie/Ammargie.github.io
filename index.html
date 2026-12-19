@@ -961,9 +961,9 @@ function bigChapterOf(c){
   return ['', c.chapter || ''];
 }
 function chapKey(c){
+  /* books only: the numbered sections of Dr. Yasser's book are not rows of their own -
+     his book is one row, and the chapter shows on the card while he solves */
   var b = bigChapterOf(c);
-  /* his Explain book's rows carry the book's own number in front of them */
-  if(b[0] && b[1] && String(b[0]).indexOf('Dr. Yasser') === 0 && c && c.kind === 'explain') return b[0] + ' \u00b7 ' + b[1];
   return b[0] || b[1] || '';
 }
 /* the row shows the book's own numbering, without the doctor's name repeated in front of it */
