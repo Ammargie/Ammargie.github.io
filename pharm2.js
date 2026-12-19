@@ -961,7 +961,7 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "used with pegylated interferon for some HCV genotypes or in combination DAA regimens"
  },
  {
-  "id": "mm-nirmatrelvir-ritonavir",
+  "id": "mm-nirmatrelvir-ritonavir-2",
   "name": "Nirmatrelvir/ritonavir",
   "src": "moussa",
   "sec": "Nirmatrelvir/Ritonavir",
@@ -970,7 +970,7 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "89% reduction in COVID-related hospitalization or death vs placebo in unvaccinated high-risk adults"
  },
  {
-  "id": "mm-molnupiravir",
+  "id": "mm-molnupiravir-2",
   "name": "Molnupiravir",
   "src": "moussa",
   "sec": "Molnupiravir & Remdesivir",
@@ -980,7 +980,7 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "30% reduction in hospitalization or death vs placebo"
  },
  {
-  "id": "mm-remdesivir",
+  "id": "mm-remdesivir-2",
   "name": "Remdesivir",
   "src": "moussa",
   "sec": "Molnupiravir & Remdesivir",
@@ -1637,7 +1637,7 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "ACTH-dependent Cushing's (Cushing's disease) from corticotroph tumors."
  },
  {
-  "id": "mm-ketoconazole",
+  "id": "mm-ketoconazole-2",
   "name": "Ketoconazole",
   "src": "moussa",
   "sec": "Adrenostatics — Cushing’s Syndrome",
@@ -2622,7 +2622,7 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "induction; analgesia; bronchospasm and asthma"
  },
  {
-  "id": "mm-etomidate",
+  "id": "mm-etomidate-2",
   "name": "Etomidate",
   "src": "moussa",
   "sec": "General Anesthetics",
@@ -3127,7 +3127,7 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Bipolar disorder: mania and maintenance"
  },
  {
-  "id": "mm-valproate-divalproex",
+  "id": "mm-valproate-divalproex-2",
   "name": "Valproate / divalproex",
   "src": "moussa",
   "sec": "Antipsychotics",
@@ -3136,7 +3136,7 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Acute mania"
  },
  {
-  "id": "mm-carbamazepine",
+  "id": "mm-carbamazepine-2",
   "name": "Carbamazepine",
   "src": "moussa",
   "sec": "Antipsychotics",
@@ -3145,7 +3145,7 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Acute mania; maintenance"
  },
  {
-  "id": "mm-lamotrigine",
+  "id": "mm-lamotrigine-2",
   "name": "Lamotrigine",
   "src": "moussa",
   "sec": "Antipsychotics",
@@ -3983,7 +3983,7 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "RA"
  },
  {
-  "id": "mm-sulfasalazine",
+  "id": "mm-sulfasalazine-2",
   "name": "Sulfasalazine",
   "src": "moussa",
   "sec": "Anti-Inflammatory & Anti-Rheumatic",
