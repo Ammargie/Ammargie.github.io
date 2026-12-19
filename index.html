@@ -15,15 +15,15 @@
 <link rel="preload" as="image" href="avatars/me-photo.jpg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MARO">
-<meta property="og:title" content="MARO — كروت مراجعة الامتحان">
-<meta property="og:description" content="كروت مراجعة الفارما والباثولوجي من كتب الدكتور موسى والدكتور ياسر. 2,104 cards, works offline.">
+<meta property="og:title" content="MARO - exam revision cards">
+<meta property="og:description" content="Pharmacology and pathology revision cards from the books of Dr. Moussa and Dr. Yasser. 2,104 cards, works offline.">
 <meta property="og:url" content="https://ammargie.github.io/">
 <meta property="og:image" content="https://ammargie.github.io/icons/og-1200x630-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MARO — كروت مراجعة الامتحان">
-<meta name="twitter:description" content="كروت مراجعة الفارما والباثولوجي — تشتغل أوفلاين.">
+<meta name="twitter:title" content="MARO - exam revision cards">
+<meta name="twitter:description" content="Pharmacology and pathology revision cards - works offline.">
 <meta name="twitter:image" content="https://ammargie.github.io/icons/og-1200x630-v2.png">
 <link rel="mask-icon" href="icons/maro-32.png" color="#1a1813">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -603,18 +603,18 @@ body.selon{padding-bottom:84px}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg>
     </button>
     <span class="brand"><img class="brandmark bm-light" src="icons/maro-gold-180.png" alt="" width="22" height="22" decoding="async"><img class="brandmark bm-dark" src="icons/maro-180.png" alt="" width="22" height="22" decoding="async"><span><span class="bname">Ammar / </span>MARO</span></span><button class="sndbtn" id="sndBtn" type="button" aria-label="Sounds" title="Sounds">♪</button>
-    <span class="tctl"><button class="timerpill" id="focusBtn" type="button" aria-label="Focus timer" title="Focus timer — tap to start">⏱ <span id="focusT">Focus</span></button><button class="timerpill icn" id="focusRestart" type="button" aria-label="Start the focus over" title="Start over">↺</button><button class="btn ghost" id="themeBtn" type="button" aria-label="Theme">ليلي</button></span><span class="muted" id="topnote"></span>
+    <span class="tctl"><button class="timerpill" id="focusBtn" type="button" aria-label="Focus timer" title="Focus timer — tap to start">⏱ <span id="focusT">Focus</span></button><button class="timerpill icn" id="focusRestart" type="button" aria-label="Start the focus over" title="Start over">↺</button><button class="btn ghost" id="themeBtn" type="button" aria-label="Theme">Dark</button></span><span class="muted" id="topnote"></span>
   </div>
   <div id="sndPop" class="sndpop" hidden></div>
   <div id="appbar" class="appbar noprint" hidden>
     <span class="atxt" id="atxt"></span>
     <button class="abtn" type="button" id="ainstall" hidden>Install</button>
     <button class="abtn ghost" type="button" id="aoffline">Download for offline</button>
-    <button class="aclose" type="button" id="aclose" aria-label="إغلاق">✕</button>
+    <button class="aclose" type="button" id="aclose" aria-label="Close">✕</button>
   </div>
   <div id="view"></div>
 </div>
-<footer class="site noprint">كروت مراجعة — <b>عمار / MARO</b> · الكروت اللي بتضيفها وعلامات الصعب والإحصائيات محفوظة على المتصفح ده، ولو سجلت دخول بتتزامن مع حسابك.</footer>
+<footer class="site noprint">Revision cards - <b>Ammar / MARO</b> · Cards you add, hard flags and stats are saved in this browser, and sync with your account if you sign in.</footer>
 <div id="modal" hidden></div>
 <div id="toast" class="toast" hidden></div>
 <div id="pdfstage" aria-hidden="true"></div>
@@ -639,6 +639,7 @@ var SOURCES = [
   {id:'moussa', label:'Dr. Moussa', note:'Explain'},
   {id:'yasser', label:'Dr. Yasser', note:'MOA, Uses, Explain Why'}
 ];
+window.SOURCES = SOURCES;
 function srcLabel(id){ for(var i=0;i<SOURCES.length;i++){ if(SOURCES[i].id===id) return SOURCES[i].label; } return ''; }
 /* Pathology booklets: the cards and questions are the same either way; only the page under the answer changes.
    To add Dr. Al-Nemr: set ready:true, give each PATHO card an imgN (its page) and drop its crops in pages/n/c/<id>.webp. */
@@ -693,10 +694,10 @@ var PATHO = (window.PATHO || []).slice().sort(function(a, b){
   return ra - rb;
 });
 var KINDS = [
-  {kind:'moa', label:'MOA', ar:'طريقة العمل', prompt:'إزاي بيشتغل؟'},
-  {kind:'uses', label:'Uses', ar:'الاستخدامات', prompt:'بيستخدم في إيه؟'},
-  {kind:'explain', label:'Explain', ar:'اشرح', prompt:'اشرح'},
-  {kind:'patho', label:'PATHO', ar:'باثولوجي', prompt:'اشرح', important:true},
+  {kind:'moa', label:'MOA', ar:'Mechanism', prompt:'How does it work?'},
+  {kind:'uses', label:'Uses', ar:'Uses', prompt:'What is it used for?'},
+  {kind:'explain', label:'Explain', ar:'Explain', prompt:'Explain'},
+  {kind:'patho', label:'PATHO', ar:'Pathology', prompt:'Explain', important:true},
   {kind:'tarek', label:'Repeated Questions', ar:'', prompt:'Answer', star:true}
 ];
 var BULB_ICON = '<svg class="bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .9 1.6l.1.6h5.2l.1-.6c.1-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z"/></svg>';
@@ -841,7 +842,7 @@ function updateSelUI(){
   syncChapRows();
   var t = selTotals();
   var chip = document.getElementById('cntchip');
-  if(chip) chip.textContent = ar(t.cards) + ' كارت';
+  if(chip) chip.textContent = ar(t.cards) + ' cards';
   var sum = document.getElementById('sumcards');
   if(sum) sum.textContent = ar(t.cards);
   var lab = document.getElementById('selcount');
@@ -1050,7 +1051,7 @@ function allCardsRaw(){
       if(!ans) return;
       var comps = compsFor(d, k.kind);
       out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps, drug:d.name, img:(d.img || ''), book:(d.book || ''), gloss:(d[k.kind + '_g'] || ''), lang:'en',
-        chapter:(d.sec ? d.sec : (k.kind === 'explain' ? 'كيمو' : '')), chapterFull:(d.sec ? d.sec : (k.kind === 'explain' ? 'كيمو — الأدوية الستة' : '')), src:(d.src || 'moussa')});
+        chapter:(d.sec ? d.sec : (k.kind === 'explain' ? 'Chemo' : '')), chapterFull:(d.sec ? d.sec : (k.kind === 'explain' ? 'Chemo - the six drugs' : '')), src:(d.src || 'moussa')});
     });
   });
   (window.TAREK || []).forEach(function(e){
@@ -1058,13 +1059,13 @@ function allCardsRaw(){
       chapter:e.ch || '', chapterFull:e.ch || '', lang:'en', gloss:'', img:e.img || '', page:e.page, src:'patho', grp:'tarek'});
   });
   PATHO.forEach(function(e){
-    out.push({id:e.id, kind:'patho', name:e.q, prompt:'اشرح', answer:e.a, comps:[],
+    out.push({id:e.id, kind:'patho', name:e.q, prompt:'Explain', answer:e.a, comps:[],
       chapter:e.ch || '', chapterFull:e.ch || '', imp:e.imp || '', lang:'en', gloss:'', img:e.img || '', grp:e.grp || 'p1', src:'patho'});
   });
   EXPLAIN.forEach(function(e, i){
     var m = /SECTION\s+(\d+)/.exec(e.sec || '');
     var dd = drugFor(e.q + ' ' + e.a);
-    out.push({id:'ex-' + (i + 1), kind:'explain', name:e.q, prompt:'اشرح', answer:e.a, comps:compsFor(dd, 'explain'), drug:(dd ? dd.name : ''),
+    out.push({id:'ex-' + (i + 1), kind:'explain', name:e.q, prompt:'Explain', answer:e.a, comps:compsFor(dd, 'explain'), drug:(dd ? dd.name : ''),
       chapter:(m ? 'SECTION ' + m[1] : (e.sec || '')), chapterFull:(e.sec || ''), important:!!e.imp, lang:'en', gloss:e.g || '', src:(e.src || 'moussa')});
   });
   mine.forEach(function(c){
@@ -1158,7 +1159,7 @@ function applyTheme(t){
   document.documentElement.setAttribute('data-theme', t);
   try{ localStorage.setItem('maro.theme.v1', JSON.stringify(t)); }catch(e){}
   var b = document.getElementById('themeBtn');
-  if(b) b.textContent = (t === 'dark' ? 'نهاري' : 'ليلي');
+  if(b) b.textContent = (t === 'dark' ? 'Light' : 'Dark');
   var m = document.querySelector('meta[name="theme-color"]');
   if(m) m.setAttribute('content', t === 'dark' ? '#0f1517' : '#0f766e');
 }
@@ -1200,19 +1201,19 @@ function render(){
 }
 
 function statsPanel(cards){
-  var html = '<div class="panel"><h2>إحصائياتك</h2><div class="stats">';
+  var html = '<div class="panel"><h2>Your stats</h2><div class="stats">';
   KINDS.forEach(function(k){
     var s = statsFor(cards, k.kind);
     var pct = s.total ? Math.round((s.known / s.total) * 100) : 0;
     html += '<div class="stat"><div class="head"><b>' + k.label + '</b><span class="muted">' + k.ar + '</span></div>' +
-      '<div class="nums"><div class="num"><b>' + ar(s.known) + '</b><span>معروف</span></div>' +
-      '<div class="num"><b>' + ar(s.forgot) + '</b><span>منسي</span></div>' +
-      '<div class="num"><b>' + ar(s.left) + '</b><span>باقي</span></div>' +
-      '<div class="num"><b>' + ar(s.hard) + '</b><span>صعب</span></div></div>' +
+      '<div class="nums"><div class="num"><b>' + ar(s.known) + '</b><span>Known</span></div>' +
+      '<div class="num"><b>' + ar(s.forgot) + '</b><span>Missed</span></div>' +
+      '<div class="num"><b>' + ar(s.left) + '</b><span>Left</span></div>' +
+      '<div class="num"><b>' + ar(s.hard) + '</b><span>Hard</span></div></div>' +
       '<div class="mini"><span style="width:' + pct + '%"></span></div></div>';
   });
-  html += '</div><p class="muted" style="margin-top:10px">«معروف» آخر نتيجة لكل كارت، و«باقي» الكروت اللي لسه ما اتقفلتش بمعروف. الأرقام بتتسجل على حسابك، وبتفضل زي ما هي على أي موبايل تدخل منه.</p>' +
-    '<div class="row"><button class="btn ghost" data-act="reset-stats">صفر الإحصائيات</button></div></div>';
+  html += '</div><p class="muted" style="margin-top:10px">"Known" is the last result for each card, and "Left" is the cards not yet closed as known. The numbers are saved on your account and stay the same on any phone you sign in on.</p>' +
+    '<div class="row"><button class="btn ghost" data-act="reset-stats">Reset the stats</button></div></div>';
   return html;
 }
 
@@ -1223,22 +1224,22 @@ function addPanel(yCards){
   if(listCards.length){
     list = '<ul class="mine">' + listCards.map(function(c){
       return '<li><span class="t"><b>' + esc(kindInfo(c.kind).label) + '</b>' + esc(c.q) + (c.year ? ' <span class="muted">· ' + esc(c.year) + '</span>' : '') + '</span>' +
-        '<button class="btn ghost" data-act="del-card" data-id="' + esc(c.id) + '">امسح</button></li>';
+        '<button class="btn ghost" data-act="del-card" data-id="' + esc(c.id) + '">Delete</button></li>';
     }).join('') + '</ul>';
   }
-  return '<div class="panel"><h2>ضيف كروتك</h2>' +
-    '<p class="muted">اكتب السؤال والإجابة واختار القسم. كروتك بتتحفط على حسابك، وبتفضل معاك على أي موبايل تدخل منه.</p>' +
-    '<label class="field" for="f-q">السؤال / اسم الدواء</label><input type="text" id="f-q" placeholder="مثال: Metronidazole">' +
-    '<label class="field" for="f-a">الإجابة</label><textarea id="f-a" placeholder="اكتب الإجابة بصيغة قصيرة تتكتب في الامتحان"></textarea>' +
-    '<label class="field" for="f-k">القسم</label><select id="f-k">' + opts + '</select>' +
-    '<label class="field" for="f-y">السنة — للباثو بس</label><input type="text" id="f-y" placeholder="مثال: سنة تانية">' +
-    '<div class="row" style="margin-top:12px"><button class="btn primary" data-act="add-card">ضيف الكارت</button></div>' + list + '</div>';
+  return '<div class="panel"><h2>Add your own card</h2>' +
+    '<p class="muted">Write the question and the answer and pick a section. Your cards are saved on your account and stay with you on any phone you sign in on.</p>' +
+    '<label class="field" for="f-q">Question / drug name</label><input type="text" id="f-q" placeholder="e.g. Metronidazole">' +
+    '<label class="field" for="f-a">Answer</label><textarea id="f-a" placeholder="Write the answer the short way you would write it in the exam"></textarea>' +
+    '<label class="field" for="f-k">Section</label><select id="f-k">' + opts + '</select>' +
+    '<label class="field" for="f-y">Year - for pathology only</label><input type="text" id="f-y" placeholder="e.g. second year">' +
+    '<div class="row" style="margin-top:12px"><button class="btn primary" data-act="add-card">Add the card</button></div>' + list + '</div>';
 }
 
 function drugChapters(){
   var groups = [], seen = {};
   DRUGS.forEach(function(d){
-    var ch = d.chapter || 'كيمو';
+    var ch = d.chapter || 'Chemo';
     if(!seen[ch]){ seen[ch] = { chapter:ch, drugs:[] }; groups.push(seen[ch]); }
     seen[ch].drugs.push(d);
   });
@@ -1248,7 +1249,7 @@ function drugChapters(){
   return groups;
 }
 
-function currentYear(){ return (window.YEARS_BY ? window.YEARS_BY(state.year) : {id:'y3', name:'Third year', ar:'السنة التالتة', modules:[]}); }
+function currentYear(){ return (window.YEARS_BY ? window.YEARS_BY(state.year) : {id:'y3', name:'Third year', ar:'Third year', modules:[]}); }
 /* a card belongs to the year on screen: his own cards by the year they were written in,
    everything else by the section it sits in */
 function cardInYear(c){
@@ -1256,6 +1257,7 @@ function cardInYear(c){
   if(c.mine) return (c.yr || 'y3') === state.year;
   return sectionInYear(cardSection(c));
 }
+window.MARO_YEAR_CARDS = function(){ return allCards().filter(cardInYear); };
 function yearModules(){ var y = currentYear(); return (y.modules || []); }
 function sectionInYear(sec){
   var mods = yearModules();
@@ -1303,12 +1305,12 @@ function renderHome(){
   var chapters = 0, seenCh = {};
   EXPLAIN.forEach(function(e){ if(e.sec && !seenCh[e.sec]){ seenCh[e.sec] = 1; chapters++; } });
   var html = '<div class="banner"><div class="bmark">MARO</div>' +
-    '<h1 class="btitle">كروت مراجعة الامتحان</h1>' +
+    '<h1 class="btitle">Exam revision cards</h1>' +
     '<div class="bsub">FLASH CARD</div>' +
-    '<div class="bmeta"><span>' + ar(yCards.length) + ' كارت</span><i>·</i><span>' + ar(yHasContent ? chapters : 0) + ' فصول</span><i>·</i><span>' + ar(yHasContent ? DRUGS.length : 0) + ' أدوية</span></div>' +
+    '<div class="bmeta"><span>' + ar(yCards.length) + ' cards</span><i>·</i><span>' + ar(yHasContent ? chapters : 0) + ' chapters</span><i>·</i><span>' + ar(yHasContent ? DRUGS.length : 0) + ' drugs</span></div>' +
     '</div>' +
-    '<p class="muted">اختار قسم، واقلب كل كارت تشوف الإجابة. اللي تنساه بيرجع آخر القسم تاني، والقسم مش بيخلص غير لما تعرف كل كروته.</p>' +
-    '<div class="panel"><h2>الأقسام</h2><div class="sections">';
+    '<p class="muted">Pick a section and flip each card to see the answer. What you forget comes back at the end of the section, and a section only finishes when you know all of its cards.</p>' +
+    '<div class="panel"><h2>Sections</h2><div class="sections">';
   if(yMods.length && !yHasContent){
     yMods.forEach(function(m){
       html += '<div class="ymod"><span class="ymname">' + esc(m.name) + '</span>' +
@@ -1329,7 +1331,7 @@ function renderHome(){
     }).join('');
     html += '<button class="section primary doc" data-act="open-doctor" data-src="' + sx.id + '"><span class="name">' + esc(sx.label) + '</span>' +
       '<span class="ar">' + esc(sx.note) + '</span><span class="docparts">' + parts + '</span>' +
-      '<span class="count">' + ar(own.length) + ' كارت' + '</span></button>';
+      '<span class="count">' + ar(own.length) + ' cards' + '</span></button>';
   });
   var mcqN = (window.MCQ_COUNT ? window.MCQ_COUNT(state.year) : 0);
   if(mcqN || state.year === 'y2'){
@@ -1338,26 +1340,26 @@ function renderHome(){
       '<span class="count">' + (mcqN ? ar(mcqN) + ' questions' : 'no questions yet') + '</span></button>';
   }
   var sp = statsFor(cards, 'patho'), kp = kindInfo('patho');
-  if(sectionInYear('patho')) html += '<button class="section patho" data-act="open" data-kind="patho"><span class="ptop"><span class="name">' + kp.label + '</span><span class="badge-important">مهم</span></span>' +
-    '<span class="ar">' + kp.ar + ' — بالفصول</span><span class="count">' + ar(sp.total) + ' كارت' + (sp.hard ? ' · ' + ar(sp.hard) + ' صعب' : '') + '</span></button>';
-  html += '</div><p class="muted" style="margin-top:12px">جوه كل كارت زرار «تذكار» بيفتح الجزء التاني من نفس الدواء (MOA ↔ Uses).</p>' +
-    (yearReview.length ? '<button class="section mistakes" data-act="open" data-kind="review"><span class="ptop"><span class="name">أخطائي</span><span class="badge-mistake">' + ar(yearReview.length) + '</span></span>' +
-      '<span class="ar">اللي غلطت فيه — راجعه وامسحه لما تعرفه</span></button>' : '') +
+  if(sectionInYear('patho')) html += '<button class="section patho" data-act="open" data-kind="patho"><span class="ptop"><span class="name">' + kp.label + '</span><span class="badge-important">Important</span></span>' +
+    '<span class="ar">' + kp.ar + ' - by chapter</span><span class="count">' + ar(sp.total) + ' cards' + (sp.hard ? ' · ' + ar(sp.hard) + ' hard' : '') + '</span></button>';
+  html += '</div><p class="muted" style="margin-top:12px">Inside every card the "reminder" button opens the other part of the same drug (MOA ↔ Uses).</p>' +
+    (yearReview.length ? '<button class="section mistakes" data-act="open" data-kind="review"><span class="ptop"><span class="name">My mistakes</span><span class="badge-mistake">' + ar(yearReview.length) + '</span></span>' +
+      '<span class="ar">What you got wrong - review it and clear each one once you know it</span></button>' : '') +
     '</div>' +
-    '<div class="row"><button class="btn ghost" data-act="sheet">ورقة الصعب + PDF</button></div></div>';
-  html += '<div class="panel"><h2>تواصل مع المطور</h2><div class="clinks">' +
+    '<div class="row"><button class="btn ghost" data-act="sheet">Hard sheet + PDF</button></div></div>';
+  html += '<div class="panel"><h2>Contact the developer</h2><div class="clinks">' +
     '<a class="clink wa" href="https://wa.me/201118963260" target="_blank" rel="noopener">' + ICON_WA +
-    '<span><b>واتساب</b><i dir="ltr">+20 111 896 3260</i></span></a>' +
+    '<span><b>WhatsApp</b><i dir="ltr">+20 111 896 3260</i></span></a>' +
     '<a class="clink ig" href="https://instagram.com/zqczi" target="_blank" rel="noopener">' + ICON_IG +
-    '<span><b>إنستجرام</b><i dir="ltr">@zqczi</i></span></a>' +
+    '<span><b>Instagram</b><i dir="ltr">@zqczi</i></span></a>' +
     '<button class="clink addme-link" type="button" data-act="add-me">' + ICON_ADD +
-    '<span><b>أضفني</b><i>ابعتلي طلب صداقة على الموقع</i></span></button>' +
+    '<span><b>Add me</b><i>Send me a friend request on the site</i></span></button>' +
     '</div></div>';
 
   html += statsPanel(yCards) + addPanel(yCards);
   view.innerHTML = html;
   updateSelUI();
-  document.getElementById('topnote').textContent = ar(yCards.filter(function(c){ return isHard(c.id); }).length) + ' كارت معلّم صعب';
+  document.getElementById('topnote').textContent = ar(yCards.filter(function(c){ return isHard(c.id); }).length) + ' cards marked hard';
 }
 
 function drugsPanel(cards){
@@ -1366,34 +1368,34 @@ function drugsPanel(cards){
   var groups = [], seen = {};
   DRUGS.forEach(function(d){
     if(!have[d.name]) return;
-    var ch = d.chapter || d.sec || 'كيمو';
+    var ch = d.chapter || d.sec || 'Chemo';
     if(!seen[ch]){ seen[ch] = { chapter:ch, drugs:[] }; groups.push(seen[ch]); }
     seen[ch].drugs.push(d);
   });
   if(!groups.length) return '';
   groups.forEach(function(g){ g.drugs.sort(function(a, b){ return String(a.name).localeCompare(String(b.name)); }); });
-  var html = '<div class="panel"><h2>الأدوية</h2>';
+  var html = '<div class="panel"><h2>Drugs</h2>';
   groups.forEach(function(g){
     html += '<div class="dgroup"><div class="dhead"><span class="dname">' + esc(chapterLabel(g.chapter)) + '</span>' +
-      '<span class="dcount">' + ar(g.drugs.length) + ' دواء</span></div>';
+      '<span class="dcount">' + ar(g.drugs.length) + ' drug</span></div>';
     g.drugs.forEach(function(d){
       var n = KINDS.filter(function(k){ return !!d[k.kind]; }).length;
       var dk = deckKey('all', '', d.name);
       html += '<button class="drow' + (isDone(dk) ? ' done' : '') + '" data-act="open-drug" data-drug="' + esc(d.name) + '">' +
         '<span class="dn en">' + esc(d.name) + '</span>' +
-        '<span class="dc">' + ar(n) + ' كارت' + (isDone(dk) ? ' <b class="dtick">✓</b>' : '') + '</span></button>';
+        '<span class="dc">' + ar(n) + ' cards' + (isDone(dk) ? ' <b class="dtick">✓</b>' : '') + '</span></button>';
     });
     html += '</div>';
   });
-  html += '<p class="muted" style="margin-top:10px">كل دواء تحت فصله، ومرتب بالحروف. دوس على الدواء تذاكره لوحده.</p></div>';
+  html += '<p class="muted" style="margin-top:10px">Every drug under its chapter, in alphabetical order. Tap a drug to study it on its own.</p></div>';
   return html;
 }
 
 function renderDoctor(){
   var cards = allCards().filter(function(c){ return c.kind !== 'patho' && (c.src || 'moussa') === state.src; });
   var label = srcLabel(state.src) || 'Doctor';
-  var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button>' +
-    '<span class="chip">' + ar(cards.length) + ' كارت</span></div>' +
+  var html = '<div class="bar"><button class="btn ghost" data-act="home">All sections</button>' +
+    '<span class="chip">' + ar(cards.length) + ' cards</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
     '<p class="muted">Choose the part you want to study.</p><div class="sections">';
   ['explain','moa','uses'].forEach(function(k){
@@ -1403,13 +1405,13 @@ function renderDoctor(){
     var lbl = (state.src === 'yasser' && k === 'explain') ? 'Explain Why' : kk.label;
     html += '<button class="section secondary" data-act="open" data-kind="' + k + '"><span><span class="name">' + esc(lbl) + '</span>' +
       '<span class="ar" style="display:block">' + esc(kk.ar) + ' · ' + esc(label) + '</span></span>' +
-      '<span class="count">' + ar(list.length) + ' كارت</span></button>';
+      '<span class="count">' + ar(list.length) + ' cards</span></button>';
   });
   html += '</div><div class="row" style="margin-top:10px">' +
-    '<button class="btn secondary" data-act="open" data-kind="all">ذاكر التلاتة مع بعض</button></div></div>';
+    '<button class="btn secondary" data-act="open" data-kind="all">Study all three together</button></div></div>';
   html += drugsPanel(cards);
   view.innerHTML = html;
-  document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
+  document.getElementById('topnote').textContent = ar(hardCards().length) + ' cards marked hard';
 }
 
 function renderSetup(){
@@ -1419,9 +1421,9 @@ function renderSetup(){
   var srcAll = list.slice();
   if(state.src) list = list.filter(function(c){ return (c.src || '') === state.src; });
   if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
-  var label = kind === 'all' ? 'التلاتة مع بعض'
+  var label = kind === 'all' ? 'All three together'
     : (kind === 'explain' ? 'Explain — Pharma'
-    : (kind === 'review' ? 'أخطائي' : (kind === 'uses' ? kindInfo(kind).label : kindInfo(kind).label + ' — ' + kindInfo(kind).ar)));
+    : (kind === 'review' ? 'My mistakes' : (kind === 'uses' ? kindInfo(kind).label : kindInfo(kind).label + ' — ' + kindInfo(kind).ar)));
   if(state.drug) label = state.drug;
   var chapters = [];
   list.forEach(function(c){ if(c.chapter && chapters.indexOf(c.chapter) < 0) chapters.push(c.chapter); });
@@ -1453,54 +1455,54 @@ function renderSetup(){
   }
   var chips = '';
   if(chapters.length){
-    var lab = (kind === 'patho' || kind === 'tarek' || kind === 'explain' || kind === 'moa' || kind === 'uses' || /SECTION/.test(chapters[0] || '')) ? 'الفصل' : 'السنة';
+    var lab = (kind === 'patho' || kind === 'tarek' || kind === 'explain' || kind === 'moa' || kind === 'uses' || /SECTION/.test(chapters[0] || '')) ? 'Chapter' : 'Year';
     var cnt = chapterCounts(list);
     window.__chapCounts = cnt; window.__chapAll = list.length;
-    if(lab === 'الفصل'){
+    if(lab === 'Chapter'){
       chips = '<div class="chapwrap">' + chapterRows(list, cnt, selList()) + '</div>';
     } else {
       chips = '<div class="row" style="margin:6px 0 4px"><span class="muted" style="align-self:center">' + lab + ':</span>' +
-        chipHTML(selList().length === 0, 'pick-year', '', 'كل السنين', list.length) +
+        chipHTML(selList().length === 0, 'pick-year', '', 'All years', list.length) +
         chapters.map(function(y){ return chipHTML(isSel(y), 'pick-year', y, chapterLabel(y), cnt[y] || 0); }).join('') +
         '</div>';
     }
   }
-  var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button><span class="chip" id="cntchip">' + ar(list.length) + ' كارت</span></div>' +
+  var html = '<div class="bar"><button class="btn ghost" data-act="home">All sections</button><span class="chip" id="cntchip">' + ar(list.length) + ' cards</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
-    (state.drug ? '<div class="row" style="margin:-2px 0 8px"><button class="btn ghost" data-act="all-drugs">كل الأدوية</button></div>' : '') +
-    '<p class="muted">اختار طريقة المذاكرة قبل ما تبدأ.</p>' + srcRow2 + impRow + tarekEntry(kind) + chips + (chapters.length ? selBar() : '') +
-    '<div class="panel"><h2>طريقة المذاكرة</h2>' +
+    (state.drug ? '<div class="row" style="margin:-2px 0 8px"><button class="btn ghost" data-act="all-drugs">All drugs</button></div>' : '') +
+    '<p class="muted">Choose how you want to study before you start.</p>' + srcRow2 + impRow + tarekEntry(kind) + chips + (chapters.length ? selBar() : '') +
+    '<div class="panel"><h2>How to study</h2>' +
     '<button class="modeopt ' + (state.mode === 'repeat' ? 'sel' : '') + '" data-act="mode" data-mode="repeat">' +
-      '<span class="mt">كرر لحد ما أحفظ</span><span class="md">اللي تغلط فيه يرجع آخر الدور، ويفضل يرجع تاني لحد ما تعرفه. القسم ما يخلصش غير لما كل كروته تبقى معروفة.</span></button>' +
+      '<span class="mt">Repeat until I know it</span><span class="md">A card you miss goes to the end of the round and keeps coming back until you know it. The section only finishes when every card in it is known.</span></button>' +
     '<button class="modeopt ' + (state.mode === 'log' ? 'sel' : '') + '" data-act="mode" data-mode="log">' +
-      '<span class="mt">سجّل وراجع بعدين</span><span class="md">بتعدي على الكروت مرة واحدة. اللي تغلط فيه بيتسجل في «أخطائي» وترجع له وقت ما تحب.</span></button>' +
-    '<div class="row" style="margin-top:12px"><button class="btn ' + (state.onlyHard ? 'sel' : 'ghost') + '" data-act="only-hard-setup">الصعب بس</button>' +
-      '<span class="muted" style="align-self:center">' + ar(list.filter(function(c){ return isHard(c.id); }).length) + ' كارت معلّم صعب</span></div>' +
-    '<div class="row" style="margin-top:14px"><button class="btn primary" data-act="start" style="flex:1">ابدأ</button>' +
-      '<button class="btn ' + (isDone(deckKey(kind, selKey(), state.drug)) ? 'sel' : 'ghost') + '" data-act="toggle-done">' + (isDone(deckKey(kind, selKey(), state.drug)) ? '✓ خلصت' : 'علّم خلصت') + '</button></div></div>' + selBarFloat();
+      '<span class="mt">Log it and review later</span><span class="md">You go through the cards once. What you miss is saved to My mistakes and you come back to it whenever you like.</span></button>' +
+    '<div class="row" style="margin-top:12px"><button class="btn ' + (state.onlyHard ? 'sel' : 'ghost') + '" data-act="only-hard-setup">Hard only</button>' +
+      '<span class="muted" style="align-self:center">' + ar(list.filter(function(c){ return isHard(c.id); }).length) + ' cards marked hard</span></div>' +
+    '<div class="row" style="margin-top:14px"><button class="btn primary" data-act="start" style="flex:1">Start</button>' +
+      '<button class="btn ' + (isDone(deckKey(kind, selKey(), state.drug)) ? 'sel' : 'ghost') + '" data-act="toggle-done">' + (isDone(deckKey(kind, selKey(), state.drug)) ? '✓ Finished' : 'Mark finished') + '</button></div></div>' + selBarFloat();
   view.innerHTML = html;
-  document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
+  document.getElementById('topnote').textContent = ar(hardCards().length) + ' cards marked hard';
 }
 
 function renderReview(){
   var list = reviewCards();
-  var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button><span class="chip">' + ar(list.length) + ' كارت</span></div>' +
-    '<h1>أخطائي</h1><p class="muted">كل كارت غلطت فيه في وضع «سجّل وراجع بعدين» بيتسجل هنا. راجعهم وقت ما تحب، ولما تعرف الكارت امسحه.</p>';
+  var html = '<div class="bar"><button class="btn ghost" data-act="home">All sections</button><span class="chip">' + ar(list.length) + ' cards</span></div>' +
+    '<h1>My mistakes</h1><p class="muted">Every card you miss in "Log it and review later" is saved here. Review them whenever you like, and clear each one once you know it.</p>';
   if(!list.length){
-    html += '<div class="panel"><p><b>القائمة فاضية.</b></p><p class="muted">ابدأ قسم باختيار «سجّل وراجع بعدين»، واللي تغلط فيه هيتجمع هنا.</p></div>';
+    html += '<div class="panel"><p><b>The list is empty.</b></p><p class="muted">Start a section in "Log it and review later" and everything you miss collects here.</p></div>';
   } else {
-    html += '<div class="row two" style="margin:12px 0"><button class="btn primary" data-act="review-start">ذاكر القائمة</button>' +
-      '<button class="btn ghost" data-act="review-clear">امسح الكل</button></div>';
+    html += '<div class="row two" style="margin:12px 0"><button class="btn primary" data-act="review-start">Study the list</button>' +
+      '<button class="btn ghost" data-act="review-clear">Clear all</button></div>';
     html += '<div class="panel sheet">';
     list.forEach(function(c){
       html += '<div class="item"><div class="n en">' + esc(c.name) + '<span>' + kindInfo(c.kind).label + (c.chapter ? ' · ' + esc(c.chapter) : '') + '</span></div>' +
         '<p class="' + (c.lang === 'en' ? 'en-block' : '') + '">' + esc(c.answer) + '</p>' +
-        '<div class="row" style="margin-top:6px"><button class="btn ghost" data-act="review-del" data-id="' + esc(c.id) + '">امسح من القائمة</button></div></div>';
+        '<div class="row" style="margin-top:6px"><button class="btn ghost" data-act="review-del" data-id="' + esc(c.id) + '">Remove from the list</button></div></div>';
     });
     html += '</div>';
   }
   view.innerHTML = html;
-  document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
+  document.getElementById('topnote').textContent = ar(hardCards().length) + ' cards marked hard';
 }
 
 function renderKind(){
@@ -1533,16 +1535,16 @@ function renderKind(){
       impChip('green', 'C · Green', cnt.green || 0) +
       '<button class="btn ghost impinfo" data-act="imp-info" aria-label="What the colours mean">i</button></div>';
   }
-  var label = state.kind === 'all' ? 'التلاتة مع بعض'
+  var label = state.kind === 'all' ? 'All three together'
     : (state.kind === 'explain' ? 'Explain — Pharma'
-    : (state.kind === 'review' ? 'أخطائي' : (state.kind === 'uses' ? kindInfo(state.kind).label : kindInfo(state.kind).label + ' — ' + kindInfo(state.kind).ar)));
+    : (state.kind === 'review' ? 'My mistakes' : (state.kind === 'uses' ? kindInfo(state.kind).label : kindInfo(state.kind).label + ' — ' + kindInfo(state.kind).ar)));
   var hardCount = list.filter(function(c){ return isHard(c.id); }).length;
-  var html = current ? '' : ('<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button>' +
-    '<span class="chip" id="cntchip">' + ar(list.length) + ' كارت</span></div>');
+  var html = current ? '' : ('<div class="bar"><button class="btn ghost" data-act="home">All sections</button>' +
+    '<span class="chip" id="cntchip">' + ar(list.length) + ' cards</span></div>');
   html += (current ? '<h1 style="font-size:20px;margin:2px 0 6px">' + esc(label) + '</h1>' : '<h1>' + esc(label) + '</h1>');
   if(!current){
-    html += '<div class="row" style="margin-bottom:12px"><button class="btn ' + (state.onlyHard ? 'sel' : 'ghost') + '" data-act="only-hard">الصعب بس</button>' +
-      '<span class="muted" style="align-self:center">' + ar(hardCount) + ' كارت معلّم صعب</span></div>';
+    html += '<div class="row" style="margin-bottom:12px"><button class="btn ' + (state.onlyHard ? 'sel' : 'ghost') + '" data-act="only-hard">Hard only</button>' +
+      '<span class="muted" style="align-self:center">' + ar(hardCount) + ' cards marked hard</span></div>';
   }
   html += srcRow + grpRow;
   if(state.kind === 'patho' && !current){
@@ -1562,11 +1564,11 @@ function renderKind(){
     if(na) return -1; if(nb) return 1; return 0;
   });
   if((!current || state.acc) && (state.kind === 'patho' || years.length)){
-    var chipLab = (state.kind === 'patho' || state.kind === 'tarek' || state.kind === 'explain' || state.kind === 'moa' || state.kind === 'uses' || (years.length && /SECTION/.test(years[0]))) ? 'الفصل' : 'السنة';
-    var chipAll = chipLab === 'الفصل' ? 'كل الفصول' : 'كل السنين';
+    var chipLab = (state.kind === 'patho' || state.kind === 'tarek' || state.kind === 'explain' || state.kind === 'moa' || state.kind === 'uses' || (years.length && /SECTION/.test(years[0]))) ? 'Chapter' : 'Year';
+    var chipAll = chipLab === 'Chapter' ? 'All chapters' : 'All years';
     var kcnt = chapterCounts(srcList);
     window.__chapCounts = kcnt; window.__chapAll = srcList.length;
-    if(chipLab === 'الفصل'){
+    if(chipLab === 'Chapter'){
       html += '<div class="chapwrap" style="margin-bottom:12px">' + chapterRows(srcList, kcnt, selList()) + '</div>' + selBar() + selBarFloat();
     } else {
       html += '<div class="row" style="margin-bottom:12px"><span class="muted" style="align-self:center">' + chipLab + ':</span>' +
@@ -1577,13 +1579,13 @@ function renderKind(){
   }
   var done = state.total > 0 && state.queue.length === 0;
   if(done){
-    html += '<div class="panel done"><span class="tick">✓</span><div class="big">خلصت ' + esc(state.kind === 'all' ? 'الدور' : 'قسم ' + kindInfo(state.kind).label) + '</div>' +
+    html += '<div class="panel done"><span class="tick">✓</span><div class="big">Finished ' + esc(state.kind === 'all' ? 'Round' : 'Section ' + kindInfo(state.kind).label) + '</div>' +
       '<p class="muted">' + (state.mode === 'log'
-        ? 'عديت على ' + ar(state.total) + ' كارت. اللي غلطت فيه اتسجل في أخطائي (' + ar(reviewIds.length) + ' كارت).'
-        : 'عرفت ' + ar(state.total) + ' كارت من ' + ar(state.total) + '.' + (state.repeats ? ' ورجعت ' + ar(state.repeats) + ' كارت تاني.' : ' كلهم من أول مرة.')) + '</p>' +
-      '<div class="row two" style="margin-top:12px"><button class="btn primary" data-act="restart">ابدأ من جديد</button>' +
-      '<button class="btn secondary" data-act="home">قسم تاني</button></div>' +
-      (state.hist.length ? '<div class="row" style="margin-top:8px"><button class="btn ghost" data-act="undo">↩ رجّع آخر سؤال</button></div>' : '') + '</div>';
+        ? 'Went through ' + ar(state.total) + ' cards. What you missed was saved to My mistakes (' + ar(reviewIds.length) + ' cards).'
+        : 'Knew ' + ar(state.total) + ' cards out of ' + ar(state.total) + '.' + (state.repeats ? ' and came back ' + ar(state.repeats) + ' more cards.' : ' all of them first try.')) + '</p>' +
+      '<div class="row two" style="margin-top:12px"><button class="btn primary" data-act="restart">Start again</button>' +
+      '<button class="btn secondary" data-act="home">Another section</button></div>' +
+      (state.hist.length ? '<div class="row" style="margin-top:8px"><button class="btn ghost" data-act="undo">↩ Undo last answer</button></div>' : '') + '</div>';
   } else if(current){
     var pct = state.total ? Math.round(((state.total - state.queue.length) / state.total) * 100) : 0;
     var dkey = currentDeckKey();
@@ -1600,43 +1602,43 @@ function renderKind(){
     var ans = answerHTML(current);
     if(state.flipped){
       html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
-        '<span class="cright">' + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">مهم</span>' : '')) + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') + '</span></div>' +
+        '<span class="cright">' + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
         '<div><p class="sm-name en">' + esc(current.lang === 'en'
           ? (current.kind === 'patho' ? (current.chapterFull || current.chapter)
              : (current.name ? current.name + ' · ' + (current.chapterFull || current.chapter) : (current.chapterFull || current.chapter)))
           : current.name) + '</p>' +
         '<p class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + ans.html + '</p>' +
         (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') +
-        (ans.key.length ? '<div class="mnem"><span class="mlab">بصمة MARO</span>' +
+        (ans.key.length ? '<div class="mnem"><span class="mlab">MARO fingerprint</span>' +
             ans.key.map(function(x){ return '<b class="mc' + x.ci + '">' + x.l + '</b>'; }).join('<i>·</i>') + '</div>' : '') +
         (pageOf(current) ? '<button class="pimg" data-act="zoom" data-src="' + esc(pageOf(current)) + '"><span class="pwrap"><img src="' + esc(cropOf(current.id)) + '" loading="lazy" decoding="async" alt="">' + '</span><span>' + esc(current.book ? (srcLabel(current.src) + ' · ' + current.book) : pSrcLabel()) + ' · tap to zoom the whole page</span></button>' : '') + '</div>' +
-        '<span class="hint">دوس تاني ترجع للسؤال</span></div>';
+        '<span class="hint">Tap again to go back to the question</span></div>';
     } else {
       html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
-        '<span class="cright">' + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">مهم</span>' : '')) + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') + '</span></div>' +
+        '<span class="cright">' + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
         '<div class="front-mid"><p class="drug' + (current.lang === 'en' ? ' long en-block' : ' en') + '">' + esc(current.name) + '</p>' +
         '<p class="prompt">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.prompt) + '</p></div>' +
-        '<span class="hint">دوس على الكارت تشوف الإجابة</span></div>';
+        '<span class="hint">Tap the card to see the answer</span></div>';
     }
     html += '<div class="row" style="margin-top:12px">' +
-      '<button class="btn ' + (isHard(current.id) ? 'sel' : 'ghost') + '" data-act="toggle-hard">' + (isHard(current.id) ? 'معلّم صعب' : 'علّم صعب') + '</button>';
+      '<button class="btn ' + (isHard(current.id) ? 'sel' : 'ghost') + '" data-act="toggle-hard">' + (isHard(current.id) ? 'marked hard' : 'Mark hard') + '</button>';
     if(current.comps.length && state.flipped){
       html += '<button class="btn secondary" data-act="reminder"><span class="blab">' + BULB_ICON +
         '<span>' + current.comps.map(function(c){ return kindInfo(c.kind).label; }).join(' & ') + '</span></span></button>';
     }
     html += '</div>';
     if(state.flipped){
-      html += '<div class="row two" style="margin-top:12px"><button class="btn primary" data-act="knew">عرفتها</button>' +
-        '<button class="btn secondary" data-act="forgot">نسيتها</button></div>' +
-        '<p class="muted" style="margin-top:8px;text-align:center">أو اسحب الكارت: يمين = عرفتها · يسار = نسيتها</p>';
+      html += '<div class="row two" style="margin-top:12px"><button class="btn primary" data-act="knew">I knew it</button>' +
+        '<button class="btn secondary" data-act="forgot">I forgot it</button></div>' +
+        '<p class="muted" style="margin-top:8px;text-align:center">Or swipe the card: right = I knew it · left = I forgot it</p>';
     } else {
-      html += '<p class="muted" style="margin-top:10px">اقلب الكارت الأول، وبعدها اختار عرفتها ولا نسيتها.</p>';
+      html += '<p class="muted" style="margin-top:10px">Flip the card first, then choose whether you knew it or forgot it.</p>';
     }
     if(state.note) html += '<p class="muted" style="margin-top:8px">' + esc(state.note) + '</p>';
   } else {
-    html += '<div class="panel"><p><b>' + (state.onlyHard ? 'مفيش كروت معلّمة صعب' : 'مفيش كروت في القسم ده') + '</b></p>' +
-      '<p class="muted">' + (state.onlyHard ? 'علّم الكروت الصعبة وانت بتراجع، وهتلاقيها هنا.' : 'ارجع للأقسام، أو ضيف كارت من تحت.') + '</p>' +
-      '<div class="row"><button class="btn secondary" data-act="home">كل الأقسام</button></div></div>';
+    html += '<div class="panel"><p><b>' + (state.onlyHard ? 'No cards marked hard' : 'No cards in this section') + '</b></p>' +
+      '<p class="muted">' + (state.onlyHard ? 'Mark the hard cards while you revise and you will find them here.' : 'Go back to the sections, or add a card below.') + '</p>' +
+      '<div class="row"><button class="btn secondary" data-act="home">All sections</button></div></div>';
   }
   if(!current) html += addPanel();
   view.innerHTML = html;
@@ -1647,16 +1649,16 @@ function renderKind(){
     lastCardId = current.id;
     try{ window.scrollTo(0, 0); }catch(e){}
   }
-  document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
+  document.getElementById('topnote').textContent = ar(hardCards().length) + ' cards marked hard';
 }
 
 function renderSheet(){
   var hard = hardCards();
-  var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button><span class="chip">' + ar(hard.length) + ' صعب</span></div>' +
-    '<h1>ورقة مراجعة الصعب</h1><p class="muted">صوّرها أو نزّلها PDF. الصفحة دي بتتجمع من الكروت اللي علّمتها صعب.</p>';
-  html += '<div class="row two" style="margin:12px 0"><button class="btn primary" data-act="pdf-hard">نزّل PDF — الصعب</button>' +
-    '<button class="btn secondary" data-act="pdf-all">نزّل PDF — كل الكروت</button></div>' +
-    '<div class="row" style="margin-bottom:6px"><button class="btn ghost" data-act="copy-text">انسخ الكروت نص</button></div>';
+  var html = '<div class="bar"><button class="btn ghost" data-act="home">All sections</button><span class="chip">' + ar(hard.length) + ' hard</span></div>' +
+    '<h1>Hard revision sheet</h1><p class="muted">Screenshot it or download it as a PDF. This page is built from the cards you marked hard.</p>';
+  html += '<div class="row two" style="margin:12px 0"><button class="btn primary" data-act="pdf-hard">Download PDF - hard cards</button>' +
+    '<button class="btn secondary" data-act="pdf-all">Download PDF - all cards</button></div>' +
+    '<div class="row" style="margin-bottom:6px"><button class="btn ghost" data-act="copy-text">Copy the cards as text</button></div>';
   if(flags.length){
     html += '<div class="panel"><h2>Flagged for review — ' + ar(flags.length) + '</h2>';
     flags.slice().sort(function(a, b){ return (b.at || 0) - (a.at || 0); }).forEach(function(f){
@@ -1669,7 +1671,7 @@ function renderSheet(){
     html += '</div>';
   }
   if(!hard.length){
-    html += '<div class="panel"><p><b>مفيش كروت معلّمة صعب لحد دلوقتي.</b></p><p class="muted">وانت بتراجع دوس «علّم صعب» على الكارت، وهتلاقيه هنا.</p></div>';
+    html += '<div class="panel"><p><b>No cards marked hard yet.</b></p><p class="muted">While you revise, tap "Mark hard" on a card and it shows up here.</p></div>';
   } else {
     html += '<div class="panel sheet">';
     KINDS.forEach(function(k){
@@ -1679,14 +1681,14 @@ function renderSheet(){
       items.forEach(function(c){
         html += '<div class="item"><div class="n en">' + esc(c.name) + '<span>' + k.label +
           (c.chapter ? ' · ' + esc(c.chapter) : (c.year ? ' · ' + esc(c.year) : '')) +
-          (c.important ? ' <b class="imp">مهم</b>' : '') + '</span></div>' +
+          (c.important ? ' <b class="imp">Important</b>' : '') + '</span></div>' +
           '<p class="' + (c.lang === 'en' ? 'en-block' : '') + '">' + esc(c.answer) + '</p></div>';
       });
     });
     html += '</div>';
   }
   view.innerHTML = html;
-  document.getElementById('topnote').textContent = ar(hard.length) + ' كارت معلّم صعب';
+  document.getElementById('topnote').textContent = ar(hard.length) + ' cards marked hard';
 }
 
 function prefetchThumbs(){
@@ -1776,12 +1778,12 @@ function markForgotNow(){
     addReview(id);
     if(state.queue.length) state.queue.shift();
     state.flipped = false;
-    state.note = 'اتسجل في أخطائي، هتلاقيه فيها.';
+    state.note = 'Saved to My mistakes - you will find it there.';
     render(); return;
   }
-  if(state.queue.length <= 1){ state.note = 'ده آخر كارت في القسم، لازم تعرفه عشان تخلص.'; state.flipped = false; render(); return; }
+  if(state.queue.length <= 1){ state.note = 'This is the last card in the section. You need to know it to finish.'; state.flipped = false; render(); return; }
   state.queue.push(state.queue.shift());
-  state.repeats++; state.flipped = false; state.note = 'اتأجل لآخر القسم، هيرجع تاني.'; render();
+  state.repeats++; state.flipped = false; state.note = 'Moved to the end of the section. It will come back.'; render();
 }
 var justSwiped = false;
 function swipeHints(){
@@ -2337,7 +2339,7 @@ modal.addEventListener('click', function(ev){
 });
 
 function textOf(list){
-  var out = ['عمار / MARO — Revision cards', ''];
+  var out = ['Ammar / MARO - Revision cards', ''];
   KINDS.forEach(function(k){
     var items = list.filter(function(c){ return c.kind === k.kind; });
     if(!items.length) return;
@@ -2376,7 +2378,7 @@ function pdfBlocks(list){
       el.className = 'pi';
       el.innerHTML = '<div class="pn en">' + esc(c.name) + '<i>' + k.label +
         (c.chapter ? ' · ' + esc(c.chapter) : (c.year ? ' · ' + esc(c.year) : '')) +
-        (c.important ? ' <b class="imp">مهم</b>' : '') + '</i></div>' +
+        (c.important ? ' <b class="imp">Important</b>' : '') + '</i></div>' +
         '<p class="' + (c.lang === 'en' ? 'en-block' : '') + '">' + esc(c.answer) + '</p>';
       blocks.push(el);
     });
@@ -2463,11 +2465,11 @@ function printSheet(list){
   var page = document.createElement('div');
   page.className = 'pdfpage';
   page.style.height = 'auto';
-  page.innerHTML = '<p class="ph en">MARO Flashcards</p><p class="psub">Revision cards — عمار / MARO</p>';
+  page.innerHTML = '<p class="ph en">MARO Flashcards</p><p class="psub">Revision cards - Ammar / MARO</p>';
   pdfBlocks(list).forEach(function(b){ page.appendChild(b); });
   var f = document.createElement('div');
   f.className = 'pf';
-  f.innerHTML = '<b>عمار / MARO</b><span></span>';
+  f.innerHTML = '<b>Ammar / MARO</b><span></span>';
   page.appendChild(f);
   stage.appendChild(page);
   document.body.classList.add('printing');
@@ -2525,6 +2527,7 @@ render();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="account.js"></script>
+<script src="maro2.js"></script>
 <script>
 (function(){
   var KEY_HIDE = 'maro.appbar.hide', KEY_FULL = 'maro.offline.full';
@@ -2590,7 +2593,7 @@ render();
       return;
     }
     bOff.disabled = true;
-    txt.textContent = 'بننزّل الكروت للطبع أوفلاين… 0%';
+    txt.textContent = 'Preparing the cards for offline… 0%';
     fetch('offline-list.json').then(function(r){ return r.json(); }).then(function(list){
       navigator.serviceWorker.controller.postMessage({type:'prefetch-all', urls: list});
     }).catch(function(){ bOff.disabled = false; txt.textContent = 'Could not download the list — try again.'; });

@@ -1,0 +1,488 @@
+/* MARO — the account layer on top of the deck: profile menu, settings extras, rank, goals,
+   statistics, history and library. Everything here reads the deck through window.MARO and
+   stores its own state through the account snapshot, so it follows him to any phone. */
+(function(){
+'use strict';
+var MARO = window.MARO;
+if(!MARO) return;
+
+/* ------------------------------------------------------------------ */
+/* points: the only place the formula lives. change the numbers here.  */
+var POINTS = { cardKnown: 2, mcqAnswered: 1, mcqCorrect: 5 };
+/* ------------------------------------------------------------------ */
+
+var TIERS = [
+  { name: 'Orbit',   at: 0 },
+  { name: 'Moon',    at: 100 },
+  { name: 'Mercury', at: 250 },
+  { name: 'Venus',   at: 500 },
+  { name: 'Earth',   at: 900 },
+  { name: 'Mars',    at: 1400 },
+  { name: 'Jupiter', at: 2000 },
+  { name: 'Saturn',  at: 2800 },
+  { name: 'Uranus',  at: 3800 },
+  { name: 'Neptune', at: 5000 }
+];
+var BOARD_MIN = 5;          /* no leaderboard until this many real accounts share the year */
+
+var DEF = { ghost: false, theme: 'dark', font: 100, tapExplain: false, tapTwice: false, explLang: 'en', repeatMistakes: false };
+var prefs = {};
+Object.keys(DEF).forEach(function(k){ prefs[k] = DEF[k]; });
+var goal = null;
+var applying = false;
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function byId(id){ return document.getElementById(id); }
+function me(){ return (window.MARO_ACCOUNTS && window.MARO_ACCOUNTS.profile) ? window.MARO_ACCOUNTS.profile() : null; }
+function client(){ return (window.MARO_ACCOUNTS && window.MARO_ACCOUNTS.client) || null; }
+function signedIn(){ return !!(window.MARO_ACCOUNTS && window.MARO_ACCOUNTS.me && window.MARO_ACCOUNTS.me()); }
+function push(){ if(!applying && window.MARO_ONCHANGE) window.MARO_ONCHANGE(); }
+
+/* ---------------- preferences ---------------- */
+function readLocal(){
+  try{ var raw = localStorage.getItem('maro.prefs.v1'); if(raw){ var o = JSON.parse(raw) || {}; Object.keys(DEF).forEach(function(k){ if(o[k] !== undefined) prefs[k] = o[k]; }); } }catch(e){}
+}
+function savePrefs(silent){
+  try{ localStorage.setItem('maro.prefs.v1', JSON.stringify(prefs)); }catch(e){}
+  applyPrefs();
+  if(!silent) push();
+}
+function applyPrefs(){
+  if(MARO.theme) MARO.theme(prefs.theme === 'light' ? 'light' : 'dark');
+  var f = Math.max(90, Math.min(140, +prefs.font || 100));
+  try{ document.body.style.zoom = (f === 100 ? '' : (f / 100)); }catch(e){}
+  var b = byId('themeBtn');
+  if(b) b.textContent = prefs.theme === 'dark' ? 'Light' : 'Dark';
+}
+window.MARO_PREFS = function(){ return prefs; };
+window.MARO_SET_PREFS = function(o){
+  if(!o) return;
+  applying = true;
+  Object.keys(DEF).forEach(function(k){ if(o[k] !== undefined) prefs[k] = o[k]; });
+  savePrefs(true);
+  applying = false;
+};
+
+/* ---------------- goal ---------------- */
+function readGoal(){ try{ var raw = localStorage.getItem('maro.goal.v1'); goal = raw ? JSON.parse(raw) : null; }catch(e){ goal = null; } }
+function saveGoal(silent){
+  try{ localStorage.setItem('maro.goal.v1', JSON.stringify(goal)); }catch(e){}
+  if(!silent) push();
+}
+window.MARO_GOAL = function(){ return goal; };
+window.MARO_SET_GOAL = function(g){
+  applying = true; goal = g || null; saveGoal(true); applying = false;
+};
+
+/* ---------------- deck helpers ---------------- */
+function yearCards(){ return (window.MARO_YEAR_CARDS ? window.MARO_YEAR_CARDS() : MARO.cards()); }
+function statusOf(){ var l = MARO.local() || {}; return l.status || {}; }
+function yearName(){ return (window.YEARS_BY && MARO_YEAR()) ? window.YEARS_BY(window.MARO_YEAR()).name : 'your year'; }
+function MARO_YEAR(){ return window.MARO_YEAR ? window.MARO_YEAR() : 'y3'; }
+function tally(){
+  var t = window.MCQ_TALLY ? window.MCQ_TALLY() : { answered: 0, correct: 0 };
+  return { answered: t.answered || 0, correct: t.correct || 0 };
+}
+function pointsNow(){
+  var st = statusOf(), known = 0;
+  Object.keys(st).forEach(function(k){ if(st[k] === 'known') known++; });
+  var t = tally();
+  return Math.round(known * POINTS.cardKnown + t.answered * POINTS.mcqAnswered + t.correct * POINTS.mcqCorrect);
+}
+function tierOf(p){
+  var cur = TIERS[0], next = null;
+  for(var i = 0; i < TIERS.length; i++){
+    if(p >= TIERS[i].at) cur = TIERS[i];
+    if(p < TIERS[i].at){ next = TIERS[i]; break; }
+  }
+  return { cur: cur, next: next };
+}
+function goalProgress(g){
+  if(!g) return null;
+  var st = statusOf();
+  var cards = yearCards().filter(function(c){ return (g.chaps || []).indexOf(c.chapter) > -1; });
+  var done = cards.filter(function(c){ return st[c.id] === 'known'; }).length;
+  var total = +g.target > 0 ? +g.target : cards.length;
+  return { done: Math.min(done, total), total: total, cards: cards.length };
+}
+
+/* ---------------- css ---------------- */
+var css = ''
++ '.acctmenu{position:fixed;z-index:95;inset:0;background:rgba(10,10,10,.35)}'
++ '.amenu{position:absolute;top:64px;inset-inline-end:12px;width:246px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.35)}'
++ '.amenu button{display:flex;align-items:center;gap:11px;width:100%;background:none;border:0;font-family:inherit;font-size:14.5px;font-weight:800;color:inherit;padding:11px 12px;border-radius:12px;cursor:pointer;text-align:start}'
++ '.amenu button:hover{background:var(--card-2)}'
++ '.amenu .ic{width:30px;height:30px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px}'
++ '.amenu .sep{height:1px;background:var(--line);margin:6px 8px}'
++ '.amenu .badge{margin-inline-start:auto;font-size:11px;font-weight:900;color:#fff;background:#b3261e;border-radius:999px;padding:2px 7px}'
++ '.rankhead{display:flex;flex-direction:column;gap:6px;padding:18px 16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card-2),var(--card))}'
++ '.rankhead .lab{font-size:11px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}'
++ '.rankhead .tier{font-size:30px;font-weight:900;letter-spacing:-.5px}'
++ '.rankhead .pts{font-size:15px;font-weight:800;color:var(--muted)}'
++ '.rbar{height:10px;border-radius:999px;background:var(--track);overflow:hidden;margin:10px 0 6px}'
++ '.rbar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--gold,#c9a227))}'
++ '.rladder{display:flex;flex-direction:column;gap:6px;margin-top:10px}'
++ '.rladder .row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);font-size:13.5px;font-weight:800}'
++ '.rladder .row.on{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-d)}'
++ '.rladder .row .n{margin-inline-start:auto;font-size:12px;color:var(--muted);font-weight:800}'
++ '.goalcard{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);margin:0 0 14px}'
++ '.goalcard .gt{font-size:12px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}'
++ '.goalcard .gv{font-size:15px;font-weight:900}'
++ '.setrow{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}'
++ '.setrow:last-child{border-bottom:0}'
++ '.setrow .st{flex:1;min-width:0}'
++ '.setrow .st b{display:block;font-size:14.5px}'
++ '.setrow .st span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:2px}'
++ '.sw{width:52px;height:30px;border-radius:999px;border:1px solid var(--line);background:var(--track);position:relative;cursor:pointer;flex:0 0 auto}'
++ '.sw i{position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}'
++ '.sw.on{background:var(--teal);border-color:var(--teal)}'
++ '.sw.on i{inset-inline-start:25px}'
++ '.segsm{display:flex;gap:6px;margin-top:8px}'
++ '.segsm button{flex:1;min-height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card-2);font-family:inherit;font-weight:800;font-size:13px;color:inherit;cursor:pointer}'
++ '.segsm button.on{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-d)}'
++ '.frow{display:flex;align-items:center;gap:10px;margin-top:10px}'
++ '.frow input[type=range]{flex:1}'
++ '.hrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}'
++ '.hrow:last-child{border-bottom:0}'
++ '.hrow .hn{flex:1;min-width:0;font-weight:700}'
++ '.hrow .hk{font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap}'
++ '.hrow .hy{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--card-2);border:1px solid var(--line)}'
++ '.hrow .hy.known{color:#1c7a44}'
++ '.hrow .hy.forgot{color:#b3261e}';
+(function(){ var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); })();
+
+/* ---------------- account menu ---------------- */
+function menuHTML(){
+  var un = 0;
+  try{ un = (window.MARO_NEWS_UNREAD && window.MARO_NEWS_UNREAD()) || 0; }catch(e){}
+  var rows = [
+    ['account', '\u25CB', 'My profile'],
+    ['stats', '\u25A4', 'Statistics'],
+    ['history', '\u25D4', 'History'],
+    ['library', '\u25A3', 'My Library'],
+    ['news', '\u25C9', 'Notifications', un ? '<span class="badge">' + un + '</span>' : ''],
+    ['sep'],
+    ['rank', '\u2726', 'Rank'],
+    ['goals', '\u25CE', 'Goals']
+  ];
+  return '<div class="acctmenu" data-b="menu-close"><div class="amenu" data-b="menu-stop">' +
+    rows.map(function(r){
+      if(r[0] === 'sep') return '<div class="sep"></div>';
+      return '<button type="button" data-b="menu-go" data-view="' + r[0] + '"><span class="ic">' + r[1] + '</span>' + r[2] + (r[3] || '') + '</button>';
+    }).join('') + '</div></div>';
+}
+function openMenu(){
+  if(byId('acctmenu')) return;
+  var d = document.createElement('div');
+  d.id = 'acctmenu';
+  d.innerHTML = menuHTML();
+  document.body.appendChild(d);
+}
+function closeMenu(){ var d = byId('acctmenu'); if(d) d.remove(); }
+
+/* ---------------- settings extras ---------------- */
+function swRow(key, title, sub){
+  return '<div class="setrow"><span class="st"><b>' + title + '</b><span>' + sub + '</span></span>' +
+    '<button type="button" class="sw' + (prefs[key] ? ' on' : '') + '" data-b="pref" data-k="' + key + '" aria-pressed="' + (!!prefs[key]) + '"><i></i></button></div>';
+}
+window.MARO_SETTINGS_EXTRA = function(){
+  var h = '';
+  h += '<div class="panel"><h2>Appearance</h2>' +
+    swRow('ghost', 'Ghost mode', 'Hide me from the leaderboard.') +
+    '<div class="setrow"><span class="st"><b>Theme</b><span>Applies instantly and saves to your account.</span>' +
+      '<span class="segsm"><button type="button" class="' + (prefs.theme === 'light' ? 'on' : '') + '" data-b="theme" data-v="light">Light</button>' +
+      '<button type="button" class="' + (prefs.theme === 'dark' ? 'on' : '') + '" data-b="theme" data-v="dark">Dark</button></span></span></div>' +
+    '<div class="setrow"><span class="st"><b>Font size</b><span>Scales the text across the whole site.</span>' +
+      '<span class="frow"><input type="range" min="90" max="140" step="5" value="' + (+prefs.font || 100) + '" data-b="font">' +
+      '<b id="fontval">' + (+prefs.font || 100) + '%</b></span></span></div>' +
+    '<div class="row" style="margin-top:12px"><button class="btn ghost" data-b="reset-appearance">Reset appearance</button></div></div>';
+
+  h += '<div class="panel"><h2>Studying</h2>' +
+    swRow('tapExplain', 'Tap to show the explanation', 'After you answer, keep the explanation hidden until you tap to reveal it.') +
+    swRow('tapTwice', 'Tap twice to choose an answer', 'The first tap selects a choice, the second tap confirms it.') +
+    '<div class="setrow"><span class="st"><b>Explanation language</b><span>The explanation under each question. The interface stays English.</span>' +
+      '<span class="segsm"><button type="button" class="' + (prefs.explLang === 'en' ? 'on' : '') + '" data-b="expl" data-v="en">English</button>' +
+      '<button type="button" class="' + (prefs.explLang === 'ar' ? 'on' : '') + '" data-b="expl" data-v="ar">Arabic</button></span></span></div>' +
+    swRow('repeatMistakes', 'Repeat my mistakes in this session', 'Every question you miss goes to the end of the set and keeps coming back until you solve it.') +
+    '</div>';
+  return h;
+};
+
+/* ---------------- views ---------------- */
+function statsView(){
+  var cards = yearCards(), st = statusOf();
+  var known = 0, forgot = 0, hard = 0;
+  cards.forEach(function(c){ if(st[c.id] === 'known') known++; if(st[c.id] === 'forgot') forgot++; });
+  try{ hard = (MARO.hard() || []).length; }catch(e){}
+  var pct = cards.length ? Math.round(known * 100 / cards.length) : 0;
+  var h = '<h1>Statistics</h1>';
+  h += '<div class="panel"><h2>' + esc(yearName()) + '</h2>' +
+    '<div class="stats"><div class="stat"><div class="nums">' +
+      '<div class="num"><b>' + known + '</b><span>Known</span></div>' +
+      '<div class="num"><b>' + forgot + '</b><span>Missed</span></div>' +
+      '<div class="num"><b>' + (cards.length - known) + '</b><span>Left</span></div>' +
+      '<div class="num"><b>' + hard + '</b><span>Hard</span></div>' +
+    '</div><div class="mini"><span style="width:' + pct + '%"></span></div></div></div>' +
+    '<p class="muted" style="margin-top:10px">' + pct + '% of this year is known. These numbers are on your account, so they follow you to any phone.</p></div>';
+  var g = goalProgress(goal);
+  if(g) h += '<div class="panel"><h2>Your goal</h2>' + goalLine(g) + '</div>';
+  h += '<div class="panel"><h2>Points</h2><p class="muted">Points come from cards you mark known and questions you solve. <b>' + pointsNow() + '</b> so far.</p></div>';
+  h += '<div class="row"><button class="btn ghost" data-act="home">Back to the cards</button></div>';
+  return h;
+}
+function historyView(){
+  var st = statusOf(), at = (MARO.local() || {}).at || {};
+  var cards = yearCards(), byId = {};
+  cards.forEach(function(c){ byId[c.id] = c; });
+  var rows = Object.keys(at).filter(function(id){ return byId[id]; }).map(function(id){ return { c: byId[id], t: +at[id] || 0, s: st[id] }; })
+    .sort(function(a, b){ return b.t - a.t; }).slice(0, 60);
+  var h = '<h1>History</h1>';
+  if(!rows.length) return h + '<div class="panel"><p class="muted">Nothing here yet. Mark a card known or missed and it shows up here.</p></div>' +
+    '<div class="row"><button class="btn ghost" data-act="home">Back to the cards</button></div>';
+  var day = '';
+  h += '<div class="panel">';
+  rows.forEach(function(r){
+    var d = new Date(r.t);
+    var key = d.toDateString();
+    if(key !== day){
+      day = key;
+      h += '<div class="gt" style="font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:10px 0 4px">' +
+        esc(key === new Date().toDateString() ? 'Today' : key) + '</div>';
+    }
+    h += '<div class="hrow"><span class="hn">' + esc(r.c.name || r.c.chapter || '') + '<br><span class="hk">' + esc(MARO.kindInfo(r.c.kind).label) + '</span></span>' +
+      '<span class="hy ' + (r.s === 'known' ? 'known' : 'forgot') + '">' + (r.s === 'known' ? 'Known' : 'Missed') + '</span></div>';
+  });
+  h += '</div><div class="row"><button class="btn ghost" data-act="home">Back to the cards</button></div>';
+  return h;
+}
+function libraryView(){
+  var mine = ((MARO.local() || {}).cards) || [];
+  var hard = [];
+  try{ hard = MARO.hard() || []; }catch(e){}
+  var h = '<h1>My Library</h1>';
+  h += '<div class="panel"><h2>Your own cards</h2>';
+  h += mine.length ? '<ul class="mine">' + mine.map(function(c){
+      return '<li><span class="t"><b>' + esc(MARO.kindInfo(c.kind).label) + '</b>' + esc(c.q) + '</span></li>';
+    }).join('') + '</ul>' : '<p class="muted">No cards of your own yet. Add one from the home screen.</p>';
+  h += '</div>';
+  h += '<div class="panel"><h2>Hard cards</h2><p class="muted">' + hard.length + ' cards marked hard in this year.</p>' +
+    '<div class="row"><button class="btn secondary" data-act="sheet">Hard sheet + PDF</button></div></div>';
+  h += '<div class="panel"><h2>My mistakes</h2><div class="row"><button class="btn secondary" data-act="open" data-kind="review">Open my mistakes</button></div></div>';
+  h += '<div class="row"><button class="btn ghost" data-act="home">Back to the cards</button></div>';
+  return h;
+}
+function goalLine(g){
+  var p = goalProgress(g) || { done: 0, total: 0 };
+  var pct = p.total ? Math.round(p.done * 100 / p.total) : 0;
+  return '<div class="goalcard"><span class="gt">Your goal</span>' +
+    '<span class="gv">' + esc((g.chaps || []).length) + ' chapters · target ' + p.total + '</span>' +
+    '<div class="rbar"><span style="width:' + pct + '%"></span></div>' +
+    '<span class="muted" style="font-size:13px">' + p.done + ' of ' + p.total + ' done · ' + pct + '%</span></div>';
+}
+function rankView(){
+  var p = pointsNow(), t = tierOf(p);
+  var span = t.next ? (t.next.at - t.cur.at) : 1;
+  var into = p - t.cur.at;
+  var pct = t.next ? Math.max(2, Math.min(100, Math.round(into * 100 / span))) : 100;
+  var h = '<h1>Rank</h1>';
+  h += '<div class="rankhead"><span class="lab">Your rank</span><span class="tier">' + t.cur.name + '</span>' +
+    '<span class="pts">' + p + ' points</span>' +
+    '<div class="rbar"><span style="width:' + pct + '%"></span></div>' +
+    '<span class="muted" style="font-size:13px">' + (t.next ? (t.next.at - p) + ' points to ' + t.next.name : 'Top tier reached') + '</span>' +
+    '<span class="muted" style="font-size:12.5px">' + esc(yearName()) + ' board</span></div>';
+  var g = goalProgress(goal);
+  if(g) h += '<div style="margin-top:14px">' + goalLine(goal) + '</div>';
+  h += '<div class="panel"><h2>The ladder</h2><div class="rladder">' + TIERS.map(function(x){
+      return '<div class="row' + (x.name === t.cur.name ? ' on' : '') + '">' + x.name + '<span class="n">' + x.at + '</span></div>';
+    }).join('') + '</div></div>';
+  h += '<div class="panel"><h2>Your year board</h2><div id="boardbox"><p class="muted">Loading…</p></div></div>';
+  h += '<div class="row"><button class="btn ghost" data-act="home">Back to the cards</button></div>';
+  setTimeout(loadBoard, 30);
+  return h;
+}
+function loadBoard(){
+  var box = byId('boardbox');
+  if(!box) return;
+  var sb = client();
+  if(!sb || !signedIn()){
+    box.innerHTML = '<p class="muted">Sign in to appear on the board.</p>';
+    return;
+  }
+  sb.rpc('year_board').then(function(r){
+    if(r.error) throw r.error;
+    var rows = (r.data || []).filter(function(x){ return x && x.year === MARO_YEAR(); });
+    if(rows.length < BOARD_MIN){
+      box.innerHTML = '<p class="muted">The board opens when ' + BOARD_MIN + ' people share a year. ' +
+        rows.length + ' so far in ' + esc(yearName()) + '.</p>';
+      return;
+    }
+    rows.sort(function(a, b){ return (+b.points || 0) - (+a.points || 0); });
+    var mine = me() || {};
+    var pos = -1;
+    rows.forEach(function(x, i){ if(x.username === mine.username) pos = i; });
+    var h = '<p class="muted" style="margin-bottom:8px">' + (pos > -1 ? 'You are #' + (pos + 1) + ' of ' + rows.length + ' on the ' + esc(yearName()) + ' board.' : 'You are not on this board yet.') + '</p>';
+    h += rows.slice(0, 20).map(function(x, i){
+      return '<div class="hrow"><span class="hn">' + (i + 1) + '. ' + esc(x.username || 'student') + '</span>' +
+        '<span class="hy">' + (+x.points || 0) + '</span></div>';
+    }).join('');
+    box.innerHTML = h;
+  }).catch(function(){
+    box.innerHTML = '<p class="muted">The board is not open yet. It appears once the site has enough accounts in this year.</p>';
+  });
+}
+function goalsView(){
+  var cards = yearCards();
+  var srcs = {};
+  cards.forEach(function(c){ var s = c.src || 'moussa'; (srcs[s] = srcs[s] || {})[c.chapter || ''] = 1; });
+  var g = goal || { src: '', chaps: [], target: 0 };
+  var src = g.src || '';
+  var chaps = Object.keys(srcs[src] || {}).filter(Boolean).sort();
+  var h = '<h1>Goals</h1>';
+  h += '<div class="panel"><h2>Set a goal</h2>' +
+    '<p class="muted">Pick the doctor you are solving from, the chapters you will solve, and the number you are aiming for. Progress is measured against the goal, not against the whole site.</p>' +
+    '<label class="field" for="g-src">Doctor / source</label><select id="g-src" data-b="g-src">' +
+    '<option value="">Choose…</option>' +
+    (window.SOURCES || []).map(function(s){ return '<option value="' + esc(s.id) + '"' + (s.id === src ? ' selected' : '') + '>' + esc(s.label) + '</option>'; }).join('') +
+    '</select>';
+  if(src){
+    h += '<label class="field">Chapters</label><div class="row" style="flex-wrap:wrap;gap:6px">' +
+      chaps.map(function(ch){
+        var on = (g.chaps || []).indexOf(ch) > -1;
+        return '<button type="button" class="btn ' + (on ? 'sel' : 'ghost') + '" data-b="g-chap" data-ch="' + esc(ch) + '" style="min-height:34px;padding:6px 10px;font-size:12.5px">' + esc(ch) + '</button>';
+      }).join('') + '</div>';
+    var n = cards.filter(function(c){ return (c.src || 'moussa') === src && (g.chaps || []).indexOf(c.chapter) > -1; }).length;
+    h += '<label class="field" for="g-target">Target (cards)</label><input class="inp" id="g-target" type="number" min="1" value="' + (g.target || n || '') + '">' +
+      '<p class="muted" style="margin-top:6px">' + n + ' cards in the chapters you picked.</p>' +
+      '<div class="row" style="margin-top:12px"><button class="btn primary" data-b="g-save">Save goal</button>' +
+      (goal ? '<button class="btn ghost" data-b="g-clear">Remove goal</button>' : '') + '</div>';
+  }
+  h += '</div>';
+  if(goal){
+    var p = goalProgress(goal);
+    h += '<div class="panel"><h2>Now</h2>' + goalLine(goal) +
+      '<p class="muted" style="margin-top:8px">' + (p.done >= p.total ? 'Goal reached.' : (p.total - p.done) + ' to go.') + '</p></div>';
+  }
+  h += '<div class="row"><button class="btn ghost" data-act="home">Back to the cards</button></div>';
+  return h;
+}
+
+var VIEWS = { rank: rankView, goals: goalsView, stats: statsView, history: historyView, library: libraryView };
+
+var baseView = window.MARO_VIEW;
+window.MARO_VIEW = function(v, el){
+  if(VIEWS[v]){
+    document.body.classList.add('acctview');
+    el.innerHTML = VIEWS[v]();
+    if(window.MARO_I18N) window.MARO_I18N(el);
+    return true;
+  }
+  return baseView ? baseView(v, el) : false;
+};
+
+/* ---------------- the account button opens the menu ---------------- */
+document.addEventListener('click', function(ev){
+  var t = ev.target;
+  var btn = t && t.closest ? t.closest('#acctBtn') : null;
+  if(btn){
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    if(byId('acctmenu')) closeMenu(); else openMenu();
+    return;
+  }
+  var el = t && t.closest ? t.closest('[data-b]') : null;
+  if(!el) return;
+  var b = el.getAttribute('data-b');
+  if(b === 'menu-close'){ closeMenu(); return; }
+  if(b === 'menu-stop'){ return; }
+  if(b === 'menu-go'){
+    var v = el.getAttribute('data-view');
+    closeMenu();
+    if(v === 'account'){ MARO.state.view = 'account'; MARO.render(); }
+    else { MARO.state.view = v; MARO.render(); }
+    return;
+  }
+  if(b === 'pref'){
+    var k = el.getAttribute('data-k');
+    prefs[k] = !prefs[k];
+    savePrefs();
+    MARO.render();
+    return;
+  }
+  if(b === 'theme'){ prefs.theme = el.getAttribute('data-v'); savePrefs(); MARO.render(); return; }
+  if(b === 'expl'){ prefs.explLang = el.getAttribute('data-v'); savePrefs(); MARO.render(); return; }
+  if(b === 'reset-appearance'){ prefs.theme = DEF.theme; prefs.font = DEF.font; prefs.ghost = false; savePrefs(); MARO.render(); return; }
+  if(b === 'g-chap'){
+    var ch = el.getAttribute('data-ch');
+    var cur = (goal && goal.chaps) ? goal.chaps.slice() : [];
+    var i = cur.indexOf(ch);
+    if(i > -1) cur.splice(i, 1); else cur.push(ch);
+    var srcSel = byId('g-src');
+    goal = { src: (goal && goal.src) || (srcSel ? srcSel.value : ''), chaps: cur, target: (goal && goal.target) || 0 };
+    saveGoal(true);
+    MARO.render();
+    return;
+  }
+  if(b === 'g-save'){
+    var sel = byId('g-src'), tg = byId('g-target');
+    var src2 = sel ? sel.value : '';
+    if(!src2){ MARO.toast('Pick the doctor first.'); return; }
+    if(!goal || !goal.chaps || !goal.chaps.length){ MARO.toast('Pick at least one chapter.'); return; }
+    goal = { src: src2, chaps: goal.chaps, target: +(tg ? tg.value : 0) || 0, at: Date.now() };
+    saveGoal();
+    MARO.toast('Goal saved.');
+    MARO.render();
+    return;
+  }
+  if(b === 'g-clear'){ goal = null; saveGoal(); MARO.render(); return; }
+}, true);
+
+document.addEventListener('input', function(ev){
+  var t = ev.target;
+  if(!t) return;
+  if(t.getAttribute && t.getAttribute('data-b') === 'font'){
+    prefs.font = +t.value || 100;
+    var v = byId('fontval'); if(v) v.textContent = prefs.font + '%';
+    applyPrefs();
+    try{ localStorage.setItem('maro.prefs.v1', JSON.stringify(prefs)); }catch(e){}
+    push();
+  }
+  if(t.id === 'g-src'){ goal = { src: t.value, chaps: [], target: 0 }; saveGoal(true); MARO.render(); }
+}, true);
+
+document.addEventListener('change', function(ev){
+  var t = ev.target;
+  if(t && t.getAttribute && t.getAttribute('data-b') === 'font'){ savePrefs(); }
+}, true);
+
+/* ---------------- the home page shows the goal and the rank ---------------- */
+var _render = MARO.render;
+MARO.render = function(){
+  var r = _render.apply(MARO, arguments);
+  try{ decorate(); }catch(e){}
+  return r;
+};
+function decorate(){
+  if(MARO.state.view !== 'home') return;
+  var banner = document.querySelector('.banner');
+  if(!banner || !banner.parentNode) return;
+  var old = byId('homegoal'); if(old) old.remove();
+  var p = pointsNow(), t = tierOf(p);
+  var box = document.createElement('div');
+  box.id = 'homegoal';
+  var h = '';
+  var g = goalProgress(goal);
+  if(g) h += goalLine(goal);
+  h += '<div class="goalcard" style="flex-direction:row;align-items:center;gap:10px">' +
+    '<span class="st" style="flex:1"><span class="gt">Rank</span><span class="gv">' + t.cur.name + ' · ' + p + ' points</span></span>' +
+    '<button class="btn ghost" style="min-height:34px;padding:6px 12px" data-view="rank" data-b="home-rank">Open</button></div>';
+  box.innerHTML = h;
+  banner.parentNode.insertBefore(box, banner.nextSibling);
+  var rb = box.querySelector('[data-b="home-rank"]');
+  if(rb) rb.addEventListener('click', function(){ MARO.state.view = 'rank'; MARO.render(); });
+}
+
+/* ---------------- boot ---------------- */
+readLocal();
+readGoal();
+applyPrefs();
+})();
