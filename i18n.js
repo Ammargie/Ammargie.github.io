@@ -206,6 +206,38 @@ var DICT = {
   'اكتب السؤال والإجابة الأول.': 'Write the question and the answer first.',
   'مفيش كروت معلّمة صعب عندك.': 'You have no cards marked hard.',
 
+  /* english-only pass */
+  'عمار / MARO': 'MARO',
+  'الأدوية': 'Drugs',
+  'كل دواء تحت فصله، ومرتب بالحروف. دوس على الدواء تذاكره لوحده.':
+    'Each drug sits under its chapter, in alphabetical order. Tap a drug to study it alone.',
+  'علّم خلصت': 'Mark done',
+  'بصمة MARO': 'MARO key',
+  'لون الجلد': 'Skin',
+  'الشعر': 'Hair',
+  'لون الشعر': 'Hair colour',
+  'طاقية': 'Cap',
+  'لبّسها': 'Wear it',
+  'أنت اللي تحدد مين يشوف أرقامك: اللي عرفته، إنجازاتك، وتقدمك. الصداقة لوحدها مش معناها إن حد يشوف حاجة.':
+    'You decide who sees your numbers: what you know, your achievements and your progress. Being a friend does not mean someone sees them.',
+  'الأصحاب يقدروا يشوفوا أرقامك': 'Friends can see your numbers',
+  'أرقامك مخفية عن كل الأصحاب': 'Your numbers are hidden from all friends',
+  'دوس تخفي كل أرقامك عن الأصحاب بضغطة واحدة.': 'Tap to hide all your numbers from every friend at once.',
+  'مفيش صاحب شايف تقدمك دلوقتي. دوس تسمح لهم تاني.': 'No friend sees your progress now. Tap to let them see it again.',
+  'لسه مفيش أصحاب. لما تضيف حد هيظهر هنا وتقدر تخفي عنه أرقامك.':
+    'No friends yet. When you add someone they show up here and you can hide your numbers from them.',
+  'المفتاح فوق مقفول على الكل، فالاختيارات تحت مش شغالة دلوقتي.':
+    'The switch above is set to everyone, so the choices below are off right now.',
+  'واحد واحد:': 'One by one:',
+  'مش شايف أرقامك': 'Cannot see your numbers',
+  'شايف أرقامك': 'Can see your numbers',
+  'اسمح له': 'Allow',
+  'اخفي عنه': 'Hide',
+  'مستخدم': 'User',
+  'مستخدم جديد': 'New user',
+  '@aria-label=لون الجلد': 'Skin colour',
+  '@aria-label=لون الشعر': 'Hair colour',
+  '@aria-label=أفاتار': 'Avatar',
   /* friends */
   'الترتيب النهاردة': "Today's ranking",
   'مين حلّ أكتر النهاردة، ومعاه كام معروف وكام باقي. أنت وأصحابك بس.':
@@ -323,7 +355,11 @@ var RULES = [
   [/^حصلت مشكلة: (.+)$/, 'Something went wrong: $1'],
   [/^اتضاف (.+) كارت لأخطائي\.$/, '$1 cards added to My mistakes.'],
   [/^اتبعت (.+) كارت صعب(?: لـ(.+))?\.$/, '$1 hard cards sent$2.'],
-  [/^مقارنة الفصول — (.+)$/, 'Chapter comparison — $1']
+  [/^مقارنة الفصول — (.+)$/, 'Chapter comparison — $1'],
+  [/^(\d+) فصول$/, '$1 chapters'],
+  [/^(\d+) دواء$/, '$1 drugs'],
+  [/^(\d+) أدوية$/, '$1 drugs'],
+  [/^(\d+) فصل$/, '$1 chapters']
 ];
 
 var ARABIC = /[\u0600-\u06FF]/;

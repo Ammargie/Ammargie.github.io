@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<title>كروت مراجعة الامتحان — عمار / MARO</title>
+<title>Exam revision cards — MARO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -267,12 +267,11 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
   try { var raw = localStorage.getItem('maro.theme.v1'); t = raw ? JSON.parse(raw) : null; } catch(e) {}
   if(t !== 'dark' && t !== 'light'){ t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
   document.documentElement.setAttribute('data-theme', t);
-  var l = null;
-  try { l = localStorage.getItem('maro.lang.v1'); } catch(e) {}
-  if(l !== 'en' && l !== 'ar'){ l = 'ar'; }
-  document.documentElement.setAttribute('data-lang', l);
-  document.documentElement.setAttribute('lang', l);
-  document.documentElement.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
+  /* the site is English only now */
+  try { localStorage.removeItem('maro.lang.v1'); } catch(e) {}
+  document.documentElement.setAttribute('data-lang', 'en');
+  document.documentElement.setAttribute('lang', 'en');
+  document.documentElement.setAttribute('dir', 'ltr');
 })();
 </script>
 </head>
@@ -280,7 +279,7 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 <div class="wrap">
   <div class="topbar noprint">
     <span class="brand">عمار / MARO</span>
-    <span class="tctl"><button class="btn ghost" id="langBtn" type="button" aria-label="Language">EN</button><button class="btn ghost" id="themeBtn" type="button" aria-label="تبديل الوضع">ليلي</button></span><span class="muted" id="topnote"></span>
+    <span class="tctl"><button class="btn ghost" id="themeBtn" type="button" aria-label="Theme">ليلي</button></span><span class="muted" id="topnote"></span>
   </div>
   <div id="view"></div>
 </div>
@@ -408,6 +407,7 @@ function chipHTML(isSel, act, val, text, count){
     esc(text) + (count == null ? '' : ' <span class="cnum">' + ar(count) + '</span>') + '</button>';
 }
 
+var lastCardId = null;
 var _cardsCache = null;
 function allCards(){ if(!_cardsCache) _cardsCache = allCardsRaw(); return _cardsCache; }
 function allCardsRaw(){
@@ -683,8 +683,9 @@ function renderKind(){
   var list = state.kind === 'review' ? reviewCards() : (state.kind === 'all' ? cards : ofKind(cards, state.kind));
   var allOfKind = list.slice();
   if(state.year) list = list.filter(function(c){ return c.chapter === state.year || c.year === state.year; });
+  var current = state.queue.length ? byId(cards, state.queue[0]) : null;
   var grpRow = '';
-  if(state.kind === 'patho'){
+  if(state.kind === 'patho' && !current){
     var n1 = allOfKind.filter(function(c){ return c.grp !== 'p2'; }).length;
     var n2 = allOfKind.filter(function(c){ return c.grp === 'p2'; }).length;
     grpRow = '<div class="row" style="margin-bottom:10px"><span class="muted" style="align-self:center">المجموعة:</span>' +
@@ -697,9 +698,11 @@ function renderKind(){
   var hardCount = list.filter(function(c){ return isHard(c.id); }).length;
   var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button>' +
     '<span class="chip">' + ar(list.length) + ' كارت</span></div>' +
-    '<h1>' + esc(label) + '</h1>';
-  html += '<div class="row" style="margin-bottom:12px"><button class="btn ' + (state.onlyHard ? 'sel' : 'ghost') + '" data-act="only-hard">الصعب بس</button>' +
-    '<span class="muted" style="align-self:center">' + ar(hardCount) + ' كارت معلّم صعب</span></div>';
+    (current ? '<h1 style="font-size:20px;margin:2px 0 6px">' + esc(label) + '</h1>' : '<h1>' + esc(label) + '</h1>');
+  if(!current){
+    html += '<div class="row" style="margin-bottom:12px"><button class="btn ' + (state.onlyHard ? 'sel' : 'ghost') + '" data-act="only-hard">الصعب بس</button>' +
+      '<span class="muted" style="align-self:center">' + ar(hardCount) + ' كارت معلّم صعب</span></div>';
+  }
   html += grpRow;
   var years = [];
   allOfKind.forEach(function(c){ if(c.chapter && years.indexOf(c.chapter) < 0) years.push(c.chapter); });
@@ -708,7 +711,7 @@ function renderKind(){
     if(na && nb) return (+na[1]) - (+nb[1]);
     if(na) return -1; if(nb) return 1; return 0;
   });
-  if(state.kind === 'patho' || years.length){
+  if(!current && (state.kind === 'patho' || years.length)){
     var chipLab = (years.length && /SECTION/.test(years[0])) || state.kind === 'patho' ? 'الفصل' : 'السنة';
     var chipAll = chipLab === 'الفصل' ? 'كل الفصول' : 'كل السنين';
     var kcnt = chapterCounts(allOfKind);
@@ -721,7 +724,6 @@ function renderKind(){
         '</div>';
     }
   }
-  var current = state.queue.length ? byId(cards, state.queue[0]) : null;
   var done = state.total > 0 && state.queue.length === 0;
   if(done){
     html += '<div class="panel done"><span class="tick">✓</span><div class="big">خلصت ' + esc(state.kind === 'all' ? 'الدور' : 'قسم ' + kindInfo(state.kind).label) + '</div>' +
@@ -779,10 +781,14 @@ function renderKind(){
       '<p class="muted">' + (state.onlyHard ? 'علّم الكروت الصعبة وانت بتراجع، وهتلاقيها هنا.' : 'ارجع للأقسام، أو ضيف كارت من تحت.') + '</p>' +
       '<div class="row"><button class="btn secondary" data-act="home">كل الأقسام</button></div></div>';
   }
-  html += addPanel();
+  if(!current) html += addPanel();
   view.innerHTML = html;
   bindSwipe();
   prefetchThumbs();
+  if(current && current.id !== lastCardId){
+    lastCardId = current.id;
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
   document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
 }
 
@@ -1243,7 +1249,6 @@ window.MARO = {cards: allCards, hard: hardCards, buildPages: buildPdfPages, pdf:
   }};
 applyTheme(themeNow());
 document.getElementById('themeBtn').addEventListener('click', toggleTheme);
-document.getElementById('langBtn').addEventListener('click', toggleLang);
 paintLangBtn();
 render();
 })();
