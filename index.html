@@ -423,7 +423,7 @@ p{margin:0 0 10px}
 .progress>span{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .3s ease}
 .card{
   background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px;box-shadow:var(--shadow);
-  min-height:230px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;
+  min-height:210px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;position:relative;
 }
 .card .kind{position:absolute;top:14px;left:14px;font-size:12px;font-weight:800;letter-spacing:.4px;color:var(--teal-d);background:var(--teal-soft);border-radius:8px;padding:2px 9px}
 .card .harddot{position:absolute;top:14px;right:14px;font-size:12px;font-weight:800;color:var(--amber);background:var(--amber-soft);border-radius:8px;padding:2px 9px}
@@ -449,10 +449,11 @@ p{margin:0 0 10px}
 @media (max-width:430px){.navarrow{width:34px;height:74px;font-size:26px}.card{padding-left:40px;padding-right:40px}}
 .card .skipdot{font-size:12px;font-weight:800;color:var(--muted,#7a7f8c);background:rgba(127,133,148,.16);border-radius:8px;padding:2px 9px}
 .wrap.rail-on{padding-left:46px}
-.skiprail{position:fixed;left:2px;top:78px;bottom:58px;width:38px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;z-index:60;-webkit-overflow-scrolling:touch}
+.skiprail{position:fixed;left:7px;top:78px;bottom:58px;width:38px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;z-index:60;-webkit-overflow-scrolling:touch}
 .skiprail button{flex:0 0 auto;width:29px;height:29px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 12px/1 'Cairo',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}
 .skiprail button.cur{background:var(--gold);border-color:var(--gold);color:#231a00}
-.card .front-mid{padding-top:6px}
+@media (min-width:720px){.skiprail{left:calc(50vw - 382px)}}
+.card .front-mid{padding-top:0}
 .drug{font-size:30px;font-weight:900;line-height:1.2;margin:0 0 8px;direction:ltr;text-align:left;unicode-bidi:isolate}
 .prompt{font-size:19px;color:var(--muted);font-weight:600;margin:0;text-align:left}
 .answer{font-size:19px;line-height:1.9;margin:6px 0 0;white-space:pre-wrap}
@@ -545,7 +546,8 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 .zoom .zwrap{position:relative;display:block;line-height:0}
 .pimg span{display:block;font-size:13px;color:var(--muted);line-height:1.5;margin-top:6px}
 /* --- full page zoom --- */
-.zoom{position:fixed;inset:0;background:rgba(6,6,8,.97);z-index:70;overflow:auto;-webkit-overflow-scrolling:touch}
+.zoom{position:fixed;inset:0;background:#060608;z-index:70;overflow:auto;-webkit-overflow-scrolling:touch}
+body.zooming #view,body.zooming .topbar,body.zooming footer.site{visibility:hidden}
 .zoom .zbar{position:sticky;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(6,6,8,.94);color:#fff;font-size:14px;z-index:2;border-bottom:1px solid rgba(255,255,255,.12)}
 .zoom .zbar span{font-weight:700;letter-spacing:.3px}
 .zoom img{display:block;width:100%;max-width:100%;height:auto;margin:0 auto}
@@ -2865,7 +2867,7 @@ view.addEventListener('click', function(ev){
   if(act === 'pdf-all'){ makePDF(allCards(), 'MARO-all-cards'); return; }
   if(act === 'close-modal'){
     if(window.__zoomOpen){ try{ history.back(); return; }catch(e){} }
-    modal.hidden = true; return;
+    modal.hidden = true; document.body.classList.remove('zooming'); window.__zoomOpen = false; return;
   }
 });
 
@@ -2891,12 +2893,14 @@ function openZoom(src, id, label){
   if(window.MARO_I18N) window.MARO_I18N(modal);
   /* the picture behaves like its own page: a swipe back closes it and leaves him on the question */
   window.__zoomOpen = true;
+  document.body.classList.add('zooming');
   try{ history.pushState({ zoom: 1 }, '', location.hash || '#/'); }catch(e){}
 }
 function closeZoom(){
   window.__zoomOpen = false;
   modal.hidden = true;
   modal.innerHTML = '';
+  document.body.classList.remove('zooming');
 }
 
 function pinClosedFor(c){ return !!(c && state.pinClosedIds && state.pinClosedIds[c.id]); }
@@ -2969,7 +2973,7 @@ modal.addEventListener('click', function(ev){
   var btn = ev.target.closest ? ev.target.closest('button[data-act]') : null;
   if(btn){
     var bact = btn.getAttribute('data-act');
-    if(bact === 'close-modal'){ modal.hidden = true; return; }
+    if(bact === 'close-modal'){ modal.hidden = true; document.body.classList.remove('zooming'); window.__zoomOpen = false; return; }
     if(bact === 'open-drug'){
       var dname = btn.getAttribute('data-drug') || '';
       modal.hidden = true;
@@ -2989,7 +2993,7 @@ modal.addEventListener('click', function(ev){
     }
   }
   var el = ev.target.closest('[data-act]');
-  if(el && el.getAttribute('data-act') === 'close-modal'){ modal.hidden = true; return; }
+  if(el && el.getAttribute('data-act') === 'close-modal'){ modal.hidden = true; document.body.classList.remove('zooming'); window.__zoomOpen = false; return; }
   if(ev.target === modal) modal.hidden = true;
 }, true);
 
