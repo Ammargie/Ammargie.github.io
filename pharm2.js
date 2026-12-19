@@ -4133,8 +4133,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.93",
   "img": "pages/m/cn/p-36.webp",
-  "moa": "↓ urate crystal phagocytosis",
-  "uses": "acute attack; indomethacin and naproxen are the traditional first choices; oxaprozin also lowers serum uric acid"
+  "moa": "In addition to COX inhibition, NSAIDs inhibit urate crystal phagocytosis by neutrophils → ↓ lactic acid release → ↓ inflammatory acidity → ↓ further urate precipitation and chemotaxis.",
+  "uses": "Acute gout attack — first choice. Any NSAID except aspirin (small doses worsen gout by ↓ tubular secretion of urate), other salicylates, and tolmetin. Indomethacin and naproxen are traditional first choices; oxaprozin is useful as it also lowers serum uric acid."
  },
  {
   "id": "mm-prednisone-triamcinolone-acetate-methylp",
@@ -4143,8 +4143,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.93",
   "img": "pages/m/cn/p-36.webp",
-  "moa": "anti-inflammatory steroid",
-  "uses": "when NSAIDs are contraindicated: oral prednisone; intra-articular for monoarticular gout"
+  "moa": "↓ activation, proliferation and survival of inflammatory cells; ↓ neutrophil migration; inhibit PGs and pro-inflammatory cytokines (IL-1).",
+  "uses": "Acute gout — alternative when NSAIDs are contraindicated. Options: oral prednisone; intra-articular triamcinolone acetate or methylprednisolone (monoarticular gout)."
  },
  {
   "id": "mm-colchicine",
@@ -4153,8 +4153,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.93",
   "img": "pages/m/cn/p-36.webp",
-  "moa": "anti-mitotic, ↓ PMNL migration",
-  "uses": "acute gout when NSAIDs and corticosteroids are contraindicated or not tolerated; prophylaxis between attacks; familial Mediterranean fever"
+  "moa": "Binds tubulin → inhibits neutrophil chemotaxis and microtubule assembly. Does NOT alter uric acid synthesis, excretion or blood levels. Anti-mitotic effect: at higher doses than used in gout → inhibits mitosis → risk of serious bone marrow depression.",
+  "uses": "Uses: 1. Acute gout attack. 2. Prophylaxis between attacks. 3. Prophylaxis of familial Mediterranean fever (polyserositis). Dosing — acute attack: 1.0–1.2 mg stat, then 0.5–0.6 mg every 1–2 h (max 6 mg per course); prophylaxis: 0.6 mg once or twice daily, starting 12 h after the acute attack resolves."
  },
  {
   "id": "mm-colchicine-no-effect-on-uric-acid-level",
@@ -4163,7 +4163,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.94",
   "img": "pages/m/cn/p-37.webp",
-  "moa": "COLCHICINE"
+  "moa": "Does NOT alter uric acid synthesis, excretion or blood levels.",
+  "uses": "Treats the acute attack and prevents attacks; it is not a uric-acid-lowering drug."
  },
  {
   "id": "mm-colchicine-2",
@@ -4172,8 +4173,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.94",
   "img": "pages/m/cn/p-37.webp",
-  "moa": "binds tubulin, anti- mitotic",
-  "uses": "acute gout attack; prophylaxis between attacks (starting 12 h after the attack resolves); prophylaxis of familial Mediterranean fever (polyserositis)"
+  "moa": "Binds tubulin → inhibits neutrophil chemotaxis; no effect on uric acid synthesis, excretion or blood levels.",
+  "uses": "Acute gout attack and prophylaxis between attacks; prophylaxis of familial Mediterranean fever. Adverse effects: GIT (diarrhoea, often severe; nausea and vomiting — the earliest and most common signal to reduce the dose or stop), hepatotoxicity, nephrotoxicity (haematuria, oliguria), and at high doses bone marrow depression, myopathy, alopecia."
  },
  {
   "id": "mm-uricosurics-probenecid-alkalinize-urine-",
@@ -4182,7 +4183,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.95",
   "img": "pages/m/cn/p-38.webp",
-  "moa": "PROPHYLAXIS: URICOSURICS"
+  "moa": "Increase urinary uric acid excretion.",
+  "uses": "Uricosurics: alkalinize the urine and increase fluid intake to prevent renal urate stones."
  },
  {
   "id": "mm-probenecid",
@@ -4191,8 +4193,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.95",
   "img": "pages/m/cn/p-38.webp",
-  "moa": "↓ tubular urate reabsorption",
-  "uses": "monotherapy, or with a xanthine oxidase inhibitor, when allopurinol / febuxostat is contraindicated and the patient under-excretes uric acid"
+  "moa": "Inhibits active transport at the PCT for both reabsorption and secretion of uric acid. Large dose (>1 g/day): net uricosuric effect (↑ excretion), antagonized by aspirin. Small dose (<1 g/day): ↓ secretion dominates → net ↓ uric acid excretion → worsens gout.",
+  "uses": "Monotherapy or combined with a xanthine oxidase inhibitor when allopurinol/febuxostat is contraindicated and the patient under-excretes uric acid. Also inhibits tubular secretion of weak acids → ↑ penicillin levels."
  },
  {
   "id": "mm-benzbromarone",
@@ -4201,8 +4203,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.95",
   "img": "pages/m/cn/p-38.webp",
-  "moa": "potent uricosuric",
-  "uses": "uric acid lowering in gout; safe in mild-to-moderate renal impairment"
+  "moa": "Uricosuric: increases urinary uric acid excretion.",
+  "uses": "Gout with under-excretion of uric acid."
  },
  {
   "id": "mm-allopurinol",
@@ -4211,8 +4213,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.96",
   "img": "pages/m/cn/p-39.webp",
-  "moa": "xanthine oxidase inhibitor",
-  "uses": "first-line for hyperuricaemia and chronic gout, especially gouty nephropathy or urate renal stones; hyperuricaemia from anti-cancer drugs; failure or contraindication of uricosurics"
+  "moa": "Metabolised by xanthine oxidase enzyme (XOE) → alloxanthine. Both allopurinol and alloxanthine inhibit XOE → ↓ conversion of xanthines to uric acid. No effect on renal uric acid excretion.",
+  "uses": "First-line for hyperuricaemia and chronic gout, especially in: gouty nephropathy or urate renal stones; hyperuricaemia from anti-cancer drugs; failure or contraindication of uricosuric drugs. Acute gout flare at initiation: mobilisation of urate from tissue deposits → add colchicine or NSAID prophylactically at the start of therapy."
  },
  {
   "id": "mm-febuxostat",
@@ -4221,8 +4223,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.97",
   "img": "pages/m/cn/p-40.webp",
-  "moa": "selective xanthine oxidase inhibitor",
-  "uses": "chronic gout when allopurinol is not tolerated or fails; safe in moderate chronic kidney disease"
+  "moa": "Non-purine, selective and more potent XOE inhibitor than allopurinol. Extensively hepatically metabolised → safe in moderate chronic kidney disease (unlike allopurinol).",
+  "uses": "Second-line when allopurinol is not tolerated or fails. Dose: 80–120 mg once daily orally. Start colchicine/NSAID prophylaxis at initiation to prevent gout flares. Monitor LFTs."
  },
  {
   "id": "mm-pegloticase",
@@ -4231,8 +4233,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.97",
   "img": "pages/m/cn/p-40.webp",
-  "moa": "urate oxidase, urate → allantoin",
-  "uses": "refractory chronic gout (IV)"
+  "moa": "Recombinant PEGylated urate oxidase (uricase, absent in humans) → converts uric acid to allantoin (more soluble → readily excreted in urine).",
+  "uses": "Given IV for refractory chronic gout. Colchicine/NSAID prophylaxis required (especially first 3–6 months). Concurrent methotrexate reduces allergic reactions and increases efficacy. Risk of haemolysis in G6PD deficiency."
  },
  {
   "id": "mm-rasburicase",
@@ -4241,8 +4243,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.97",
   "img": "pages/m/cn/p-40.webp",
-  "moa": "urate oxidase (IV)",
-  "uses": "prevention and treatment of hyperuricaemia in haematological malignancy at risk of tumour lysis syndrome; not used in chronic gout"
+  "moa": "IV uricase — converts uric acid to allantoin.",
+  "uses": "Prevention and treatment of hyperuricaemia in tumour lysis syndrome."
  },
  {
   "id": "mm-drugs-contraindicated-in-gout",
@@ -4251,7 +4253,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.98",
   "img": "pages/m/cn/p-41.webp",
-  "moa": "DRUGS CONTRAINDICATED IN GOUT"
+  "moa": "DRUGS CONTRAINDICATED IN GOUT",
+  "uses": "Drugs contraindicated in gout: aspirin small dose (<2.6 g/day) — ↓ tubular secretion of urate → hyperuricaemia (uricosuric only at >3.6 g/day); probenecid small dose (<1 g/day) — ↓ tubular secretion → net ↑ serum uric acid; thiazides, loop diuretics, acetazolamide — ↑ urate reabsorption in the PCT → hyperuricaemia; diazoxide — thiazide-like → ↑ uric acid retention; red meat and liver (dietary) — rich in nucleoproteins → xanthines → ↑ uric acid. NOT contraindicated: coffee and tea — methylxanthines are metabolised to methyl-uric acid (soluble) → does not precipitate in joints."
  },
  {
   "id": "mm-aspirin-small-dose",
@@ -4260,7 +4263,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.98",
   "img": "pages/m/cn/p-41.webp",
-  "moa": "↓ urate secretion"
+  "moa": "↓ Tubular secretion of urate → hyperuricaemia.",
+  "uses": "Contraindicated in gout: aspirin is uricosuric only at >3.6 g/day; small doses (<2.6 g/day) raise serum uric acid."
  },
  {
   "id": "mm-thiazides-loop-diuretics-acetazolamide",
@@ -4269,7 +4273,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.98",
   "img": "pages/m/cn/p-41.webp",
-  "moa": "↑ urate reabsorption contraindicated"
+  "moa": "↑ Urate reabsorption in the PCT.",
+  "uses": "Contraindicated in gout: thiazides, loop diuretics and acetazolamide cause hyperuricaemia."
  },
  {
   "id": "mm-diazoxide",
@@ -4278,7 +4283,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.98",
   "img": "pages/m/cn/p-41.webp",
-  "moa": "↑ uric acid retention"
+  "moa": "Thiazide-like → ↑ uric acid retention.",
+  "uses": "Contraindicated in gout."
  },
  {
   "id": "mm-red-meat-liver",
@@ -4287,7 +4293,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.98",
   "img": "pages/m/cn/p-41.webp",
-  "moa": "nucleoproteins → uric acid"
+  "moa": "Rich in nucleoproteins → xanthines → ↑ uric acid.",
+  "uses": "Dietary item contraindicated in gout: red meat and liver."
  },
  {
   "id": "mm-coffee-tea",
@@ -4296,7 +4303,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Gout Treatment",
   "book": "book p.98",
   "img": "pages/m/cn/p-41.webp",
-  "moa": "methyl-uric acid (soluble) not contraindicated"
+  "moa": "Methylxanthines are metabolised to methyl-uric acid (soluble) → does not precipitate in joints.",
+  "uses": "NOT contraindicated in gout: coffee and tea."
  },
  {
   "id": "mm-clinical-uses-adhd-narcolepsy",
