@@ -76,6 +76,8 @@ p{margin:0 0 10px}
 .section.patho .ptop{display:flex;align-items:center;gap:8px}
 .section.patho .count{margin:0}
 .badge-important{background:#b3261e;color:#fff;border-radius:8px;padding:1px 9px;font-size:12px;font-weight:800;letter-spacing:.3px}
+.accarrow{min-width:44px;font-size:18px;line-height:1;padding:0 10px}
+.accbox{background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0 10px}
 .section.mistakes{grid-column:1/-1;background:var(--card);border-color:#e9bdb6;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
 .section.mistakes .name{font-size:20px;color:#9f1c12}
 .section.mistakes .ptop{display:flex;align-items:center;gap:8px}
@@ -339,7 +341,7 @@ var modal = document.getElementById('modal');
 var toastEl = document.getElementById('toast');
 
 var mistakeMode = store.get('maro.mistmode.v1', 'repeat'); if(mistakeMode !== 'repeat' && mistakeMode !== 'log') mistakeMode = 'repeat';
-var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[] };
+var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false };
 
 window.MARO_SETMODE = function(m){
   if(m !== 'repeat' && m !== 'log') return;
@@ -689,7 +691,7 @@ function renderKind(){
   if(state.year) list = list.filter(function(c){ return c.chapter === state.year || c.year === state.year; });
   var current = state.queue.length ? byId(cards, state.queue[0]) : null;
   var grpRow = '';
-  if(state.kind === 'patho' && !current){
+  if(state.kind === 'patho' && (!current || state.acc)){
     var n1 = allOfKind.filter(function(c){ return c.grp !== 'p2'; }).length;
     var n2 = allOfKind.filter(function(c){ return c.grp === 'p2'; }).length;
     grpRow = '<div class="row" style="margin-bottom:10px"><span class="muted" style="align-self:center">المجموعة:</span>' +
@@ -700,9 +702,9 @@ function renderKind(){
     : (state.kind === 'explain' ? 'Explain — Pharma'
     : (state.kind === 'review' ? 'أخطائي' : kindInfo(state.kind).label + ' — ' + kindInfo(state.kind).ar));
   var hardCount = list.filter(function(c){ return isHard(c.id); }).length;
-  var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button>' +
-    '<span class="chip">' + ar(list.length) + ' كارت</span></div>' +
-    (current ? '<h1 style="font-size:20px;margin:2px 0 6px">' + esc(label) + '</h1>' : '<h1>' + esc(label) + '</h1>');
+  var html = current ? '' : ('<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button>' +
+    '<span class="chip">' + ar(list.length) + ' كارت</span></div>');
+  html += (current ? '<h1 style="font-size:20px;margin:2px 0 6px">' + esc(label) + '</h1>' : '<h1>' + esc(label) + '</h1>');
   if(!current){
     html += '<div class="row" style="margin-bottom:12px"><button class="btn ' + (state.onlyHard ? 'sel' : 'ghost') + '" data-act="only-hard">الصعب بس</button>' +
       '<span class="muted" style="align-self:center">' + ar(hardCount) + ' كارت معلّم صعب</span></div>';
@@ -715,7 +717,7 @@ function renderKind(){
     if(na && nb) return (+na[1]) - (+nb[1]);
     if(na) return -1; if(nb) return 1; return 0;
   });
-  if(!current && (state.kind === 'patho' || years.length)){
+  if((!current || state.acc) && (state.kind === 'patho' || years.length)){
     var chipLab = (years.length && /SECTION/.test(years[0])) || state.kind === 'patho' ? 'الفصل' : 'السنة';
     var chipAll = chipLab === 'الفصل' ? 'كل الفصول' : 'كل السنين';
     var kcnt = chapterCounts(allOfKind);
@@ -740,10 +742,14 @@ function renderKind(){
   } else if(current){
     var pct = state.total ? Math.round(((state.total - state.queue.length) / state.total) * 100) : 0;
     var dkey = currentDeckKey();
-    html += '<div class="bar"><span class="chip">باقي ' + ar(state.queue.length) + ' من ' + ar(state.total) + '</span>' +
-      '<span style="display:flex;gap:8px">' + (state.hist.length ? '<button class="btn ghost" data-act="undo">↩ السابق</button>' : '') +
-      '<button class="btn ' + (isDone(dkey) ? 'sel' : 'ghost') + '" data-act="toggle-done">' + (isDone(dkey) ? '✓ خلصت' : 'علّم خلصت') + '</button>' +
-      '<button class="btn ghost" data-act="restart">من الأول</button></span></div>' +
+    html += '<div class="bar"><button class="btn ghost" data-act="back-chapters">← Back</button>' +
+      '<span style="display:flex;gap:8px;align-items:center">' +
+      (state.hist.length ? '<button class="btn ghost" data-act="undo" aria-label="Previous question">↩</button>' : '') +
+      '<span class="chip">' + ar(state.total - state.queue.length + 1) + ' / ' + ar(state.total) + '</span>' +
+      '<button class="btn ghost accarrow" data-act="acc" aria-label="Chapters">' + (state.acc ? '▴' : '▾') + '</button></span></div>' +
+      (state.acc ? '<div class="accbox"><div class="row" style="margin-bottom:8px">' +
+        '<button class="btn ' + (isDone(dkey) ? 'sel' : 'ghost') + '" data-act="toggle-done">' + (isDone(dkey) ? '✓ Done' : 'Mark done') + '</button>' +
+        '<button class="btn ghost" data-act="restart">From the start</button></div>' + grpRow + '</div>' : '') +
       '<div class="progress"><span style="width:' + pct + '%"></span></div>';
     var kk = kindInfo(current.kind);
     if(state.flipped){
@@ -757,7 +763,7 @@ function renderKind(){
           if(!m.length) return '';
           return '<div class="mnem"><span class="mlab">بصمة MARO</span>' +
             m.map(function(l){ return '<b>' + l + '</b>'; }).join('<i>·</i>') + '</div>';
-        })() + (current.img ? '<button class="pimg" data-act="zoom" data-src="' + esc(current.img) + '"><span class="pwrap"><img src="' + esc(thumbOf(current.img)) + '" width="760" height="538" decoding="async" alt="">' + hlHTML(current.id) + '</span><span>Book page · tap to zoom</span></button>' : '') + '</div>' +
+        })() + (current.img ? '<button class="pimg" data-act="zoom" data-src="' + esc(current.img) + '"><span class="pwrap"><img src="' + esc(cropOf(current.id)) + '" loading="lazy" decoding="async" alt="">' + '</span><span>Book page · tap to zoom the whole page</span></button>' : '') + '</div>' +
         '<span class="hint">دوس تاني ترجع للسؤال</span></div>';
     } else {
       html += '<div class="card fade" data-act="flip"><div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
@@ -829,7 +835,7 @@ function prefetchThumbs(){
     var all = allCards();
     for(var i = 0; i < Math.min(3, state.queue.length); i++){
       var c = byId(all, state.queue[i]);
-      if(c && c.img){ var im = new Image(); im.decoding = 'async'; im.src = thumbOf(c.img); }
+      if(c && c.img){ var im = new Image(); im.decoding = 'async'; im.src = cropOf(c.id); }
     }
   }catch(e){}
 }
@@ -863,7 +869,7 @@ function startRound(cards){
     if(at > 0) state.queue = state.queue.slice(at).concat(state.queue.slice(0, at));
   }
   state.total = cards.length;
-  state.flipped = false; state.repeats = 0; state.note = ''; state.hist = [];
+  state.flipped = false; state.repeats = 0; state.note = ''; state.hist = []; state.acc = false;
 }
 function roundCards(){
   var cards = allCards();
@@ -941,6 +947,8 @@ view.addEventListener('click', function(ev){
   if(act === 'sheet'){ state.view = 'sheet'; render(); return; }
   if(act === 'review'){ state.view = 'review'; render(); return; }
   if(act === 'undo'){ undoStep(); return; }
+  if(act === 'acc'){ state.acc = !state.acc; render(); return; }
+  if(act === 'back-chapters'){ state.acc = false; state.pendingKind = state.kind; state.view = 'setup'; render(); return; }
   if(act === 'mode'){ state.mode = el.getAttribute('data-mode'); mistakeMode = state.mode; store.set('maro.mistmode.v1', mistakeMode); render(); return; }
   if(act === 'start'){ state.view = 'kind'; state.note = ''; startRound(roundCards()); render(); return; }
   if(act === 'only-hard-setup'){ state.onlyHard = !state.onlyHard; render(); return; }
@@ -1051,6 +1059,7 @@ view.addEventListener('click', function(ev){
   if(act === 'close-modal'){ modal.hidden = true; return; }
 });
 
+function cropOf(id){ return 'pages/c/' + String(id) + '.webp'; }
 function hlRect(id){
   var m = window.PATHO_HL || {};
   return m[id] || null;
