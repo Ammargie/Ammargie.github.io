@@ -336,7 +336,15 @@ function menuHTML(){
       return '<button type="button" data-b="menu-go" data-view="' + r[0] + '"><span class="ic">' + r[1] + '</span>' + r[2] + (r[3] || '') + '</button>';
     }).join('') + '</div></div>';
 }
+function signedInNow(){
+  try{ return !!(window.MARO_ACCOUNTS && window.MARO_ACCOUNTS.me && window.MARO_ACCOUNTS.me()); }catch(e){ return false; }
+}
 function openMenu(){
+  /* before signing in there is no menu: the button goes to the account page itself */
+  if(!signedInNow()){
+    if(window.MARO){ MARO.state.view = 'account'; MARO.render(); }
+    return;
+  }
   if(byId('acctmenu')) return;
   var d = document.createElement('div');
   d.id = 'acctmenu';

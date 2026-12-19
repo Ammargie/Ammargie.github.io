@@ -149,6 +149,10 @@ var css = ''
 var session = null;
 var profile = null;      /* {id, username, avatar, is_owner} */
 var tab = 'signin';
+/* a device with no account yet lands on the account page first; a device that has
+   signed in before goes straight into the app, connection or no connection. */
+var landing = false;
+var showAbout = false;
 var pickAv = 'a1';
 var note = { text: '', kind: '' };
 var busy = false;
@@ -370,23 +374,34 @@ document.addEventListener('click', function(ev){
 /* ---------------- auth bootstrap ---------------- */
 function boot(){
   mountButton();
-  paintButton();
-  /* the site opens straight away. Signing in is optional: it saves progress to the account
-     and brings it to any phone. With no account the site works on this device as it always did. */
   gateHide();
+  /* a device that has never signed in lands on the account page. A device that has
+     goes straight into the app, even with no connection. */
+  if(!gateSigned()){ landing = true; MARO.state.view = 'account'; }
+  paintButton();
+  if(landing) MARO.render();
   sb.auth.getSession().then(function(r){
     session = (r && r.data && r.data.session) || null;
-    if(session){ gateMark(true); afterSignIn(); }
-    else { paintButton(); }
+    if(session){ gateMark(true); leaveLanding(); afterSignIn(); }
+    else if(!gateSigned()){ landing = true; MARO.state.view = 'account'; MARO.render(); }
+    else paintButton();
   }).catch(function(){ paintButton(); });
   sb.auth.onAuthStateChange(function(ev, s){
     session = s || null;
-    if(session){ gateMark(true); gateHide(); afterSignIn(); }
+    if(session){ gateMark(true); leaveLanding(); afterSignIn(); }
     else {
       profile = null; paintButton();
       if(ev === 'SIGNED_OUT' && deliberateSignOut){ deliberateSignOut = false; gateMark(false); }
     }
   });
+}
+
+/* signing in from the landing page opens the site itself */
+function leaveLanding(){
+  if(!landing) return;
+  landing = false;
+  MARO.state.view = 'home';
+  MARO.render();
 }
 
 function loadNews(){
@@ -746,7 +761,6 @@ function accountHTML(){
   var h = '<h1>Your account</h1>';
 
   if(!session){
-    h += '<p class="muted">An account keeps your cards and stats with you on any device, and lets you add friends. Without an account the site works exactly as it is, with everything saved on this device.</p>';
     h += '<div class="panel"><div class="seg">' +
       '<button type="button" class="' + (tab === 'signin' ? 'sel' : '') + '" data-a="tab" data-tab="signin">Sign in</button>' +
       '<button type="button" class="' + (tab === 'signup' ? 'sel' : '') + '" data-a="tab" data-tab="signup">New account</button>' +
@@ -769,6 +783,12 @@ function accountHTML(){
            '<button type="button" class="gforgot" data-a="forgot">Forgot your password?</button>';
     }
     h += '</div>';
+    h += '<p class="anonline">' +
+      '<button type="button" class="glink" data-a="about">' + (showAbout ? 'Hide' : 'What an account gives you') + '</button>' +
+      '</p>' +
+      (showAbout ? '<p class="muted aboutbody">An account keeps your cards and stats with you on any device, and lets you add friends. Without an account the site works exactly as it is, with everything saved on this device.</p>' : '') +
+      '<p class="anonline"><button type="button" class="glink" data-a="anon">Continue without an account</button>' +
+      '<span> - everything stays on this device.</span></p>';
     return h;
   }
 
@@ -1277,6 +1297,9 @@ function signIn(){
     session = r.data.session;
     draft = { email: '', pass: '', name: '' };
     setNote('Welcome back.', 'ok');
+    gateMark(true);
+    landing = false;
+    MARO.state.view = 'home';
     return loadProfile().then(function(){ paintButton(); pullSync(true); MARO.render(); });
   }).catch(function(e){
     busy = false;
@@ -1336,6 +1359,7 @@ function signOut(){
   sb.auth.signOut().then(function(){
     session = null; profile = null; setNote('Signed out. Your cards are still on this device.', 'ok');
     gateMark(false);
+    landing = true;
     paintButton(); go('account');
   });
 }
@@ -1391,6 +1415,8 @@ document.addEventListener('click', function(ev){
   if(!el) return;
   var a = el.getAttribute('data-a');
   if(a === 'account'){ note = { text: '', kind: '' }; go('account'); return; }
+  if(a === 'anon'){ landing = false; note = { text: '', kind: '' }; MARO.state.view = 'home'; MARO.render(); return; }
+  if(a === 'about'){ showAbout = !showAbout; MARO.render(); return; }
   if(a === 'forgot'){
     var fem = ((byId('au-email') || {}).value || '').trim();
     if(!fem || fem.indexOf('@') < 0){ setNote('Type your email first, then tap Forgot your password.', 'err'); MARO.render(); return; }
@@ -1482,7 +1508,16 @@ window.addEventListener('online', function(){ if(session && dirty) doPush(); });
 
 /* keep the button label in sync with deck re-renders */
 var _render = MARO.render;
-MARO.render = function(){ paintButton(); return _render.apply(null, arguments); };
+MARO.render = function(){
+  var args = Array.prototype.slice.call(arguments);
+  document.body.classList.toggle('landing', landing);
+  if(landing){
+    MARO.state.view = 'account';
+    if(args.length && typeof args[0] === 'string') args[0] = 'account';
+  }
+  paintButton();
+  return _render.apply(null, args);
+};
 
 boot();
 window.MARO_NEWS_UNREAD = function(){ try{ return unreadNews().length; }catch(e){ return 0; } };
