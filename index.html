@@ -84,6 +84,11 @@ p{margin:0 0 10px}
 .progress>span{transition:width .5s cubic-bezier(.2,.7,.2,1)}
 .done .tick{display:block;font-size:34px;line-height:1;margin:0 auto 10px;color:var(--teal);animation:tickIn .45s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.mnem{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+.mnem .mlab{font-size:10px;font-weight:900;letter-spacing:1.4px;color:var(--muted);opacity:.75;margin-inline-end:2px}
+.mnem b{font-size:15px;font-weight:900;color:var(--amber);letter-spacing:.5px;text-shadow:0 0 5px rgba(214,178,92,.85),0 0 14px rgba(214,178,92,.5),0 0 26px rgba(214,178,92,.28)}
+.mnem i{font-style:normal;color:var(--muted);opacity:.45;font-size:12px}
+[data-theme="light"] .mnem b{color:#8a6a12;text-shadow:0 0 4px rgba(138,106,18,.35),0 0 10px rgba(138,106,18,.2)}
 .gloss{margin-top:12px;background:var(--gloss-bg);border:1px solid var(--gloss-line);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.85;color:var(--gloss-ink);direction:rtl;text-align:right;unicode-bidi:plaintext}
 .pdfpage .pi .pn i b.imp,.sheet .item .n span b.imp{font-weight:800;color:#b3261e;background:#fbe3e0;border-radius:6px;padding:0 5px;margin-inline-start:4px;direction:rtl;unicode-bidi:isolate;display:inline-block}
 .card .answer{font-size:17px;line-height:1.75}
@@ -315,7 +320,7 @@ function allCards(){
       var ans = d[k.kind];
       if(!ans) return;
       var comps = ['moa','uses'].filter(function(o){ return o !== k.kind && d[o]; }).map(function(o){ return {kind:o, text:d[o]}; });
-      out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps,
+      out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps, gloss:(d[k.kind + '_g'] || ''), lang:'en',
         chapter:(k.kind === 'explain' ? 'كيمو' : ''), chapterFull:(k.kind === 'explain' ? 'كيمو — الأدوية الستة' : '')});
     });
   });
@@ -332,6 +337,26 @@ function allCards(){
   var rest = out.filter(function(c){ return c.lang !== 'en'; });
   return en.concat(rest);
 }
+function mnemonicFor(card){
+  var txt = String((card && card.answer) || '');
+  if(!txt) return [];
+  var items = txt.split(/\n+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length > 8; });
+  if(items.length < 3){
+    items = txt.split(/[.;]\s+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length > 8; });
+  }
+  if(items.length < 3){
+    items = txt.split(/[,·]/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length > 2; });
+    if(items.length > 8) return [];
+  }
+  if(items.length < 3) return [];
+  var letters = [];
+  items.forEach(function(it){
+    var m = /[A-Za-z]/.exec(it);
+    if(m && letters.indexOf(m[0].toUpperCase()) < 0) letters.push(m[0].toUpperCase());
+  });
+  return letters.length >= 3 ? letters : [];
+}
+
 function byId(cards, id){ for(var i=0;i<cards.length;i++){ if(cards[i].id===id) return cards[i]; } return null; }
 function ofKind(cards, k){ return cards.filter(function(c){ return c.kind===k; }); }
 function hardCards(){ return allCards().filter(function(c){ return isHard(c.id); }); }
@@ -591,7 +616,13 @@ function renderKind(){
         (current.important ? '<span class="impdot">مهم</span>' : '') + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') +
         '<div><p class="sm-name en">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.name) + '</p>' +
         '<p class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + esc(current.answer) + '</p>' +
-        (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') + '</div>' +
+        (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') +
+        (function(){
+          var m = mnemonicFor(current);
+          if(!m.length) return '';
+          return '<div class="mnem"><span class="mlab">بصمة MARO</span>' +
+            m.map(function(l){ return '<b>' + l + '</b>'; }).join('<i>·</i>') + '</div>';
+        })() + '</div>' +
         '<span class="hint">دوس تاني ترجع للسؤال</span></div>';
     } else {
       html += '<div class="card fade" data-act="flip"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
