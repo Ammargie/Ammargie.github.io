@@ -843,7 +843,7 @@ var modal = document.getElementById('modal');
 var toastEl = document.getElementById('toast');
 
 var mistakeMode = store.get('maro.mistmode.v1', 'repeat'); if(mistakeMode !== 'repeat' && mistakeMode !== 'log') mistakeMode = 'repeat';
-var state = { year:(store.get('maro.year.v1','y3') || 'y3'), show:(store.get('maro.show.v1','all') || 'all'), view:'home', kind:'moa', queue:[], total:0, i:0, skipOnly:false, skipList:[], flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imp:'', src:'', sel:[], psrc:(store.get('maro.psrc.v1', 'mapoma') || 'mapoma') };
+var state = { year:(store.get('maro.year.v1','y3') || 'y3'), show:(store.get('maro.show.v1','all') || 'all'), view:'home', kind:'moa', queue:[], total:0, i:0, skipOnly:false, skipList:[], flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imps:[], src:'', sel:[], psrc:(store.get('maro.psrc.v1', 'mapoma') || 'mapoma') };
 if(!pSrcInfo(state.psrc).ready) state.psrc = 'mapoma';
 
 window.MARO_SETMODE = function(m){
@@ -1205,7 +1205,8 @@ function srcChip(val, text, n){
     esc(text) + ' <span class="cnum">' + ar(n) + '</span></button>';
 }
 function impChip(val, text, n){
-  return '<button class="btn ' + (state.imp === val ? 'sel' : 'ghost') + ' impchip" data-act="pick-imp" data-imp="' + esc(val) + '">' +
+  var on = val ? (state.imps || []).indexOf(val) > -1 : !(state.imps || []).length;
+  return '<button class="btn ' + (on ? 'sel' : 'ghost') + ' impchip" data-act="pick-imp" data-imp="' + esc(val) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
     esc(text) + ' <span class="cnum">' + ar(n) + '</span></button>';
 }
 function chipHTML(isSel, act, val, text, count){
@@ -1486,6 +1487,12 @@ function applyRoute(){
     window.__restoring = false;
   }
 }
+document.addEventListener('click', function(ev){
+  var b = ev.target && ev.target.closest ? ev.target.closest('[data-act="reset-progress-yes"]') : null;
+  if(!b) return;
+  ev.preventDefault(); ev.stopPropagation();
+  resetProgress();
+}, true);
 window.addEventListener('popstate', function(){
   if(window.__zoomOpen){ closeZoom(); return; }
   applyRoute();
@@ -1701,7 +1708,8 @@ function renderHome(){
     '<div class="panel">' +
       door('Pharma', 'Dr. Moussa and Dr. Yasser · Explain · MOA · Uses', n.moussa + n.yasser, 'open-pharma', '') +
       door('Patho', 'Dr. Tarek and Mapoma · repeated questions and pathology', n.tarek, 'open-patho', '') +
-    '</div>';
+    '</div>' +
+    '<div class="row" style="margin-top:14px"><button class="btn ghost" data-act="reset-progress" style="flex:1">Reset progress</button></div>';
   view.innerHTML = html;
 }
 
@@ -1732,9 +1740,10 @@ function renderDoctor(){
     if(!list.length) return;
     var kk = kindInfo(k);
     var lbl = (state.src === 'yasser' && k === 'explain') ? 'Explain Why' : kk.label;
-    html += '<button class="section secondary" data-act="open" data-kind="' + k + '"><span><span class="name">' + esc(lbl) + '</span>' +
-      '<span class="ar" style="display:block">' + esc(kk.ar) + ' · ' + esc(label) + '</span></span>' +
-      '<span class="count">' + ar(list.length) + ' cards</span></button>';
+    html += '<button class="section secondary" data-act="open" data-kind="' + k + '" style="display:block;width:100%;text-align:start;margin:0 0 10px">' +
+      '<span class="ptop" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">' +
+      '<span class="name">' + esc(lbl) + '</span><span class="count">' + ar(list.length) + '</span></span>' +
+      '<span class="ar">' + esc(kk.ar) + ' · Dr. Moussa and Dr. Yasser</span></button>';
   });
   html += '</div><div class="row" style="margin-top:10px">' +
     '<button class="btn secondary" data-act="open" data-kind="all">Study all three together</button></div></div>';
@@ -1840,7 +1849,7 @@ function renderKind(){
   var allOfKind = list.slice();
   if(state.src) list = list.filter(function(c){ return (c.src || '') === state.src; });
   var srcList = list.slice();
-  if(state.imp) list = list.filter(function(c){ return (c.imp || '') === state.imp; });
+  if((state.imps || []).length) list = list.filter(function(c){ return (state.imps || []).indexOf(c.imp || '') > -1; });
   if(selList().length) list = list.filter(inSel);
   var current = state.queue.length ? byId(cards, state.queue[0]) : null;
   var srcRow = '';
@@ -1959,7 +1968,7 @@ function renderKind(){
       html += '<div class="row two" style="margin-top:12px"><button class="btn primary" data-act="knew">I knew it</button>' +
         '<button class="btn secondary" data-act="forgot">I forgot it</button></div>' +
         '<div class="row" style="margin-top:8px"><button class="btn ghost" data-act="next-card" style="flex:1">Skip \u203a</button></div>' +
-        '<p class="muted" style="margin-top:8px;text-align:center">Or swipe the card: right = I knew it · left = I forgot it</p>';
+        '<p class="muted" style="margin-top:8px;text-align:center">Or swipe the card: right = I knew it · left = I forgot it · down = skip</p>';
     } else {
       html += '<p class="muted" style="margin-top:10px">Flip the card first, then choose whether you knew it or forgot it.</p>';
     }
@@ -2094,7 +2103,7 @@ function roundCards(){
   var cards = allCards();
   var list = state.kind === 'review' ? reviewCards() : (state.kind === 'all' ? cards : ofKind(cards, state.kind));
   if(state.kind === 'patho' && state.grp === 'p2') list = list.filter(function(c){ return c.grp === 'p2'; });
-  if(state.imp) list = list.filter(function(c){ return (c.imp || '') === state.imp; });
+  if((state.imps || []).length) list = list.filter(function(c){ return (state.imps || []).indexOf(c.imp || '') > -1; });
   if(state.src) list = list.filter(function(c){ return (c.src || '') === state.src; });
   if(selList().length) list = list.filter(inSel);
   if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
@@ -2133,6 +2142,38 @@ function flyOut(dir, after){
   if(!card){ after(); return; }
   card.classList.add(dir === 'right' ? 'fly-right' : 'fly-left');
   setTimeout(after, 175);
+}
+/* skipping: the counter moves, the card is marked, and the number stays in the column on the left */
+/* wiping his study progress: the cards themselves are never touched */
+function resetProgress(){
+  status = {}; statusAt = {}; reviewIds = []; doneIds = []; posMap = {}; skipped = {}; skipLog = {}; state.skipList = [];
+  saveStatus(); saveReview(); saveDone(); savePos(); saveSkipped();
+  try{ localStorage.removeItem('maro.lastsec.v1'); }catch(e){}
+  lastSec = null;
+  window.__clearedAt = Date.now();
+  modal.hidden = true; modal.innerHTML = '';
+  state.queue = []; state.total = 0; state.i = 0;
+  toast('Progress reset. The cards are all still here.');
+  render();
+}
+window.MARO_RESET = resetProgress;
+function skipCard(){
+  if(!state.queue.length) return;
+  var skId = state.queue[0];
+  pushHist();
+  state.i = (state.i || 0) + 1;
+  skipped[skId] = { n: state.i, t: Date.now() };
+  var dk = currentDeckKey();
+  state.skipList = (state.skipList || []).filter(function(x){ return x.id !== skId; });
+  state.skipList.push({ n: state.i, id: skId });
+  skipLog[dk] = state.skipList.slice();
+  saveSkipped();
+  if(state.queue.length > 1){
+    state.back = state.back || []; state.back.push(skId);
+    state.queue = state.queue.slice(1).concat([skId]);
+  }
+  state.flipped = false; state.note = '';
+  render();
 }
 function markKnew(){
   flyOut('right', function(){
@@ -2354,7 +2395,7 @@ function sndLoad(){
 function bindSwipe(){
   var card = view.querySelector('[data-act="flip"]');
   if(!card) return;
-  var sx = 0, sy = 0, active = false, horiz = false;
+  var sx = 0, sy = 0, active = false, horiz = false, vert = false;
   var hl = card.querySelector('.shint-l'), hr = card.querySelector('.shint-r');
   var tint = document.createElement('span');
   tint.className = 'swipe-tint';
@@ -2384,13 +2425,14 @@ function bindSwipe(){
     var t = e.touches[0];
     /* do not start a drag inside the screen-edge zone: that is the browser back gesture */
     if(t.clientX < 26 || t.clientX > (window.innerWidth - 26)){ active = false; return; }
-    sx = t.clientX; sy = t.clientY; active = true; horiz = false;
+    sx = t.clientX; sy = t.clientY; active = true; horiz = false; vert = false;
     card.style.transition = 'none';
   }, {passive:true});
   card.addEventListener('touchmove', function(e){
     if(!active) return;
     var t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-    if(!horiz && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) horiz = true;
+    if(!horiz && !vert && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) horiz = true;
+    if(!horiz && !vert && Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx) * 1.4){ vert = true; return; }
     if(!horiz) return;
     if(e.cancelable) e.preventDefault();
     card.style.transform = 'translateX(' + Math.max(-90, Math.min(90, dx)) + 'px)';
@@ -2407,15 +2449,22 @@ function bindSwipe(){
   }, {passive:true});
   card.addEventListener('touchend', function(e){
     if(!active) return; active = false;
-    var dx = e.changedTouches[0].clientX - sx;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     card.style.transition = 'transform .18s ease, opacity .18s ease';
     card.style.transform = ''; card.style.opacity = '';
     if(hl) hl.style.opacity = '0';
     if(hr) hr.style.opacity = '0';
     clearTint();
+    /* the gesture acts whether or not the answer is showing */
+    if(vert){
+      vert = false;
+      if(Math.abs(dy) < 70) return;
+      justSwiped = true; setTimeout(function(){ justSwiped = false; }, 500);
+      skipCard(); return;
+    }
     if(!horiz) return;
     horiz = false;
-    if(!state.flipped || Math.abs(dx) < 60) return;
+    if(Math.abs(dx) < 60) return;
     justSwiped = true; setTimeout(function(){ justSwiped = false; }, 500);
     if(dx > 0) markKnew(); else markForgot();
   }, {passive:true});
@@ -2426,18 +2475,28 @@ view.addEventListener('click', function(ev){
   var act = el.getAttribute('data-act');
   if(window.MCQ_ACT && window.MCQ_ACT(act, el)) return;
   var cards = allCards();
-  if(act === 'home'){ state.view = 'home'; state.queue = []; state.total = 0; state.note=''; state.drug = ''; state.sel = []; state.src = ''; state.imp = ''; render(); return; }
+  if(act === 'home'){ state.view = 'home'; state.queue = []; state.total = 0; state.note=''; state.drug = ''; state.sel = []; state.src = ''; state.imps = []; render(); return; }
+  if(act === 'reset-progress'){
+    modal.innerHTML = '<div class="dialog" data-act="close-modal"><div class="box" onclick="event.stopPropagation()">' +
+      '<h3 style="margin:0 0 8px">Reset your progress?</h3>' +
+      '<p class="muted" style="margin:0 0 4px">Every mark goes back to zero: what you knew, what you forgot, the numbers you skipped, the bars under each book and where you had got to in each book.</p>' +
+      '<p class="muted" style="margin:0 0 10px">The cards and the books themselves are not touched - nothing is deleted.</p>' +
+      '<div class="row two"><button class="btn secondary" data-act="close-modal">Keep my progress</button>' +
+      '<button class="btn primary" data-act="reset-progress-yes">Reset it</button></div></div></div>';
+    modal.hidden = false;
+    return;
+  }
   if(act === 'open-pharma'){
     state.pGroup = 'pharma'; state.src = ''; state.view = 'doctor'; state.queue = []; state.total = 0;
-    state.note = ''; state.drug = ''; state.sel = []; state.imp = '';
+    state.note = ''; state.drug = ''; state.sel = []; state.imps = [];
     render(); return;
   }
   if(act === 'open-patho'){
     state.pGroup = 'patho'; state.src = ''; state.view = 'doctor'; state.queue = []; state.total = 0;
-    state.note = ''; state.drug = ''; state.sel = []; state.imp = '';
+    state.note = ''; state.drug = ''; state.sel = []; state.imps = [];
     render(); return;
   }
-  if(act === 'open-doctor'){ state.src = el.getAttribute('data-src') || ''; state.view = 'doctor'; state.queue = []; state.total = 0; state.note=''; state.drug = ''; state.sel = []; state.imp = ''; render(); return; }
+  if(act === 'open-doctor'){ state.src = el.getAttribute('data-src') || ''; state.view = 'doctor'; state.queue = []; state.total = 0; state.note=''; state.drug = ''; state.sel = []; state.imps = []; render(); return; }
   if(act === 'sheet'){ state.view = 'sheet'; render(); return; }
   if(act === 'review'){ state.view = 'review'; render(); return; }
   if(act === 'undo'){ undoStep(); return; }
@@ -2457,9 +2516,16 @@ view.addEventListener('click', function(ev){
     state.psrc = pid; store.set('maro.psrc.v1', pid); render(); return;
   }
   if(act === 'pick-imp'){
-    state.imp = el.getAttribute('data-imp') || '';
-    state.pendingKind = 'patho'; state.kind = 'patho'; state.sel = []; state.acc = false;
-    startRound(roundCards()); state.view = 'kind'; render(); return;
+    var iv = el.getAttribute('data-imp') || '';
+    if(!iv){ state.imps = []; }
+    else {
+      state.imps = state.imps || [];
+      var ii = state.imps.indexOf(iv);
+      if(ii > -1) state.imps.splice(ii, 1); else state.imps.push(iv);
+    }
+    /* picking a colour narrows the list; he can pick several, and Start takes them all */
+    state.pendingKind = 'patho'; state.kind = 'patho'; state.view = 'setup'; state.acc = false;
+    render(); return;
   }
   if(act === 'imp-info'){
     modal.innerHTML = '<div class="dialog" data-act="close-modal"><div class="box" onclick="event.stopPropagation()">' +
@@ -2602,24 +2668,7 @@ view.addEventListener('click', function(ev){
     return;
   }
   if(act === 'next-card'){
-    /* the counter follows every card he passes, skipped ones included, and the skipped card is marked */
-    if(state.queue.length){
-      var skId = state.queue[0];
-      pushHist();
-      state.i = (state.i || 0) + 1;
-      skipped[skId] = { n: state.i, t: Date.now() };
-      var _dk2 = currentDeckKey();
-      state.skipList = (state.skipList || []).filter(function(x){ return x.id !== skId; });
-      state.skipList.push({ n: state.i, id: skId });
-      skipLog[_dk2] = state.skipList.slice();
-      saveSkipped();
-      if(state.queue.length > 1){
-        state.back = state.back || []; state.back.push(skId);
-        state.queue = state.queue.slice(1).concat([skId]);
-      }
-      state.flipped = false; state.note = '';
-    }
-    render(); return;
+    skipCard(); return;
   }
   if(act === 'prev-card'){
     var bk = state.back || [];
@@ -2668,7 +2717,7 @@ view.addEventListener('click', function(ev){
     var gid = el.getAttribute('data-id');
     var gc = byId(cards, gid);
     if(!gc){ toast('That card is not in the deck any more.'); return; }
-    state.kind = gc.kind; state.mode = 'repeat'; state.onlyHard = false; state.sel = []; state.src = ''; state.imp = ''; state.drug = '';
+    state.kind = gc.kind; state.mode = 'repeat'; state.onlyHard = false; state.sel = []; state.src = ''; state.imps = []; state.drug = '';
     state.view = 'kind'; startRound([gc]); render(); return;
   }
   if(act === 'pin-close'){
@@ -2979,7 +3028,7 @@ window.MARO_CONTINUE = function(){
   state.kind = ls.kind || ls.act || 'moa';
   state.src = ls.src || '';
   state.drug = ls.drug || '';
-  state.onlyHard = false; state.skipOnly = false; state.sel = []; state.imp = '';
+  state.onlyHard = false; state.skipOnly = false; state.sel = []; state.imps = [];
   state.view = 'kind';
   state.queue = []; state.total = 0; state.note = ''; state.flipped = false;
   var list = roundCards();
@@ -3020,6 +3069,8 @@ window.MARO = {cards: allCards, themeNow: themeNow, hard: hardCards, buildPages:
   local: function(){ return {cards: mine, hard: hardIds, status: status, at: statusAt, review: reviewIds, done: doneIds, pos: posMap, last: readLastSec(), skipped: skipped}; },
   setLocal: function(o){
     if(!o) return;
+    /* right after a reset the account copy is still the old one: do not let it put the progress back */
+    if(window.__clearedAt && Date.now() - window.__clearedAt < 8000) return;
     if(Array.isArray(o.cards)){ mine = o.cards; }
     if(Array.isArray(o.hard)){ hardIds = hardIds.concat(o.hard.filter(function(k){ return hardIds.indexOf(k) < 0; })); }
     if(Array.isArray(o.review)){ reviewIds = reviewIds.concat(o.review.filter(function(k){ return reviewIds.indexOf(k) < 0; })); }
@@ -3042,7 +3093,7 @@ document.getElementById('themeBtn').addEventListener('click', toggleTheme);
 /* Home lives in the top bar, outside the view, so it gets its own listener. Back inside a round stays one step back. */
 document.querySelector('.hbtn').addEventListener('click', function(){
   state.view = 'home'; state.queue = []; state.total = 0; state.note = '';
-  state.drug = ''; state.sel = []; state.src = ''; state.imp = ''; state.acc = false;
+  state.drug = ''; state.sel = []; state.src = ''; state.imps = []; state.acc = false;
   render();
 });
 paintLangBtn();

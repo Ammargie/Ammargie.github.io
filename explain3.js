@@ -117,8 +117,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Glitazones have a delayed onset of action. (Department)",
   "a": "Act through nuclear receptors (gene transcription) → maximal effect over 1–3 months.",
   "imp": false,
-  "img": "pages/m/en/p-04.webp",
-  "book": "book p.1"
+  "img": "pages/m/en/p-28.webp",
+  "book": "book p.25"
  },
  {
   "n": 14,
@@ -147,8 +147,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Antidiabetic drugs can affect the prognosis of patients with CV risk factors. (Department)",
   "a": "SGLT2 inhibitors are given in patients with established CVD, heart failure or CKD, regardless of HbA1c. Pioglitazone and saxagliptin / alogliptin may increase heart failure risk.",
   "imp": false,
-  "img": "pages/m/en/p-15.webp",
-  "book": "book p.12"
+  "img": "pages/m/en/p-04.webp",
+  "book": "book p.1"
  },
  {
   "n": 18,
@@ -177,8 +177,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Levothyroxine is taken on an empty stomach, apart from calcium and iron. (Department)",
   "a": "Its absorption is impaired by food, drugs and gastric acidity. Take 30–60 min before meals; separate from calcium, iron, PPIs, soy, coffee and bran by at least 4 hours.",
   "imp": false,
-  "img": "pages/m/en/p-29.webp",
-  "book": "book p.26"
+  "img": "pages/m/en/p-67.webp",
+  "book": "book p.64"
  },
  {
   "n": 21,
@@ -336,7 +336,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 1.3 Adrenocorticosteroids",
   "q": "Glucocorticoids are used in allergic reactions. (Department)",
   "a": "Anti-inflammatory: lipocortin-1 → inhibits phospholipase A2 → ↓ PGs, leukotrienes and PAF; ↓ cytokines and capillary permeability. Immunosuppressive: lymphocytes, eosinophils and basophils fall.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/en/p-43.webp",
+  "book": "book p.40"
  },
  {
   "n": 37,
@@ -344,7 +346,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 1.3 Adrenocorticosteroids",
   "q": "Glucocorticoids cause edema and weight gain. (Department)",
   "a": "Mineralocorticoid effect → Na⁺ and water retention; fat deposition (moon face, buffalo hump).",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/en/p-43.webp",
+  "book": "book p.40"
  },
  {
   "n": 38,
@@ -352,7 +356,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 1.3 Adrenocorticosteroids",
   "q": "Glucocorticoids worsen digitalis toxicity. (Department)",
   "a": "K⁺ loss → hypokalemia → ↑ digitalis toxicity.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/en/p-40.webp",
+  "book": "book p.37"
  },
  {
   "n": 39,
@@ -360,7 +366,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 1.3 Adrenocorticosteroids",
   "q": "Glucocorticoids worsen diabetes. (Department)",
   "a": "↑ Gluconeogenesis and ↓ muscle glucose uptake → hyperglycemia.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/en/p-04.webp",
+  "book": "book p.1"
  },
  {
   "n": 40,
@@ -368,7 +376,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 1.3 Adrenocorticosteroids",
   "q": "Cortisol is anti-vitamin D. (Department)",
   "a": "↓ GI calcium absorption → hypocalcemia, osteoporosis.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/en/p-47.webp",
+  "book": "book p.44"
  },
  {
   "n": 41,
@@ -376,7 +386,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 1.3 Adrenocorticosteroids",
   "q": "Cortisol delays wound healing. (Department)",
   "a": "Protein catabolism in connective tissue.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/en/p-47.webp",
+  "book": "book p.44"
  },
  {
   "n": 43,
@@ -384,7 +396,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 1.3 Adrenocorticosteroids",
   "q": "Glucocorticoids are avoided in tuberculosis. (Department)",
   "a": "Immunosuppression → reactivation of latent TB (chest X-ray and tuberculin test before therapy).",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/en/p-37.webp",
+  "book": "book p.34"
  },
  {
   "n": 44,
@@ -392,7 +406,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 1.3 Adrenocorticosteroids",
   "q": "Diet on long-term steroids: high protein, K⁺ and Ca²⁺, low NaCl. (Department)",
   "a": "Protein: catabolism. Ca²⁺: anti-vitamin D. K⁺ and low NaCl: mineralocorticoid effect.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/en/p-37.webp",
+  "book": "book p.34"
  },
  {
   "n": 45,
@@ -400,7 +416,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 1.3 Adrenocorticosteroids",
   "q": "Mechanisms of other adverse effects of corticosteroids. (Department)",
   "a": "Moon face / buffalo hump: fat redistribution. Osteoporosis: anti-vitamin D. Peptic ulcer: ↑ HCl. Growth retardation: catabolic effect on pediatric tissues.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/en/p-41.webp",
+  "book": "book p.38"
  },
  {
   "n": 46,
@@ -408,7 +426,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 1.3 Adrenocorticosteroids",
   "q": "Cortisol must be withdrawn gradually after long-term use, and the dose increased during stress. (194 2nd, 194 1st)",
   "a": "Therapy > 2 weeks suppresses the HPA axis → abrupt stop causes acute adrenal insufficiency (Addisonian crisis). Suppressed adrenal cannot respond to stress → minor stress 2× dose, severe stress up to 10× dose.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/en/p-38.webp",
+  "book": "book p.35"
  },
  {
   "n": 47,
@@ -416,7 +436,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 1.3 Adrenocorticosteroids",
   "q": "Rationale of other contraindications of corticosteroids. (Department)",
   "a": "Hypertension / heart failure: salt retention. Peptic ulcer: ↑ HCl. Psychosis: CNS effects. Infections: immunosuppression. Osteoporosis: anti-vitamin D.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/en/p-42.webp",
+  "book": "book p.39"
  },
  {
   "n": 48,
@@ -505,8 +527,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Raloxifene is preferred to tamoxifen for osteoporosis. (Department)",
   "a": "Raloxifene: ER agonist in bone and liver, antagonist in breast and uterus → ↓ vertebral fractures with no ↑ endometrial cancer. Tamoxifen is an agonist in the uterus.",
   "imp": false,
-  "img": "pages/m/en/p-50.webp",
-  "book": "book p.47"
+  "img": "pages/m/en/p-66.webp",
+  "book": "book p.63"
  },
  {
   "n": 57,
@@ -515,8 +537,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Metformin is used in polycystic ovary syndrome. (Department)",
   "a": "Induces ovulation in PCOS (non-diabetic use).",
   "imp": false,
-  "img": "pages/m/en/p-47.webp",
-  "book": "book p.44"
+  "img": "pages/m/en/p-15.webp",
+  "book": "book p.12"
  },
  {
   "n": 58,
@@ -525,8 +547,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Danazol is used in endometriosis. (Department)",
   "a": "Weak androgen, antiprogestin and antiestrogen; inhibits ovarian steroid synthesis → atrophic endometrium.",
   "imp": false,
-  "img": "pages/m/en/p-50.webp",
-  "book": "book p.47"
+  "img": "pages/m/en/p-56.webp",
+  "book": "book p.53"
  },
  {
   "n": 59,
@@ -535,8 +557,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Flutamide and cyproterone are used in prostate cancer and hirsutism. (Department)",
   "a": "Flutamide: androgen receptor antagonist (with GnRH agonists, prevents flare). Cyproterone: progestational + anti-androgenic.",
   "imp": false,
-  "img": "pages/m/en/p-50.webp",
-  "book": "book p.47"
+  "img": "pages/m/en/p-57.webp",
+  "book": "book p.54"
  },
  {
   "n": 60,
@@ -545,8 +567,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Finasteride is used in BPH. (Department)",
   "a": "Inhibits 5α-reductase type 2 → ↓ DHT in the prostate.",
   "imp": false,
-  "img": "pages/m/en/p-47.webp",
-  "book": "book p.44"
+  "img": "pages/m/en/p-57.webp",
+  "book": "book p.54"
  },
  {
   "n": 61,
@@ -555,8 +577,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Anabolic steroids are not recommended for cardiac patients. (196 1st)",
   "a": "↑ LDL, ↓ HDL, ↑ BP, sodium retention / edema, cardiomyopathy.",
   "imp": false,
-  "img": "pages/m/en/p-47.webp",
-  "book": "book p.44"
+  "img": "pages/m/en/p-40.webp",
+  "book": "book p.37"
  },
  {
   "n": 62,
@@ -565,8 +587,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Anabolic steroids cause male infertility. (Department)",
   "a": "↓ LH / FSH → ↓ spermatogenesis → testicular atrophy.",
   "imp": false,
-  "img": "pages/m/en/p-47.webp",
-  "book": "book p.44"
+  "img": "pages/m/en/p-57.webp",
+  "book": "book p.54"
  },
  {
   "n": 63,
@@ -575,8 +597,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Anabolic steroids are drugs of abuse. (Department)",
   "a": "Used illicitly by athletes to ↑ muscle mass and strength.",
   "imp": false,
-  "img": "pages/m/en/p-47.webp",
-  "book": "book p.44"
+  "img": "pages/m/en/p-42.webp",
+  "book": "book p.39"
  },
  {
   "n": 64,
@@ -585,8 +607,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Octreotide may be given once monthly. (Department)",
   "a": "Long-acting microsphere formulation → monthly IM injection.",
   "imp": false,
-  "img": "pages/m/en/p-47.webp",
-  "book": "book p.44"
+  "img": "pages/m/en/p-60.webp",
+  "book": "book p.57"
  },
  {
   "n": 65,
@@ -595,8 +617,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Desmopressin is preferred to vasopressin in diabetes insipidus. (196 1st, 194 1st)",
   "a": "Long-acting, highly V2-selective (antidiuretic : pressor ratio ~4000×) → minimal pressor activity.",
   "imp": false,
-  "img": "pages/m/en/p-52.webp",
-  "book": "book p.49"
+  "img": "pages/m/en/p-64.webp",
+  "book": "book p.61"
  },
  {
   "n": 66,
@@ -605,8 +627,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Leuprolide (GnRH agonist) is given continuously in prostate cancer and fibroids. (194 2nd)",
   "a": "Continuous GnRH agonist → initial flare, then receptor downregulation → ↓ LH / FSH → ↓ sex hormones.",
   "imp": false,
-  "img": "pages/m/en/p-54.webp",
-  "book": "book p.51"
+  "img": "pages/m/en/p-61.webp",
+  "book": "book p.58"
  },
  {
   "n": 67,
@@ -615,8 +637,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "GnRH antagonists (degarelix) have an advantage in prostate cancer. (Department)",
   "a": "Immediate ↓ FSH / LH without the initial flare.",
   "imp": false,
-  "img": "pages/m/en/p-54.webp",
-  "book": "book p.51"
+  "img": "pages/m/en/p-61.webp",
+  "book": "book p.58"
  },
  {
   "n": 68,
@@ -625,8 +647,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "High doses of oxytocin may cause water intoxication. (Department)",
   "a": "Cross-reacts with vasopressin V2 receptors → water intoxication and hyponatremia → monitor fluid intake.",
   "imp": false,
-  "img": "pages/m/en/p-52.webp",
-  "book": "book p.49"
+  "img": "pages/m/en/p-64.webp",
+  "book": "book p.61"
  },
  {
   "n": 69,
@@ -645,8 +667,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Cabergoline is preferred to bromocriptine. (Department)",
   "a": "Better tolerability and efficacy; long t½ (~65 h) → twice-weekly dosing (bromocriptine t½ ~7 h).",
   "imp": false,
-  "img": "pages/m/en/p-47.webp",
-  "book": "book p.44"
+  "img": "pages/m/en/p-63.webp",
+  "book": "book p.60"
  },
  {
   "n": 71,
@@ -655,8 +677,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "The uterus is more sensitive to oxytocin at term. (Department)",
   "a": "Oxytocin receptor density rises in the second half of pregnancy.",
   "imp": false,
-  "img": "pages/m/en/p-50.webp",
-  "book": "book p.47"
+  "img": "pages/m/en/p-64.webp",
+  "book": "book p.61"
  },
  {
   "n": 72,
@@ -675,8 +697,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Stay upright 30 minutes after an oral bisphosphonate. (Department)",
   "a": "To minimize esophageal irritation (esophagitis, esophageal ulcer).",
   "imp": false,
-  "img": "pages/m/en/p-67.webp",
-  "book": "book p.64"
+  "img": "pages/m/en/p-08.webp",
+  "book": "book p.5"
  },
  {
   "n": 74,
@@ -705,8 +727,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Benzodiazepine kinetics affect their uses. (Department)",
   "a": "Highly lipid-soluble (diazepam, thiopental) → rapid onset; redistribution from brain to fat / muscle → short apparent duration despite long t½. Lorazepam, oxazepam, temazepam: phase II glucuronidation only, no active metabolites → safe in the elderly and liver disease.",
   "imp": false,
-  "img": "pages/m/cn/p-07.webp",
-  "book": "book p.2"
+  "img": "pages/m/cn/p-92.webp",
+  "book": "book p.87"
  },
  {
   "n": 2,
@@ -725,8 +747,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Tolerance develops to barbiturates. (Department)",
   "a": "Enzyme induction (pharmacokinetic) + receptor desensitization (pharmacodynamic).",
   "imp": false,
-  "img": "pages/m/cn/p-13.webp",
-  "book": "book p.8"
+  "img": "pages/m/cn/p-81.webp",
+  "book": "book p.76"
  },
  {
   "n": 4,
@@ -744,7 +766,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 2.2 Antiepileptic Drugs",
   "q": "Cautions of antiepileptics in pregnancy. (Department)",
   "a": "Teratogenic: valproate (neural tube defects), phenytoin (fetal hydantoin syndrome), carbamazepine. Folic acid supplementation; lamotrigine is relatively safe. CNS                                                                      Dr. Yasser Abdallah",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/cn/p-09.webp",
+  "book": "book p.4"
  },
  {
   "n": 6,
@@ -752,7 +776,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 2.2 Antiepileptic Drugs",
   "q": "Valproate is the drug of choice for juvenile myoclonic epilepsy despite its teratogenicity. (Department)",
   "a": "Broad-spectrum; drug of choice for juvenile myoclonic epilepsy. Avoided in women of childbearing potential unless there is no alternative.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/cn/p-23.webp",
+  "book": "book p.18"
  },
  {
   "n": 7,
@@ -760,7 +786,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 2.2 Antiepileptic Drugs",
   "q": "IV lorazepam or diazepam is first-line in status epilepticus. (Department)",
   "a": "Rapid onset; positive allosteric modulation of GABA-A receptors. Lorazepam preferred: longer CNS duration, less redistribution.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/cn/p-07.webp",
+  "book": "book p.2"
  },
  {
   "n": 8,
@@ -768,7 +796,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 2.2 Antiepileptic Drugs",
   "q": "Fosphenytoin is preferred to phenytoin IV. (Department)",
   "a": "Water-soluble prodrug → safe IV; phenytoin's propylene glycol vehicle → arrhythmias, hypotension, tissue necrosis.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/cn/p-16.webp",
+  "book": "book p.11"
  },
  {
   "n": 9,
@@ -776,7 +806,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 2.2 Antiepileptic Drugs",
   "q": "Small dose increases of phenytoin may cause toxicity. (Department)",
   "a": "Zero-order (saturable) metabolism → small dose ↑ → disproportionately large ↑ in plasma level.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/cn/p-20.webp",
+  "book": "book p.15"
  },
  {
   "n": 10,
@@ -784,7 +816,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 2.2 Antiepileptic Drugs",
   "q": "The carbamazepine dose is adjusted over the first months. (Department)",
   "a": "Autoinduction: induces its own metabolism (CYP3A4) → t½ falls from 25– 65 h to 12–17 h with chronic use.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/cn/p-20.webp",
+  "book": "book p.15"
  },
  {
   "n": 11,
@@ -792,7 +826,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 2.2 Antiepileptic Drugs",
   "q": "Lamotrigine dose is reduced with valproate and titrated slowly. (Department)",
   "a": "Valproate inhibits lamotrigine glucuronidation → t½ doubles. Slow titration ↓ the risk of Stevens-Johnson syndrome.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/cn/p-24.webp",
+  "book": "book p.19"
  },
  {
   "n": 12,
@@ -800,7 +836,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 2.2 Antiepileptic Drugs",
   "q": "Topiramate may cause kidney stones. (Department)",
   "a": "Carbonic anhydrase inhibition → ↓ urinary citrate and ↑ urinary pH. CNS                                                                    Dr. Yasser Abdallah",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/cn/p-27.webp",
+  "book": "book p.22"
  },
  {
   "n": 13,
@@ -849,8 +887,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Opioids with benzodiazepines are dangerous. (Department)",
   "a": "Additive respiratory depression → possibly fatal.",
   "imp": false,
-  "img": "pages/m/cn/p-35.webp",
-  "book": "book p.30"
+  "img": "pages/m/cn/p-83.webp",
+  "book": "book p.78"
  },
  {
   "n": 18,
@@ -899,8 +937,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Local anesthetics are less effective in infected tissue. (Department)",
   "a": "Weak bases; only the uncharged form penetrates the membrane → acidic infected tissue ↑ the charged form → less drug reaches the nerve.",
   "imp": false,
-  "img": "pages/m/cn/p-39.webp",
-  "book": "book p.34"
+  "img": "pages/m/cn/p-32.webp",
+  "book": "book p.27"
  },
  {
   "n": 23,
@@ -909,8 +947,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Epinephrine is added to local anesthetics. (Department)",
   "a": "↓ Local blood flow → ↓ systemic absorption → ↓ toxicity and ↑ duration.",
   "imp": false,
-  "img": "pages/m/cn/p-40.webp",
-  "book": "book p.35"
+  "img": "pages/m/cn/p-32.webp",
+  "book": "book p.27"
  },
  {
   "n": 24,
@@ -919,8 +957,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Cocaine causes hypertension, unlike other LAs. (Department)",
   "a": "Blocks catecholamine reuptake.",
   "imp": false,
-  "img": "pages/m/cn/p-39.webp",
-  "book": "book p.34"
+  "img": "pages/m/cn/p-11.webp",
+  "book": "book p.6"
  },
  {
   "n": 25,
@@ -938,7 +976,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 2.5 Antiparkinsonian Drugs",
   "q": "L-dopa is combined with carbidopa. (194 2nd, 194 1st)",
   "a": "Carbidopa blocks peripheral dopa decarboxylase → ↓ peripheral side effects (nausea, arrhythmias) and ↓ L-dopa dose ~75%. Carbidopa does not cross the BBB → it does not treat parkinsonism by itself. CNS                                                                   Dr. Yasser Abdallah",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/cn/p-48.webp",
+  "book": "book p.43"
  },
  {
   "n": 27,
@@ -946,7 +986,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 2.5 Antiparkinsonian Drugs",
   "q": "Dopamine agonists are first-line in parkinsonism. (195 1st)",
   "a": "Act directly on receptors: no conversion, no toxic metabolites, no transport competition. Less pulsatile stimulation → fewer fluctuations and dyskinesias.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/cn/p-46.webp",
+  "book": "book p.41"
  },
  {
   "n": 28,
@@ -954,7 +996,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 2.5 Antiparkinsonian Drugs",
   "q": "L-dopa is combined with COMT inhibitors. (193 1st)",
   "a": "Prevent formation of 3-O-methyldopa, which competes with L-dopa → longer \"on\" time.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/cn/p-46.webp",
+  "book": "book p.41"
  },
  {
   "n": 29,
@@ -962,7 +1006,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 2.5 Antiparkinsonian Drugs",
   "q": "Ways to enhance dopaminergic action in parkinsonism. (Department)",
   "a": "L-dopa + carbidopa, dopamine agonists, MAO-B inhibitors, COMT inhibitors.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/cn/p-48.webp",
+  "book": "book p.43"
  },
  {
   "n": 30,
@@ -970,7 +1016,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 2.5 Antiparkinsonian Drugs",
   "q": "Antimuscarinics are used in parkinsonism. (Department)",
   "a": "Restore dopamine–ACh balance → improve tremor and rigidity.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/cn/p-46.webp",
+  "book": "book p.41"
  },
  {
   "n": 31,
@@ -978,7 +1026,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 2.5 Antiparkinsonian Drugs",
   "q": "Phenothiazine antiemetics are avoided with L-dopa. (Department)",
   "a": "They ↓ L-dopa efficacy (block dopamine receptors).",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/cn/p-48.webp",
+  "book": "book p.43"
  },
  {
   "n": 32,
@@ -987,8 +1037,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Mechanism of important side effects of antipsychotics. (Department)",
   "a": "EPS: nigrostriatal D2 block. Hyperprolactinemia: tuberoinfundibular D2 block. Hypotension: α1 block. Sedation: H1 and α1 block. Dry mouth: muscarinic block.",
   "imp": false,
-  "img": "pages/m/cn/p-59.webp",
-  "book": "book p.54"
+  "img": "pages/m/cn/p-36.webp",
+  "book": "book p.31"
  },
  {
   "n": 33,
@@ -1017,8 +1067,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Thiazides increase lithium toxicity. (Department)",
   "a": "↓ Na⁺ → compensatory ↑ Li⁺ reabsorption.",
   "imp": false,
-  "img": "pages/m/cn/p-57.webp",
-  "book": "book p.52"
+  "img": "pages/m/cn/p-42.webp",
+  "book": "book p.37"
  },
  {
   "n": 36,
@@ -1037,8 +1087,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Tricyclic antidepressants are dangerous in overdose. (Department)",
   "a": "Class 1A antiarrhythmic effect → lethal arrhythmias.",
   "imp": false,
-  "img": "pages/m/cn/p-71.webp",
-  "book": "book p.66"
+  "img": "pages/m/cn/p-10.webp",
+  "book": "book p.5"
  },
  {
   "n": 38,
@@ -1047,8 +1097,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Fluoxetine must not be combined with MAOIs. (Department)",
   "a": "Serotonin syndrome; stop fluoxetine 4–5 weeks before MAOI (long t½ of norfluoxetine).",
   "imp": false,
-  "img": "pages/m/cn/p-70.webp",
-  "book": "book p.65"
+  "img": "pages/m/cn/p-74.webp",
+  "book": "book p.69"
  },
  {
   "n": 39,
@@ -1057,8 +1107,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "TCAs and MAOIs are not combined. (Department)",
   "a": "Fatal serotonin syndrome.",
   "imp": false,
-  "img": "pages/m/cn/p-69.webp",
-  "book": "book p.64"
+  "img": "pages/m/cn/p-52.webp",
+  "book": "book p.47"
  },
  {
   "n": 40,
@@ -1067,8 +1117,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Diet restrictions with MAOIs. (Department)",
   "a": "Dietary tyramine is not broken down in the gut → hypertensive crisis (aged cheese, tap beer, soy).",
   "imp": false,
-  "img": "pages/m/cn/p-69.webp",
-  "book": "book p.64"
+  "img": "pages/m/cn/p-48.webp",
+  "book": "book p.43"
  },
  {
   "n": 41,
@@ -1077,8 +1127,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Bupropion helps smoking cessation. (Department)",
   "a": "Nicotinic receptor inhibition + modest NE and DA reuptake inhibition. CNS                                                                    Dr. Yasser Abdallah",
   "imp": false,
-  "img": "pages/m/cn/p-69.webp",
-  "book": "book p.64"
+  "img": "pages/m/cn/p-73.webp",
+  "book": "book p.68"
  },
  {
   "n": 42,
@@ -1087,8 +1137,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Differences between opioids and NSAIDs. (Department)",
   "a": "Opioids: relieve both sensory and emotional components of pain; cause respiratory depression and dependence. NSAIDs: relieve pain without narcosis; antipyretic and anti-inflammatory.",
   "imp": false,
-  "img": "pages/m/cn/p-83.webp",
-  "book": "book p.78"
+  "img": "pages/m/cn/p-90.webp",
+  "book": "book p.85"
  },
  {
   "n": 43,
@@ -1107,8 +1157,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Codeine is dangerous in CYP2D6 ultrarapid metabolizers. (Department)",
   "a": "Prodrug converted by CYP2D6 to morphine → ultrarapid metabolizers: fatal respiratory depression (poor metabolizers: no analgesia).",
   "imp": false,
-  "img": "pages/m/cn/p-79.webp",
-  "book": "book p.74"
+  "img": "pages/m/cn/p-87.webp",
+  "book": "book p.82"
  },
  {
   "n": 45,
@@ -1137,8 +1187,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Cause of death in acute morphine toxicity and its management. (194 2nd, 194 1st)",
   "a": "Death is due to respiratory depression. Naloxone IV reverses all opioid effects within 1–3 min; t½ 1–2 h → repeat doses. CNS                                                                    Dr. Yasser Abdallah",
   "imp": false,
-  "img": "pages/m/cn/p-77.webp",
-  "book": "book p.72"
+  "img": "pages/m/cn/p-33.webp",
+  "book": "book p.28"
  },
  {
   "n": 48,
@@ -1187,8 +1237,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Mechanism of salicylate (aspirin) toxicity and its management. (194 2nd)",
   "a": "Large dose stimulates the respiratory centre → respiratory alkalosis; toxic dose in children → metabolic acidosis; uncoupling → hyperthermia. Management: alkalinize the urine with NaHCO₃ → ↑ renal excretion.",
   "imp": false,
-  "img": "pages/m/cn/p-91.webp",
-  "book": "book p.86"
+  "img": "pages/m/cn/p-99.webp",
+  "book": "book p.94"
  },
  {
   "n": 53,
@@ -1197,8 +1247,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Aspirin is contraindicated in children with viral infections. (Department)",
   "a": "Risk of Reye's syndrome: encephalopathy and hepatotoxicity; paracetamol is used instead. CNS                                                                    Dr. Yasser Abdallah",
   "imp": false,
-  "img": "pages/m/cn/p-91.webp",
-  "book": "book p.86"
+  "img": "pages/m/cn/p-99.webp",
+  "book": "book p.94"
  },
  {
   "n": 54,
@@ -1207,8 +1257,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Paracetamol toxicity and its management. (194 1st)",
   "a": "Overdose → glutathione depletion → NAPQI accumulates → hepatotoxicity / nephrotoxicity. IV N-acetylcysteine + oral methionine, ideally within 8–10 hours.",
   "imp": false,
-  "img": "pages/m/cn/p-91.webp",
-  "book": "book p.86"
+  "img": "pages/m/cn/p-99.webp",
+  "book": "book p.94"
  },
  {
   "n": 55,
@@ -1227,8 +1277,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Allopurinol may precipitate an acute gout attack. (197, 195 1st)",
   "a": "Mobilization of urate from tissue deposits → add colchicine or NSAID at the start of therapy.",
   "imp": false,
-  "img": "pages/m/cn/p-98.webp",
-  "book": "book p.93"
+  "img": "pages/m/cn/p-106.webp",
+  "book": "book p.101"
  },
  {
   "n": 57,
@@ -1237,8 +1287,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Methylxanthines are not contraindicated in gout. (Department)",
   "a": "Metabolized to methyl-uric acid, which is soluble and does not precipitate in joints.",
   "imp": false,
-  "img": "pages/m/cn/p-99.webp",
-  "book": "book p.94"
+  "img": "pages/m/cn/p-111.webp",
+  "book": "book p.106"
  },
  {
   "n": 58,
@@ -1247,8 +1297,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Small doses of probenecid may raise serum uric acid. (Department)",
   "a": "Small dose (< 1 g/day) ↓ tubular secretion of urate → ↑ serum uric acid; full doses are uricosuric.",
   "imp": false,
-  "img": "pages/m/cn/p-98.webp",
-  "book": "book p.93"
+  "img": "pages/m/cn/p-92.webp",
+  "book": "book p.87"
  },
  {
   "n": 59,
@@ -1286,7 +1336,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.1 General Principles",
   "q": "Empiric antimicrobial therapy is sometimes indicated. (Department)",
   "a": "Critically ill patients need immediate therapy before organism identification (culture taken first).",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-05.webp",
+  "book": "book p.3"
  },
  {
   "n": 2,
@@ -1294,7 +1346,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.1 General Principles",
   "q": "Bactericidal drugs are preferred in endocarditis. (Department)",
   "a": "Bacteriostatic drugs only stop growth and need the immune system; bactericidal drugs are preferred in seriously ill patients.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-26.webp",
+  "book": "book p.24"
  },
  {
   "n": 3,
@@ -1302,7 +1356,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.2 Penicillins",
   "q": "Human cells are not affected by penicillins. (193 1st)",
   "a": "They inhibit synthesis of peptidoglycan of the bacterial cell wall.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-11.webp",
+  "book": "book p.9"
  },
  {
   "n": 4,
@@ -1310,7 +1366,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.2 Penicillins",
   "q": "Penicillin is used in meningitis despite poor CNS penetration. (Department)",
   "a": "Active inflammation of the meninges enhances penetration.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-11.webp",
+  "book": "book p.9"
  },
  {
   "n": 5,
@@ -1318,7 +1376,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.2 Penicillins",
   "q": "Probenecid prolongs penicillin action. (Department)",
   "a": "Blocks its tubular secretion.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-11.webp",
+  "book": "book p.9"
  },
  {
   "n": 6,
@@ -1326,7 +1386,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.2 Penicillins",
   "q": "Clavulanic acid is combined with amoxicillin. (194 1st)",
   "a": "Potent β-lactamase inhibitor → protects amoxicillin.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-11.webp",
+  "book": "book p.9"
  },
  {
   "n": 7,
@@ -1334,7 +1396,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.2 Penicillins",
   "q": "Piperacillin is given with tazobactam. (Department)",
   "a": "Available only as a co-formulation with the β-lactamase inhibitor tazobactam. Limitation: works only if resistance is due to a β-lactamase the inhibitor can block (Pseudomonas resistant to piperacillin is also resistant to piperacillin-tazobactam). C H E M OT H E RA PY                                                       Dr. Yasser Abdallah",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-19.webp",
+  "book": "book p.17"
  },
  {
   "n": 8,
@@ -1342,7 +1406,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.2 Penicillins",
   "q": "Avibactam is combined with ceftazidime. (Department)",
   "a": "β-lactamase inhibitor → extends the spectrum of ceftazidime, only if resistance is due to a β-lactamase it can inhibit.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-17.webp",
+  "book": "book p.15"
  },
  {
   "n": 9,
@@ -1350,7 +1416,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.3 Cephalosporins",
   "q": "Ask about penicillin allergy before giving a cephalosporin. (196 1st, 195 1st)",
   "a": "Cross-allergenicity with penicillins (~1%); with penicillin anaphylaxis avoid 1st and 2nd generations.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-12.webp",
+  "book": "book p.10"
  },
  {
   "n": 10,
@@ -1358,7 +1426,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.3 Cephalosporins",
   "q": "Cephalosporins have a broader spectrum than penicillins. (Department)",
   "a": "More stable to many β-lactamases.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-14.webp",
+  "book": "book p.12"
  },
  {
   "n": 11,
@@ -1366,7 +1436,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.3 Cephalosporins",
   "q": "Cefazolin is not used in meningitis. (Department)",
   "a": "Does not penetrate the CNS.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-16.webp",
+  "book": "book p.14"
  },
  {
   "n": 12,
@@ -1374,7 +1446,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.3 Cephalosporins",
   "q": "Ceftriaxone is used in meningitis and renal patients. (Department)",
   "a": "Used for meningitis; excreted in bile (other 3rd generations are renal and need dose adjustment).",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-16.webp",
+  "book": "book p.14"
  },
  {
   "n": 13,
@@ -1382,7 +1456,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.3 Cephalosporins",
   "q": "Ceftazidime is used for Pseudomonas infection. (Department)",
   "a": "Ceftazidime (and cefoperazone) are active against P. aeruginosa.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-16.webp",
+  "book": "book p.14"
  },
  {
   "n": 15,
@@ -1390,7 +1466,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.3 Cephalosporins",
   "q": "Cefiderocol is reserved for limited-alternative infections. (Department)",
   "a": "Stable to all β-lactamases, but carries a warning of increased mortality. C H E M OT H E RA PY                                                    Dr. Yasser Abdallah",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-32.webp",
+  "book": "book p.30"
  },
  {
   "n": 16,
@@ -1439,8 +1517,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Fosfomycin is used in UTI. (Department)",
   "a": "Active drug excreted by the kidney; single oral dose.",
   "imp": false,
-  "img": "pages/m/am/p-25.webp",
-  "book": "book p.23"
+  "img": "pages/m/am/p-06.webp",
+  "book": "book p.4"
  },
  {
   "n": 21,
@@ -1479,8 +1557,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Gray baby syndrome with chloramphenicol. (Department)",
   "a": "Neonates lack glucuronic acid conjugation → accumulation → vomiting, flaccidity, hypothermia, gray color, shock.",
   "imp": false,
-  "img": "pages/m/am/p-41.webp",
-  "book": "book p.39"
+  "img": "pages/m/am/p-03.webp",
+  "book": "book p.1"
  },
  {
   "n": 25,
@@ -1489,8 +1567,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Clindamycin is used for anaerobic infections and abscesses. (Department)",
   "a": "Active against anaerobes; penetrates abscesses and is concentrated by phagocytes.",
   "imp": false,
-  "img": "pages/m/am/p-36.webp",
-  "book": "book p.34"
+  "img": "pages/m/am/p-16.webp",
+  "book": "book p.14"
  },
  {
   "n": 26,
@@ -1519,8 +1597,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Blood counts are monitored during prolonged linezolid therapy. (Department)",
   "a": "Hematologic toxicity: thrombocytopenia (most common, especially > 2 weeks), anemia and neutropenia.",
   "imp": false,
-  "img": "pages/m/am/p-41.webp",
-  "book": "book p.39"
+  "img": "pages/m/am/p-05.webp",
+  "book": "book p.3"
  },
  {
   "n": 29,
@@ -1528,7 +1606,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.6 Aminoglycosides",
   "q": "Aminoglycosides are given once daily. (196 1st, 195 1st)",
   "a": "Concentration-dependent killing + post-antibiotic effect.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-04.webp",
+  "book": "book p.2"
  },
  {
   "n": 30,
@@ -1536,7 +1616,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.6 Aminoglycosides",
   "q": "Aminoglycosides do not work on anaerobes. (194 1st)",
   "a": "Their uptake needs oxygen-dependent transport. C H E M OT H E RA PY                                                       Dr. Yasser Abdallah",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-04.webp",
+  "book": "book p.2"
  },
  {
   "n": 31,
@@ -1544,7 +1626,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.6 Aminoglycosides",
   "q": "Aminoglycosides are combined with β-lactams. (Department)",
   "a": "Cell-wall drugs enhance aminoglycoside uptake (synergy).",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-04.webp",
+  "book": "book p.2"
  },
  {
   "n": 32,
@@ -1552,7 +1636,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.6 Aminoglycosides",
   "q": "High-dose aminoglycosides cause respiratory paralysis. (Department)",
   "a": "Curare-like neuromuscular block; reversed by calcium gluconate or neostigmine.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-114.webp",
+  "book": "book p.112"
  },
  {
   "n": 33,
@@ -1560,7 +1646,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.7 Sulfonamides and Trimethoprim",
   "q": "Sulfonamides are selective for bacteria. (Department)",
   "a": "Bacteria cannot use exogenous folate; they synthesize it from PABA.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-03.webp",
+  "book": "book p.1"
  },
  {
   "n": 34,
@@ -1568,7 +1656,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.7 Sulfonamides and Trimethoprim",
   "q": "Co-trimoxazole is more potent than a sulfonamide alone. (194 2nd)",
   "a": "Sequential block of two steps of folate synthesis → bactericidal.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-48.webp",
+  "book": "book p.46"
  },
  {
   "n": 35,
@@ -1576,7 +1666,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.7 Sulfonamides and Trimethoprim",
   "q": "Sulfonamides are avoided near the end of pregnancy. (Department)",
   "a": "↑ Risk of kernicterus in newborns.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-50.webp",
+  "book": "book p.48"
  },
  {
   "n": 36,
@@ -1584,7 +1676,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.7 Sulfonamides and Trimethoprim",
   "q": "Urine alkalizers are given with sulfonamides. (Department)",
   "a": "They precipitate in neutral / acid urine → crystalluria.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-50.webp",
+  "book": "book p.48"
  },
  {
   "n": 37,
@@ -1592,7 +1686,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.7 Sulfonamides and Trimethoprim",
   "q": "Sulfonamides are contraindicated in G6PD deficiency. (Department)",
   "a": "Provoke hemolysis.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-50.webp",
+  "book": "book p.48"
  },
  {
   "n": 38,
@@ -1600,7 +1696,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.8 Fluoroquinolones",
   "q": "Quinolones are not first-line under 18 years. (Department)",
   "a": "Cartilage damage (arthropathy). C H E M OT H E RA PY                                                         Dr. Yasser Abdallah",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-47.webp",
+  "book": "book p.45"
  },
  {
   "n": 39,
@@ -1608,7 +1706,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.8 Fluoroquinolones",
   "q": "Moxifloxacin needs no renal dose adjustment. (Department)",
   "a": "Metabolized by the liver.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-45.webp",
+  "book": "book p.43"
  },
  {
   "n": 40,
@@ -1616,7 +1716,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.8 Fluoroquinolones",
   "q": "Delafloxacin has a broader spectrum and less resistance. (Department)",
   "a": "Equal affinity for DNA gyrase and topoisomerase IV.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-09.webp",
+  "book": "book p.7"
  },
  {
   "n": 41,
@@ -1625,8 +1727,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "TB is treated with drug combinations. (Department)",
   "a": "Slow growth, intracellular, lipid-rich impermeable wall → resistant to most drugs. Resistant mutants exist naturally → ≥ 2 drugs prevent resistance.",
   "imp": false,
-  "img": "pages/m/am/p-52.webp",
-  "book": "book p.50"
+  "img": "pages/m/am/p-19.webp",
+  "book": "book p.17"
  },
  {
   "n": 42,
@@ -1635,8 +1737,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Pyrazinamide shortens TB therapy. (Department)",
   "a": "Sterilizing agent active against residual intracellular bacilli → total therapy reduced to 6 months.",
   "imp": false,
-  "img": "pages/m/am/p-52.webp",
-  "book": "book p.50"
+  "img": "pages/m/am/p-05.webp",
+  "book": "book p.3"
  },
  {
   "n": 43,
@@ -1645,8 +1747,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Isoniazid increases phenytoin toxicity. (Department)",
   "a": "INH inhibits CYP450 → ↑ phenytoin levels.",
   "imp": false,
-  "img": "pages/m/am/p-54.webp",
-  "book": "book p.52"
+  "img": "pages/m/am/p-66.webp",
+  "book": "book p.64"
  },
  {
   "n": 44,
@@ -1655,8 +1757,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Peripheral neuritis with INH. (Department)",
   "a": "Pyridoxine deficiency (dose-related, ↑ in slow acetylators) → reversed by pyridoxine.",
   "imp": false,
-  "img": "pages/m/am/p-55.webp",
-  "book": "book p.53"
+  "img": "pages/m/am/p-46.webp",
+  "book": "book p.44"
  },
  {
   "n": 45,
@@ -1675,8 +1777,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Rifampicin causes contraceptive failure. (197)",
   "a": "Strong CYP450 inducer → ↑ metabolism of contraceptive hormones. C H E M OT H E RA PY                                                     Dr. Yasser Abdallah",
   "imp": false,
-  "img": "pages/m/am/p-58.webp",
-  "book": "book p.56"
+  "img": "pages/m/am/p-31.webp",
+  "book": "book p.29"
  },
  {
   "n": 47,
@@ -1695,8 +1797,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Amphotericin B is given by slow infusion. (Department)",
   "a": "To ↓ infusion reactions (fever, chills, hypotension).",
   "imp": false,
-  "img": "pages/m/am/p-65.webp",
-  "book": "book p.63"
+  "img": "pages/m/am/p-23.webp",
+  "book": "book p.21"
  },
  {
   "n": 50,
@@ -1755,8 +1857,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Antivirals are virustatic and do not cure latent infection. (Department)",
   "a": "Active only against replicating virus. C H E M OT H E RA PY                                                      Dr. Yasser Abdallah",
   "imp": false,
-  "img": "pages/m/am/p-77.webp",
-  "book": "book p.75"
+  "img": "pages/m/am/p-16.webp",
+  "book": "book p.14"
  },
  {
   "n": 56,
@@ -1775,8 +1877,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Valacyclovir is preferred orally. (Department)",
   "a": "Prodrug with serum levels 3–5× greater than oral acyclovir.",
   "imp": false,
-  "img": "pages/m/am/p-75.webp",
-  "book": "book p.73"
+  "img": "pages/m/am/p-106.webp",
+  "book": "book p.104"
  },
  {
   "n": 58,
@@ -1805,8 +1907,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Protease is a good HIV drug target. (Department)",
   "a": "Its inhibition produces immature, non-infectious virus.",
   "imp": false,
-  "img": "pages/m/am/p-76.webp",
-  "book": "book p.74"
+  "img": "pages/m/am/p-43.webp",
+  "book": "book p.41"
  },
  {
   "n": 61,
@@ -1835,8 +1937,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Metronidazole is a weak luminal amebicide. (193 1st)",
   "a": "Rapidly absorbed → low intra-intestinal concentration.",
   "imp": false,
-  "img": "pages/m/am/p-104.webp",
-  "book": "book p.102"
+  "img": "pages/m/am/p-105.webp",
+  "book": "book p.103"
  },
  {
   "n": 64,
@@ -1845,8 +1947,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Praziquantel is the drug of choice for schistosomiasis. (Department)",
   "a": "Effective against all Schistosoma species and all stages (adult, immature, eggs); one-day regimen.",
   "imp": false,
-  "img": "pages/m/am/p-104.webp",
-  "book": "book p.102"
+  "img": "pages/m/am/p-115.webp",
+  "book": "book p.113"
  },
  {
   "n": 196,
@@ -1855,8 +1957,8 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Sulfonylureas are contraindicated in pregnancy and lactation. (Department)",
   "a": "Cross the placenta and are excreted in breast milk → teratogenicity and neonatal hypoglycemia.",
   "imp": false,
-  "img": "pages/m/en/p-05.webp",
-  "book": "book p.2"
+  "img": "pages/m/en/p-30.webp",
+  "book": "book p.27"
  },
  {
   "n": 197,
@@ -1874,7 +1976,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 1.3 Adrenocorticosteroids",
   "q": "Glucocorticoids are contraindicated in glaucoma. (Department)",
   "a": "They raise intraocular pressure.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/en/p-37.webp",
+  "book": "book p.34"
  },
  {
   "n": 199,
@@ -1882,7 +1986,9 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "sec": "Explain Why · 3.3 Cephalosporins",
   "q": "Ceftaroline is active against MRSA. (Department)",
   "a": "First cephalosporin with MRSA activity.",
-  "imp": false
+  "imp": false,
+  "img": "pages/m/am/p-15.webp",
+  "book": "book p.13"
  },
  {
   "n": 200,
@@ -1891,7 +1997,7 @@ window.EXPLAIN = (window.EXPLAIN || []).concat([
   "q": "Nystatin is used only topically. (Department)",
   "a": "Too toxic for parenteral use.",
   "imp": false,
-  "img": "pages/m/am/p-74.webp",
-  "book": "book p.72"
+  "img": "pages/m/am/p-25.webp",
+  "book": "book p.23"
  }
 ]);
