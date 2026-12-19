@@ -162,6 +162,17 @@ p{margin:0 0 10px}
 .dialog .box .lab{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--teal-d);margin-bottom:4px}
 .dialog .box .block p{margin:0;font-size:15.5px;line-height:1.7}
 .chapwrap{display:block;margin:8px 0 4px}
+.pinbar{position:sticky;top:6px;z-index:40;display:flex;align-items:center;gap:9px;margin:0 0 10px;
+  background:var(--teal-soft);border:1px solid rgba(138,106,18,.35);border-radius:14px;padding:8px 10px;
+  box-shadow:0 6px 16px rgba(58,47,20,.10)}
+.pinbar .pdot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.pinbar .ptext{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--teal-d);line-height:1.3}
+.pinbar .ptext b{font-weight:900}
+.pinbar .popen{flex:none;border:0;background:transparent;color:var(--teal-d);font:800 12.5px/1 inherit;cursor:pointer;padding:4px 2px}
+.pinbar .pflag{flex:none;border:1px solid rgba(138,106,18,.45);background:var(--card);color:var(--teal-d);
+  border-radius:999px;font:800 11.5px/1 inherit;padding:6px 10px;cursor:pointer}
+.pinbar .pflag.on{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+.pinbar .px{flex:none;border:0;background:transparent;color:var(--teal-d);font:700 16px/1 inherit;cursor:pointer;padding:2px 4px;opacity:.75}
 .timerpill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);
   color:var(--ink);border-radius:999px;padding:6px 11px;font:600 13px/1 inherit;cursor:pointer;font-variant-numeric:tabular-nums}
 .timerpill.run{border-color:var(--teal);color:var(--teal);background:var(--teal-soft)}
@@ -450,6 +461,8 @@ var store = {
 };
 var mine = store.get('maro.cards.v1', []); if(!Array.isArray(mine)) mine = [];
 var hardIds = store.get('maro.hard.v1', []); if(!Array.isArray(hardIds)) hardIds = [];
+var flags = store.get('maro.flags.v1', []); if(!Array.isArray(flags)) flags = [];
+function saveFlags(){ store.set('maro.flags.v1', flags); }
 var status = store.get('maro.status.v1', {}); if(!status || typeof status !== 'object') status = {};
 var reviewIds = store.get('maro.review.v1', []); if(!Array.isArray(reviewIds)) reviewIds = [];
 var statusAt = store.get('maro.statusAt.v1', {}); if(!statusAt || typeof statusAt !== 'object') statusAt = {};
@@ -1108,7 +1121,7 @@ function renderKind(){
       (state.acc ? '<div class="accbox"><div class="row" style="margin-bottom:8px">' +
         '<button class="btn ' + (isDone(dkey) ? 'sel' : 'ghost') + '" data-act="toggle-done">' + (isDone(dkey) ? '✓ Done' : 'Mark done') + '</button>' +
         '<button class="btn ghost" data-act="restart">From the start</button></div>' + grpRow + '</div>' : '') +
-      '<div class="progress"><span style="width:' + pct + '%"></span></div>' + soundBar();
+      '<div class="progress"><span style="width:' + pct + '%"></span></div>' + pinBar(current) + soundBar();
     var kk = kindInfo(current.kind);
     if(state.flipped){
       html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
@@ -1136,7 +1149,7 @@ function renderKind(){
     html += '<div class="row" style="margin-top:12px">' +
       '<button class="btn ' + (isHard(current.id) ? 'sel' : 'ghost') + '" data-act="toggle-hard">' + (isHard(current.id) ? 'معلّم صعب' : 'علّم صعب') + '</button>';
     if(current.comps.length){
-      html += '<button class="btn secondary" data-act="reminder">تذكار — ' + current.comps.map(function(c){ return kindInfo(c.kind).label; }).join(' و ') + '</button>';
+      html += '<button class="btn secondary" data-act="reminder">' + (pinClosedFor(current) ? 'Show reminder' : 'Reminder') + ' — ' + current.comps.map(function(c){ return kindInfo(c.kind).label; }).join(' & ') + '</button>';
     }
     html += '</div>';
     if(state.flipped){
@@ -1171,6 +1184,17 @@ function renderSheet(){
   html += '<div class="row two" style="margin:12px 0"><button class="btn primary" data-act="pdf-hard">نزّل PDF — الصعب</button>' +
     '<button class="btn secondary" data-act="pdf-all">نزّل PDF — كل الكروت</button></div>' +
     '<div class="row" style="margin-bottom:6px"><button class="btn ghost" data-act="copy-text">انسخ الكروت نص</button></div>';
+  if(flags.length){
+    html += '<div class="panel"><h2>Flagged for review — ' + ar(flags.length) + '</h2>';
+    flags.slice().sort(function(a, b){ return (b.at || 0) - (a.at || 0); }).forEach(function(f){
+      html += '<div class="block"><span class="lab">' + esc(kindInfo(f.kind).label) + ' — ' + esc(f.drug || '') + '</span>' +
+        '<p>' + esc(f.text || '') + '</p>' +
+        '<p class="muted">From: ' + esc(f.question || '') + '</p>' +
+        '<div class="row" style="margin-top:6px"><button class="btn ghost" data-act="goto-card" data-id="' + esc(f.cardId) + '">Open question</button>' +
+        '<button class="btn ghost" data-act="flag-del" data-id="' + esc(f.id) + '">Remove</button></div></div>';
+    });
+    html += '</div>';
+  }
   if(!hard.length){
     html += '<div class="panel"><p><b>مفيش كروت معلّمة صعب لحد دلوقتي.</b></p><p class="muted">وانت بتراجع دوس «علّم صعب» على الكارت، وهتلاقيه هنا.</p></div>';
   } else {
@@ -1627,7 +1651,33 @@ view.addEventListener('click', function(ev){
   }
   if(act === 'reminder'){
     var cur = state.queue.length ? byId(cards, state.queue[0]) : null;
-    if(cur) showReminder(cur);
+    if(cur){ if(state.pinClosedIds) delete state.pinClosedIds[cur.id]; render(); }
+    return;
+  }
+  if(act === 'pin-open'){
+    var pc = state.queue.length ? byId(cards, state.queue[0]) : null;
+    if(pc && pc.comps.length) showReminderPart(pc, pinOther(pc));
+    return;
+  }
+  if(act === 'pin-flag'){
+    var fc = state.queue.length ? byId(cards, state.queue[0]) : null;
+    if(fc){ var added = toggleFlag(fc); toast(added ? 'Flagged for review.' : 'Removed from flagged.'); render(); }
+    return;
+  }
+  if(act === 'flag-del'){
+    var fid = el.getAttribute('data-id');
+    flags = flags.filter(function(x){ return x.id !== fid; }); saveFlags(); render(); return;
+  }
+  if(act === 'goto-card'){
+    var gid = el.getAttribute('data-id');
+    var gc = byId(cards, gid);
+    if(!gc){ toast('That card is not in the deck any more.'); return; }
+    state.kind = gc.kind; state.mode = 'repeat'; state.onlyHard = false; state.sel = []; state.src = ''; state.imp = ''; state.drug = '';
+    state.view = 'kind'; startRound([gc]); render(); return;
+  }
+  if(act === 'pin-close'){
+    var cc = state.queue.length ? byId(cards, state.queue[0]) : null;
+    if(cc){ if(!state.pinClosedIds) state.pinClosedIds = {}; state.pinClosedIds[cc.id] = 1; render(); }
     return;
   }
   if(act === 'reset-stats'){
@@ -1681,6 +1731,50 @@ function openZoom(src, id){
   if(window.MARO_I18N) window.MARO_I18N(modal);
 }
 
+function pinClosedFor(c){ return !!(c && state.pinClosedIds && state.pinClosedIds[c.id]); }
+function pinOther(c){
+  /* the part he is not looking at */
+  for(var i = 0; i < c.comps.length; i++){ if(c.comps[i].kind !== c.kind) return c.comps[i]; }
+  return c.comps[0];
+}
+function flagId(c){ var o = pinOther(c); return c.id + ':' + o.kind; }
+function flagFor(c){
+  var id = flagId(c);
+  for(var i = 0; i < flags.length; i++){ if(flags[i].id === id) return flags[i]; }
+  return null;
+}
+function toggleFlag(c){
+  var id = flagId(c), i = -1;
+  for(var j = 0; j < flags.length; j++){ if(flags[j].id === id){ i = j; break; } }
+  if(i > -1){ flags.splice(i, 1); saveFlags(); return false; }
+  var o = pinOther(c);
+  flags.push({id:id, cardId:c.id, drug:(c.drug || c.name || ''), kind:o.kind, question:(c.name || c.chapterFull || c.chapter || ''),
+    text:o.text, at:Date.now()});
+  saveFlags(); return true;
+}
+function pinBar(c){
+  if(!c || !c.comps || !c.comps.length) return '';
+  if(pinClosedFor(c)) return '';
+  var kinds = c.comps.map(function(x){ return kindInfo(x.kind).label; });
+  var uniq = kinds.filter(function(v, i){ return kinds.indexOf(v) === i; });
+  return '<div class="pinbar" data-act="pin-open">' +
+    '<span class="pdot" aria-hidden="true"></span>' +
+    '<span class="ptext"><b>Reminder</b> · ' + esc(uniq.join(' & ')) + ' for ' + esc(c.name || c.chapter || 'this card') + '</span>' +
+    '<button class="pflag' + (flagFor(c) ? ' on' : '') + '" type="button" data-act="pin-flag">' + (flagFor(c) ? 'Flagged' : 'Flag') + '</button>' +
+    '<button class="popen" type="button" data-act="pin-open">Open ›</button>' +
+    '<button class="px" type="button" data-act="pin-close" aria-label="Dismiss">×</button></div>';
+}
+function showReminderPart(card, comp){
+  var html = '<div class="dialog" data-act="close-modal"><div class="box" onclick="event.stopPropagation()">' +
+    '<span class="kick">' + esc(kindInfo(comp.kind).label) + '</span><h3 class="en">' + esc(card.name || card.chapter || '') + '</h3>' +
+    '<div class="block"><span class="lab">' + esc(kindInfo(comp.kind).label) + ' — ' + esc(kindInfo(comp.kind).ar) + '</span><p>' + esc(comp.text) + '</p></div>' +
+    '<div class="row" style="margin-top:16px">' +
+    (card.drug ? '<button class="btn primary" data-act="open-drug" data-drug="' + esc(card.drug) + '">Study ' + esc(card.drug) + '</button>' : '') +
+    '<button class="btn secondary" data-act="close-modal">Close</button></div></div></div>';
+  modal.innerHTML = html;
+  modal.hidden = false;
+  if(window.MARO_I18N) window.MARO_I18N(modal);
+}
 function showReminder(card){
   var html = '<div class="dialog" data-act="close-modal"><div class="box" onclick="event.stopPropagation()">' +
     '<span class="kick">Reminder</span><h3 class="en">' + esc(card.name) + '</h3>';
