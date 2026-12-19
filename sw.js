@@ -1,10 +1,10 @@
 /* MARO offline shell: core cached on install, the rest cached as used, plus an optional full download. */
-var V = 'maro-v5';
+var V = 'maro-v6';
 var CORE = ['./', 'index.html', 'manifest.webmanifest', 'offline-list.json',
   'deck.js', 'explain2.js', 'explain3.js', 'pharm.js', 'pharm2.js', 'patho.js', 'patho-hl.js',
   'tarek.js', 'years.js', 'mcq.js', 'i18n.js', 'account.js', 'avatars.js',
   'icons/maro-16.png', 'icons/maro-32.png', 'icons/maro-180.png', 'icons/maro-192.png', 'icons/maro-512.png', 'icons/favicon.ico',
-  'avatars/me-photo.jpg', 'icons/maro-gold-180.png'];
+  'icons/maro-gold-180.png'];
 
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(V).then(function(c){

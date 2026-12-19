@@ -33,7 +33,7 @@
   --teal-soft:#f2e8cc; --line:#e6dcc7; --card:#fffdf6; --amber:#8a6a12; --amber-soft:#f6eed6;
   --red:#9c342b; --green:#3f6b46; --shadow:0 1px 2px rgba(58,47,20,.05),0 10px 30px rgba(58,47,20,.07);
   --card-grad:linear-gradient(180deg,#fffdf6,#faf6ea); --card-2:#f9f5e9; --patho-grad:linear-gradient(180deg,#fffdf6,#fbf2e9);
-  --sel-bg:#f6eed6; --on-teal:#fffdf6; --track:#eae1cd; --hint:#a49a86;
+  --sel-bg:#f6eed6; --on-teal:#fffdf6; --track:#eae1cd; --hint:#a49a86;--sky-a:#f4f0e0; --sky-b:#fbf8ee; --sun:#e2bd63; --ridge-far:#e8e2d0; --ridge-mid:#dbd2b9; --rock:#d3c8ab; --rock-dark:#bcb094; --rock-line:#8f8368; --snow:#fffdf6; --trail:#c9b994; --trail-dash:#8a7d5f;
   --gloss-bg:#f6f2e5; --gloss-line:#e7dec9; --gloss-ink:#4a453a; --btn2-bg:#fffdf6;
 }
 [data-theme="dark"]{
@@ -42,7 +42,7 @@
   --red:#dd857c; --green:#8fbf94;
   --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 34px rgba(0,0,0,.45);
   --card-grad:linear-gradient(180deg,#141416,#0f0f11); --card-2:#0e0e10; --patho-grad:linear-gradient(180deg,#151313,#1d1512);
-  --sel-bg:#221e13; --on-teal:#161103; --track:#242321; --hint:#7e766a;
+  --sel-bg:#221e13; --on-teal:#161103; --track:#242321; --hint:#7e766a;--sky-a:#0a0c11; --sky-b:#141821; --sun:#e8cd8a; --ridge-far:#171b23; --ridge-mid:#1e232c; --rock:#343a46; --rock-dark:#23272f; --rock-line:#5b6272; --snow:#eae4d3; --trail:#7a6f52; --trail-dash:#b3a37a;
   --gloss-bg:#16150f; --gloss-line:#2a2721; --gloss-ink:#ded5c3; --btn2-bg:#131315;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -616,7 +616,7 @@ body.selon{padding-bottom:84px}
   </div>
   <div id="view"></div>
 </div>
-<footer class="site noprint">Revision cards - <b>Ammar / MARO</b> · Cards you add, hard flags and stats are saved in this browser, and sync with your account if you sign in.</footer>
+<footer class="site noprint">Revision cards - <b>عمار / MARO</b> · Cards you add, hard flags and stats are saved in this browser, and sync with your account if you sign in.</footer>
 <div id="modal" hidden></div>
 <div id="toast" class="toast" hidden></div>
 <div id="pdfstage" aria-hidden="true"></div>
@@ -2356,7 +2356,7 @@ modal.addEventListener('click', function(ev){
 });
 
 function textOf(list){
-  var out = ['Ammar / MARO - Revision cards', ''];
+  var out = ['عمار / MARO - Revision cards', ''];
   KINDS.forEach(function(k){
     var items = list.filter(function(c){ return c.kind === k.kind; });
     if(!items.length) return;
@@ -2482,11 +2482,11 @@ function printSheet(list){
   var page = document.createElement('div');
   page.className = 'pdfpage';
   page.style.height = 'auto';
-  page.innerHTML = '<p class="ph en">MARO Flashcards</p><p class="psub">Revision cards - Ammar / MARO</p>';
+  page.innerHTML = '<p class="ph en">MARO Flashcards</p><p class="psub">Revision cards - عمار / MARO</p>';
   pdfBlocks(list).forEach(function(b){ page.appendChild(b); });
   var f = document.createElement('div');
   f.className = 'pf';
-  f.innerHTML = '<b>Ammar / MARO</b><span></span>';
+  f.innerHTML = '<b>عمار / MARO</b><span></span>';
   page.appendChild(f);
   stage.appendChild(page);
   document.body.classList.add('printing');

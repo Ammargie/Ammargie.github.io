@@ -175,22 +175,36 @@ var css = ''
 + '.vtitle .vwrap{font-family:\'Noto Naskh Arabic\',\'Noto Sans Arabic\',\'Geeza Pro\',\'Cairo\',system-ui,sans-serif;font-size:22px;font-weight:800;color:var(--ink);direction:rtl;unicode-bidi:isolate}'
 + '.vtitle .vref{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.4px}'
 + '.mline{text-align:center;font-size:13.5px;font-weight:700;color:var(--muted);margin:0 0 10px}'
-+ '.climb{width:100%;height:auto;display:block;margin:2px 0 8px}'
-+ '.climb .mnt{fill:var(--card-2);stroke:none}'
-+ '.climb .ridge{fill:none;stroke:var(--line);stroke-width:2}'
-+ '.climb .ground{fill:var(--track);opacity:.5}'
-+ '.climb .stn{fill:var(--track);stroke:var(--line);stroke-width:1.5}'
-+ '.climb .stn.on{fill:var(--teal);stroke:var(--teal-d)}'
-+ '.climb .flag line{stroke:var(--teal);stroke-width:2.5}'
-+ '.climb .flag path{fill:var(--teal)}'
++ '.climb{width:100%;height:auto;display:block;margin:2px 0 10px;border-radius:16px}'
++ '.climb .sky{fill:url(#clSky)}'
++ '.climb .g1{stop-color:var(--sky-a)}'
++ '.climb .g2{stop-color:var(--sky-b)}'
++ '.climb .sun{fill:var(--sun);opacity:.9}'
++ '.climb .sunhalo{fill:var(--sun);opacity:.13}'
++ '.climb .far{fill:var(--ridge-far)}'
++ '.climb .mid{fill:var(--ridge-mid)}'
++ '.climb .massif{fill:var(--rock);stroke:var(--rock-line);stroke-width:1.2;stroke-linejoin:round}'
++ '.climb .face{fill:var(--rock-dark)}'
++ '.climb .snow{fill:var(--snow);opacity:.95}'
++ '.climb .tex{fill:none;stroke:var(--rock-line);stroke-width:1.4;stroke-linecap:round;opacity:.75}'
++ '.climb .trail{fill:none;stroke:var(--trail);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}'
++ '.climb .traildash{fill:none;stroke:var(--trail-dash);stroke-width:1.6;stroke-dasharray:4 6;stroke-linecap:round;opacity:.9}'
++ '.climb .stn{fill:var(--card);stroke:var(--line);stroke-width:1.6}'
++ '.climb .stn.done{fill:var(--teal);stroke:var(--teal)}'
++ '.climb .stn.on{fill:var(--teal);stroke:var(--teal-d);stroke-width:2}'
++ '.climb .halo{fill:var(--teal);opacity:.22}'
++ '.climb .flagpole{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}'
++ '.climb .flagcloth{fill:var(--teal)}'
 + '.climb .climber{transition:transform .6s cubic-bezier(.2,.7,.2,1)}'
 + '.climb .climber .head{fill:var(--ink)}'
-+ '.climb .climber .body{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}'
-+ '.climb .climber.step .head{animation:hop .6s ease}'
-+ '@keyframes hop{0%{transform:translateY(0)}45%{transform:translateY(-6px)}100%{transform:translateY(0)}}'
-+ '.climb .conf{fill:var(--teal);opacity:.9;animation:fall 1.6s ease-in forwards}'
-+ '.climb .conf.c1{animation-delay:.1s}.climb .conf.c2{animation-delay:.2s}.climb .conf.c3{animation-delay:.3s}.climb .conf.c4{animation-delay:.15s}.climb .conf.c5{animation-delay:.25s}'
-+ '@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(26px) rotate(160deg);opacity:0}}'
++ '.climb .climber .limb{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}'
++ '.climb .climber .pack{fill:var(--teal);opacity:.9}'
++ '.climb .climber .shadow{fill:var(--ink);opacity:.14}'
++ '.climb .climber.step{animation:hop .7s ease}'
++ '@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-9px)}70%{transform:translateY(-2px)}100%{transform:translateY(0)}}'
++ '.climb .conf{fill:var(--teal);opacity:.95;animation:fall 1.8s ease-in forwards}'
++ '.climb .conf.c1{animation-delay:.1s}.climb .conf.c2{animation-delay:.25s}.climb .conf.c3{animation-delay:.4s}.climb .conf.c4{animation-delay:.15s}.climb .conf.c5{animation-delay:.35s}'
++ '@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(34px) rotate(200deg);opacity:0}}'
 + '.rankhead .rrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px}'
 + '.stlist{display:flex;flex-direction:column;gap:4px}'
 + '.strow{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;font-size:13.5px;font-weight:800;color:var(--muted)}'
@@ -198,6 +212,41 @@ var css = ''
 + '.strow.done{color:var(--ink)}'
 + '.strow .sdot{width:8px;height:8px;border-radius:50%;background:var(--track);flex:0 0 auto}'
 + '.strow.on .sdot,.strow.done .sdot{background:var(--teal)}'
++ '/* home: the two ways in, his own totals, the next target */'
++ '.hrow{display:flex;gap:10px;margin:0 0 12px}'
++ '.hcard{flex:1;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:start;padding:16px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-family:inherit;color:inherit;cursor:pointer}'
++ '.hcard.primary{background:linear-gradient(160deg,var(--teal-soft),var(--card));border-color:var(--teal)}'
++ '.hcard.off{opacity:.55}'
++ '.hcard .hk{font-size:15px;font-weight:900;letter-spacing:-.2px}'
++ '.hcard .hs{font-size:12.5px;color:var(--muted);line-height:1.45}'
++ '.totals{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}'
++ '.scell{flex:1 1 28%;min-width:88px;display:flex;flex-direction:column;gap:2px;padding:12px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card-2);text-align:center}'
++ '.scell b{font-size:20px;font-weight:900;letter-spacing:-.4px}'
++ '.scell span{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}'
++ '.target{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--card);margin:0 0 12px}'
++ '.target .thead{display:flex;align-items:center;justify-content:space-between;gap:10px}'
++ '.target .tk{font-size:11px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}'
++ '.target .tbtn{min-height:32px;padding:4px 12px;font-size:12.5px}'
++ '.target .tname{font-size:19px;font-weight:900;letter-spacing:-.3px;margin:8px 0 2px}'
++ '.tcd{display:flex;gap:8px;margin-top:8px}'
++ '.tcd .tn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:12px;background:var(--card-2);border:1px solid var(--line)}'
++ '.tcd .tn b{font-size:22px;font-weight:900;letter-spacing:-.6px;animation:tin .5s ease}'
++ '.tcd .tn i{font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-style:normal}'
++ '@keyframes tin{0%{transform:translateY(6px);opacity:0}100%{transform:translateY(0);opacity:1}}'
++ '.tform{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}'
++ '.tform[hidden]{display:none}'
++ '.tpast{font-size:13px;font-weight:800;color:var(--muted);margin-top:6px}'
++ '/* the verse that greets him once per open */'
++ '.moti{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);animation:motiin .28s ease}'
++ '.moti.out{animation:motiout .24s ease forwards}'
++ '.moticard{position:relative;width:100%;max-width:340px;padding:26px 22px 22px;border-radius:22px;border:1px solid var(--line);background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center;animation:cardin .34s cubic-bezier(.2,.8,.2,1)}'
++ '.moticard .motik{display:block;font-size:10.5px;font-weight:900;letter-spacing:2px;color:var(--muted);margin-bottom:14px}'
++ '.moticard .motiv{font-family:\'Noto Naskh Arabic\',\'Noto Sans Arabic\',\'Geeza Pro\',\'Cairo\',system-ui,sans-serif;font-size:25px;line-height:1.85;font-weight:700;color:var(--ink);direction:rtl;unicode-bidi:isolate;margin:0 0 12px}'
++ '.moticard .motir{font-size:11.5px;font-weight:800;color:var(--teal-d);letter-spacing:.4px}'
++ '.moticlose{position:absolute;top:10px;inset-inline-end:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card-2);color:var(--muted);font-size:18px;line-height:1;cursor:pointer}'
++ '@keyframes motiin{from{opacity:0}to{opacity:1}}'
++ '@keyframes motiout{to{opacity:0}}'
++ '@keyframes cardin{from{transform:translateY(10px) scale(.97);opacity:0}to{transform:none;opacity:1}}'
 + '.strow .sn{margin-inline-start:auto;font-size:12px;font-weight:800;color:var(--muted)}'
 + '.goalcard .gt{font-size:12px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}'
 + '.goalcard .gv{font-size:15px;font-weight:900}'
@@ -236,11 +285,17 @@ function menuHTML(){
     ['news', '\u25C9', 'Notifications', un ? '<span class="badge">' + un + '</span>' : ''],
     ['sep'],
     ['rank', '\u2726', 'Rank'],
-    ['goals', '\u25CE', 'Goals']
+    ['goals', '\u25CE', 'Goals'],
+    ['sep'],
+    ['settings', '\u2699', 'Settings', '', 'settings']
   ];
+  var signedIn = false;
+  try{ signedIn = !!(window.MARO_ACCOUNTS && window.MARO_ACCOUNTS.me && window.MARO_ACCOUNTS.me()); }catch(e){}
+  rows.push(['signout', '\u21A5', signedIn ? 'Sign out' : 'Sign in', '', signedIn ? 'signout' : 'account']);
   return '<div class="acctmenu" data-b="menu-close"><div class="amenu" data-b="menu-stop">' +
     rows.map(function(r){
       if(r[0] === 'sep') return '<div class="sep"></div>';
+      if(r[4]) return '<button type="button" class="mact" data-a="' + r[4] + '"><span class="ic">' + r[1] + '</span>' + r[2] + (r[3] || '') + '</button>';
       return '<button type="button" data-b="menu-go" data-view="' + r[0] + '"><span class="ic">' + r[1] + '</span>' + r[2] + (r[3] || '') + '</button>';
     }).join('') + '</div></div>';
 }
@@ -250,6 +305,11 @@ function openMenu(){
   d.id = 'acctmenu';
   d.innerHTML = menuHTML();
   document.body.appendChild(d);
+  d.addEventListener('click', function(ev){
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-a]') : null;
+    if(!el) return;
+    setTimeout(closeMenu, 0);
+  });
 }
 function closeMenu(){ var d = byId('acctmenu'); if(d) d.remove(); }
 
@@ -269,6 +329,18 @@ window.MARO_SETTINGS_EXTRA = function(){
       '<span class="frow"><input type="range" min="90" max="140" step="5" value="' + (+prefs.font || 100) + '" data-b="font">' +
       '<b id="fontval">' + (+prefs.font || 100) + '%</b></span></span></div>' +
     '<div class="row" style="margin-top:12px"><button class="btn ghost" data-b="reset-appearance">Reset appearance</button></div></div>';
+
+  var tg = (window.MARO_GOAL ? window.MARO_GOAL() : null) || {};
+  h += '<div class="panel"><h2>Your next target</h2>' +
+    '<p class="muted">The home page shows this target and a live countdown. It is set here.</p>' +
+    '<div class="setrow" style="flex-direction:column;align-items:stretch;gap:8px">' +
+      '<span class="st"><b>What is the target</b></span>' +
+      '<input class="inp" id="tgt-name" type="text" placeholder="e.g. Finish Antimicrobial" value="' + (tg.name ? String(tg.name).replace(/[<>&]/g, '') : '') + '">' +
+      '<span class="st" style="margin-top:6px"><b>Date</b><span>The countdown runs to this day.</span></span>' +
+      '<input class="inp" id="tgt-date" type="date" value="' + (tg.date || '') + '">' +
+    '</div>' +
+    '<div class="row" style="margin-top:12px"><button class="btn secondary" type="button" data-b="tgt-save">Save target</button>' +
+      (tg.date ? '<button class="btn ghost" type="button" data-b="tgt-clear">Remove target</button>' : '') + '</div></div>';
 
   h += '<div class="panel"><h2>Studying</h2>' +
     swRow('tapExplain', 'Tap to show the explanation', 'After you answer, keep the explanation hidden until you tap to reveal it.') +
@@ -362,36 +434,68 @@ var LINES = [
   'Review what you missed, then climb.'
 ];
 var lastPoints = null, stepUp = false;
-function mountainSVG(tierIndex, frac){
-  var W = 340, H = 210, top = 26, base = 190;
-  var n = TIERS.length - 1;
-  var yOf = function(i){ return base - (base - top) * (i / n); };
-  var xOf = function(i){ return 22 + (W - 44) * (i / n); };
-  var pts = [];
-  for(var i = 0; i <= n; i++){ pts.push([xOf(i), yOf(i)]); }
-  var ridge = pts.map(function(p, i){ return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
-  var back = 'M6 ' + base + ' L' + (W - 6) + ' ' + base + ' L' + (W - 6) + ' ' + (base + 6) + ' L6 ' + (base + 6) + ' Z';
-  var cy = yOf(tierIndex) - (yOf(tierIndex) - (TIERS[tierIndex + 1] ? yOf(tierIndex + 1) : yOf(tierIndex))) * frac;
-  var cx = xOf(tierIndex) + ((xOf(tierIndex + 1) || xOf(tierIndex)) - xOf(tierIndex)) * frac;
-  var steps = '';
-  for(var k = 0; k <= n; k++){
-    var p = pts[k], on = k <= tierIndex;
-    steps += '<circle class="stn' + (on ? ' on' : '') + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (k === tierIndex ? 5.5 : 3.6) + '"/>';
+var CLIMB_PTS = [[70,246],[130,232],[172,240],[138,208],[194,196],[158,168],[210,156],[178,128],[220,116],[200,92],[226,80],[234,54]];
+function climbD(){
+  return CLIMB_PTS.map(function(p,i){ return (i?'L':'M') + p[0] + ' ' + p[1]; }).join(' ');
+}
+function climbAt(f){
+  var segs = [], total = 0, i;
+  for(i = 1; i < CLIMB_PTS.length; i++){
+    var a = CLIMB_PTS[i-1], b = CLIMB_PTS[i];
+    var d = Math.sqrt((b[0]-a[0])*(b[0]-a[0]) + (b[1]-a[1])*(b[1]-a[1]));
+    segs.push(d); total += d;
   }
-  var flag = (tierIndex >= TIERS.length - 1) ? '<g class="flag"><line x1="' + pts[n][0] + '" y1="' + pts[n][1] + '" x2="' + pts[n][0] + '" y2="' + (pts[n][1] - 26) + '"/><path d="M' + pts[n][0] + ' ' + (pts[n][1] - 26) + ' l18 6 l-18 6 z"/></g>' : '';
+  var target = Math.max(0, Math.min(1, f)) * total, acc = 0;
+  for(i = 0; i < segs.length; i++){
+    if(acc + segs[i] >= target || i === segs.length - 1){
+      var u = segs[i] ? (target - acc) / segs[i] : 0;
+      var p = CLIMB_PTS[i], q = CLIMB_PTS[i+1];
+      return [p[0] + (q[0]-p[0])*u, p[1] + (q[1]-p[1])*u];
+    }
+    acc += segs[i];
+  }
+  return CLIMB_PTS[CLIMB_PTS.length-1];
+}
+function mountainSVG(tierIndex, frac){
+  var n = TIERS.length - 1;
+  var f = Math.min(1, (tierIndex + (frac || 0)) / n);
+  var c = climbAt(f);
+  var top = CLIMB_PTS[CLIMB_PTS.length-1];
+  var d = climbD();
+  var st = '';
+  for(var k = 0; k <= n; k++){
+    var p = climbAt(k / n);
+    var cls = k < tierIndex ? ' done' : (k === tierIndex ? ' on' : '');
+    if(k === tierIndex) st += '<circle class="halo" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="11"/>';
+    st += '<circle class="stn' + cls + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5"/>';
+  }
+  var atTop = tierIndex >= n;
+  var flag = atTop ? '<g class="flag"><line class="flagpole" x1="' + top[0] + '" y1="' + top[1] + '" x2="' + top[0] + '" y2="' + (top[1] - 34) + '"/>' +
+      '<path class="flagcloth" d="M' + top[0] + ' ' + (top[1] - 33) + ' q10 -5 19 -1 q-8 5 0 11 q-10 3 -19 -1 z"/></g>' : '';
   var conf = '';
-  if(tierIndex >= TIERS.length - 1){
-    for(var c = 0; c < 12; c++){
-      conf += '<rect class="conf c' + c + '" x="' + (pts[n][0] + (c % 6) * 6 - 15) + '" y="' + (pts[n][1] - 40) + '" width="4" height="7" rx="1"/>';
+  if(atTop){
+    for(var ci = 0; ci < 10; ci++){
+      conf += '<rect class="conf c' + (ci % 5) + '" x="' + (top[0] - 22 + (ci % 5) * 11) + '" y="' + (top[1] - 46 + (ci > 4 ? 6 : 0)) + '" width="4" height="7" rx="1"/>';
     }
   }
-  return '<svg class="climb" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Your climb">' +
-    '<path class="mnt" d="' + ridge + ' L' + (W - 6) + ' ' + (base + 6) + ' L6 ' + (base + 6) + ' Z"/>' +
-    '<path class="ridge" d="' + ridge + '"/>' +
-    '<path class="ground" d="' + back + '"/>' +
-    steps + flag +
-    '<g class="climber' + (stepUp ? ' step' : '') + '" style="transform:translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)">' +
-      '<circle class="head" cx="0" cy="-13" r="4.6"/><path class="body" d="M0 -8 v9 M0 -4 l-5 4 M0 -4 l5 4 M0 1 l-4 7 M0 1 l4 7"/>' +
+  return '<svg class="climb" viewBox="0 0 360 268" role="img" aria-label="Your climb up the mountain">' +
+    '<defs><linearGradient id="clSky" x1="0" y1="0" x2="0" y2="1"><stop class="g1" offset="0"/><stop class="g2" offset="1"/></linearGradient></defs>' +
+    '<rect class="sky" x="0" y="0" width="360" height="268" rx="16"/>' +
+    '<circle class="sunhalo" cx="300" cy="46" r="24"/><circle class="sun" cx="300" cy="46" r="12"/>' +
+    '<path class="far" d="M-4 200 L52 128 L96 166 L142 118 L196 176 L242 146 L298 194 L364 152 L364 268 L-4 268 Z"/>' +
+    '<path class="mid" d="M-4 224 L46 176 L92 204 L140 156 L198 212 L240 182 L300 220 L364 190 L364 268 L-4 268 Z"/>' +
+    '<path class="massif" d="M234 54 L210 88 L186 104 L156 128 L134 150 L104 176 L78 200 L44 228 L4 252 L4 268 L356 268 L356 250 L332 202 L306 150 L280 104 L254 76 Z"/>' +
+    '<path class="face" d="M234 54 L254 76 L280 104 L306 150 L332 202 L356 250 L356 268 L240 268 Z"/>' +
+    '<path class="snow" d="M234 54 L250 76 L243 72 L238 84 L231 73 L222 82 L212 88 L204 100 L214 90 L224 96 L230 84 L236 96 L244 84 Z"/>' +
+    '<path class="tex" d="M196 110 L176 144 M164 146 L142 182 M120 176 L98 206 M188 192 L166 228 M120 218 L100 250 M270 174 L294 222 M286 238 L306 262 M248 192 L264 228"/>' +
+    '<path class="trail" d="' + d + '"/>' +
+    '<path class="traildash" d="' + d + '"/>' +
+    st + flag +
+    '<g class="climber' + (stepUp ? ' step' : '') + '" style="transform:translate(' + c[0].toFixed(1) + 'px,' + c[1].toFixed(1) + 'px) scale(1.35)">' +
+      '<ellipse class="shadow" cx="0" cy="2" rx="9" ry="2.4"/>' +
+      '<rect class="pack" x="-11" y="-26" width="6" height="12" rx="2.6"/>' +
+      '<circle class="head" cx="1" cy="-33" r="5.8"/>' +
+      '<path class="limb" d="M1 -27 V-11 M1 -23 L-8 -17 M1 -23 L9 -15 M1 -11 L-4.5 0 M1 -11 L6 0"/>' +
     '</g>' + conf +
   '</svg>';
 }
@@ -407,8 +511,8 @@ function rankView(){
     '<span class="vref">Qur\'an 2:286</span></div>';
   h += '<p class="mline">' + esc(line) + '</p>';
   h += '<div class="rankhead"><span class="lab">Your climb</span>' +
-    mountainSVG(idx, frac) +
     '<div class="rrow"><span class="tier">' + t.cur.name + '</span><span class="pts">' + p + ' points</span></div>' +
+    mountainSVG(idx, frac) +
     '<div class="rbar"><span style="width:' + Math.max(3, Math.round(frac * 100)) + '%"></span></div>' +
     '<span class="muted" style="font-size:13px">' + (t.next ? (t.next.at - p) + ' points to ' + t.next.name : 'Summit reached') + '</span>' +
     '<span class="muted" style="font-size:12.5px">' + esc(yearName()) + ' climb</span></div>';
@@ -592,6 +696,30 @@ document.addEventListener('click', function(ev){
   if(b === 'g-clear'){ goal = null; saveGoal(); MARO.render(); return; }
 }, true);
 
+document.addEventListener('click', function(ev){
+  var t = ev.target;
+  if(!t || !t.getAttribute) return;
+  var b = t.getAttribute('data-b');
+  if(b === 'tgt-save'){
+    var nm = byId('tgt-name'), dt = byId('tgt-date');
+    var name = nm ? nm.value.trim() : '', date = dt ? dt.value : '';
+    if(!date){ toast('Pick a date for the target.'); return; }
+    goal = goal || { src: '', chaps: [], target: 0 };
+    goal.name = name || 'The target';
+    goal.date = date;
+    saveGoal(true);
+    toast('Target saved.');
+    MARO.render();
+    return;
+  }
+  if(b === 'tgt-clear'){
+    if(goal){ delete goal.date; delete goal.name; saveGoal(true); }
+    toast('Target removed.');
+    MARO.render();
+    return;
+  }
+}, true);
+
 document.addEventListener('input', function(ev){
   var t = ev.target;
   if(!t) return;
@@ -610,37 +738,172 @@ document.addEventListener('change', function(ev){
   if(t && t.getAttribute && t.getAttribute('data-b') === 'font'){ savePrefs(); }
 }, true);
 
-/* ---------------- the home page shows the goal and the rank ---------------- */
+/* ---------------- the verse that greets him once per open ---------------- */
+var MOTI = [
+  { a: '\u0641\u064e\u0625\u0650\u0646\u0651\u064e \u0645\u064e\u0639\u064e \u0627\u0644\u0639\u064f\u0633\u0631\u0650 \u064a\u064f\u0633\u0631\u064b\u0627', r: "Qur'an 94:5" },
+  { a: '\u0648\u064e\u0642\u064f\u0644 \u0631\u0651\u064e\u0628\u0651\u0650 \u0632\u0650\u062f\u0646\u0650\u064a \u0639\u0650\u0644\u0645\u064b\u0627', r: "Qur'an 20:114" },
+  { a: '\u0644\u064e\u0627 \u064a\u064f\u0643\u064e\u0644\u0651\u0650\u0641\u064f \u0627\u0644\u0644\u0651\u064e\u0647\u064f \u0646\u064e\u0641\u0633\u064b\u0627 \u0625\u0650\u0644\u0651\u064e\u0627 \u0648\u064f\u0633\u0652\u0639\u064e\u0647\u064e\u0627', r: "Qur'an 2:286" },
+  { a: '\u0642\u064f\u0644 \u0647\u064e\u0644 \u064a\u064e\u0633\u062a\u064e\u0648\u0650\u064a \u0627\u0644\u0651\u064e\u0630\u0650\u064a\u0646\u064e \u064a\u064e\u0639\u0644\u064e\u0645\u064f\u0648\u0646\u064e \u0648\u064e\u0627\u0644\u0651\u064e\u0630\u0650\u064a\u0646\u064e \u0644\u064e\u0627 \u064a\u064e\u0639\u0644\u064e\u0645\u064f\u0648\u0646\u064e', r: "Qur'an 39:9" },
+  { a: '\u064a\u064e\u0631\u0641\u064e\u0639\u0650 \u0627\u0644\u0644\u0651\u064e\u0647\u064f \u0627\u0644\u0651\u064e\u0630\u0650\u064a\u0646\u064e \u0622\u0645\u064e\u0646\u064f\u0648\u0627 \u0645\u0650\u0646\u0643\u064f\u0645\u0652 \u0648\u064e\u0627\u0644\u0651\u064e\u0630\u0650\u064a\u0646\u064e \u0623\u064f\u0648\u062a\u064f\u0648\u0627 \u0627\u0644\u0639\u0650\u0644\u0645\u064e \u062f\u064e\u0631\u064e\u062c\u064e\u0627\u062a\u064d', r: "Qur'an 58:11" }
+];
+function showMoti(){
+  try{ if(sessionStorage.getItem('maro.moti.v1')) return; sessionStorage.setItem('maro.moti.v1', '1'); }catch(e){}
+  var m = MOTI[Math.floor(Date.now() / 86400000) % MOTI.length];
+  var d = document.createElement('div');
+  d.className = 'moti';
+  d.innerHTML = '<div class="moticard" role="dialog" aria-label="A verse for today">' +
+    '<button class="moticlose" type="button" aria-label="Close">\u00d7</button>' +
+    '<span class="motik">MARO</span>' +
+    '<p class="motiv" dir="rtl" lang="ar">' + m.a + '</p>' +
+    '<span class="motir">' + m.r + '</span></div>';
+  document.body.appendChild(d);
+  d.addEventListener('click', function(ev){
+    if(ev.target === d || (ev.target.classList && ev.target.classList.contains('moticlose'))){
+      d.classList.add('out');
+      setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 240);
+    }
+  });
+}
+
+/* ---------------- the home page: sessions, his own totals, the next target ---------------- */
+function lastSec(){ try{ return JSON.parse(localStorage.getItem('maro.lastsec.v1') || 'null'); }catch(e){ return null; } }
+function setLastSec(o){ try{ localStorage.setItem('maro.lastsec.v1', JSON.stringify(o)); }catch(e){} }
+document.addEventListener('click', function(ev){
+  var el = ev.target && ev.target.closest ? ev.target.closest('[data-act="open-doctor"],[data-act="open"],[data-act="mcq-open"]') : null;
+  if(!el) return;
+  var nm = el.querySelector('.name');
+  setLastSec({ act: el.getAttribute('data-act'), src: el.getAttribute('data-src') || el.getAttribute('data-kind') || '',
+               label: nm ? nm.textContent.trim() : '' });
+}, true);
+function totalsNow(){
+  var st = statusOf(), known = 0, days = {}, answers = 0;
+  Object.keys(st).forEach(function(k){ if(st[k] === 'known') known++; });
+  var at = (MARO.local() || {}).at || {};
+  Object.keys(at).forEach(function(k){
+    answers++;
+    var d = new Date(at[k]);
+    if(!isNaN(d.getTime())) days[d.toDateString()] = 1;
+  });
+  var t = tally() || {};
+  if((t.answered || 0) > answers) answers = t.answered;
+  var y = window.MARO_YEAR ? window.MARO_YEAR() : 'y2';
+  var mcq = window.MCQ_COUNT ? (window.MCQ_COUNT(y) || 0) : 0;
+  var mods = (window.MARO_YEAR_MODULES ? window.MARO_YEAR_MODULES(y) : null);
+  return { known: known, answers: answers, days: Object.keys(days).length, questions: mcq,
+           modules: mods ? mods.length : 0 };
+}
+function statCell(k, v, lbl){
+  return '<div class="scell"><b>' + v + '</b><span>' + lbl + '</span></div>';
+}
+function countdown(dateStr){
+  var end = new Date(dateStr + 'T21:00:00').getTime();
+  var ms = end - Date.now();
+  if(isNaN(end)) return null;
+  if(ms <= 0) return { past: true };
+  var m = Math.floor(ms / 60000);
+  return { d: Math.floor(m / 1440), h: Math.floor((m % 1440) / 60), m: m % 60 };
+}
+function targetHTML(){
+  var g = goal || {};
+  var c = g.date ? countdown(g.date) : null;
+  var h = '<div class="target" id="targetbox">' +
+    '<div class="thead"><span class="tk">Your next target</span>' +
+    '<button class="btn ghost tbtn" type="button" data-b="tgt-settings">Settings</button></div>';
+  if(!g.date){
+    h += '<p class="muted" style="margin:6px 0 0">No target set yet. Set one in Settings and its countdown lives here.</p>';
+  } else {
+    h += '<div class="tname">' + esc(g.name || 'The target') + '</div>';
+    if(c && !c.past){
+      h += '<div class="tcd">' +
+        '<span class="tn"><b>' + c.d + '</b><i>days</i></span>' +
+        '<span class="tn"><b>' + c.h + '</b><i>hours</i></span>' +
+        '<span class="tn"><b>' + c.m + '</b><i>minutes</i></span></div>';
+    } else if(c && c.past){
+      h += '<div class="tpast">The date has passed.</div>';
+    }
+    if(g.target) h += '<span class="muted" style="font-size:12.5px;display:block;margin-top:6px">Card target: ' + g.target + '</span>';
+  }
+  h += '</div>';
+  return h;
+}
+function decorate(){
+  if(MARO.state.view !== 'home') return;
+  var banner = document.querySelector('.banner');
+  if(!banner || !banner.parentNode) return;
+  var old = byId('homegoal'); if(old) old.remove();
+  var box = document.createElement('div');
+  box.id = 'homegoal';
+  var ls = lastSec();
+  var t = totalsNow();
+  var h = '';
+  h += '<div class="hrow">' +
+    '<button class="hcard primary" type="button" data-b="begin"><span class="hk">Begin a session</span>' +
+      '<span class="hs">Pick a section and start from the first card.</span></button>' +
+    '<button class="hcard' + (ls ? '' : ' off') + '" type="button" data-b="cont"' + (ls ? '' : ' disabled') + '>' +
+      '<span class="hk">Continue</span><span class="hs">' + (ls && ls.label ? esc(ls.label) : 'Nothing to continue yet.') + '</span></button>' +
+    '</div>';
+  h += '<div class="totals">' +
+    statCell('known', t.known, 'cards known') +
+    statCell('answers', t.answers, 'answers') +
+    statCell('days', t.days, 'days studied') +
+    statCell('questions', t.questions, 'questions') +
+    statCell('modules', t.modules, 'modules') +
+    '</div>';
+  h += targetHTML();
+  var g = goalProgress(goal);
+  if(g) h += goalLine(goal);
+  h += '<div class="goalcard" style="flex-direction:row;align-items:center;gap:10px">' +
+    '<span class="st" style="flex:1"><span class="gt">Rank</span><span class="gv">' + tierOf(pointsNow()).cur.name + ' · ' + pointsNow() + ' points</span></span>' +
+    '<button class="btn ghost" style="min-height:34px;padding:6px 12px" data-view="rank" data-b="home-rank">Open</button></div>';
+  box.innerHTML = h;
+  banner.parentNode.insertBefore(box, banner.nextSibling);
+
+  var begin = box.querySelector('[data-b="begin"]');
+  if(begin) begin.addEventListener('click', function(){
+    var first = document.querySelector('.section[data-act="open-doctor"]');
+    if(first) first.click();
+  });
+  var cont = box.querySelector('[data-b="cont"]');
+  if(cont) cont.addEventListener('click', function(){
+    var ls2 = lastSec(); if(!ls2) return;
+    var sel = ls2.src ? '[data-act="' + ls2.act + '"][data-src="' + ls2.src + '"]' : '';
+    var el = sel ? document.querySelector(sel) : null;
+    if(!el) el = document.querySelector('[data-act="' + ls2.act + '"]');
+    if(el) el.click();
+  });
+  var rb = box.querySelector('[data-b="home-rank"]');
+  if(rb) rb.addEventListener('click', function(){ MARO.state.view = 'rank'; MARO.render(); });
+  var eb = box.querySelector('[data-b="tgt-settings"]');
+  if(eb) eb.addEventListener('click', function(){
+    if(window.MARO_ACCOUNTS && window.MARO_ACCOUNTS.go) window.MARO_ACCOUNTS.go('settings');
+    else { MARO.state.view = 'settings'; MARO.render(); }
+  });
+  startCountdown();
+}
+var _cdTimer = null;
+function startCountdown(){
+  if(_cdTimer) clearInterval(_cdTimer);
+  _cdTimer = setInterval(function(){
+    if(MARO.state.view !== 'home' || !goal || !goal.date) return;
+    var c = countdown(goal.date);
+    var box = document.querySelector('#targetbox .tcd');
+    if(!box || !c || c.past) return;
+    var bs = box.querySelectorAll('.tn b');
+    if(bs.length === 3){ bs[0].textContent = c.d; bs[1].textContent = c.h; bs[2].textContent = c.m; }
+  }, 30000);
+}
 var _render = MARO.render;
 MARO.render = function(){
   var r = _render.apply(MARO, arguments);
   try{ decorate(); }catch(e){}
   return r;
 };
-function decorate(){
-  if(MARO.state.view !== 'home') return;
-  var banner = document.querySelector('.banner');
-  if(!banner || !banner.parentNode) return;
-  var old = byId('homegoal'); if(old) old.remove();
-  var p = pointsNow(), t = tierOf(p);
-  var box = document.createElement('div');
-  box.id = 'homegoal';
-  var h = '';
-  var g = goalProgress(goal);
-  if(g) h += goalLine(goal);
-  h += '<div class="goalcard" style="flex-direction:row;align-items:center;gap:10px">' +
-    '<span class="st" style="flex:1"><span class="gt">Rank</span><span class="gv">' + t.cur.name + ' · ' + p + ' points</span></span>' +
-    '<button class="btn ghost" style="min-height:34px;padding:6px 12px" data-view="rank" data-b="home-rank">Open</button></div>';
-  box.innerHTML = h;
-  banner.parentNode.insertBefore(box, banner.nextSibling);
-  var rb = box.querySelector('[data-b="home-rank"]');
-  if(rb) rb.addEventListener('click', function(){ MARO.state.view = 'rank'; MARO.render(); });
-}
 
 /* ---------------- boot ---------------- */
 readLocal();
 readGoal();
 applyPrefs();
+setTimeout(showMoti, 700);
 /* the header avatar follows the theme, so paint the topbar once the theme is settled */
 setTimeout(function(){ try{ if(document.getElementById('acctBtn')) MARO.render(); }catch(e){} }, 60);
 })();

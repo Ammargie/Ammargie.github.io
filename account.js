@@ -902,7 +902,7 @@ function paintResults(rows, q){
 /* ---- what's new ---- */
 function newsHTML(){
   if(!session) return '<h1>What is new</h1><div class="panel"><p class="muted">You need an account first.</p><button class="btn primary" data-a="account">Sign in / new account</button></div>';
-  var html = '<h1>New from Ammar</h1>';
+  var html = '<h1>New from عمار</h1>';
   if(!news.length){
     html += '<div class="panel"><p class="muted">Nothing new yet. Anything that comes out shows up here.</p></div>';
   } else {

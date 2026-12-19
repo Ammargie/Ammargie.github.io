@@ -274,7 +274,7 @@ var DICT = {
   'مفيش حد بعتلك صعبه لسه. لما صاحبك يدوس «ابعتله صعبي» هتلاقيه هنا.':
     'Nobody has sent you their hard cards yet. When a friend taps «send them my hard cards» you will find it here.',
   'مقارنة الفصول': 'Chapter comparison',
-  'الجديد من عمار': 'New from Ammar',
+  'الجديد من عمار': 'New from عمار',
   'الجديد': "What's new",
   'مفيش جديد لسه. أي حاجة جديدة تنزل هتلاقيها هنا.': 'Nothing new yet. Anything new shows up here.',
   'جديد': 'New',
