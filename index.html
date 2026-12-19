@@ -1338,6 +1338,56 @@ function statsFor(cards, k){
   return {total:list.length, known:known, forgot:forgot, hard:hard, left:list.length-known};
 }
 
+
+/* ---- real screens with real addresses: each screen is a place, and the phone's back button walks back through them ---- */
+function routeHash(){
+  var v = state.view;
+  if(v === 'home') return '#/';
+  if(v === 'doctor') return '#/doctor/' + encodeURIComponent(state.src || '');
+  if(v === 'setup') return '#/setup/' + encodeURIComponent(state.pendingKind || '');
+  if(v === 'kind') return '#/book/' + encodeURIComponent(state.kind || '') + (state.queue && state.queue.length ? '/run' : '');
+  if(v === 'mcq') return '#/mcq';
+  if(v === 'review') return '#/review';
+  if(v === 'sheet') return '#/sheet';
+  return '#/';
+}
+function syncRoute(){
+  if(window.__restoring) return;
+  var h = routeHash();
+  if(h === window.__route) return;
+  var had = !!window.__route;
+  window.__route = h;
+  try{ history[had ? 'pushState' : 'replaceState']({ h: h }, '', h); }catch(e){}
+}
+function applyRoute(){
+  var h = location.hash || '#/';
+  window.__restoring = true;
+  window.__route = h;
+  var m;
+  try{
+    if(h === '#/' || h === '' || h === '#'){
+      state.view = 'home'; state.queue = []; state.total = 0; state.acc = false; render();
+    } else if((m = /^#\/doctor\/(.*)$/.exec(h))){
+      state.src = decodeURIComponent(m[1] || ''); state.view = 'doctor'; state.queue = []; state.total = 0; render();
+    } else if((m = /^#\/setup\/(.*)$/.exec(h))){
+      state.pendingKind = decodeURIComponent(m[1] || ''); state.view = 'setup'; render();
+    } else if((m = /^#\/book\/([^\/]+)(\/run)?$/.exec(h))){
+      state.kind = decodeURIComponent(m[1] || ''); state.view = 'kind';
+      state.queue = []; state.total = 0; state.acc = false; render();
+    } else if(h === '#/mcq'){
+      state.view = 'mcq'; render();
+    } else if(h === '#/review'){
+      state.view = 'review'; render();
+    } else {
+      state.view = 'home'; state.queue = []; render();
+    }
+  } finally {
+    window.__restoring = false;
+  }
+}
+window.addEventListener('popstate', applyRoute);
+window.addEventListener('hashchange', function(){ if(location.hash !== window.__route) applyRoute(); });
+
 function render(){
   modal.hidden = true;
   if(window.MARO_VIEW && window.MARO_VIEW(state.view, view)){ try{ window.scrollTo(0,0); }catch(e){} if(window.MARO_I18N) window.MARO_I18N(document.body); return; }
@@ -1353,6 +1403,7 @@ function render(){
   if(window.MARO_I18N) window.MARO_I18N(document.body);
   if(document.getElementById('selstart')) updateSelUI();
   bindStrip();
+  syncRoute();
   window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
 }
 
@@ -2298,7 +2349,10 @@ view.addEventListener('click', function(ev){
       '<div class="row" style="margin-top:12px"><button class="btn secondary" data-act="close-modal">Close</button></div></div></div>';
     modal.hidden = false; return;
   }
-  if(act === 'back-chapters'){ state.acc = false; state.pendingKind = state.kind; state.view = 'setup'; render(); return; }
+  if(act === 'back-chapters'){
+    if(window.__route && window.__route !== '#/'){ state.acc = false; state.queue = []; state.total = 0; state.view = 'kind'; render(); return; }
+    state.acc = false; state.pendingKind = state.kind; state.view = 'setup'; render(); return;
+  }
   if(act === 'mode'){ state.mode = el.getAttribute('data-mode'); mistakeMode = state.mode; store.set('maro.mistmode.v1', mistakeMode); render(); return; }
   if(act === 'start'){ state.view = 'kind'; state.note = ''; startRound(roundCards()); render(); return; }
   if(act === 'only-hard-setup'){ state.onlyHard = !state.onlyHard; render(); return; }
