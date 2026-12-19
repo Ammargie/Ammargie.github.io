@@ -1449,7 +1449,10 @@ function applyRoute(){
     window.__restoring = false;
   }
 }
-window.addEventListener('popstate', applyRoute);
+window.addEventListener('popstate', function(){
+  if(window.__zoomOpen){ closeZoom(); return; }
+  applyRoute();
+});
 window.addEventListener('hashchange', function(){ if(location.hash !== window.__route) applyRoute(); });
 
 var lastRenderKey = '';
@@ -1617,106 +1620,32 @@ function heroArt(){
     '</svg></div>';
 }
 function renderHome(){
+  /* the whole home: three doors, one for each doctor's material */
   var cards = allCards();
-  var yCards = cards.filter(cardInYear);
-  var yearReview = reviewIds.filter(function(id){ var c = byId(cards, id); return c && cardInYear(c); });
-  var yMods = yearModules();
-  var yHasContent = false;
-  SOURCES.forEach(function(sx){ if(sectionInYear(sx.id)) yHasContent = true; });
-  if(sectionInYear('patho')) yHasContent = true;
-  var chapters = 0, seenCh = {};
-  EXPLAIN.forEach(function(e){ if(e.sec && !seenCh[e.sec]){ seenCh[e.sec] = 1; chapters++; } });
-  var html = '<div class="banner hero">' +
-    '<div class="herotop">' +
-    '<h1 class="heroh">Know it cold.<br><em>Walk in ready.</em></h1>' +
-    heroArt() +
-    '</div>' +
-    '<p class="heros">Your own cards, your own pace. What you miss comes back until it sticks.</p>' +
-    '</div>' +
-    '<p class="muted">Pick a section and flip each card to see the answer. What you forget comes back at the end of the section, and a section only finishes when you know all of its cards.</p>' +
-    '<div class="panel"><h2>Sections</h2><div class="sections">';
-  if(yMods.length && !yHasContent){
-    yMods.forEach(function(m){
-      html += '<div class="ymod"><span class="ymname">' + esc(m.name) + '</span>' +
-        '<span class="ymempty">Empty</span></div>';
-    });
-  }
-  if(!yMods.length){
-    html += '<div class="yempty"><b>' + esc(currentYear().name) + '</b><span>The material for this year has not arrived yet. Once it does it appears here on its own, with nothing from another year.</span></div>';
-  }
-  SOURCES.forEach(function(sx){
-    if(!sectionInYear(sx.id)) return;
-    var own = cards.filter(function(c){ return c.kind !== 'patho' && (c.src || 'moussa') === sx.id; });
-    var parts = ['explain','moa','uses'].map(function(k){
-      var n = own.filter(function(c){ return c.kind === k; }).length;
-      if(!n) return '';
-      var lbl = (sx.id === 'yasser' && k === 'explain') ? 'Explain Why' : kindInfo(k).label;
-      return '<span class="drow"><span class="dn">' + esc(lbl) + '</span><span class="dv">' + ar(n) + '</span></span>';
-    }).join('');
-    html += '<button class="section primary doc" data-act="open-doctor" data-src="' + sx.id + '">' +
-      '<span class="dhead"><span class="name">' + esc(sx.label) + '</span>' +
-      '<span class="count">' + ar(own.length) + ' cards</span></span>' +
-      '<span class="ar">' + esc(sx.note) + '</span>' +
-      '<span class="docparts">' + parts + '</span></button>';
+  var n = { moussa: 0, yasser: 0, tarek: 0 };
+  cards.forEach(function(c){
+    if(c.kind === 'tarek' || c.kind === 'patho') n.tarek++;
+    else if((c.src || 'moussa') === 'yasser') n.yasser++;
+    else n.moussa++;
   });
-  var mcqN = (window.MCQ_COUNT ? window.MCQ_COUNT(state.year) : 0);
-  if(mcqN || state.year === 'y2'){
-    html += '<button class="section mcqsec" data-act="mcq-open"><span class="ptop"><span class="name">Multiple choice</span>' + (mcqN ? '<span class="badge-important">' + ar(mcqN) + '</span>' : '') + '</span>' +
-      '<span class="ar">MCQ — each question with its answer and explanation from his own material</span>' +
-      '<span class="count">' + (mcqN ? ar(mcqN) + ' questions' : 'no questions yet') + '</span></button>';
+  function door(name, sub, count, act, src){
+    return '<button class="section' + (src === 'tarek' ? ' primary' : '') + '" data-act="' + act + '"' +
+      ' style="display:block;width:100%;text-align:start;margin:0 0 10px"' +
+      (src && act === 'open-doctor' ? ' data-src="' + src + '"' : '') +
+      (act === 'open' ? ' data-kind="tarek"' : '') + '>' +
+      '<span class="ptop" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">' +
+      '<span class="name">' + esc(name) + '</span><span class="count">' + ar(count) + '</span></span>' +
+      '<span class="ar">' + esc(sub) + '</span></button>';
   }
-  var sp = statsFor(cards, 'patho'), kp = kindInfo('patho');
-  if(sectionInYear('patho')) html += '<button class="section patho" data-act="open" data-kind="patho">' +
-    '<span class="dhead"><span class="name">' + kp.label + '<span class="badge-important">Important</span></span>' +
-    '<span class="count">' + ar(sp.total) + ' cards' + (sp.hard ? ' · ' + ar(sp.hard) + ' hard' : '') + '</span></span>' +
-    '<span class="ar">' + kp.ar + ' - by chapter</span></button>';
-  html += '</div><p class="muted" style="margin-top:12px">Inside every card the "reminder" button opens the other part of the same drug (MOA ↔ Uses).</p>' +
-    (yearReview.length ? '<button class="section mistakes" data-act="open" data-kind="review"><span class="ptop"><span class="name">My mistakes</span><span class="badge-mistake">' + ar(yearReview.length) + '</span></span>' +
-      '<span class="ar">What you got wrong - review it and clear each one once you know it</span></button>' : '') +
-    '</div>' +
-    '<div class="row"><button class="btn ghost" data-act="sheet">Hard sheet + PDF</button></div></div>';
-  html += '<div class="panel"><h2>Contact the developer</h2><div class="clinks">' +
-    '<a class="clink wa" href="https://wa.me/201118963260" target="_blank" rel="noopener">' + ICON_WA +
-    '<span><b>WhatsApp</b><i dir="ltr">+20 111 896 3260</i></span></a>' +
-    '<a class="clink ig" href="https://instagram.com/zqczi" target="_blank" rel="noopener">' + ICON_IG +
-    '<span><b>Instagram</b><i dir="ltr">@zqczi</i></span></a>' +
-    '<button class="clink addme-link" type="button" data-act="add-me">' + ICON_ADD +
-    '<span><b>Add me</b><i>Send me a friend request on the site</i></span></button>' +
-    '</div></div>';
-
-  html += statsPanel(yCards);
+  var html = '<div class="bar"><span class="chip">' + ar(cards.length) + ' cards</span></div>' +
+    '<h1 style="margin:2px 0 4px">All sections</h1>' +
+    '<p class="muted" style="margin:0 0 14px">Three doctors. Open one and solve.</p>' +
+    '<div class="panel">' +
+      door('Dr. Moussa', 'Explain · MOA · Uses', n.moussa, 'open-doctor', 'moussa') +
+      door('Dr. Tarek', 'Repeated questions \u00b7 Pathology', n.tarek, 'open', '') +
+      door('Dr. Yasser', 'Explain Why · MOA · Uses', n.yasser, 'open-doctor', 'yasser') +
+    '</div>';
   view.innerHTML = html;
-  updateSelUI();
-  document.getElementById('topnote').textContent = ar(yCards.filter(function(c){ return isHard(c.id); }).length) + ' cards marked hard';
-}
-
-function drugsPanel(cards){
-  var have = {};
-  cards.forEach(function(c){ if(c.name) have[c.name] = 1; });
-  var groups = [], seen = {};
-  DRUGS.forEach(function(d){
-    if(!have[d.name]) return;
-    var ch = d.chapter || d.sec || 'Chemo';
-    if(!seen[ch]){ seen[ch] = { chapter:ch, drugs:[] }; groups.push(seen[ch]); }
-    seen[ch].drugs.push(d);
-  });
-  if(!groups.length) return '';
-  groups.forEach(function(g){ g.drugs.sort(function(a, b){ return String(a.name).localeCompare(String(b.name)); }); });
-  var html = '<div class="panel"><h2>Drugs</h2>';
-  groups.forEach(function(g){
-    html += '<div class="dgroup"><div class="dhead"><span class="dname">' + esc(chapterLabel(g.chapter)) + '</span>' +
-      '<span class="dcount">' + ar(g.drugs.length) + ' drug</span></div>';
-    g.drugs.forEach(function(d){
-      var n = KINDS.filter(function(k){ return !!d[k.kind]; }).length;
-      var dk = deckKey('all', '', d.name);
-      html += '<button class="drow' + (isDone(dk) ? ' done' : '') + '" data-act="open-drug" data-drug="' + esc(d.name) + '">' +
-        '<span class="dn en">' + esc(d.name) + '</span>' +
-        '<span class="dc">' + ar(n) + ' cards' + (isDone(dk) ? ' <b class="dtick">✓</b>' : '') + '</span></button>';
-    });
-    html += '</div>';
-  });
-  html += '<p class="muted" style="margin-top:10px">Every drug under its chapter, in alphabetical order. Tap a drug to study it on its own.</p></div>';
-  return html;
 }
 
 function renderDoctor(){
@@ -2682,7 +2611,10 @@ view.addEventListener('click', function(ev){
   if(act === 'copy-text'){ copyText(); return; }
   if(act === 'pdf-hard'){ makePDF(hardCards(), 'MARO-hard-cards'); return; }
   if(act === 'pdf-all'){ makePDF(allCards(), 'MARO-all-cards'); return; }
-  if(act === 'close-modal'){ modal.hidden = true; return; }
+  if(act === 'close-modal'){
+    if(window.__zoomOpen){ try{ history.back(); return; }catch(e){} }
+    modal.hidden = true; return;
+  }
 });
 
 function cropOf(id){ return (state.psrc === 'nemr' ? 'pages/n/c/' : 'pages/c/') + String(id) + '.webp'; }
@@ -2705,6 +2637,14 @@ function openZoom(src, id, label){
     '<span class="zwrap"><img src="' + esc(src) + '" alt="">' + hlHTML(id || '') + '</span></div>';
   modal.hidden = false;
   if(window.MARO_I18N) window.MARO_I18N(modal);
+  /* the picture behaves like its own page: a swipe back closes it and leaves him on the question */
+  window.__zoomOpen = true;
+  try{ history.pushState({ zoom: 1 }, '', location.hash || '#/'); }catch(e){}
+}
+function closeZoom(){
+  window.__zoomOpen = false;
+  modal.hidden = true;
+  modal.innerHTML = '';
 }
 
 function pinClosedFor(c){ return !!(c && state.pinClosedIds && state.pinClosedIds[c.id]); }
