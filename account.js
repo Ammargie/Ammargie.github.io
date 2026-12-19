@@ -406,7 +406,7 @@ function localSnap(){
   var l = MARO.local ? MARO.local() : {};
   return { v: 1, cards: l.cards || [], hard: l.hard || [], review: l.review || [],
            status: l.status || {}, at: l.at || {}, sent: getSent(),
-           done: l.done || [], pos: l.pos || {},
+           done: l.done || [], pos: l.pos || {}, last: l.last || null,
            year: (window.MARO_YEAR ? window.MARO_YEAR() : 'y3'),
            theme: (window.MARO.themeNow ? window.MARO.themeNow() : ''),
            prefs: (window.MARO_PREFS ? window.MARO_PREFS() : null),
@@ -480,7 +480,7 @@ function applySnap(snap){
   if(snap.prefs && window.MARO_SET_PREFS){ try{ window.MARO_SET_PREFS(snap.prefs); }catch(e){} }
   if(window.MARO_SET_GOAL){ try{ window.MARO_SET_GOAL(snap.goal || null); }catch(e){} }
   try{
-    MARO.setLocal({ cards: snap.cards || [], hard: snap.hard || [], review: snap.review || [], status: snap.status || {}, at: snap.at || {}, done: snap.done || [], pos: snap.pos || {} });
+    MARO.setLocal({ cards: snap.cards || [], hard: snap.hard || [], review: snap.review || [], status: snap.status || {}, at: snap.at || {}, done: snap.done || [], pos: snap.pos || {}, last: snap.last || null });
   } finally { applying = false; }
 }
 

@@ -746,6 +746,9 @@ var reviewIds = store.get('maro.review.v1', []); if(!Array.isArray(reviewIds)) r
 var statusAt = store.get('maro.statusAt.v1', {}); if(!statusAt || typeof statusAt !== 'object') statusAt = {};
 var doneIds = store.get('maro.done.v1', []); if(!Array.isArray(doneIds)) doneIds = [];
 var posMap = store.get('maro.pos.v1', {}); if(!posMap || typeof posMap !== 'object') posMap = {};
+function readLastSec(){ try{ var o = JSON.parse(localStorage.getItem('maro.lastsec.v1') || 'null'); return (o && typeof o === 'object') ? o : null; }catch(e){ return null; } }
+function writeLastSec(o){ try{ localStorage.setItem('maro.lastsec.v1', JSON.stringify(o || null)); }catch(e){} }
+var lastSec = readLastSec();
 
 var view = document.getElementById('view');
 var modal = document.getElementById('modal');
@@ -1762,7 +1765,12 @@ function undoStep(){
 }
 function startRound(cards){
   state.queue = cards.map(function(c){ return c.id; });
-  var saved = posMap[deckKey(state.kind, selKey(), state.drug)];
+  var _dk = deckKey(state.kind, selKey(), state.drug);
+  lastSec = { key: _dk, act: state.kind, src: state.src || '', kind: state.kind,
+              label: (kindInfo(state.kind) || {}).label || '', total: cards.length,
+              drug: state.drug || '', at: Date.now() };
+  writeLastSec(lastSec);
+  var saved = posMap[_dk];
   if(saved && (saved.id || typeof saved.i === 'number')){
     var at = saved.id ? state.queue.indexOf(saved.id) : -1;
     if(at < 0 && typeof saved.i === 'number') at = Math.min(Math.max(0, saved.i), Math.max(0, state.queue.length - 1));
@@ -2517,6 +2525,32 @@ function printSheet(list){
   }, 300);
 }
 
+window.MARO_CONTINUE = function(){
+  var ls = readLastSec();
+  if(!ls) return false;
+  state.kind = ls.kind || ls.act || 'moa';
+  state.src = ls.src || '';
+  state.drug = ls.drug || '';
+  state.onlyHard = false; state.sel = []; state.imp = '';
+  state.view = 'kind';
+  state.queue = []; state.total = 0; state.note = ''; state.flipped = false;
+  var list = roundCards();
+  if(!list.length) return false;
+  startRound(list);
+  render();
+  return true;
+};
+
+window.MARO_RESUME = function(){
+  var ls = readLastSec();
+  if(!ls) return null;
+  var p = ls.key ? posMap[ls.key] : null;
+  var i = p ? (typeof p.i === 'number' ? p.i : 0) : 0;
+  var total = ls.total || (p && p.total) || 0;
+  return { label: ls.label || '', act: ls.act || '', src: ls.src || '', drug: ls.drug || '',
+           i: i, total: total, at: (p && p.at) || ls.at || 0 };
+};
+
 function setLang(l){
   l = (l === 'en') ? 'en' : 'ar';
   try{ localStorage.setItem('maro.lang.v1', l); }catch(e){}
@@ -2535,7 +2569,7 @@ function toggleLang(){ setLang(langNow() === 'en' ? 'ar' : 'en'); }
 window.MARO = {cards: allCards, themeNow: themeNow, hard: hardCards, buildPages: buildPdfPages, pdf: makePDF, theme: applyTheme,
   lang: langNow, setLang: setLang,
   state: state, render: render, toast: toast, kindInfo: kindInfo,
-  local: function(){ return {cards: mine, hard: hardIds, status: status, at: statusAt, review: reviewIds, done: doneIds, pos: posMap}; },
+  local: function(){ return {cards: mine, hard: hardIds, status: status, at: statusAt, review: reviewIds, done: doneIds, pos: posMap, last: readLastSec()}; },
   setLocal: function(o){
     if(!o) return;
     if(Array.isArray(o.cards)){ mine = o.cards; }
@@ -2543,6 +2577,7 @@ window.MARO = {cards: allCards, themeNow: themeNow, hard: hardCards, buildPages:
     if(Array.isArray(o.review)){ reviewIds = o.review; }
     if(Array.isArray(o.done)){ doneIds = o.done; }
     if(o.pos && typeof o.pos === 'object'){ posMap = o.pos; }
+    if(o.last && typeof o.last === 'object'){ lastSec = o.last; writeLastSec(lastSec); }
     if(o.status && typeof o.status === 'object'){ status = o.status; }
     if(o.at && typeof o.at === 'object'){ statusAt = o.at; }
     store.set('maro.cards.v1', mine); store.set('maro.hard.v1', hardIds);

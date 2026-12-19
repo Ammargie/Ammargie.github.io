@@ -249,6 +249,30 @@ var css = ''
 + '.tform{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}'
 + '.tform[hidden]{display:none}'
 + '.tpast{font-size:13px;font-weight:800;color:var(--muted);margin-top:6px}'
++ '.tleft{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:8px}'
++ '.ttrack{position:relative;height:6px;border-radius:99px;background:var(--track);margin:18px 0 30px}'
++ '.ttrack .tfill{position:absolute;inset-inline-start:0;top:0;bottom:0;border-radius:99px;background:var(--teal);transition:width .6s ease}'
++ '.ttrack .trunner{position:absolute;top:50%;width:24px;height:26px;margin-top:-6px;margin-inline-start:-12px;transition:left .7s cubic-bezier(.2,.7,.2,1)}'
++ '.ttrack .trunner svg{overflow:visible;animation:runbob .5s ease-in-out infinite alternate}'
++ '.ttrack .trunner .rh{fill:var(--teal)}'
++ '.ttrack .trunner .rl{fill:none;stroke:var(--teal);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}'
++ '.ttrack .trunner .armA{transform-box:view-box;transform-origin:11px 11px;animation:gripA 1.1s ease-in-out infinite alternate}'
++ '.ttrack .trunner .armB{transform-box:view-box;transform-origin:11px 11px;animation:gripB 1.1s ease-in-out infinite alternate}'
++ '.ttrack .trunner .legA{transform-box:view-box;transform-origin:11px 20px;animation:kickA 1.1s ease-in-out infinite alternate}'
++ '.ttrack .trunner .legB{transform-box:view-box;transform-origin:11px 20px;animation:kickB 1.1s ease-in-out infinite alternate}'
++ '@keyframes gripA{from{transform:rotate(-9deg)}to{transform:rotate(7deg)}}'
++ '@keyframes gripB{from{transform:rotate(9deg)}to{transform:rotate(-7deg)}}'
++ '@keyframes kickA{from{transform:rotate(6deg)}to{transform:rotate(-10deg)}}'
++ '@keyframes kickB{from{transform:rotate(-6deg)}to{transform:rotate(10deg)}}'
++ '@keyframes runbob{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}'
++ '.tstats{display:flex;gap:8px;margin-top:12px}'
++ '.tstats span{flex:1;display:flex;flex-direction:column;gap:2px;padding:10px 8px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;text-align:center}'
++ '.tstats span b{font-size:17px;font-weight:900;color:var(--ink);letter-spacing:-.3px;text-transform:none}'
++ '.tlist{display:flex;flex-direction:column;margin:4px 0 10px}'
++ '.trow{display:flex;align-items:center;gap:12px;padding:14px 2px;border-top:1px solid var(--line)}'
++ '.trow .st{flex:1;min-width:0}'
++ '.trow .st b{display:block;font-size:14.5px;font-weight:800}'
++ '.trow .st span{display:block;font-size:12px;color:var(--muted);margin-top:2px}'
 + '/* the verse that greets him once per open */'
 + '.moti{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);animation:motiin .28s ease}'
 + '.moti.out{animation:motiout .24s ease forwards}'
@@ -343,17 +367,23 @@ window.MARO_SETTINGS_EXTRA = function(){
       '<b id="fontval">' + (+prefs.font || 100) + '%</b></span></span></div>' +
     '<div class="row" style="margin-top:12px"><button class="btn ghost" data-b="reset-appearance">Reset appearance</button></div></div>';
 
-  var tg = (window.MARO_GOAL ? window.MARO_GOAL() : null) || {};
-  h += '<div class="panel"><h2>Your next target</h2>' +
-    '<p class="muted">The home page shows this target and a live countdown. It is set here.</p>' +
-    '<div class="setrow" style="flex-direction:column;align-items:stretch;gap:8px">' +
-      '<span class="st"><b>What is the target</b></span>' +
-      '<input class="inp" id="tgt-name" type="text" placeholder="e.g. Finish Antimicrobial" value="' + (tg.name ? String(tg.name).replace(/[<>&]/g, '') : '') + '">' +
-      '<span class="st" style="margin-top:6px"><b>Date</b><span>The countdown runs to this day.</span></span>' +
-      '<input class="inp" id="tgt-date" type="date" value="' + (tg.date || '') + '">' +
-    '</div>' +
-    '<div class="row" style="margin-top:12px"><button class="btn secondary" type="button" data-b="tgt-save">Save target</button>' +
-      (tg.date ? '<button class="btn ghost" type="button" data-b="tgt-clear">Remove target</button>' : '') + '</div></div>';
+  var tgs = targetsOf();
+  h += '<div class="panel"><h2>Your targets</h2>' +
+    '<p class="muted">Each target shows on the home page with its own countdown. The home page only displays them.</p>';
+  if(tgs.length){
+    h += '<div class="tlist">' + tgs.map(function(t, i){
+      return '<div class="trow"><span class="st"><b>' + esc(t.name || 'The target') + '</b><span>' +
+        esc(prettyDate(t.date)) + (t.cards ? ' \u00b7 ' + t.cards + ' cards' : '') + '</span></span>' +
+        '<button class="btn ghost" type="button" data-b="tgt-del" data-i="' + i + '">Remove</button></div>';
+    }).join('') + '</div>';
+  }
+  h += '<div class="setrow" style="flex-direction:column;align-items:stretch;gap:8px;border-bottom:0">' +
+      '<span class="st"><b>Add a target</b><span>Name it, pick the day, and how many cards it covers.</span></span>' +
+      '<input class="inp" id="tgt-name" type="text" placeholder="e.g. Immunity exam">' +
+      '<input class="inp" id="tgt-date" type="date">' +
+      '<input class="inp" id="tgt-cards" type="number" inputmode="numeric" min="0" placeholder="cards it covers, e.g. 400">' +
+      '<div class="row" style="margin-top:4px"><button class="btn secondary" type="button" data-b="tgt-save">Add target</button></div>' +
+    '</div></div>';
 
   h += '<div class="panel"><h2>Studying</h2>' +
     swRow('tapExplain', 'Tap to show the explanation', 'After you answer, keep the explanation hidden until you tap to reveal it.') +
@@ -765,19 +795,28 @@ document.addEventListener('click', function(ev){
   if(!t || !t.getAttribute) return;
   var b = t.getAttribute('data-b');
   if(b === 'tgt-save'){
-    var nm = byId('tgt-name'), dt = byId('tgt-date');
+    var nm = byId('tgt-name'), dt = byId('tgt-date'), cd = byId('tgt-cards');
     var name = nm ? nm.value.trim() : '', date = dt ? dt.value : '';
+    var cards = cd ? (parseInt(cd.value, 10) || 0) : 0;
     if(!date){ toast('Pick a date for the target.'); return; }
     goal = goal || { src: '', chaps: [], target: 0 };
-    goal.name = name || 'The target';
-    goal.date = date;
+    goal.targets = targetsOf();
+    goal.targets.push({ id: 't' + Date.now(), name: name || 'The target', date: date, cards: cards });
+    goal.name = goal.targets[0].name; goal.date = goal.targets[0].date; goal.target = goal.targets[0].cards;
     saveGoal(true);
     toast('Target saved.');
     MARO.render();
     return;
   }
-  if(b === 'tgt-clear'){
-    if(goal){ delete goal.date; delete goal.name; saveGoal(true); }
+  if(b === 'tgt-del'){
+    var i = parseInt(t.getAttribute('data-i'), 10) || 0;
+    goal = goal || {};
+    var list = targetsOf();
+    list.splice(i, 1);
+    goal.targets = list;
+    if(list.length){ goal.name = list[0].name; goal.date = list[0].date; goal.target = list[0].cards; }
+    else { delete goal.name; delete goal.date; delete goal.target; }
+    saveGoal(true);
     toast('Target removed.');
     MARO.render();
     return;
@@ -867,28 +906,74 @@ function countdown(dateStr){
   var m = Math.floor(ms / 60000);
   return { d: Math.floor(m / 1440), h: Math.floor((m % 1440) / 60), m: m % 60 };
 }
-function targetHTML(){
+function targetsOf(){
   var g = goal || {};
-  var c = g.date ? countdown(g.date) : null;
-  var h = '<div class="target" id="targetbox">' +
-    '<div class="thead"><span class="tk">Your next target</span>' +
-    '<button class="btn ghost tbtn" type="button" data-b="tgt-settings">Settings</button></div>';
-  if(!g.date){
-    h += '<p class="muted" style="margin:6px 0 0">No target set yet. Set one in Settings and its countdown lives here.</p>';
-  } else {
-    h += '<div class="tname">' + esc(g.name || 'The target') + '</div>';
-    if(c && !c.past){
-      h += '<div class="tcd">' +
-        '<span class="tn"><b>' + c.d + '</b><i>days</i></span>' +
-        '<span class="tn"><b>' + c.h + '</b><i>hours</i></span>' +
-        '<span class="tn"><b>' + c.m + '</b><i>minutes</i></span></div>';
-    } else if(c && c.past){
-      h += '<div class="tpast">The date has passed.</div>';
-    }
-    if(g.target) h += '<span class="muted" style="font-size:12.5px;display:block;margin-top:6px">Card target: ' + g.target + '</span>';
+  var list = Array.isArray(g.targets) ? g.targets.slice() : [];
+  if(!list.length && g.date) list = [{ id: 't0', name: g.name || 'The target', date: g.date, cards: g.target || 0 }];
+  return list;
+}
+function prettyDate(d){
+  var dt = new Date(d + 'T21:00:00');
+  if(isNaN(dt.getTime())) return d;
+  var m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()];
+  var hh = dt.getHours(), mm = dt.getMinutes();
+  var ap = hh >= 12 ? 'PM' : 'AM'; hh = hh % 12; if(!hh) hh = 12;
+  return m + ' ' + dt.getDate() + ', ' + dt.getFullYear() + ', ' + hh + ':' + (mm < 10 ? '0' + mm : mm) + ' ' + ap;
+}
+function runnerSVG(){
+  /* a small climber hanging from the track: hands gripping the line, feet pushing up */
+  return '<svg viewBox="0 0 24 28" width="24" height="26" aria-hidden="true">' +
+    '<path class="rl armA" d="M10 11 L6 1.5"/>' +
+    '<path class="rl armB" d="M12 11 L16.5 1.5"/>' +
+    '<circle class="rh" cx="11" cy="11" r="3.4"/>' +
+    '<path class="rl body" d="M11 14.5 V20"/>' +
+    '<path class="rl legA" d="M11 20 L7 26"/>' +
+    '<path class="rl legB" d="M11 20 L15.5 25"/>' +
+  '</svg>';
+}
+function targetCard(t, first){
+  var c = countdown(t.date);
+  var known = totalsNow().known;
+  var total = +t.cards || 0;
+  var pct = total ? Math.min(100, Math.round(known * 100 / total)) : 0;
+  var left = c && !c.past ? (c.d * 1440 + c.h * 60 + c.m) : 0;
+  var daysLeft = c && !c.past ? Math.max(1, Math.ceil(left / 1440)) : 0;
+  var remaining = total ? Math.max(0, total - known) : 0;
+  var todayN = daysLeft ? Math.ceil(remaining / daysLeft) : 0;
+  var h = '<div class="target">' +
+    '<div class="thead"><span class="tk">' + (first ? 'Your next target' : 'Target') + '</span></div>' +
+    '<div class="tname">' + esc(t.name || 'The target') + '</div>';
+  if(c && !c.past){
+    h += '<div class="tcd">' +
+      '<span class="tn"><b>' + c.d + '</b><i>days</i></span>' +
+      '<span class="tn"><b>' + c.h + '</b><i>hours</i></span>' +
+      '<span class="tn"><b>' + c.m + '</b><i>minutes</i></span></div>' +
+      '<span class="tleft">left until the exam \u00b7 ' + esc(prettyDate(t.date)) + '</span>';
+  } else if(c && c.past){
+    h += '<span class="tpast">The date has passed.</span>';
+  }
+  if(total){
+    h += '<div class="ttrack">' +
+      '<span class="tfill" style="width:' + pct + '%"></span>' +
+      '<span class="trunner" style="left:' + pct + '%">' + runnerSVG() + '</span>' +
+      '</div>' +
+      '<div class="tstats">' +
+        '<span><b>' + known + '</b>solved</span>' +
+        '<span><b>' + remaining + '</b>remaining</span>' +
+        '<span><b>' + todayN + '</b>today\u2019s target</span>' +
+      '</div>';
   }
   h += '</div>';
   return h;
+}
+function targetHTML(){
+  var list = targetsOf();
+  if(!list.length){
+    return '<div class="target" id="targetbox"><div class="thead"><span class="tk">Your next target</span>' +
+      '<button class="btn ghost tbtn" type="button" data-b="tgt-settings">Settings</button></div>' +
+      '<p class="muted" style="margin:8px 0 0">No target set yet. Set one in Settings and its countdown lives here.</p></div>';
+  }
+  return '<div id="targetbox">' + list.map(function(t, i){ return targetCard(t, i === 0); }).join('') + '</div>';
 }
 function decorate(){
   if(MARO.state.view !== 'home') return;
@@ -897,14 +982,14 @@ function decorate(){
   var old = byId('homegoal'); if(old) old.remove();
   var box = document.createElement('div');
   box.id = 'homegoal';
-  var ls = lastSec();
+  var rs = (window.MARO_RESUME ? window.MARO_RESUME() : null);
   var t = totalsNow();
   var h = '';
   h += '<div class="hrow">' +
     '<button class="hcard primary" type="button" data-b="begin"><span class="hk">Begin a session</span>' +
       '<span class="hs">Pick a section and start from the first card.</span></button>' +
-    '<button class="hcard' + (ls ? '' : ' off') + '" type="button" data-b="cont"' + (ls ? '' : ' disabled') + '>' +
-      '<span class="hk">Continue</span><span class="hs">' + (ls && ls.label ? esc(ls.label) : 'Nothing to continue yet.') + '</span></button>' +
+    '<button class="hcard' + (rs ? '' : ' off') + '" type="button" data-b="cont"' + (rs ? '' : ' disabled') + '>' +
+      '<span class="hk">Continue</span><span class="hs">' + (rs ? (esc(rs.label || 'Pick up where you stopped') + (rs.i ? ' \u00b7 card ' + (rs.i + 1) + (rs.total ? ' of ' + rs.total : '') : '')) : 'Nothing to continue yet.') + '</span></button>' +
     '</div>';
   h += '<div class="totals">' +
     statCell('known', t.known, 'cards known') +
@@ -929,11 +1014,8 @@ function decorate(){
   });
   var cont = box.querySelector('[data-b="cont"]');
   if(cont) cont.addEventListener('click', function(){
-    var ls2 = lastSec(); if(!ls2) return;
-    var sel = ls2.src ? '[data-act="' + ls2.act + '"][data-src="' + ls2.src + '"]' : '';
-    var el = sel ? document.querySelector(sel) : null;
-    if(!el) el = document.querySelector('[data-act="' + ls2.act + '"]');
-    if(el) el.click();
+    if(window.MARO_CONTINUE && window.MARO_CONTINUE()) return;
+    toast('Nothing to continue yet.');
   });
   var rb = box.querySelector('[data-b="home-rank"]');
   if(rb) rb.addEventListener('click', function(){ MARO.state.view = 'rank'; MARO.render(); });
