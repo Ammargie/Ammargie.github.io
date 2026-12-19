@@ -916,9 +916,17 @@ function inSel(c){ var s = selList(); if(!s.length) return true; return s.indexO
 function currentDeckKey(){ return deckKey(state.kind, selKey(), state.drug); }
 function rememberPos(){
   if(state.view !== 'kind' || !state.queue.length) return;
-  var key = currentDeckKey();
-  /* store both the card id and how far into the deck he was, so an edited deck can still resume */
-  posMap[key] = { id: state.queue[0], i: Math.max(0, (state.total || 0) - state.queue.length), at: Date.now() };
+  /* the card he is looking at, and how far into the round he is: the queue keeps its length
+     while he walks with the arrows, so the length cannot be used for the counter */
+  var rec = { id: state.queue[0], i: Math.max(0, state.i || 0), at: Date.now() };
+  var keys = [currentDeckKey()];
+  var c = null, all = allCards();
+  for(var i = 0; i < all.length; i++){ if(all[i].id === rec.id){ c = all[i]; break; } }
+  if(c){ var ck = 'chapter:' + chapKey(c); if(keys.indexOf(ck) < 0) keys.push(ck); }
+  var kk = 'kind:' + state.kind; if(keys.indexOf(kk) < 0) keys.push(kk);
+  /* the same round can be opened from the book row, from the section setup or from a chapter,
+     so the place is saved under each of those names */
+  keys.forEach(function(k){ posMap[k] = rec; });
   savePos();
 }
 function addReview(id){ if(id && reviewIds.indexOf(id) < 0){ reviewIds.push(id); saveReview(); } }
@@ -2240,16 +2248,23 @@ function startRound(cards){
     var firstKey = chapKey(cards[0]);
     saved = posMap['chapter:' + firstKey] || posMap['kind:' + state.kind];
   }
+  /* a place saved in one chapter must not drag a different chapter to its middle */
+  if(saved && saved.id && state.queue.indexOf(saved.id) < 0) saved = null;
+  var _resumedAt = -1;
   if(saved && (saved.id || typeof saved.i === 'number')){
     var at = saved.id ? state.queue.indexOf(saved.id) : -1;
     if(at < 0 && typeof saved.i === 'number') at = Math.min(Math.max(0, saved.i), Math.max(0, state.queue.length - 1));
     if(at > 0) state.queue = state.queue.slice(at).concat(state.queue.slice(0, at));
+    _resumedAt = at;
   }
   state.total = cards.length;
   state.flipped = false; state.repeats = 0; state.note = ''; state.hist = []; state.acc = false; state.back = []; state.i = 0;
   var _sk = skipLog[_dk]; state.skipList = Array.isArray(_sk) ? _sk.slice() : [];
   /* resuming: the counter must show the number he stopped on, not 1 */
-  if(saved && typeof saved.i === 'number' && saved.i > 0){ state.i = saved.i; }
+  if(saved){
+    if(typeof saved.i === 'number' && saved.i > 0) state.i = saved.i;
+    else if(_resumedAt > 0) state.i = _resumedAt;
+  }
 }
 function roundCards(){
   var cards = allCards();
@@ -3246,7 +3261,12 @@ window.MARO = {cards: allCards, themeNow: themeNow, hard: hardCards, buildPages:
     /* the finished tick is his own mark on this device: it is never imported from the account copy,
        so a tick from an older state cannot reappear */
     if(o.skipped && typeof o.skipped === 'object'){ Object.keys(o.skipped).forEach(function(k){ if(!(k in skipped)) skipped[k] = o.skipped[k]; }); }
-    if(o.pos && typeof o.pos === 'object'){ posMap = o.pos; }
+    if(o.pos && typeof o.pos === 'object'){
+      Object.keys(o.pos).forEach(function(k){
+        var here = posMap[k], there = o.pos[k];
+        if(!here || (there && (there.at || 0) > (here.at || 0))) posMap[k] = there;
+      });
+    }
     if(o.last && typeof o.last === 'object'){ lastSec = o.last; writeLastSec(lastSec); }
     if(o.status && typeof o.status === 'object'){
       Object.keys(o.status).forEach(function(k){ if(!(k in status)) status[k] = o.status[k]; });
