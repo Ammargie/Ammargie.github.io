@@ -329,5 +329,360 @@ window.PHARM = (window.PHARM || []).concat([
   "img": "pages/m/am/p-13.webp",
   "moa": "binds reversibly to the 50S ribosomal subunit → inhibits peptide bond formation OXAZOLIDINONES",
   "uses": "serious rickettsial infections: typhus, Rocky Mountain spotted fever — may be considered; bacterial meningitis: alternative to β-lactam antibiotics in patients with major hypersensitivity reactions to penicillin"
+ },
+ {
+  "id": "mm-linezolid-tedizolid",
+  "name": "Linezolid, tedizolid",
+  "src": "moussa",
+  "sec": "Oxazolidinones",
+  "book": "book p.38",
+  "img": "pages/m/am/p-13.webp",
+  "moa": "inhibit the 50S ribosomal subunit PLEUROMUTILINS",
+  "uses": "VRE (E. faecium): infections including health care–associated pneumonia; MRSA: skin/soft-tissue infections, CA and nosocomial pneumonia; complicated/uncomplicated ABSSSI caused by susceptible gram-positive bacteria; off-label: multidrug-resistant tuberculosis, Nocardia infections"
+ },
+ {
+  "id": "mm-lefamulin",
+  "name": "Lefamulin",
+  "src": "moussa",
+  "sec": "Pleuromutilins",
+  "book": "book p.40",
+  "img": "pages/m/am/p-13.webp",
+  "moa": "binds the 50S ribosomal subunit — unique binding site",
+  "uses": "organisms commonly seen in lower respiratory tract infections: S. pneumoniae, H. influenzae, M. pneumoniae, Legionella pneumophila, atypical pathogens; also active vs STI organisms (Mycoplasma genitalium, Neisseria gonorrhoeae, Chlamydia trachomatis)"
+ },
+ {
+  "id": "mm-nalidixic-acid-early-quinolones",
+  "name": "Nalidixic acid (early quinolones)",
+  "src": "moussa",
+  "sec": "DNA Gyrase Inhibitors (fluoroquinolones)",
+  "book": "book p.41",
+  "img": "pages/m/am/p-15.webp",
+  "moa": "inhibit DNA gyrase and topoisomerase IV",
+  "uses": "lower UTIs only"
+ },
+ {
+  "id": "mm-fluoroquinolones-ciprofloxacin-levofloxa",
+  "name": "Fluoroquinolones (ciprofloxacin, levofloxacin, moxifloxacin, delafloxacin)",
+  "src": "moussa",
+  "sec": "DNA Gyrase Inhibitors (fluoroquinolones)",
+  "book": "book p.41",
+  "img": "pages/m/am/p-15.webp",
+  "moa": "inhibit DNA gyrase (topoisomerase II) and topoisomerase IV → prevent relaxation of positively supercoiled DNA and interfere with separation of replicated DNA",
+  "uses": "UTIs (all except moxifloxacin), including P. aeruginosa; bacterial diarrhea: Shigella, Salmonella, toxigenic E. coli, Campylobacter; systemic infections: soft tissue, bone/joint, intra-abdominal, respiratory tract, including multidrug-resistant Pseudomonas and Enterobacter (all except norfloxacin); anthrax — ciprofloxacin is the drug of choice for prophylaxis and treatment, levofloxacin is also FDA-approved for anthrax prophylaxis; gonorrhea — ciprofloxacin and levofloxacin no longer recommended; chlamydia — levofloxacin is CDC-recommended alternative for chlamydial urethritis & cervicitis; lower respiratory tract infections including atypical pneumonia agents (levofloxacin, gemifloxacin, moxifloxacin, delafloxacin); TB/NTM — ciprofloxacin, levofloxacin or moxifloxacin occasionally used as part of TB/NTM regimens; meningococcal carrier eradication; neutropenic prophylaxis in cancer patients"
+ },
+ {
+  "id": "mm-sulfamethoxazole",
+  "name": "Sulfamethoxazole",
+  "src": "moussa",
+  "sec": "Sulfonamides — Mechanism & Uses",
+  "book": "book p.46",
+  "img": "pages/m/am/p-15.webp",
+  "moa": "inhibit dihydropteroate synthase",
+  "uses": "available only as the fixed-dose combination TMP-SMZ (trimethoprim-sulfamethoxazole)"
+ },
+ {
+  "id": "mm-sulfadiazine-pyrimethamine",
+  "name": "Sulfadiazine + pyrimethamine",
+  "src": "moussa",
+  "sec": "Sulfonamides — Mechanism & Uses",
+  "book": "book p.46",
+  "img": "pages/m/am/p-15.webp",
+  "moa": "inhibit dihydropteroate synthase",
+  "uses": "first-line therapy for acute toxoplasmosis (sequential folate blockade)"
+ },
+ {
+  "id": "mm-sulfadoxine-fansidar",
+  "name": "Sulfadoxine (Fansidar)",
+  "src": "moussa",
+  "sec": "Sulfonamides — Mechanism & Uses",
+  "book": "book p.46",
+  "img": "pages/m/am/p-15.webp",
+  "moa": "inhibit dihydropteroate synthase",
+  "uses": "long-acting sulfonamide combined with pyrimethamine; used as second-line malaria treatment"
+ },
+ {
+  "id": "mm-sulfasalazine",
+  "name": "Sulfasalazine",
+  "src": "moussa",
+  "sec": "Sulfonamides — Mechanism & Uses",
+  "book": "book p.46",
+  "img": "pages/m/am/p-15.webp",
+  "moa": "inhibit dihydropteroate synthase",
+  "uses": "used for inflammatory bowel disease"
+ },
+ {
+  "id": "mm-sodium-sulfacetamide",
+  "name": "Sodium sulfacetamide",
+  "src": "moussa",
+  "sec": "Sulfonamides — Mechanism & Uses",
+  "book": "book p.46",
+  "img": "pages/m/am/p-15.webp",
+  "moa": "inhibit dihydropteroate synthase",
+  "uses": "ophthalmic solution/ointment for bacterial conjunctivitis; second-line due to allergic reaction risk"
+ },
+ {
+  "id": "mm-tmp-smz",
+  "name": "TMP-SMZ",
+  "src": "moussa",
+  "sec": "Trimethoprim-Sulfamethoxazole",
+  "book": "book p.49",
+  "img": "pages/m/am/p-16.webp",
+  "moa": "sequential blockade: sulfonamide blocks step 1 (PABA → dihydrofolate), trimethoprim blocks step 2 (dihydrofolate reductase) → bactericidal",
+  "uses": "Pneumocystis jirovecii pneumonia (PCP); UTIs, prostatitis; shigellosis, salmonellosis; soft tissue/skin infections; nontuberculous mycobacteria; recurrent UTI prophylaxis (SS tablet 3 times weekly); intravenous TMP-SMZ is the drug of choice for moderately severe to severe PCP pneumonia"
+ },
+ {
+  "id": "mm-rifampin",
+  "name": "Rifampin",
+  "src": "moussa",
+  "sec": "Rifampin",
+  "book": "book p.54",
+  "img": "pages/m/am/p-18.webp",
+  "moa": "binds the β-subunit of bacterial DNA-dependent RNA polymerase → inhibits RNA synthesis ETHAMBUTOL",
+  "uses": "active TB (with INH or other anti-tuberculous drugs); atypical mycobacteria & leprosy (in combination with other agents); latent TB monotherapy for 4 months; meningococcal prophylaxis — eliminates nasopharyngeal carriage; H. influenzae type b prophylaxis for contacts of children with disease; staphylococcal infections — combination therapy for osteomyelitis, prosthetic joint infections, prosthetic valve endocarditis"
+ },
+ {
+  "id": "mm-ethambutol",
+  "name": "Ethambutol",
+  "src": "moussa",
+  "sec": "Ethambutol",
+  "book": "book p.56",
+  "img": "pages/m/am/p-18.webp",
+  "moa": "inhibits mycobacterial arabinosyl transferases involved in arabinoglycan polymerization",
+  "uses": "standard TB therapy in combination with INH, rifampin and PZA during the intensive phase"
+ },
+ {
+  "id": "mm-pyrazinamide-pza",
+  "name": "Pyrazinamide (PZA)",
+  "src": "moussa",
+  "sec": "Pyrazinamide & Fluoroquinolones In TB",
+  "book": "book p.57",
+  "img": "pages/m/am/p-18.webp",
+  "moa": "pyrazinoic acid disrupts mycobacterial cell membrane metabolism and transport in acidic macrophage lysosomes",
+  "uses": "key sterilizing agent in short-course therapy: active against residual intracellular organisms that may cause relapse, allows total therapy duration to be reduced to 6 months"
+ },
+ {
+  "id": "mm-rifabutin",
+  "name": "Rifabutin",
+  "src": "moussa",
+  "sec": "Second-Line Drugs For Tuberculosis",
+  "book": "book p.58",
+  "img": "pages/m/am/p-19.webp",
+  "moa": "derived from rifamycin",
+  "uses": "significant activity against M. tuberculosis, MAC & M. fortuitum"
+ },
+ {
+  "id": "mm-streptomycin-2",
+  "name": "Streptomycin",
+  "src": "moussa",
+  "sec": "Second-Line Drugs For Tuberculosis",
+  "book": "book p.58",
+  "img": "pages/m/am/p-19.webp",
+  "moa": "aminoglycoside: 30S inhibition",
+  "uses": "used when an injectable drug is needed or for infections resistant to other drugs"
+ },
+ {
+  "id": "mm-bedaquiline",
+  "name": "Bedaquiline",
+  "src": "moussa",
+  "sec": "Second-Line Drugs For Tuberculosis",
+  "book": "book p.58",
+  "img": "pages/m/am/p-19.webp",
+  "moa": "inhibits mycobacterial ATP synthase",
+  "uses": "second-line TB agent (resistance to first-line agents, failure of conventional therapy, treatment-limiting adverse reactions)"
+ },
+ {
+  "id": "mm-capreomycin",
+  "name": "Capreomycin",
+  "src": "moussa",
+  "sec": "Second-Line Drugs For Tuberculosis",
+  "book": "book p.58",
+  "img": "pages/m/am/p-19.webp",
+  "moa": "peptide protein synthesis inhibitor",
+  "uses": "active against many mycobacteria including MDR strains"
+ },
+ {
+  "id": "mm-cycloserine-2",
+  "name": "Cycloserine",
+  "src": "moussa",
+  "sec": "Second-Line Drugs For Tuberculosis",
+  "book": "book p.58",
+  "img": "pages/m/am/p-19.webp",
+  "moa": "structural analog of D-alanine; inhibits cell wall synthesis",
+  "uses": "second-line TB agent (resistance to first-line agents, failure of conventional therapy, treatment-limiting adverse reactions)"
+ },
+ {
+  "id": "mm-ethionamide",
+  "name": "Ethionamide",
+  "src": "moussa",
+  "sec": "Second-Line Drugs For Tuberculosis",
+  "book": "book p.58",
+  "img": "pages/m/am/p-19.webp",
+  "moa": "chemically related to isoniazid, blocks mycolic acid synthesis"
+ },
+ {
+  "id": "mm-aminosalicylic-acid-pas",
+  "name": "Aminosalicylic acid (PAS)",
+  "src": "moussa",
+  "sec": "Second-Line Drugs For Tuberculosis",
+  "book": "book p.58",
+  "img": "pages/m/am/p-19.webp",
+  "moa": "folate synthesis antagonist, structurally similar to PABA; mechanism similar to sulfonamides",
+  "uses": "active almost exclusively against M. tuberculosis"
+ },
+ {
+  "id": "mm-dapsone-other-sulfones",
+  "name": "Dapsone & other sulfones",
+  "src": "moussa",
+  "sec": "Drugs Used In Leprosy",
+  "book": "book p.59",
+  "img": "pages/m/am/p-21.webp",
+  "moa": "inhibits folate synthesis",
+  "uses": "dapsone + rifampin commonly used for leprosy with lower organism burden; prevent and treat Pneumocystis jirovecii pneumonia in immunocompromised patients"
+ },
+ {
+  "id": "mm-rifampin-in-leprosy",
+  "name": "Rifampin (in leprosy)",
+  "src": "moussa",
+  "sec": "Drugs Used In Leprosy",
+  "book": "book p.59",
+  "img": "pages/m/am/p-21.webp",
+  "moa": "binds the β-subunit of DNA-dependent RNA polymerase",
+  "uses": "600 mg/d is highly effective; given with ≥1 other drug to prevent resistance"
+ },
+ {
+  "id": "mm-amphotericin-b",
+  "name": "Amphotericin B",
+  "src": "moussa",
+  "sec": "Amphotericin B",
+  "book": "book p.62",
+  "img": "pages/m/am/p-23.webp",
+  "moa": "binds ergosterol → inserts into the membrane, forming pores → leakage of intracellular ions and macromolecules → cell death FLUCYTOSINE (5-FC)",
+  "uses": "induction therapy: often used first to rapidly reduce fungal burden in severe/life-threatening infections, then stepped down to azole; severe immunosuppression; severe fungal pneumonia; cryptococcal meningitis; disseminated histoplasmosis or coccidioidomycosis; intrathecal option for refractory CNS fungal infection; topical: mycotic corneal ulcers/keratitis (drops or subconjunctival injection), fungal arthritis (intra-articular), candiduria (bladder irrigation)"
+ },
+ {
+  "id": "mm-ketoconazole",
+  "name": "Ketoconazole",
+  "src": "moussa",
+  "sec": "Azoles — Choice By Infection",
+  "book": "book p.66",
+  "img": "pages/m/am/p-23.webp",
+  "moa": "inhibit fungal cytochrome P450 enzymes → reduced ergosterol synthesis → disruption of membrane integrity",
+  "uses": "topical forms (shampoo, cream): seborrheic dermatitis; pityriasis versicolor"
+ },
+ {
+  "id": "mm-voriconazole",
+  "name": "Voriconazole",
+  "src": "moussa",
+  "sec": "Voriconazole & Posaconazole",
+  "book": "book p.67",
+  "img": "pages/m/am/p-24.webp",
+  "moa": "inhibit fungal cytochrome P450 enzymes → reduced ergosterol synthesis → disruption of membrane integrity",
+  "uses": "treatment of choice: invasive aspergillosis; some environmental molds"
+ },
+ {
+  "id": "mm-posaconazole",
+  "name": "Posaconazole",
+  "src": "moussa",
+  "sec": "Voriconazole & Posaconazole",
+  "book": "book p.67",
+  "img": "pages/m/am/p-24.webp",
+  "moa": "ISAVUCONAZOLE & OTESECONAZOLE",
+  "uses": "salvage therapy for invasive aspergillosis; prophylaxis during leukemia induction chemotherapy and allogeneic BMT with GVHD"
+ },
+ {
+  "id": "mm-isavuconazole",
+  "name": "Isavuconazole",
+  "src": "moussa",
+  "sec": "Isavuconazole & Oteseconazole",
+  "book": "book p.68",
+  "img": "pages/m/am/p-24.webp",
+  "moa": "inhibit fungal cytochrome P450 enzymes → reduced ergosterol synthesis → disruption of membrane integrity",
+  "uses": "invasive aspergillosis; invasive mucormycosis"
+ },
+ {
+  "id": "mm-caspofungin",
+  "name": "Caspofungin",
+  "src": "moussa",
+  "sec": "Echinocandins",
+  "book": "book p.69",
+  "img": "pages/m/am/p-25.webp",
+  "uses": "disseminated and mucocutaneous candidiasis; febrile neutropenia — empiric therapy (largely replaced amphotericin B); invasive aspergillosis — salvage only, not first-line"
+ },
+ {
+  "id": "mm-micafungin",
+  "name": "Micafungin",
+  "src": "moussa",
+  "sec": "Echinocandins",
+  "book": "book p.69",
+  "img": "pages/m/am/p-25.webp",
+  "moa": "inhibit β(1–3)-glucan synthase → disruption of fungal cell wall → cell death",
+  "uses": "mucocutaneous candidiasis; candidemia; prophylaxis in BMT patients"
+ },
+ {
+  "id": "mm-anidulafungin",
+  "name": "Anidulafungin",
+  "src": "moussa",
+  "sec": "Echinocandins",
+  "book": "book p.69",
+  "img": "pages/m/am/p-25.webp",
+  "moa": "IBREXAFUNGERP",
+  "uses": "esophageal candidiasis; invasive candidiasis including candidemia"
+ },
+ {
+  "id": "mm-ibrexafungerp",
+  "name": "Ibrexafungerp",
+  "src": "moussa",
+  "sec": "Ibrexafungerp",
+  "book": "book p.70",
+  "img": "pages/m/am/p-25.webp",
+  "moa": "first-in-class oral triterpenoid: like echinocandins, inhibits β(1–3)-glucan synthase → fungal cell wall disruption → cell death",
+  "uses": "vulvovaginal candidiasis in adults and post-menarche pediatric females"
+ },
+ {
+  "id": "mm-griseofulvin",
+  "name": "Griseofulvin",
+  "src": "moussa",
+  "sec": "Oral Drugs For Mucocutaneous Fungal Infections",
+  "book": "book p.71",
+  "img": "pages/m/am/p-26.webp",
+  "moa": "unclear at cellular level: deposited in newly forming skin where it binds keratin, protecting from new infection; works by preventing reinfection, not by killing the fungus directly",
+  "uses": "systemic treatment of dermatophytosis only"
+ },
+ {
+  "id": "mm-terbinafine-oral",
+  "name": "Terbinafine (oral)",
+  "src": "moussa",
+  "sec": "Oral Drugs For Mucocutaneous Fungal Infections",
+  "book": "book p.71",
+  "img": "pages/m/am/p-26.webp",
+  "moa": "inhibits fungal squalene epoxidase → accumulation of toxic squalene; fungicidal TOPICAL ANTIFUNGAL THERAPY",
+  "uses": "dermatophytoses, especially onychomycosis"
+ },
+ {
+  "id": "mm-nystatin-polyene-macrolide",
+  "name": "Nystatin (polyene macrolide)",
+  "src": "moussa",
+  "sec": "Topical Antifungal Therapy",
+  "book": "book p.72",
+  "img": "pages/m/am/p-26.webp",
+  "uses": "oropharyngeal thrush; vaginal candidiasis; intertriginous candidal infections"
+ },
+ {
+  "id": "mm-topical-azoles-clotrimazole-miconazole",
+  "name": "Topical azoles: clotrimazole, miconazole",
+  "src": "moussa",
+  "sec": "Topical Antifungal Therapy",
+  "book": "book p.72",
+  "img": "pages/m/am/p-26.webp",
+  "uses": "vulvovaginal candidiasis (both agents available for this indication); oral clotrimazole troches for oral thrush — pleasant-tasting alternative to nystatin; dermatophyte infections: both effective in cream form for tinea corporis, tinea pedis, tinea cruris; ketoconazole topical/shampoo: seborrheic dermatitis and pityriasis versicolor"
+ },
+ {
+  "id": "mm-topical-allylamines-terbinafine-naftifin",
+  "name": "Topical allylamines: terbinafine, naftifine",
+  "src": "moussa",
+  "sec": "Topical Antifungal Therapy",
+  "book": "book p.72",
+  "img": "pages/m/am/p-26.webp",
+  "uses": "tinea cruris & corporis"
  }
 ]);
