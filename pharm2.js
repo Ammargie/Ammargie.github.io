@@ -3723,8 +3723,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.79",
   "img": "pages/m/cn/p-29.webp",
-  "moa": "COX inhibition → ↓ PG, PGI , TXA",
-  "uses": "pain, fever, inflammation, anti-rheumatic effects (all except paracetamol)"
+  "moa": "All NSAIDs inhibit cyclo-oxygenase (COX) enzymes → ↓ synthesis of prostaglandins (PGs), prostacyclin (PGI₂), and thromboxane A₂. COX-1 (constitutive): stomach — ↓ HCl, ↑ mucus/HCO3-/mucosal blood flow (gastroprotective); kidney — renal VD, renoprotective; platelets — TXA₂ → aggregation. Inhibition: peptic ulcer, renal impairment, ↑ bleeding time. COX-2: inflammatory sites → PGE₂, PGI₂; hypothalamus → fever.",
+  "uses": "NSAIDs (non-narcotic / antipyretic analgesics) relieve pain centrally without narcosis, lower elevated temperature to normal, and, except paracetamol, exert anti-inflammatory and anti-rheumatic effects."
  },
  {
   "id": "mm-paracetamol",
@@ -3733,8 +3733,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.79",
   "img": "pages/m/cn/p-29.webp",
-  "moa": "selective central COX-3 block CLASSIFICATION OF NSAIDs",
-  "uses": "central analgesia and antipyresis, minimal peripheral effects"
+  "moa": "Inhibits COX-3 in the CNS → centrally mediated antipyresis and analgesia (as potent as aspirin centrally). Almost no peripheral action → virtually no anti-inflammatory effect; no effect on platelets, gastric acid, respiration, CVS, or uric acid.",
+  "uses": "Antipyretic analgesic (0.5–1 g per dose) for mild-to-moderate pain. Metabolism: 95% conjugation with glucuronic acid and sulphate → inactive metabolites; 5% via CYP450 → NAPQI (toxic reactive metabolite) conjugated with glutathione. In overdose glutathione is depleted → NAPQI accumulates → hepatotoxicity and nephrotoxicity."
  },
  {
   "id": "mm-salicylates-aspirin-na-salicylate-diflun",
@@ -3743,8 +3743,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.80",
   "img": "pages/m/cn/p-29.webp",
-  "moa": "irreversible COX acetylation",
-  "uses": "antiplatelet at low dose, analgesic, antipyretic, anti- inflammatory"
+  "moa": "Non-selective COX inhibitors with irreversible COX acetylation; antiplatelet at low dose.",
+  "uses": "Salicylates: aspirin, Na-salicylate, diflunisal, benorilate — analgesic, antipyretic, anti-inflammatory and anti-rheumatic."
  },
  {
   "id": "mm-pyrazolones-azapropazone",
@@ -3753,8 +3753,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.80",
   "img": "pages/m/cn/p-29.webp",
-  "moa": "COX block + uricosuric",
-  "uses": "inflammation, gout"
+  "moa": "Non-selective COX inhibitor.",
+  "uses": "Uricosuric, long t½. Bone marrow suppression limits use."
  },
  {
   "id": "mm-propionic-acid-derivatives-ibuprofen-nap",
@@ -3763,8 +3763,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.80",
   "img": "pages/m/cn/p-29.webp",
-  "moa": "COX block, less gastric irritation than aspirin",
-  "uses": "pain, fever, inflammation; oxaprozin also lowers uric acid"
+  "moa": "Non-selective COX inhibitors.",
+  "uses": "Ibuprofen, naproxen, ketoprofen, flurbiprofen, oxaprozin. ↓ Gastric irritation vs aspirin; oxaprozin also lowers uric acid."
  },
  {
   "id": "mm-indoles-indomethacin-sulindac",
@@ -3773,8 +3773,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.80",
   "img": "pages/m/cn/p-29.webp",
-  "moa": "COX block, very potent",
-  "uses": "antipyretic, analgesic, anti-rheumatic"
+  "moa": "Non-selective COX inhibitors.",
+  "uses": "Indomethacin, sulindac. Very potent, CNS toxicity limits use."
  },
  {
   "id": "mm-fenamates-mefenamic-acid",
@@ -3783,8 +3783,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.80",
   "img": "pages/m/cn/p-29.webp",
-  "moa": "COX block",
-  "uses": "short-term pain only (under 1 week)"
+  "moa": "Non-selective COX inhibitor.",
+  "uses": "Mefenamic acid — not used >1 week or in children/pregnancy."
  },
  {
   "id": "mm-phenylacetic-acid-diclofenac",
@@ -3793,8 +3793,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.80",
   "img": "pages/m/cn/p-29.webp",
-  "moa": "COX block, 4× synovial concentration",
-  "uses": "arthritis, myositis, acute gout, postoperative ocular inflammation (eye drops)"
+  "moa": "Non-selective COX inhibitor.",
+  "uses": "Diclofenac — concentrates in synovial fluid (4×)."
  },
  {
   "id": "mm-oxicams-piroxicam-meloxicam",
@@ -3803,8 +3803,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.80",
   "img": "pages/m/cn/p-29.webp",
-  "moa": "COX block, meloxicam COX-2- preferring, piroxicam t½ 45 h",
-  "uses": "arthritis, pain, fever"
+  "moa": "Non-selective COX inhibitors.",
+  "uses": "Piroxicam, meloxicam — long-acting oxicam NSAIDs."
  },
  {
   "id": "mm-coxibs-celecoxib-etoricoxib-parecoxib",
@@ -3813,8 +3813,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.80",
   "img": "pages/m/cn/p-29.webp",
-  "moa": "COX-2 block",
-  "uses": "arthritis, inflammation, postoperative pain (parecoxib)"
+  "moa": "Selective COX-2 inhibition: COX-1 spared → preserved gastroprotection and platelet function.",
+  "uses": "Effective anti-inflammatory and anti-rheumatic with ↓ gastric and renal toxicity vs non-selective NSAIDs. Long-term use: ↑ CVS risk (↓ vasodilatory PGI₂ with unaffected TXA₂-mediated platelet aggregation) — avoid in established CVD."
  },
  {
   "id": "mm-paracetamol-2",
@@ -3823,8 +3823,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.80",
   "img": "pages/m/cn/p-29.webp",
-  "moa": "central COX-3 block ASPIRIN: MECHANISM",
-  "uses": "pain, fever; no anti-inflammatory or antiplatelet effect"
+  "moa": "Selective COX-3 inhibitor in the CNS → central antipyresis and analgesia, with almost no peripheral action.",
+  "uses": "Antipyretic analgesic for mild-to-moderate pain and fever; no anti-inflammatory effect."
  },
  {
   "id": "mm-aspirin",
@@ -3833,8 +3833,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.81",
   "img": "pages/m/cn/p-29.webp",
-  "moa": "irreversible COX-1/2/3 acetylation; platelet effect lasts 7–10 days",
-  "uses": "antiplatelet, analgesic, antipyretic, anti-inflammatory"
+  "moa": "Irreversible COX acetylation (non-selective). Analgesia: central — ↓ PG synthesis → ↑ pain threshold in thalamus; peripheral — ↓ PG → ↓ sensitisation of nociceptors to histamine, bradykinin, 5-HT.",
+  "uses": "Analgesic for mild-to-moderate pain: headache, toothache, myalgia, dysmenorrhoea, arthralgia, neuralgia. Antipyretic. Common cold. Rheumatic fever (↓ ESR and leukocytosis; NOT effective against carditis, Sydenham's chorea or cutaneous nodules). Rheumatoid arthritis (high-dose regimen, largely superseded). Antiplatelet at low dose."
  },
  {
   "id": "mm-salicylic-acid",
@@ -3843,8 +3843,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.84",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "keratolytic, fungistatic, antiseptic",
-  "uses": "corns and warts (20% in collodion), tinea (with benzoic acid), hyperhidrosis (with talcum)"
+  "moa": "Keratolytic and fungistatic actions of the salicylate moiety.",
+  "uses": "Local uses: keratolytic for corns and warts (20% in collodion); fungistatic in tinea (+ benzoic acid); antiseptic in hyperhidrosis (+ talcum powder)."
  },
  {
   "id": "mm-methyl-salicylate",
@@ -3853,8 +3853,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.84",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "counter-irritant",
-  "uses": "arthritis, myositis"
+  "moa": "Counter-irritant action.",
+  "uses": "Methyl salicylate (Oil of Wintergreen): counter-irritant in arthritis and myositis."
  },
  {
   "id": "mm-aspirin-2",
@@ -3863,8 +3863,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.84",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "COX block",
-  "uses": "any fever, mild superficial pain (headache, toothache, myalgia, arthralgia, neuralgia, dysmenorrhoea), common cold"
+  "moa": "Irreversible acetylation of COX-1 in platelets → ↓ TXA₂ → antiplatelet effect for the life of the platelet.",
+  "uses": "Low-dose antiplatelet therapy; analgesic, antipyretic and anti-inflammatory at higher doses."
  },
  {
   "id": "mm-aspirin-high-dose",
@@ -3873,8 +3873,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.84",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "COX block + uricosuric above 5 g/day",
-  "uses": "rheumatic fever, rheumatoid arthritis, chronic gout"
+  "moa": "Non-selective, irreversible COX inhibition.",
+  "uses": "Anti-inflammatory and anti-rheumatic doses (6 g/day in divided doses): rheumatic fever and rheumatoid arthritis."
  },
  {
   "id": "mm-aspirin-75-150-mg",
@@ -3883,8 +3883,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.84",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "platelet TXA block",
-  "uses": "prophylaxis of MI, stroke, TIA, thromboembolic disease"
+  "moa": "Irreversible platelet COX-1 acetylation → ↓ thromboxane A₂ → ↓ platelet aggregation.",
+  "uses": "Antiplatelet prophylaxis at 75–150 mg/day."
  },
  {
   "id": "mm-p-86-other-non-selective-cox-inhibitors",
@@ -3893,7 +3893,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.84",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "DRUG GROUPS: KEY FEATURES"
+  "moa": "Non-selective COX inhibition.",
+  "uses": "All share antipyretic, analgesic, anti-inflammatory and anti-rheumatic actions and GIT irritation. Not uricosuric, except azapropazone and oxaprozin. They displace other drugs from protein binding."
  },
  {
   "id": "mm-diclofenac",
@@ -3902,8 +3903,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.87",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "COX block, 4× synovial concentration, many routes",
-  "uses": "arthritis, myositis, acute gout, postoperative ocular inflammation (eye drops)"
+  "moa": "Non-selective COX inhibitor; concentrates in synovial fluid (4×).",
+  "uses": "Anti-inflammatory and analgesic for musculoskeletal and joint pain."
  },
  {
   "id": "mm-ibuprofen",
@@ -3912,8 +3913,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.87",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "COX block, less gastric irritation than aspirin",
-  "uses": "OTC first choice for mild pain and fever"
+  "moa": "Non-selective COX inhibitor (propionic acid derivative).",
+  "uses": "Mild-to-moderate pain and inflammation, with ↓ gastric irritation vs aspirin."
  },
  {
   "id": "mm-oxaprozin",
@@ -3922,8 +3923,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.87",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "COX block + lowers serum uric acid",
-  "uses": "gout with coexisting arthritis"
+  "moa": "Non-selective COX inhibitor (propionic acid derivative).",
+  "uses": "Long-acting anti-inflammatory; also lowers uric acid."
  },
  {
   "id": "mm-indomethacin",
@@ -3932,8 +3933,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.87",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "COX block, very potent",
-  "uses": "antipyretic, analgesic, anti-rheumatic"
+  "moa": "Non-selective COX inhibitor (indole).",
+  "uses": "Very potent antipyretic, analgesic, anti-rheumatic. Special adverse effects: confusion and psychosis, hepatic and renal damage, teratogenic, bone marrow inhibition → leucopenia, corneal opacity and blurred vision."
  },
  {
   "id": "mm-piroxicam-meloxicam",
@@ -3942,8 +3943,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.87",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "COX block, meloxicam COX-2- preferring, piroxicam once daily",
-  "uses": "arthritis, pain, inflammation"
+  "moa": "Non-selective COX inhibitors (oxicams).",
+  "uses": "Long-acting anti-inflammatory and analgesic agents for rheumatic pain."
  },
  {
   "id": "mm-azapropazone",
@@ -3952,8 +3953,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.87",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "COX block + uricosuric, long t½",
-  "uses": "inflammation, gout"
+  "moa": "Non-selective COX inhibitor (pyrazolone).",
+  "uses": "Uricosuric with a long t½; bone marrow suppression limits use."
  },
  {
   "id": "mm-mefenamic-acid",
@@ -3962,8 +3963,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.87",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "COX block PARACETAMOL (COX-3 INHIBITOR)",
-  "uses": "short-term pain only (under 1 week)"
+  "moa": "Non-selective COX inhibitor (fenamate).",
+  "uses": "Short courses only — not used >1 week or in children/pregnancy."
  },
  {
   "id": "mm-paracetamol-3",
@@ -3972,8 +3973,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.88",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "central COX-3 block",
-  "uses": "mild-to-moderate pain and fever, especially when aspirin is contraindicated: aspirin allergy, bronchial asthma, children with viral illness, haemophilia, peptic ulcer, gout"
+  "moa": "Selective COX-3 inhibitor in the CNS.",
+  "uses": "Antipyretic analgesic (0.5–1 g per dose) for mild-to-moderate pain; in overdose NAPQI accumulates → hepatotoxicity and nephrotoxicity."
  },
  {
   "id": "mm-celecoxib-etoricoxib",
@@ -3982,8 +3983,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.89",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "COX-2 block, COX-1 spared",
-  "uses": "anti-inflammatory and anti-rheumatic, arthritis"
+  "moa": "Selective COX-2 inhibitors: COX-1 spared → preserved gastroprotection and platelet function.",
+  "uses": "Anti-inflammatory and anti-rheumatic with less gastric and renal toxicity than non-selective NSAIDs; long-term use ↑ CVS risk — avoid in established CVD."
  },
  {
   "id": "mm-parecoxib",
@@ -3992,8 +3993,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Opioids",
   "book": "book p.89",
   "img": "pages/m/cn/p-30.webp",
-  "moa": "COX-2 block, prodrug → valdecoxib",
-  "uses": "short-term postoperative pain (IV or IM)"
+  "moa": "Prodrug → valdecoxib in vivo (selective COX-2 inhibitor).",
+  "uses": "IV or IM only, for short-term postoperative pain management."
  },
  {
   "id": "mm-methotrexate",
