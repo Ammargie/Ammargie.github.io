@@ -27,7 +27,7 @@
   --gloss-bg:#16150f; --gloss-line:#2a2721; --gloss-ink:#ded5c3; --btn2-bg:#131315;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{max-width:100%;overflow-x:hidden;overscroll-behavior-x:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{touch-action:pan-y pinch-zoom}
 .btn,.modeopt,.chip,.section,.clink,.drow,.chaprow,.modeopt,.pimg{min-height:44px}
 .btn,.section,.clink,.modeopt,.drow,.chip{transition:transform .09s ease,background .15s ease,border-color .15s ease,opacity .15s ease}
@@ -76,6 +76,14 @@ p{margin:0 0 10px}
 .section.patho .ptop{display:flex;align-items:center;gap:8px}
 .section.patho .count{margin:0}
 .badge-important{background:#b3261e;color:#fff;border-radius:8px;padding:1px 9px;font-size:12px;font-weight:800;letter-spacing:.3px}
+.shint{position:absolute;top:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:50%;pointer-events:none;opacity:0;transform:translateY(-50%) scale(.55);transition:opacity .1s linear,transform .1s linear;z-index:2}
+.shint svg{width:34px;height:34px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.shint-l{left:12px;color:#b3261e;background:rgba(179,38,30,.08)}
+.shint-r{right:12px;color:#1c7a44;background:rgba(28,122,68,.08)}
+.shint-l svg{filter:drop-shadow(0 0 9px rgba(179,38,30,.55)) drop-shadow(0 0 20px rgba(179,38,30,.3))}
+.shint-r svg{filter:drop-shadow(0 0 9px rgba(28,122,68,.55)) drop-shadow(0 0 20px rgba(28,122,68,.3))}
+[data-theme="dark"] .shint-l{color:#ff8a80;background:rgba(255,138,128,.1)}
+[data-theme="dark"] .shint-r{color:#7ee2a8;background:rgba(126,226,168,.1)}
 .accarrow{min-width:44px;font-size:18px;line-height:1;padding:0 10px}
 .accbox{background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0 10px}
 .section.mistakes{grid-column:1/-1;background:var(--card);border-color:#e9bdb6;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
@@ -753,7 +761,7 @@ function renderKind(){
       '<div class="progress"><span style="width:' + pct + '%"></span></div>';
     var kk = kindInfo(current.kind);
     if(state.flipped){
-      html += '<div class="card fade" data-act="flip"><div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
+      html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
         '<span class="cright">' + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">مهم</span>' : '')) + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') + '</span></div>' +
         '<div><p class="sm-name en">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.name) + '</p>' +
         '<p class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + esc(current.answer) + '</p>' +
@@ -766,7 +774,7 @@ function renderKind(){
         })() + (current.img ? '<button class="pimg" data-act="zoom" data-src="' + esc(current.img) + '"><span class="pwrap"><img src="' + esc(cropOf(current.id)) + '" loading="lazy" decoding="async" alt="">' + '</span><span>Book page · tap to zoom the whole page</span></button>' : '') + '</div>' +
         '<span class="hint">دوس تاني ترجع للسؤال</span></div>';
     } else {
-      html += '<div class="card fade" data-act="flip"><div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
+      html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
         '<span class="cright">' + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">مهم</span>' : '')) + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') + '</span></div>' +
         '<div class="front-mid"><p class="drug' + (current.lang === 'en' ? ' long en-block' : ' en') + '">' + esc(current.name) + '</p>' +
         '<p class="prompt">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.prompt) + '</p></div>' +
@@ -912,31 +920,62 @@ function markForgotNow(){
   state.repeats++; state.flipped = false; state.note = 'اتأجل لآخر القسم، هيرجع تاني.'; render();
 }
 var justSwiped = false;
+function swipeHints(){
+  var left = state.mode === 'log'
+    ? '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+    : '<svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.6-5.7"/><path d="M4.2 4.6v4.2h4.2"/></svg>';
+  var right = '<svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.8 6.8"/></svg>';
+  return '<span class="shint shint-l" aria-hidden="true">' + left + '</span>' +
+         '<span class="shint shint-r" aria-hidden="true">' + right + '</span>';
+}
 function bindSwipe(){
   var card = view.querySelector('[data-act="flip"]');
   if(!card) return;
-  var sx = 0, sy = 0, active = false;
+  var sx = 0, sy = 0, active = false, horiz = false;
+  var hl = card.querySelector('.shint-l'), hr = card.querySelector('.shint-r');
+  function paintHint(dx){
+    var k = Math.min(1, Math.abs(dx) / 90);
+    var el = dx < 0 ? hl : hr, other = dx < 0 ? hr : hl;
+    if(el){ el.style.opacity = String(k); el.style.transform = 'translateY(-50%) scale(' + (0.55 + 0.45 * k) + ')'; }
+    if(other){ other.style.opacity = '0'; other.style.transform = 'translateY(-50%) scale(.55)'; }
+  }
   card.addEventListener('touchstart', function(e){
-    var t = e.touches[0]; sx = t.clientX; sy = t.clientY; active = true;
+    var t = e.touches[0];
+    /* do not start a drag inside the screen-edge zone: that is the browser back gesture */
+    if(t.clientX < 26 || t.clientX > (window.innerWidth - 26)){ active = false; return; }
+    sx = t.clientX; sy = t.clientY; active = true; horiz = false;
     card.style.transition = 'none';
   }, {passive:true});
   card.addEventListener('touchmove', function(e){
     if(!active) return;
     var t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-    if(Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)){
-      card.style.transform = 'translateX(' + Math.max(-60, Math.min(60, dx)) + 'px)';
-      card.style.opacity = String(1 - Math.min(0.3, Math.abs(dx) / 320));
-    }
+    if(!horiz && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) horiz = true;
+    if(!horiz) return;
+    if(e.cancelable) e.preventDefault();
+    card.style.transform = 'translateX(' + Math.max(-90, Math.min(90, dx)) + 'px)';
+    card.style.opacity = String(1 - Math.min(0.25, Math.abs(dx) / 420));
+    paintHint(dx);
+  }, {passive:false});
+  card.addEventListener('touchcancel', function(){
+    active = false; horiz = false;
+    card.style.transition = 'transform .18s ease, opacity .18s ease';
+    card.style.transform = ''; card.style.opacity = '';
+    if(hl) hl.style.opacity = '0';
+    if(hr) hr.style.opacity = '0';
   }, {passive:true});
   card.addEventListener('touchend', function(e){
     if(!active) return; active = false;
     var dx = e.changedTouches[0].clientX - sx;
     card.style.transition = 'transform .18s ease, opacity .18s ease';
     card.style.transform = ''; card.style.opacity = '';
+    if(hl) hl.style.opacity = '0';
+    if(hr) hr.style.opacity = '0';
+    if(!horiz) return;
+    horiz = false;
     if(!state.flipped || Math.abs(dx) < 60) return;
     justSwiped = true; setTimeout(function(){ justSwiped = false; }, 500);
     if(dx > 0) markKnew(); else markForgot();
-  });
+  }, {passive:true});
 }
 view.addEventListener('click', function(ev){
   var el = ev.target.closest('[data-act]');
