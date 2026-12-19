@@ -1339,13 +1339,17 @@ function statsFor(cards, k){
 }
 
 
+window.__deep = (location.hash && location.hash.length > 1) ? location.hash : '';
 /* ---- real screens with real addresses: each screen is a place, and the phone's back button walks back through them ---- */
 function routeHash(){
   var v = state.view;
   if(v === 'home') return '#/';
   if(v === 'doctor') return '#/doctor/' + encodeURIComponent(state.src || '');
   if(v === 'setup') return '#/setup/' + encodeURIComponent(state.pendingKind || '');
-  if(v === 'kind') return '#/book/' + encodeURIComponent(state.kind || '') + (state.queue && state.queue.length ? '/run' : '');
+  if(v === 'kind'){
+    if(state.queue && state.queue.length) return '#/book/' + encodeURIComponent(state.kind || '') + '/card/' + encodeURIComponent(state.queue[0]);
+    return '#/book/' + encodeURIComponent(state.kind || '');
+  }
   if(v === 'mcq') return '#/mcq';
   if(v === 'review') return '#/review';
   if(v === 'sheet') return '#/sheet';
@@ -1371,6 +1375,15 @@ function applyRoute(){
       state.src = decodeURIComponent(m[1] || ''); state.view = 'doctor'; state.queue = []; state.total = 0; render();
     } else if((m = /^#\/setup\/(.*)$/.exec(h))){
       state.pendingKind = decodeURIComponent(m[1] || ''); state.view = 'setup'; render();
+    } else if((m = /^#\/book\/([^\/]+)\/card\/(.+)$/.exec(h))){
+      state.kind = decodeURIComponent(m[1] || '');
+      var wantId = decodeURIComponent(m[2] || '');
+      state.view = 'kind'; state.acc = false;
+      startRound(roundCards());
+      var at = state.queue.indexOf(wantId);
+      if(at > 0) state.queue = state.queue.slice(at).concat(state.queue.slice(0, at));
+      state.flipped = false;
+      render();
     } else if((m = /^#\/book\/([^\/]+)(\/run)?$/.exec(h))){
       state.kind = decodeURIComponent(m[1] || ''); state.view = 'kind';
       state.queue = []; state.total = 0; state.acc = false; render();
@@ -1403,6 +1416,13 @@ function render(){
   if(window.MARO_I18N) window.MARO_I18N(document.body);
   if(document.getElementById('selstart')) updateSelUI();
   bindStrip();
+  if(window.__deep && state.view === 'home'){
+    try{ location.hash = window.__deep; }catch(e){}
+    window.__deepTries = (window.__deepTries || 0) + 1;
+    if(window.__deepTries > 8){ window.__deep = ''; }
+    return;
+  }
+  if(window.__deep && state.view !== 'home'){ window.__deep = ''; }
   syncRoute();
   window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
 }
@@ -2859,7 +2879,9 @@ document.querySelector('.hbtn').addEventListener('click', function(){
 paintLangBtn();
 sndLoad();
 focusInit();
-render();
+/* a link opened fresh lands on the screen it names */
+try{ if(location.hash && location.hash.length > 1){ applyRoute(); } else { render(); } }catch(e){ render(); }
+
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
