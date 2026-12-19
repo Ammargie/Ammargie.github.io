@@ -32,14 +32,14 @@ window.MCQ = (window.MCQ || []).concat([
 
 (function(){
   'use strict';
-  var LS = { notes: 'maro.mcq.notes.v1', hl: 'maro.mcq.hl.v1', mark: 'maro.mcq.mark.v1' };
-  var st = { i: 0, picked: null, submitted: false, removed: {}, tools: false, noteOpen: false, notesView: false, hlMode: false, draft: '' };
+  var LS = { notes: 'maro.mcq.notes.v1', hl: 'maro.mcq.hl.v1', mark: 'maro.mcq.mark.v1', level: 'maro.mcq.level.v1', tries: 'maro.mcq.tries.v1' };
+  var st = { i: 0, picked: null, submitted: false, removed: {}, tools: false, noteOpen: false, notesView: false, hlMode: false, levelOpen: false, draft: '' };
 
   function load(k){
     try{ var v = JSON.parse(localStorage.getItem(k) || '{}'); return (v && typeof v === 'object') ? v : {}; }catch(e){ return {}; }
   }
   function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-  var notes = load(LS.notes), hls = load(LS.hl), marked = load(LS.mark);
+  var notes = load(LS.notes), hls = load(LS.hl), marked = load(LS.mark), levels = load(LS.level), tries = load(LS.tries);
 
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
@@ -124,6 +124,27 @@ window.MCQ = (window.MCQ || []).concat([
            '<span class="mcqk">' + o.k + '</span><span class="mcqt">' + esc(o.t) + '</span></button>';
     });
     h += '</div>';
+    /* difficulty (his own, or the file's) and the first-try figure, only from real attempts */
+    var lv = q.level || levels[q.id] || '';
+    var tr = tries[q.id] || null;
+    var lvName = { easy: 'سهل', medium: 'متوسط', hard: 'صعب' }[lv] || '';
+    h += '<div class="mcqstats">';
+    h += '<button class="mcqpill lvl' + (lv ? ' ' + lv : '') + '" data-act="mcq-level">' +
+         '<span class="mcqdot"></span>' + (lvName || 'حدّد المستوى') + '</button>';
+    if(tr && tr.n){
+      var right = tr.first === 'right';
+      h += '<span class="mcqpill try' + (right ? ' ok' : ' bad') + '" title="من محاولاتك انت على الجهاز ده">' +
+           (right ? '✓ أول محاولة صح' : '✕ أول محاولة غلط') +
+           '<i>' + arNum(tr.n) + (tr.n === 1 ? ' محاولة' : ' محاولات') + '</i></span>';
+    }
+    h += '</div>';
+    if(st.levelOpen){
+      h += '<div class="mcqlvlrow">' +
+        ['easy', 'medium', 'hard'].map(function(k){
+          return '<button class="mcqtool' + (lv === k ? ' on' : '') + '" data-act="mcq-level-set" data-lv="' + k + '">' + ({ easy: 'سهل', medium: 'متوسط', hard: 'صعب' })[k] + '</button>';
+        }).join('') +
+        '<button class="mcqtool" data-act="mcq-level-clear">امسح</button></div>';
+    }
     if(st.submitted){
       h += '<div class="mcqans"><div class="mcqright">الإجابة الصح: <b>' + q.correct + '</b> — ' +
         esc((q.options.filter(function(o){ return o.k === q.correct; })[0] || {}).t || '') + '</div>' +
@@ -179,8 +200,28 @@ window.MCQ = (window.MCQ || []).concat([
     if(a === 'mcq-close' || a === 'mcq-done'){ MARO.state.view = 'home'; MARO.render(); return true; }
     if(a === 'mcq-jump'){ st.i = parseInt(el.getAttribute('data-i'), 10) || 0; st.picked = null; st.submitted = false; st.noteOpen = false; st.tools = false; st.notesView = false; MARO.render(); return true; }
     if(a === 'mcq-pick'){ if(!st.submitted){ st.picked = el.getAttribute('data-k'); MARO.render(); } return true; }
-    if(a === 'mcq-submit'){ if(st.picked){ st.submitted = true; st.tools = false; MARO.render(); } return true; }
+    if(a === 'mcq-submit'){
+      if(st.picked){
+        st.submitted = true; st.tools = false;
+        if(q){
+          var t = tries[q.id] || { n: 0, first: '' };
+          if(!t.first) t.first = (st.picked === q.correct) ? 'right' : 'wrong';
+          t.n = (t.n || 0) + 1;
+          tries[q.id] = t;
+          save(LS.tries, tries);
+        }
+        MARO.render();
+      }
+      return true;
+    }
     if(a === 'mcq-mark'){ if(q){ marked[q.id] = !marked[q.id]; if(!marked[q.id]) delete marked[q.id]; save(LS.mark, marked); MARO.render(); } return true; }
+    if(a === 'mcq-level'){ st.levelOpen = !st.levelOpen; MARO.render(); return true; }
+    if(a === 'mcq-level-set'){
+      var lv = el.getAttribute('data-lv');
+      if(q && lv){ levels[q.id] = lv; save(LS.level, levels); }
+      st.levelOpen = false; MARO.render(); return true;
+    }
+    if(a === 'mcq-level-clear'){ if(q){ delete levels[q.id]; save(LS.level, levels); } st.levelOpen = false; MARO.render(); return true; }
     if(a === 'mcq-tools'){
       /* keep whatever he had selected: opening the sheet re-draws the page and would drop it */
       var se = document.getElementById('mcqstem');
