@@ -61,6 +61,12 @@ var css = ''
 + '.avopt{padding:0;border:2px solid transparent;border-radius:50%;background:none;cursor:pointer;line-height:0}'
 + '.avopt img{width:100%;height:auto;border-radius:50%;display:block}'
 + '.avopt.sel{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}'
++ '.bnews{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-family:inherit;font-size:13px;font-weight:800;color:var(--teal-d);background:var(--teal-soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}'
++ '.bnews .bdot{width:7px;height:7px;border-radius:50%;background:var(--red)}'
++ '#acctBtn{position:relative}'
++ '.ndot{position:absolute;top:6px;inset-inline-end:8px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--card)}'
++ '.nhead{display:flex;align-items:center;gap:8px;justify-content:space-between}'
++ '.ntitle{font-size:17px;font-weight:900;color:var(--teal-d)}'
 + '.cust{margin:10px 0 4px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card-2)}'
 + '.cust .crow{display:flex;align-items:center;gap:10px;padding:6px 0}'
 + '.cust .clab{font-size:13px;font-weight:700;color:var(--muted);min-width:66px}'
@@ -113,6 +119,12 @@ var note = { text: '', kind: '' };
 var busy = false;
 var friendsCache = { friends: [], incoming: [], outgoing: [], profiles: {} };
 var draft = { email: '', pass: '', name: '' };
+var news = [];
+var seenAt = '';
+try{ seenAt = localStorage.getItem('maro.news.v1') || ''; }catch(e){}
+function unreadNews(){
+  return news.filter(function(n){ return !seenAt || new Date(n.created_at) > new Date(seenAt); });
+}
 var applying = false;
 
 function setNote(text, kind){ note = { text: text || '', kind: kind || '' }; }
@@ -134,7 +146,8 @@ function paintButton(){
   var b = byId('acctBtn');
   if(!b) return;
   if(session && profile){
-    b.innerHTML = '<img class="av sm" src="' + avSrc(profile.avatar) + '" alt=""><span style="margin-inline-start:6px">' + esc(profile.username || 'حسابي') + '</span>';
+    var dot = unreadNews().length ? '<span class="ndot"></span>' : '';
+    b.innerHTML = dot + '<img class="av sm" src="' + avSrc(profile.avatar) + '" alt=""><span style="margin-inline-start:6px">' + esc(profile.username || 'حسابي') + '</span>';
   } else if(session){
     b.textContent = 'حسابي';
   } else {
@@ -156,10 +169,37 @@ function boot(){
   });
 }
 
+function loadNews(){
+  if(!session) return Promise.resolve();
+  return sb.from('announcements').select('id,title,body,created_at').order('created_at', { ascending: false }).limit(5)
+    .then(function(r){
+      news = (r && r.data) || [];
+      paintButton();
+      decorateHome();
+    }).catch(function(){});
+}
+
+function decorateHome(){
+  if(!session) return;
+  var banner = document.querySelector('.banner');
+  if(!banner) return;
+  var un = unreadNews();
+  if(!un.length){ var old = banner.querySelector('.bnews'); if(old) old.remove(); return; }
+  if(banner.querySelector('.bnews')) return;
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'bnews';
+  b.setAttribute('data-a', 'news');
+  b.innerHTML = '<span class="bdot"></span>' + esc(un.length === 1 ? un[0].title : (enNow() ? (un.length + ' updates') : (ar(un.length) + ' تحديثات')));
+  banner.appendChild(b);
+  i18nNow(b);
+}
+
 function afterSignIn(){
   loadProfile().then(function(){
     paintButton();
     pullSync();
+    loadNews();
     if(MARO.state.view === 'account' || MARO.state.view === 'friends' || MARO.state.view === 'owner') MARO.render();
   });
 }
@@ -297,11 +337,13 @@ window.MARO_ONCHANGE = function(){
 
 /* ---------------- views ---------------- */
 window.MARO_VIEW = function(v, el){
+  if(v === 'home') setTimeout(decorateHome, 0);
   var mine = (v === 'account' || v === 'friends' || v === 'owner');
   document.body.classList.toggle('acctview', mine);
   if(v === 'account'){ el.innerHTML = accountHTML(); return true; }
   if(v === 'friends'){ el.innerHTML = friendsHTML(); loadFriends(); return true; }
   if(v === 'owner'){ el.innerHTML = ownerHTML(); loadOwner(); return true; }
+  if(v === 'news'){ el.innerHTML = newsHTML(); markNewsSeen(); return true; }
   return false;
 };
 
@@ -597,6 +639,52 @@ function paintResults(rows, q){
   }).join('') + '</div>';
 }
 
+/* ---- what's new ---- */
+function newsHTML(){
+  if(!session) return '<h1>الجديد</h1><div class="panel"><p class="muted">محتاج تعمل حساب الأول.</p><button class="btn primary" data-a="account">دخول / حساب جديد</button></div>';
+  var html = '<h1>الجديد من عمار</h1>';
+  if(!news.length){
+    html += '<div class="panel"><p class="muted">مفيش جديد لسه. أي حاجة جديدة تنزل هتلاقيها هنا.</p></div>';
+  } else {
+    html += news.map(function(n, i){
+      var fresh = !seenAt || new Date(n.created_at) > new Date(seenAt);
+      return '<div class="panel"><div class="nhead"><span class="ntitle">' + esc(n.title) + '</span>' +
+        (fresh ? '<span class="chip">جديد</span>' : '') + '</div>' +
+        '<span class="muted" style="font-size:13px">' + esc(when(n.created_at)) + '</span>' +
+        (n.body ? '<p style="margin-top:8px">' + esc(n.body) + '</p>' : '') + '</div>';
+    }).join('');
+  }
+  if(profile && profile.is_owner){
+    html += '<div class="panel"><h2>انشر جديد</h2>' +
+      '<label class="field" for="nw-title">العنوان</label><input class="inp" id="nw-title" type="text" placeholder="مثال: نزلت فصل جديد" style="direction:rtl;text-align:right">' +
+      '<label class="field" for="nw-body">التفاصيل (اختياري)</label><textarea id="nw-body" placeholder="اكتب اللي اتغير"></textarea>' +
+      '<div class="row" style="margin-top:12px"><button class="btn primary" data-a="publish-news">انشر</button></div></div>';
+  }
+  html += '<div class="row"><button class="btn ghost" data-a="account">رجوع لحسابك</button><button class="btn ghost" data-act="home">الرئيسية</button></div>';
+  return html;
+}
+
+function markNewsSeen(){
+  if(!news.length) return;
+  seenAt = news[0].created_at;
+  try{ localStorage.setItem('maro.news.v1', seenAt); }catch(e){}
+  paintButton();
+  decorateHome();
+}
+
+function publishNews(){
+  if(!session || !profile || !profile.is_owner) return;
+  var t = (byId('nw-title') || {}).value || '';
+  var b = (byId('nw-body') || {}).value || '';
+  t = t.trim();
+  if(!t){ toast('اكتب عنوان الأول.'); return; }
+  sb.from('announcements').insert({ title: t, body: b.trim() || null }).then(function(r){
+    if(r.error){ toast(errText(r.error)); return; }
+    toast('اتنشر.');
+    loadNews().then(function(){ MARO.render(); });
+  });
+}
+
 /* ---- owner ---- */
 function ownerHTML(){
   if(!session) return '<h1>صفحة الأونر</h1><div class="panel"><p class="muted">محتاج تسجل دخول الأول.</p><button class="btn primary" data-a="account">دخول</button></div>';
@@ -865,6 +953,8 @@ document.addEventListener('click', function(ev){
   if(a === 'save-name'){ saveName(); return; }
   if(a === 'signout'){ signOut(); return; }
   if(a === 'friends'){ go('friends'); return; }
+  if(a === 'news'){ go('news'); return; }
+  if(a === 'publish-news'){ publishNews(); return; }
   if(a === 'owner'){ go('owner'); return; }
   if(a === 'owner-refresh'){ loadOwner(); return; }
   if(a === 'sync'){ pullSync(true).then(function(){ toast('اتزامن.'); }); return; }

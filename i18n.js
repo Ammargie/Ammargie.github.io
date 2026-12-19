@@ -213,6 +213,18 @@ var DICT = {
   'مفيش حد بعتلك صعبه لسه. لما صاحبك يدوس «ابعتله صعبي» هتلاقيه هنا.':
     'Nobody has sent you their hard cards yet. When a friend taps «send them my hard cards» you will find it here.',
   'مقارنة الفصول': 'Chapter comparison',
+  'الجديد من عمار': 'New from Ammar',
+  'الجديد': "What's new",
+  'مفيش جديد لسه. أي حاجة جديدة تنزل هتلاقيها هنا.': 'Nothing new yet. Anything new shows up here.',
+  'جديد': 'New',
+  'انشر جديد': 'Publish an update',
+  'العنوان': 'Title',
+  'التفاصيل (اختياري)': 'Details (optional)',
+  'انشر': 'Publish',
+  'اكتب عنوان الأول.': 'Write a title first.',
+  'اتنشر.': 'Published.',
+  '@placeholder=مثال: نزلت فصل جديد': 'e.g. a new chapter is up',
+  '@placeholder=اكتب اللي اتغير': 'What changed',
   'الفصل · أنت / هو · من إجمالي كام': 'Chapter · you / them · out of',
   'أخرى': 'Other',
 
