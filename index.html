@@ -84,6 +84,9 @@ p{margin:0 0 10px}
 .shint-r svg{filter:drop-shadow(0 0 9px rgba(28,122,68,.55)) drop-shadow(0 0 20px rgba(28,122,68,.3))}
 [data-theme="dark"] .shint-l{color:#ff8a80;background:rgba(255,138,128,.1)}
 [data-theme="dark"] .shint-r{color:#7ee2a8;background:rgba(126,226,168,.1)}
+.improw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.impchip{font-size:14px;padding:6px 10px}
+.impinfo{width:44px;min-width:44px;padding:0;font-weight:900;font-style:italic;font-family:Georgia,serif}
 .accarrow{min-width:44px;font-size:18px;line-height:1;padding:0 10px}
 .accbox{background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0 10px}
 .section.mistakes{grid-column:1/-1;background:var(--card);border-color:#e9bdb6;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
@@ -349,7 +352,7 @@ var modal = document.getElementById('modal');
 var toastEl = document.getElementById('toast');
 
 var mistakeMode = store.get('maro.mistmode.v1', 'repeat'); if(mistakeMode !== 'repeat' && mistakeMode !== 'log') mistakeMode = 'repeat';
-var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false };
+var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imp:'' };
 
 window.MARO_SETMODE = function(m){
   if(m !== 'repeat' && m !== 'log') return;
@@ -415,6 +418,10 @@ function chapterRows(list, cnt, sel){
   var html = chapRow('', 'كل الفصول', list.length, sel === '', deckKey('explain', '', ''));
   chapters.forEach(function(ch){ html += chapRow(ch, chapterLabel(ch), cnt[ch] || 0, sel === ch, deckKey('explain', ch, '')); });
   return html;
+}
+function impChip(val, text, n){
+  return '<button class="btn ' + (state.imp === val ? 'sel' : 'ghost') + ' impchip" data-act="pick-imp" data-imp="' + esc(val) + '">' +
+    esc(text) + ' <span class="cnum">' + ar(n) + '</span></button>';
 }
 function chipHTML(isSel, act, val, text, count){
   return '<button class="btn ' + (isSel ? 'sel' : 'ghost') + '" data-act="' + act + '" data-year="' + esc(val) + '">' +
@@ -641,6 +648,17 @@ function renderSetup(){
     if(na && nb) return (+na[1]) - (+nb[1]);
     if(na) return -1; if(nb) return 1; return 0;
   });
+  var impRow = '';
+  if(kind === 'patho'){
+    var ic = { red: 0, yellow: 0, green: 0, '': 0 };
+    list.forEach(function(c){ ic[c.imp || ''] = (ic[c.imp || ''] || 0) + 1; });
+    impRow = '<div class="improw">' +
+      impChip('', 'All', list.length) +
+      impChip('red', 'A · Red', ic.red || 0) +
+      impChip('yellow', 'B · Yellow', ic.yellow || 0) +
+      impChip('green', 'C · Green', ic.green || 0) +
+      '<button class="btn ghost impinfo" data-act="imp-info" aria-label="What the colours mean">i</button></div>';
+  }
   var chips = '';
   if(chapters.length){
     var lab = (/SECTION/.test(chapters[0]) || kind === 'patho') ? 'الفصل' : 'السنة';
@@ -657,7 +675,7 @@ function renderSetup(){
   var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button><span class="chip">' + ar(list.length) + ' كارت</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
     (state.drug ? '<div class="row" style="margin:-2px 0 8px"><button class="btn ghost" data-act="all-drugs">كل الأدوية</button></div>' : '') +
-    '<p class="muted">اختار طريقة المذاكرة قبل ما تبدأ.</p>' + chips +
+    '<p class="muted">اختار طريقة المذاكرة قبل ما تبدأ.</p>' + impRow + chips +
     '<div class="panel"><h2>طريقة المذاكرة</h2>' +
     '<button class="modeopt ' + (state.mode === 'repeat' ? 'sel' : '') + '" data-act="mode" data-mode="repeat">' +
       '<span class="mt">كرر لحد ما أحفظ</span><span class="md">اللي تغلط فيه يرجع آخر الدور، ويفضل يرجع تاني لحد ما تعرفه. القسم ما يخلصش غير لما كل كروته تبقى معروفة.</span></button>' +
@@ -696,15 +714,19 @@ function renderKind(){
   var cards = allCards();
   var list = state.kind === 'review' ? reviewCards() : (state.kind === 'all' ? cards : ofKind(cards, state.kind));
   var allOfKind = list.slice();
+  if(state.imp) list = list.filter(function(c){ return (c.imp || '') === state.imp; });
   if(state.year) list = list.filter(function(c){ return c.chapter === state.year || c.year === state.year; });
   var current = state.queue.length ? byId(cards, state.queue[0]) : null;
   var grpRow = '';
   if(state.kind === 'patho' && (!current || state.acc)){
-    var n1 = allOfKind.filter(function(c){ return c.grp !== 'p2'; }).length;
-    var n2 = allOfKind.filter(function(c){ return c.grp === 'p2'; }).length;
-    grpRow = '<div class="row" style="margin-bottom:10px"><span class="muted" style="align-self:center">المجموعة:</span>' +
-      chipHTML(state.grp !== 'p2', 'pick-group', 'p1', 'Pathology', n1) +
-      chipHTML(state.grp === 'p2', 'pick-group', 'p2', 'Pathology 2', n2) + '</div>';
+    var cnt = { red: 0, yellow: 0, green: 0, '': 0 };
+    allOfKind.forEach(function(c){ cnt[c.imp || ''] = (cnt[c.imp || ''] || 0) + 1; });
+    grpRow = '<div class="improw">' +
+      impChip('', 'All', allOfKind.length) +
+      impChip('red', 'A · Red', cnt.red || 0) +
+      impChip('yellow', 'B · Yellow', cnt.yellow || 0) +
+      impChip('green', 'C · Green', cnt.green || 0) +
+      '<button class="btn ghost impinfo" data-act="imp-info" aria-label="What the colours mean">i</button></div>';
   }
   var label = state.kind === 'all' ? 'التلاتة مع بعض'
     : (state.kind === 'explain' ? 'Explain — Pharma'
@@ -883,6 +905,7 @@ function roundCards(){
   var cards = allCards();
   var list = state.kind === 'review' ? reviewCards() : (state.kind === 'all' ? cards : ofKind(cards, state.kind));
   if(state.kind === 'patho' && state.grp === 'p2') list = list.filter(function(c){ return c.grp === 'p2'; });
+  if(state.imp) list = list.filter(function(c){ return (c.imp || '') === state.imp; });
   if(state.year) list = list.filter(function(c){ return c.chapter === state.year || c.year === state.year; });
   if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
   return state.onlyHard ? list.filter(function(c){ return isHard(c.id); }) : list;
@@ -987,6 +1010,21 @@ view.addEventListener('click', function(ev){
   if(act === 'review'){ state.view = 'review'; render(); return; }
   if(act === 'undo'){ undoStep(); return; }
   if(act === 'acc'){ state.acc = !state.acc; render(); return; }
+  if(act === 'pick-imp'){
+    state.imp = el.getAttribute('data-imp') || '';
+    state.pendingKind = 'patho'; state.kind = 'patho'; state.year = ''; state.acc = false;
+    startRound(roundCards()); state.view = 'kind'; render(); return;
+  }
+  if(act === 'imp-info'){
+    modal.innerHTML = '<div class="dialog" data-act="close-modal"><div class="box" onclick="event.stopPropagation()">' +
+      '<span class="kick">Importance</span><h3>What the colours mean</h3>' +
+      '<p><b>A · Red</b> - most important. Know it cold.</p>' +
+      '<p><b>B · Yellow</b> - important. Read it more than once.</p>' +
+      '<p><b>C · Green</b> - least important. Read it once.</p>' +
+      '<p class="muted" style="margin-top:10px">The grading is copied from the importance file for the subject. Nothing here is guessed: a topic the file leaves unmarked carries no letter.</p>' +
+      '<div class="row" style="margin-top:12px"><button class="btn secondary" data-act="close-modal">Close</button></div></div></div>';
+    modal.hidden = false; return;
+  }
   if(act === 'back-chapters'){ state.acc = false; state.pendingKind = state.kind; state.view = 'setup'; render(); return; }
   if(act === 'mode'){ state.mode = el.getAttribute('data-mode'); mistakeMode = state.mode; store.set('maro.mistmode.v1', mistakeMode); render(); return; }
   if(act === 'start'){ state.view = 'kind'; state.note = ''; startRound(roundCards()); render(); return; }
