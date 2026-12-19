@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>كروت مراجعة الامتحان — عمار / MARO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5ef; --ink:#16232b; --muted:#6b7280; --teal:#0f766e; --teal-d:#0b5b56;
+  --teal-soft:#e3f1ef; --line:#e5e1d6; --card:#fffdf9; --amber:#b45309; --amber-soft:#fdf3e3;
+  --red:#b3261e; --green:#166534; --shadow:0 1px 2px rgba(22,35,43,.06),0 8px 24px rgba(22,35,43,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:17px; line-height:1.75; padding-bottom:env(safe-area-inset-bottom);
+}
+.wrap{max-width:660px;margin:0 auto;padding:14px 14px 28px}
+.en{direction:ltr;unicode-bidi:isolate;font-family:'Cairo',system-ui,sans-serif}
+h1{font-size:26px;line-height:1.35;margin:10px 0 6px;font-weight:900}
+h2{font-size:20px;margin:0 0 4px;font-weight:700}
+p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:15px}
+.fact{display:inline-block;background:var(--teal-soft);color:var(--teal-d);font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.topbar{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:6px}
+.brand{font-weight:900;font-size:15px;color:var(--teal-d);letter-spacing:.3px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+.panel>h2{display:flex;align-items:center;gap:8px}
+.panel>h2::before{content:"";width:4px;height:20px;border-radius:2px;background:var(--teal);display:inline-block}
+.sections{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.section{
+  display:flex;flex-direction:column;gap:2px;text-align:right;border:1px solid var(--line);background:#fff;
+  border-radius:16px;padding:14px 14px 12px;cursor:pointer;font-family:inherit;color:inherit;
+  transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease;
+}
+.section:active{transform:scale(.985)}
+.section:hover{border-color:var(--teal);box-shadow:var(--shadow)}
+.section .name{font-size:22px;font-weight:900;line-height:1.2;color:var(--teal-d)}
+.section .ar{font-size:14px;color:var(--muted);font-weight:600}
+.section .count{font-size:13px;color:var(--muted);margin-top:6px}
+.section.primary{background:linear-gradient(180deg,#ffffff,#f3faf8)}
+.section.secondary{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;background:#fbfaf6;padding:10px 14px}
+.section.secondary .name{font-size:18px;color:#334155}
+.section.secondary .count{margin:0}
+.section.patho{grid-column:1/-1;background:linear-gradient(180deg,#fff,#fdf1ef);border-color:#e9bdb6;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+.section.patho .name{font-size:20px;color:#9f1c12}
+.section.patho .ptop{display:flex;align-items:center;gap:8px}
+.section.patho .count{margin:0}
+.badge-important{background:#b3261e;color:#fff;border-radius:8px;padding:1px 9px;font-size:12px;font-weight:800;letter-spacing:.3px}
+.card .kind.k-patho{background:#fbe3e0;color:#9f1c12}
+.linkbtn{background:none;border:none;font-family:inherit;color:var(--teal-d);font-weight:700;font-size:15px;padding:8px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.btn{
+  font-family:inherit;font-size:17px;font-weight:700;border-radius:14px;padding:13px 18px;border:1px solid transparent;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.primary:active{background:var(--teal-d)}
+.btn.secondary{background:#fff;color:var(--teal-d);border-color:#cfdcd9}
+.btn.ghost{background:transparent;color:var(--muted);border-color:var(--line);font-size:15px;padding:8px 12px;min-height:40px}
+.btn.warn{background:#fff;color:var(--red);border-color:#e7c8c5}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sel{background:var(--amber-soft);color:var(--amber);border-color:#ecd2a6}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row.two>.btn{flex:1}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.chip{background:var(--teal-soft);color:var(--teal-d);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+.progress{height:8px;background:#e8e4da;border-radius:999px;overflow:hidden;margin:8px 0 16px}
+.progress>span{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .3s ease}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 18px;box-shadow:var(--shadow);
+  min-height:230px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;
+}
+.card .kind{position:absolute;top:14px;left:14px;font-size:12px;font-weight:800;letter-spacing:.4px;color:var(--teal-d);background:var(--teal-soft);border-radius:8px;padding:2px 9px}
+.card .harddot{position:absolute;top:14px;right:14px;font-size:12px;font-weight:800;color:var(--amber);background:var(--amber-soft);border-radius:8px;padding:2px 9px}
+.card .front-mid{padding-top:26px}
+.drug{font-size:30px;font-weight:900;line-height:1.2;margin:0 0 8px;direction:ltr;text-align:right;unicode-bidi:isolate}
+.prompt{font-size:19px;color:var(--muted);font-weight:600;margin:0}
+.answer{font-size:19px;line-height:1.9;margin:6px 0 0;white-space:pre-wrap}
+.card .hint{font-size:13px;color:#9aa3a0;margin-top:16px}
+.card .sm-name{font-size:15px;font-weight:800;color:var(--teal-d);margin:0 0 6px;direction:ltr;text-align:right;unicode-bidi:isolate}
+.fade{animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.stats{display:grid;gap:12px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.stat .head{display:flex;justify-content:space-between;align-items:baseline}
+.stat .head b{font-size:17px;color:var(--teal-d)}
+.stat .nums{display:flex;gap:18px;margin-top:6px}
+.stat .num{display:flex;flex-direction:column;align-items:center;min-width:56px}
+.stat .num b{font-size:20px}
+.stat .num span{font-size:12px;color:var(--muted)}
+.stat .mini{height:6px;background:#eee9df;border-radius:999px;overflow:hidden;margin-top:8px}
+.stat .mini>span{display:block;height:100%;background:var(--green)}
+label.field{display:block;margin:10px 0 4px;font-weight:700;font-size:15px}
+input[type=text],textarea,select{
+  width:100%;font-family:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+  background:#fff;color:var(--ink);
+}
+textarea{min-height:88px;resize:vertical}
+.mine{list-style:none;padding:0;margin:12px 0 0}
+.mine li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:8px 0}
+.mine .t{font-size:15px}
+.mine .t b{display:inline-block;font-size:11px;background:var(--teal-soft);color:var(--teal-d);border-radius:6px;padding:1px 6px;margin-inline-end:6px}
+.done{text-align:center;padding:22px 8px}
+.done .big{font-size:24px;font-weight:900;color:var(--teal-d);margin-bottom:6px}
+.dialog{position:fixed;inset:0;background:rgba(16,24,28,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+.dialog .box{background:#fff;border-radius:20px 20px 0 0;padding:18px 18px 26px;width:100%;max-width:660px;max-height:86vh;overflow:auto}
+.dialog h3{margin:6px 0 2px;font-size:22px;direction:ltr;text-align:right;unicode-bidi:isolate}
+.dialog .kick{font-size:13px;font-weight:800;color:var(--amber);letter-spacing:.4px}
+.dialog .block{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.dialog .block .lab{font-size:13px;font-weight:800;color:var(--teal-d)}
+.dialog .block p{font-size:18px;line-height:1.9;margin:4px 0 0}
+.sheet h2{font-size:19px;margin:18px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--teal-soft)}
+.sheet .item{border-bottom:1px dashed var(--line);padding:10px 0}
+.sheet .item .n{font-size:17px;font-weight:900;direction:ltr;text-align:right;unicode-bidi:isolate}
+.sheet .item .n span{font-size:11px;font-weight:800;color:var(--teal-d);background:var(--teal-soft);border-radius:6px;padding:1px 7px;margin-inline-start:8px;direction:rtl}
+.sheet .item p{margin:4px 0 0;font-size:16px;line-height:1.85}
+footer.site{max-width:660px;margin:0 auto;padding:18px 14px 34px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+footer.site b{color:var(--teal-d);letter-spacing:.6px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#16232b;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#pdfstage{position:fixed;left:-12000px;top:0;width:794px;background:#fff;z-index:-1}
+.pdfpage{width:794px;height:1123px;background:#fff;color:#111;box-sizing:border-box;padding:46px 48px 92px;position:relative;font-family:'Cairo',system-ui,sans-serif}
+.pdfpage .ph{font-size:26px;font-weight:900;color:#0f766e;margin:0 0 2px;direction:ltr;text-align:right}
+.pdfpage .psub{font-size:14px;color:#555;margin:0 0 14px}
+.pdfpage h4{font-size:19px;margin:18px 0 8px;padding-bottom:5px;border-bottom:2px solid #d9ece9;color:#0b5b56}
+.pdfpage .pi{border-bottom:1px dashed #ddd;padding:9px 0;page-break-inside:avoid}
+.pdfpage .pi .pn{font-size:16px;font-weight:900;direction:ltr;text-align:right;unicode-bidi:isolate}
+.pdfpage .pi .pn i{font-style:normal;font-size:11px;font-weight:800;color:#0b5b56;background:#e3f1ef;border-radius:6px;padding:1px 7px;margin-inline-start:8px;direction:rtl}
+.pdfpage .pi p{margin:3px 0 0;font-size:15px;line-height:1.8;direction:rtl}
+.pdfpage .pf{position:absolute;left:48px;right:48px;bottom:34px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#666;border-top:1px solid #e2e2e2;padding-top:8px}
+.pdfpage .pf b{color:#0f766e;letter-spacing:.8px}
+@media print{
+  body{background:#fff}
+  .noprint{display:none!important}
+  #pdfstage{position:static;left:0;width:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar noprint">
+    <span class="brand">عمار / MARO</span>
+    <span class="muted" id="topnote"></span>
+  </div>
+  <div id="view"></div>
+</div>
+<footer class="site noprint">كروت مراجعة — <b>عمار / MARO</b> · الكروت اللي بتضيفها وعلامات الصعب والإحصائيات محفوظة على المتصفح ده بس.</footer>
+<div id="modal" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<div id="pdfstage" aria-hidden="true"></div>
+<script src="deck.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+'use strict';
+var DRUGS = window.DECK || [];
+var KINDS = [
+  {kind:'moa', label:'MOA', ar:'طريقة العمل', prompt:'إزاي بيشتغل؟'},
+  {kind:'uses', label:'Uses', ar:'الاستخدامات', prompt:'بيستخدم في إيه؟'},
+  {kind:'explain', label:'Explain', ar:'اشرح', prompt:'اشرح'},
+  {kind:'patho', label:'PATHO', ar:'باثولوجي', prompt:'اشرح', important:true}
+];
+var ARD = '٠١٢٣٤٥٦٧٨٩';
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+var store = {
+  get: function(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set: function(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+var mine = store.get('maro.cards.v1', []); if(!Array.isArray(mine)) mine = [];
+var hardIds = store.get('maro.hard.v1', []); if(!Array.isArray(hardIds)) hardIds = [];
+var status = store.get('maro.status.v1', {}); if(!status || typeof status !== 'object') status = {};
+
+var view = document.getElementById('view');
+var modal = document.getElementById('modal');
+var toastEl = document.getElementById('toast');
+
+var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'' };
+
+function saveMine(){ store.set('maro.cards.v1', mine); }
+function saveHard(){ store.set('maro.hard.v1', hardIds); }
+function saveStatus(){ store.set('maro.status.v1', status); }
+function kindInfo(k){ for(var i=0;i<KINDS.length;i++){ if(KINDS[i].kind===k) return KINDS[i]; } return KINDS[0]; }
+function isHard(id){ return hardIds.indexOf(id) > -1; }
+
+function allCards(){
+  var out = [];
+  DRUGS.forEach(function(d){
+    KINDS.forEach(function(k){
+      var ans = d[k.kind];
+      if(!ans) return;
+      var comps = ['moa','uses'].filter(function(o){ return o !== k.kind && d[o]; }).map(function(o){ return {kind:o, text:d[o]}; });
+      out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps});
+    });
+  });
+  mine.forEach(function(c){
+    var k = kindInfo(c.kind);
+    out.push({id:c.id, kind:c.kind, name:c.q, prompt:k.prompt, answer:c.a, comps:[], mine:true, year:c.year||''});
+  });
+  return out;
+}
+function byId(cards, id){ for(var i=0;i<cards.length;i++){ if(cards[i].id===id) return cards[i]; } return null; }
+function ofKind(cards, k){ return cards.filter(function(c){ return c.kind===k; }); }
+function hardCards(){ return allCards().filter(function(c){ return isHard(c.id); }); }
+
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.hidden = false;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ toastEl.hidden = true; }, 2600);
+}
+
+function statsFor(cards, k){
+  var list = ofKind(cards, k), known = 0, forgot = 0, hard = 0;
+  list.forEach(function(c){ if(status[c.id]==='known') known++; if(status[c.id]==='forgot') forgot++; if(isHard(c.id)) hard++; });
+  return {total:list.length, known:known, forgot:forgot, hard:hard, left:list.length-known};
+}
+
+function render(){
+  modal.hidden = true;
+  if(state.view === 'home') renderHome();
+  else if(state.view === 'sheet') renderSheet();
+  else renderKind();
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+}
+
+function statsPanel(cards){
+  var html = '<div class="panel"><h2>إحصائياتك</h2><div class="stats">';
+  KINDS.forEach(function(k){
+    var s = statsFor(cards, k.kind);
+    var pct = s.total ? Math.round((s.known / s.total) * 100) : 0;
+    html += '<div class="stat"><div class="head"><b>' + k.label + '</b><span class="muted">' + k.ar + '</span></div>' +
+      '<div class="nums"><div class="num"><b>' + ar(s.known) + '</b><span>معروف</span></div>' +
+      '<div class="num"><b>' + ar(s.forgot) + '</b><span>منسي</span></div>' +
+      '<div class="num"><b>' + ar(s.left) + '</b><span>باقي</span></div>' +
+      '<div class="num"><b>' + ar(s.hard) + '</b><span>صعب</span></div></div>' +
+      '<div class="mini"><span style="width:' + pct + '%"></span></div></div>';
+  });
+  html += '</div><p class="muted" style="margin-top:10px">«معروف» آخر نتيجة لكل كارت، و«باقي» الكروت اللي لسه ما اتقفلتش بمعروف. الأرقام محفوظة على الجهاز ده.</p>' +
+    '<div class="row"><button class="btn ghost" data-act="reset-stats">صفر الإحصائيات</button></div></div>';
+  return html;
+}
+
+function addPanel(){
+  var opts = KINDS.map(function(k){ return '<option value="' + k.kind + '">' + k.label + ' — ' + k.ar + '</option>'; }).join('');
+  var list = '';
+  if(mine.length){
+    list = '<ul class="mine">' + mine.map(function(c){
+      return '<li><span class="t"><b>' + esc(kindInfo(c.kind).label) + '</b>' + esc(c.q) + (c.year ? ' <span class="muted">· ' + esc(c.year) + '</span>' : '') + '</span>' +
+        '<button class="btn ghost" data-act="del-card" data-id="' + esc(c.id) + '">امسح</button></li>';
+    }).join('') + '</ul>';
+  }
+  return '<div class="panel"><h2>ضيف كروتك</h2>' +
+    '<p class="muted">اكتب السؤال والإجابة واختار القسم. كروتك بتفضل محفوظة على الجهاز ده.</p>' +
+    '<label class="field" for="f-q">السؤال / اسم الدواء</label><input type="text" id="f-q" placeholder="مثال: Metronidazole">' +
+    '<label class="field" for="f-a">الإجابة</label><textarea id="f-a" placeholder="اكتب الإجابة بصيغة قصيرة تتكتب في الامتحان"></textarea>' +
+    '<label class="field" for="f-k">القسم</label><select id="f-k">' + opts + '</select>' +
+    '<label class="field" for="f-y">السنة — للباثو بس</label><input type="text" id="f-y" placeholder="مثال: سنة تانية">' +
+    '<div class="row" style="margin-top:12px"><button class="btn primary" data-act="add-card">ضيف الكارت</button></div>' + list + '</div>';
+}
+
+function renderHome(){
+  var cards = allCards();
+  var top = cards.length ? '<span class="fact">' + ar(cards.length) + ' كارت · ' + ar(DRUGS.length) + ' أدوية</span>' : '';
+  var html = '<h1>كروت مراجعة الامتحان</h1>' + top +
+    '<p class="muted">اختار قسم، واقلب كل كارت تشوف الإجابة. اللي تنساه بيرجع آخر القسم تاني، والقسم مش بيخلص غير لما تعرف كل كروته.</p>' +
+    '<div class="panel"><h2>الأقسام</h2><div class="sections">';
+  ['moa','uses'].forEach(function(k){
+    var s = statsFor(cards, k), kk = kindInfo(k);
+    html += '<button class="section primary" data-act="open" data-kind="' + k + '"><span class="name">' + kk.label + '</span>' +
+      '<span class="ar">' + kk.ar + '</span><span class="count">' + ar(s.total) + ' كارت' + (s.hard ? ' · ' + ar(s.hard) + ' صعب' : '') + '</span></button>';
+  });
+  var sp = statsFor(cards, 'patho'), kp = kindInfo('patho');
+  html += '<button class="section patho" data-act="open" data-kind="patho"><span class="ptop"><span class="name">' + kp.label + '</span><span class="badge-important">مهم</span></span>' +
+    '<span class="ar">' + kp.ar + ' — بالسنين</span><span class="count">' + ar(sp.total) + ' كارت' + (sp.hard ? ' · ' + ar(sp.hard) + ' صعب' : '') + '</span></button>';
+  var s3 = statsFor(cards, 'explain'), k3 = kindInfo('explain');
+  html += '<button class="section secondary" data-act="open" data-kind="explain"><span><span class="name">' + k3.label + '</span> <span class="ar">— ' + k3.ar + '</span></span>' +
+    '<span class="count">' + ar(s3.total) + ' كارت' + (s3.hard ? ' · ' + ar(s3.hard) + ' صعب' : '') + '</span></button>';
+  html += '</div><p class="muted" style="margin-top:12px">جوه كل كارت زرار «تذكار» بيفتح الجزء التاني من نفس الدواء (MOA ↔ Uses).</p>' +
+    '<div class="row"><button class="btn secondary" data-act="open" data-kind="all">ذاكر التلاتة مع بعض</button>' +
+    '<button class="btn ghost" data-act="sheet">ورقة الصعب + PDF</button></div></div>';
+  html += statsPanel(cards) + addPanel();
+  view.innerHTML = html;
+  document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
+}
+
+function renderKind(){
+  var cards = allCards();
+  var list = state.kind === 'all' ? cards : ofKind(cards, state.kind);
+  var allOfKind = list.slice();
+  if(state.year) list = list.filter(function(c){ return c.year === state.year; });
+  var label = state.kind === 'all' ? 'التلاتة مع بعض' : kindInfo(state.kind).label + ' — ' + kindInfo(state.kind).ar;
+  var hardCount = list.filter(function(c){ return isHard(c.id); }).length;
+  var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button>' +
+    '<span class="chip">' + ar(list.length) + ' كارت</span></div>' +
+    '<h1>' + esc(label) + '</h1>';
+  html += '<div class="row" style="margin-bottom:12px"><button class="btn ' + (state.onlyHard ? 'sel' : 'ghost') + '" data-act="only-hard">الصعب بس</button>' +
+    '<span class="muted" style="align-self:center">' + ar(hardCount) + ' كارت معلّم صعب</span></div>';
+  var years = [];
+  allOfKind.forEach(function(c){ if(c.year && years.indexOf(c.year) < 0) years.push(c.year); });
+  if(state.kind === 'patho' || years.length){
+    html += '<div class="row" style="margin-bottom:12px"><span class="muted" style="align-self:center">السنة:</span>' +
+      '<button class="btn ' + (state.year === '' ? 'sel' : 'ghost') + '" data-act="pick-year" data-year="">كل السنين</button>' +
+      years.map(function(y){ return '<button class="btn ' + (state.year === y ? 'sel' : 'ghost') + '" data-act="pick-year" data-year="' + esc(y) + '">' + esc(y) + '</button>'; }).join('') +
+      '</div>';
+  }
+  var current = state.queue.length ? byId(cards, state.queue[0]) : null;
+  var done = state.total > 0 && state.queue.length === 0;
+  if(done){
+    html += '<div class="panel done"><div class="big">خلصت ' + esc(state.kind === 'all' ? 'الدور' : 'قسم ' + kindInfo(state.kind).label) + '</div>' +
+      '<p class="muted">عرفت ' + ar(state.total) + ' كارت من ' + ar(state.total) + '.' + (state.repeats ? ' ورجعت ' + ar(state.repeats) + ' كارت تاني.' : ' كلهم من أول مرة.') + '</p>' +
+      '<div class="row two" style="margin-top:12px"><button class="btn primary" data-act="restart">ابدأ من جديد</button>' +
+      '<button class="btn secondary" data-act="home">قسم تاني</button></div></div>';
+  } else if(current){
+    var pct = state.total ? Math.round(((state.total - state.queue.length) / state.total) * 100) : 0;
+    html += '<div class="bar"><span class="chip">باقي ' + ar(state.queue.length) + ' من ' + ar(state.total) + '</span>' +
+      '<button class="btn ghost" data-act="restart">من الأول</button></div>' +
+      '<div class="progress"><span style="width:' + pct + '%"></span></div>';
+    var kk = kindInfo(current.kind);
+    if(state.flipped){
+      html += '<div class="card fade" data-act="flip"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') +
+        '<div><p class="sm-name en">' + esc(current.name) + '</p><p class="answer">' + esc(current.answer) + '</p></div>' +
+        '<span class="hint">دوس تاني ترجع للسؤال</span></div>';
+    } else {
+      html += '<div class="card fade" data-act="flip"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') +
+        '<div class="front-mid"><p class="drug en">' + esc(current.name) + '</p><p class="prompt">' + esc(current.prompt) + '</p></div>' +
+        '<span class="hint">دوس على الكارت تشوف الإجابة</span></div>';
+    }
+    html += '<div class="row" style="margin-top:12px">' +
+      '<button class="btn ' + (isHard(current.id) ? 'sel' : 'ghost') + '" data-act="toggle-hard">' + (isHard(current.id) ? 'معلّم صعب' : 'علّم صعب') + '</button>';
+    if(current.comps.length){
+      html += '<button class="btn secondary" data-act="reminder">تذكار — ' + current.comps.map(function(c){ return kindInfo(c.kind).label; }).join(' و ') + '</button>';
+    }
+    html += '</div>';
+    if(state.flipped){
+      html += '<div class="row two" style="margin-top:12px"><button class="btn primary" data-act="knew">عرفتها</button>' +
+        '<button class="btn secondary" data-act="forgot">نسيتها</button></div>';
+    } else {
+      html += '<p class="muted" style="margin-top:10px">اقلب الكارت الأول، وبعدها اختار عرفتها ولا نسيتها.</p>';
+    }
+    if(state.note) html += '<p class="muted" style="margin-top:8px">' + esc(state.note) + '</p>';
+  } else {
+    html += '<div class="panel"><p><b>' + (state.onlyHard ? 'مفيش كروت معلّمة صعب' : 'مفيش كروت في القسم ده') + '</b></p>' +
+      '<p class="muted">' + (state.onlyHard ? 'علّم الكروت الصعبة وانت بتراجع، وهتلاقيها هنا.' : 'ارجع للأقسام، أو ضيف كارت من تحت.') + '</p>' +
+      '<div class="row"><button class="btn secondary" data-act="home">كل الأقسام</button></div></div>';
+  }
+  html += addPanel();
+  view.innerHTML = html;
+  document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
+}
+
+function renderSheet(){
+  var hard = hardCards();
+  var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button><span class="chip">' + ar(hard.length) + ' صعب</span></div>' +
+    '<h1>ورقة مراجعة الصعب</h1><p class="muted">صوّرها أو نزّلها PDF. الصفحة دي بتتجمع من الكروت اللي علّمتها صعب.</p>';
+  html += '<div class="row two" style="margin:12px 0"><button class="btn primary" data-act="pdf-hard">نزّل PDF — الصعب</button>' +
+    '<button class="btn secondary" data-act="pdf-all">نزّل PDF — كل الكروت</button></div>' +
+    '<div class="row" style="margin-bottom:6px"><button class="btn ghost" data-act="copy-text">انسخ الكروت نص</button></div>';
+  if(!hard.length){
+    html += '<div class="panel"><p><b>مفيش كروت معلّمة صعب لحد دلوقتي.</b></p><p class="muted">وانت بتراجع دوس «علّم صعب» على الكارت، وهتلاقيه هنا.</p></div>';
+  } else {
+    html += '<div class="panel sheet">';
+    KINDS.forEach(function(k){
+      var items = hard.filter(function(c){ return c.kind === k.kind; });
+      if(!items.length) return;
+      html += '<h2>' + k.label + ' — ' + k.ar + '</h2>';
+      items.forEach(function(c){
+        html += '<div class="item"><div class="n en">' + esc(c.name) + '<span>' + k.label + (c.year ? ' · ' + esc(c.year) : '') + '</span></div><p>' + esc(c.answer) + '</p></div>';
+      });
+    });
+    html += '</div>';
+  }
+  view.innerHTML = html;
+  document.getElementById('topnote').textContent = ar(hard.length) + ' كارت معلّم صعب';
+}
+
+function startRound(cards){
+  state.queue = cards.map(function(c){ return c.id; });
+  state.total = cards.length;
+  state.flipped = false; state.repeats = 0; state.note = '';
+}
+function roundCards(){
+  var cards = allCards();
+  var list = state.kind === 'all' ? cards : ofKind(cards, state.kind);
+  if(state.year) list = list.filter(function(c){ return c.year === state.year; });
+  return state.onlyHard ? list.filter(function(c){ return isHard(c.id); }) : list;
+}
+
+view.addEventListener('click', function(ev){
+  var el = ev.target.closest('[data-act]');
+  if(!el) return;
+  var act = el.getAttribute('data-act');
+  var cards = allCards();
+  if(act === 'home'){ state.view = 'home'; state.queue = []; state.total = 0; state.note=''; render(); return; }
+  if(act === 'sheet'){ state.view = 'sheet'; render(); return; }
+  if(act === 'open'){
+    state.kind = el.getAttribute('data-kind');
+    state.onlyHard = false;
+    state.year = '';
+    state.view = 'kind';
+    startRound(state.kind === 'all' ? cards : ofKind(cards, state.kind));
+    render(); return;
+  }
+  if(act === 'pick-year'){
+    state.year = el.getAttribute('data-year') || '';
+    startRound(roundCards());
+    render(); return;
+  }
+  if(act === 'only-hard'){
+    state.onlyHard = !state.onlyHard;
+    startRound(roundCards());
+    render(); return;
+  }
+  if(act === 'restart'){ startRound(roundCards()); render(); return; }
+  if(act === 'flip'){ state.flipped = !state.flipped; render(); return; }
+  if(act === 'knew'){
+    if(state.queue.length){ status[state.queue[0]] = 'known'; saveStatus(); state.queue.shift(); }
+    state.flipped = false; state.note = ''; render(); return;
+  }
+  if(act === 'forgot'){
+    var id = state.queue[0];
+    if(id){ status[id] = 'forgot'; saveStatus(); }
+    if(state.queue.length <= 1){ state.note = 'ده آخر كارت في القسم، لازم تعرفه عشان تخلص.'; state.flipped = false; render(); return; }
+    state.queue.push(state.queue.shift());
+    state.repeats++; state.flipped = false; state.note = 'اتأجل لآخر القسم، هيرجع تاني.'; render(); return;
+  }
+  if(act === 'toggle-hard'){
+    var cid = state.queue[0];
+    if(!cid) return;
+    var i = hardIds.indexOf(cid);
+    if(i > -1){ hardIds.splice(i,1); } else { hardIds.push(cid); }
+    saveHard();
+    if(state.onlyHard && i > -1){
+      state.queue = state.queue.filter(function(x){ return x !== cid; });
+      state.total = Math.max(0, state.total - 1);
+    }
+    render(); return;
+  }
+  if(act === 'reminder'){
+    var cur = state.queue.length ? byId(cards, state.queue[0]) : null;
+    if(cur) showReminder(cur);
+    return;
+  }
+  if(act === 'reset-stats'){
+    if(confirm('تصفر كل الإحصائيات؟')){ status = {}; saveStatus(); render(); }
+    return;
+  }
+  if(act === 'add-card'){
+    var q = document.getElementById('f-q').value.trim();
+    var a = document.getElementById('f-a').value.trim();
+    var k = document.getElementById('f-k').value;
+    if(!q || !a){ toast('اكتب السؤال والإجابة الأول.'); return; }
+    var yEl = document.getElementById('f-y');
+    var card = {id:'mine-' + Date.now() + '-' + Math.random().toString(36).slice(2,7), kind:k, q:q, a:a, year:(yEl ? yEl.value.trim() : '')};
+    mine.push(card); saveMine();
+    document.getElementById('f-q').value = ''; document.getElementById('f-a').value = '';
+    toast('اتضاف كارت في قسم ' + kindInfo(k).label + '.');
+    render(); return;
+  }
+  if(act === 'del-card'){
+    var did = el.getAttribute('data-id');
+    mine = mine.filter(function(c){ return c.id !== did; });
+    saveMine();
+    hardIds = hardIds.filter(function(x){ return x !== did; }); saveHard();
+    toast('اتمسح الكارت.'); render(); return;
+  }
+  if(act === 'copy-text'){ copyText(); return; }
+  if(act === 'pdf-hard'){ makePDF(hardCards(), 'MARO-hard-cards'); return; }
+  if(act === 'pdf-all'){ makePDF(allCards(), 'MARO-all-cards'); return; }
+  if(act === 'close-modal'){ modal.hidden = true; return; }
+});
+
+function showReminder(card){
+  var html = '<div class="dialog" data-act="close-modal"><div class="box" onclick="event.stopPropagation()">' +
+    '<span class="kick">تذكار</span><h3 class="en">' + esc(card.name) + '</h3>';
+  card.comps.forEach(function(c){
+    html += '<div class="block"><span class="lab">' + kindInfo(c.kind).label + ' — ' + kindInfo(c.kind).ar + '</span><p>' + esc(c.text) + '</p></div>';
+  });
+  html += '<div class="row" style="margin-top:16px"><button class="btn secondary" data-act="close-modal">اقفل</button></div></div></div>';
+  modal.innerHTML = html;
+  modal.hidden = false;
+}
+modal.addEventListener('click', function(ev){
+  var el = ev.target.closest('[data-act]');
+  if(el && el.getAttribute('data-act') === 'close-modal'){ modal.hidden = true; return; }
+  if(ev.target === modal) modal.hidden = true;
+});
+
+function textOf(list){
+  var out = ['عمار / MARO — كروت مراجعة', ''];
+  KINDS.forEach(function(k){
+    var items = list.filter(function(c){ return c.kind === k.kind; });
+    if(!items.length) return;
+    out.push('== ' + k.label + ' — ' + k.ar + ' ==');
+    items.forEach(function(c){ out.push(c.name + ': ' + c.answer); });
+    out.push('');
+  });
+  return out.join('\n');
+}
+function copyText(){
+  var list = hardCards();
+  if(!list.length){ toast('مفيش كروت معلّمة صعب.'); return; }
+  var txt = textOf(list);
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ toast('تم النسخ'); }, function(){ fallbackCopy(txt); });
+  } else fallbackCopy(txt);
+}
+function fallbackCopy(txt){
+  var ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast('تم النسخ'); }catch(e){ toast('مش قادر ينسخ، علّم الكارت يدوي.'); }
+  document.body.removeChild(ta);
+}
+
+function pdfBlocks(list){
+  var blocks = [];
+  KINDS.forEach(function(k){
+    var items = list.filter(function(c){ return c.kind === k.kind; });
+    if(!items.length) return;
+    var h = document.createElement('h4');
+    h.textContent = k.label + ' — ' + k.ar;
+    blocks.push(h);
+    items.forEach(function(c){
+      var el = document.createElement('div');
+      el.className = 'pi';
+      el.innerHTML = '<div class="pn en">' + esc(c.name) + '<i>' + k.label + (c.year ? ' · ' + esc(c.year) : '') + '</i></div><p>' + esc(c.answer) + '</p>';
+      blocks.push(el);
+    });
+  });
+  return blocks;
+}
+
+function buildPdfPages(list){
+  var stage = document.getElementById('pdfstage');
+  stage.innerHTML = '';
+  var PAGE_W = 794, BODY_H = 985;
+  var pages = [], body = null;
+  function newPage(first){
+    var page = document.createElement('div');
+    page.className = 'pdfpage';
+    page.style.width = PAGE_W + 'px';
+    body = document.createElement('div');
+    body.style.height = BODY_H + 'px';
+    body.style.overflow = 'hidden';
+    if(first){
+      var head = document.createElement('div');
+      head.innerHTML = '<p class="ph en">MARO Flashcards</p><p class="psub">\u0643\u0631\u0648\u062a \u0645\u0631\u0627\u062c\u0639\u0629 — \u0639\u0645\u0627\u0631 / MARO · ' + ar(list.length) + ' \u0643\u0627\u0631\u062a</p>';
+      body.appendChild(head);
+    } else {
+      var head2 = document.createElement('div');
+      head2.innerHTML = '<p class="psub" style="margin-bottom:8px">MARO Flashcards — \u0639\u0645\u0627\u0631 / MARO</p>';
+      body.appendChild(head2);
+    }
+    page.appendChild(body);
+    stage.appendChild(page);
+    pages.push(page);
+    return body;
+  }
+  newPage(true);
+  pdfBlocks(list).forEach(function(b){
+    body.appendChild(b);
+    if(body.scrollHeight > BODY_H){
+      body.removeChild(b);
+      newPage(false);
+      body.appendChild(b);
+    }
+  });
+  pages.forEach(function(page, i){
+    var f = document.createElement('div');
+    f.className = 'pf';
+    f.innerHTML = '<b>\u0639\u0645\u0627\u0631 / MARO</b><span>' + (i + 1) + ' / ' + pages.length + '</span>';
+    page.appendChild(f);
+  });
+  return pages;
+}
+
+function makePDF(list, fname){
+  if(!list || !list.length){ toast('\u0645\u0641\u064a\u0634 \u0643\u0631\u0648\u062a.'); return; }
+  if(!window.html2canvas || !window.jspdf){ toast('\u0647\u062c\u0647\u0632 \u0646\u0633\u062e\u0629 \u0644\u0644\u0637\u0628\u0627\u0639\u0629.'); printSheet(list); return; }
+  toast('\u0628\u064a\u062c\u0647\u0632 \u0627\u0644\u0640 PDF\u2026');
+  var pages = buildPdfPages(list);
+  var stage = document.getElementById('pdfstage');
+  var pdf = new window.jspdf.jsPDF({unit:'mm', format:'a4', orientation:'portrait'});
+  var idx = 0;
+  function step(){
+    if(idx >= pages.length){
+      pdf.save(fname + '.pdf');
+      stage.innerHTML = '';
+      toast('\u0627\u0644\u0640 PDF \u0646\u0632\u0644.');
+      return;
+    }
+    window.html2canvas(pages[idx], {scale:2, backgroundColor:'#ffffff', useCORS:true, logging:false}).then(function(canvas){
+      var img = canvas.toDataURL('image/jpeg', 0.92);
+      if(idx > 0) pdf.addPage();
+      pdf.addImage(img, 'JPEG', 0, 0, 210, 297);
+      idx++;
+      step();
+    }).catch(function(){ stage.innerHTML = ''; toast('\u062d\u0635\u0644\u062a \u0645\u0634\u0643\u0644\u0629\u060c \u0647\u062c\u0647\u0632 \u0646\u0633\u062e\u0629 \u0644\u0644\u0637\u0628\u0627\u0639\u0629.'); printSheet(list); });
+  }
+  step();
+}
+
+function printSheet(list){
+  var stage = document.getElementById('pdfstage');
+  var st = document.createElement('style');
+  st.textContent = 'body.printing .wrap,body.printing footer.site,body.printing .toast{display:none!important}body.printing #pdfstage{position:static;left:0;width:auto;z-index:auto}#pdfstage .pdfpage{margin:0 auto 8px;page-break-after:always}';
+  document.head.appendChild(st);
+  stage.innerHTML = '';
+  var page = document.createElement('div');
+  page.className = 'pdfpage';
+  page.style.height = 'auto';
+  page.innerHTML = '<p class="ph en">MARO Flashcards</p><p class="psub">كروت مراجعة — عمار / MARO</p>';
+  pdfBlocks(list).forEach(function(b){ page.appendChild(b); });
+  var f = document.createElement('div');
+  f.className = 'pf';
+  f.innerHTML = '<b>عمار / MARO</b><span></span>';
+  page.appendChild(f);
+  stage.appendChild(page);
+  document.body.classList.add('printing');
+  setTimeout(function(){
+    window.print();
+    setTimeout(function(){ document.body.classList.remove('printing'); stage.innerHTML = ''; }, 800);
+  }, 300);
+}
+
+window.MARO = {cards: allCards, hard: hardCards, buildPages: buildPdfPages, pdf: makePDF};
+render();
+})();
+</script>
+</body>
+</html>
