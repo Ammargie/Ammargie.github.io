@@ -186,6 +186,76 @@ p{margin:0 0 10px}
 .sndvol{flex:1;min-width:80px;accent-color:var(--teal);height:22px}
 .sndico{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
   width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px}
+.showrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.showrow .shlab{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--hint);
+  width:100%;margin-bottom:2px}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:7px 12px;font:700 12px/1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.pill .pn{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:800}
+.pill.on{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+.pill.on .pn{color:rgba(255,253,246,.8)}
+.chname-wrap{flex:1;min-width:0;text-align:left;border:0;background:none;padding:0;cursor:pointer}
+.chname-wrap .ct{display:block;font-weight:800;font-size:13.5px;color:var(--ink);line-height:1.25}
+.chname-wrap .cn2{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.progwrap{flex:none;width:74px;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.progbar{width:74px;height:5px;border-radius:99px;background:var(--track);overflow:hidden}
+.progbar span{display:block;height:100%;background:var(--teal);border-radius:99px}
+.progwrap .ppct{font-size:10.5px;font-weight:800;color:var(--hint);font-variant-numeric:tabular-nums}
+.chaplist{margin:6px 0 2px}
+.chaplist .idx{display:none}
+/* --- arrangement A: soft chapter cards that open into their sections --- */
+.chaplist.cards .chaphead{padding:6px 2px 12px;border-bottom:0}
+.chaplist.cards .chapitem{border:1px solid var(--line);background:var(--card);border-radius:18px;
+  margin:9px 0;box-shadow:0 6px 18px rgba(58,47,20,.06);overflow:hidden}
+.chaplist.cards .chaphead-row{padding:14px 14px;gap:11px}
+.chaplist.cards .chev{width:26px;height:26px;border-radius:50%;background:var(--teal-soft);color:var(--teal);
+  display:flex;align-items:center;justify-content:center;font-size:13px}
+.chaplist.cards .chname{font-size:14.5px}
+.chaplist.cards .chnum{background:var(--teal-soft);color:var(--teal-d);border-radius:999px;padding:4px 9px;font-size:11.5px}
+.chaplist.cards .chapsecs{padding:0 14px 6px;margin:0}
+.chaplist.cards .secln{border-top:1px dashed var(--line);padding:11px 0}
+.chaplist.cards .secln:first-child{border-top:1px solid var(--line)}
+/* --- arrangement B: numbered chapters on a gold guide rail --- */
+.chaplist.index .chaphead{padding:6px 2px 10px;border-bottom:1px solid var(--line)}
+.chaplist.index .chapitem{border-top:0}
+.chaplist.index .chaphead-row{padding:16px 2px 16px 0;gap:12px;border-bottom:1px solid var(--line)}
+.chaplist.index .chapitem.open .chaphead-row{border-bottom:0}
+.chaplist.index .idx{display:block;font:900 12px/1 inherit;color:var(--teal);opacity:.6;width:24px;flex:none;
+  font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.chaplist.index .chev{width:14px}
+.chaplist.index .chname{font-size:14px}
+.chaplist.index .chnum{font-size:11.5px;color:var(--hint)}
+.chaplist.index .chapsecs{margin:0 0 14px 36px;padding:2px 0 2px 14px;border-left:2px solid var(--teal-soft)}
+.chaplist.index .secln{border-top:0;padding:9px 0}
+.chaplist.index .secln .sn{font-size:12px}
+.chaphead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px 10px}
+.chaptitle{font-weight:800;font-size:14px;color:var(--ink)}
+.chaplinks{display:flex;gap:16px;align-items:center}
+.lnk{border:0;background:none;padding:0;font:800 12.5px/1 inherit;color:var(--teal);cursor:pointer}
+.chapitem{border-top:1px solid var(--line)}
+.chaphead-row{display:flex;align-items:center;gap:10px;padding:13px 2px}
+.chev{border:0;background:none;padding:0;width:16px;flex:none;color:var(--muted);font:700 14px/1 inherit;
+  cursor:pointer;transition:transform .16s ease;text-align:center}
+.chapitem.open .chev{transform:rotate(90deg)}
+.chname{flex:1;min-width:0;font-weight:800;font-size:13.5px;color:var(--ink);text-align:left;line-height:1.25}
+.chnum{flex:none;font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.chapbox{flex:none;width:23px;height:23px;border:1.5px solid #cdc1a3;border-radius:6px;background:transparent;
+  display:inline-flex;align-items:center;justify-content:center;font:900 12px/1 inherit;color:var(--on-teal);cursor:pointer;padding:0}
+.chapbox.on{background:var(--teal);border-color:var(--teal)}
+.chapsecs{display:none;padding:0 0 10px 26px}
+.chapitem.open .chapsecs{display:block}
+.secln{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px dashed rgba(0,0,0,.07)}
+.secln .sn{flex:1;min-width:0;font-size:12px;font-weight:600;color:var(--muted);text-align:left;line-height:1.3;
+  direction:ltr;unicode-bidi:isolate;overflow-wrap:break-word}
+.secln .sn.ar{direction:rtl;text-align:right}
+.secln .sc{flex:none;font-size:12px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.secln .chapbox{width:21px;height:21px;border-radius:5px}
+.summary{margin:14px 0 0;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.summary .sbig{font:900 30px/1 inherit;color:var(--ink);font-variant-numeric:tabular-nums}
+.summary .slab{font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.summary .sfacts{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:12px}
+.summary .sfact span{display:block;font-size:11px;font-weight:700;color:var(--hint)}
+.summary .sfact b{display:block;font-size:12.5px;font-weight:800;color:var(--ink);margin-top:1px;line-height:1.3}
 .subjcard{transition:opacity .18s ease,filter .18s ease}
 .subjcard.dim{opacity:.45;filter:saturate(.55)}
 .subjcard.crisp{opacity:1;filter:none}
@@ -477,7 +547,7 @@ var modal = document.getElementById('modal');
 var toastEl = document.getElementById('toast');
 
 var mistakeMode = store.get('maro.mistmode.v1', 'repeat'); if(mistakeMode !== 'repeat' && mistakeMode !== 'log') mistakeMode = 'repeat';
-var state = { view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imp:'', src:'', sel:[], psrc:(store.get('maro.psrc.v1', 'mapoma') || 'mapoma') };
+var state = { show:(store.get('maro.show.v1','all') || 'all'), view:'home', kind:'moa', queue:[], total:0, flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imp:'', src:'', sel:[], psrc:(store.get('maro.psrc.v1', 'mapoma') || 'mapoma') };
 if(!pSrcInfo(state.psrc).ready) state.psrc = 'mapoma';
 
 window.MARO_SETMODE = function(m){
@@ -606,11 +676,9 @@ function updateSelUI(){
 }
 function selBar(){
   var n = selList().length;
-  return '<div class="row selbar">' +
-    '<button class="btn ghost" data-act="sel-all">Select all</button>' +
-    '<button class="btn ghost" data-act="sel-clear">Clear</button>' +
-    '<span class="muted" style="align-self:center" id="selcount">' + (n ? ar(n) + ' picked' : 'All chapters') + '</span>' +
-    '<button class="btn primary" data-act="start" style="flex:1;min-width:110px">Start</button></div>';
+  return '<div style="margin:16px 0 4px">' +
+    '<div style="margin-bottom:8px"><span class="muted" id="selcount">' + (n ? ar(n) + ' picked' : 'All chapters') + '</span></div>' +
+    '<button class="btn primary" data-act="start" style="width:100%;min-height:50px;font-weight:800;font-size:15px">Start</button></div>';
 }
 function chapterCounts(list){
   var out = {};
@@ -651,8 +719,40 @@ function subjectOf(ch, book, card){
   return 'Pharmacology';
 }
 
-function chapterRows(list, cnt, sel){
+function shownList(list){
+  var sh = state.show || 'all';
+  if(sh === 'new') return list.filter(function(c){ return !status[c.id]; });
+  if(sh === 'hard') return list.filter(function(c){ return isHard(c.id); });
+  if(sh === 'flagged'){
+    var ids = {};
+    flags.forEach(function(f){ ids[f.cardId] = 1; });
+    return list.filter(function(c){ return ids[c.id]; });
+  }
+  return list;
+}
+function showPills(list){
+  var n = { all: list.length, 'new': 0, hard: 0, flagged: 0 };
+  var fids = {}; flags.forEach(function(f){ fids[f.cardId] = 1; });
+  list.forEach(function(c){
+    if(!status[c.id]) n['new']++;
+    if(isHard(c.id)) n.hard++;
+    if(fids[c.id]) n.flagged++;
+  });
+  var cur = state.show || 'all';
+  var items = [['all','All cards',n.all],['new','New',n['new']],['hard','Hard',n.hard],['flagged','Flagged',n.flagged]];
+  return '<div class="showrow"><span class="shlab">Show</span>' + items.map(function(it){
+    return '<button class="pill' + (cur === it[0] ? ' on' : '') + '" data-act="pick-show" data-show="' + it[0] + '">' +
+      esc(it[1]) + ' <span class="pn">' + ar(it[2]) + '</span></button>';
+  }).join('') + '</div>';
+}
+function chapStyle(){
+  var m = /[?&]cs=(cards|index)/.exec(location.search || '');
+  return (m && m[1]) || 'cards';
+}
+function chapOpenSet(){ if(!state.openChaps) state.openChaps = {}; return state.openChaps; }
+function chapterRows(fullList, cnt, sel){
   var picked = sel || [];
+  var list = shownList(fullList);
   var chapters = [];
   list.forEach(function(c){ if(c.chapter && chapters.indexOf(c.chapter) < 0) chapters.push(c.chapter); });
   chapters.sort(sectionSort);
@@ -678,16 +778,52 @@ function chapterRows(list, cnt, sel){
     if(!groups[name]){ groups[name] = []; order.push(name); }
     groups[name].push(ch);
   });
-  var html = '<div class="subjcard allrow">' +
-    chapRow('', 'All chapters', list.length, picked.length === 0, deckKey('explain', '', '')) + '</div>' +
-    '<div class="chapscroll">';
-  order.forEach(function(name){
-    var rows = groups[name].map(function(ch){
-      return chapRow(ch, lab(ch), cnt[ch] || 0, picked.indexOf(ch) > -1, deckKey('explain', ch, ''));
-    }).join('');
-    html += '<div class="subjcard"><div class="subjhead">' + esc(name) + '</div><div class="subjrows">' + rows + '</div></div>';
+  window.__chapGroups = groups;
+  var open = chapOpenSet();
+  var html = showPills(fullList) + '<div class="chaplist ' + chapStyle() + '">' +
+    '<div class="chaphead"><span class="chaptitle">Chapters</span>' +
+    '<span class="chaplinks"><button class="lnk" data-act="sel-all">Select all</button>' +
+    '<button class="lnk" data-act="sel-clear">Clear all</button></span></div>';
+  order.forEach(function(name, ni){
+    var chs = groups[name];
+    var all = chs.every(function(ch){ return picked.indexOf(ch) > -1; });
+    var some = chs.some(function(ch){ return picked.indexOf(ch) > -1; });
+    var total = chs.reduce(function(n, ch){ return n + (cnt[ch] || 0); }, 0);
+    var knownN = 0;
+    list.forEach(function(c){ if(chs.indexOf(c.chapter) > -1 && status[c.id] === 'known') knownN++; });
+    var pct = total ? Math.round(knownN * 100 / total) : 0;
+    html += '<div class="chapitem' + (open[name] ? ' open' : '') + '">' +
+      '<div class="chaphead-row">' +
+      '<span class="idx">' + (ni + 1 < 10 ? '0' : '') + (ni + 1) + '</span>' +
+      '<button class="chev" data-act="toggle-chap" data-chap="' + esc(name) + '" aria-label="Expand ' + esc(name) + '">›</button>' +
+      '<button class="chname-wrap" data-act="toggle-chap" data-chap="' + esc(name) + '">' +
+      '<span class="ct">' + esc(name) + '</span>' +
+      '<span class="cn2">' + ar(total) + ' cards</span></button>' +
+      '<span class="progwrap"><span class="progbar"><span style="width:' + pct + '%"></span></span>' +
+      '<span class="ppct">' + ar(pct) + '% known</span></span>' +
+      '<button class="chapbox' + (all ? ' on' : '') + '" data-act="pick-chap" data-chap="' + esc(name) + '" aria-pressed="' + (all ? 'true' : 'false') + '" aria-label="Pick ' + esc(name) + '">' + (all ? '✓' : (some ? '–' : '')) + '</button>' +
+      '</div><div class="chapsecs">' +
+      chs.map(function(ch){
+        var on = picked.indexOf(ch) > -1;
+        var arabic = /[\u0600-\u06FF]/.test(lab(ch));
+        return '<div class="secln"><span class="sn' + (arabic ? ' ar' : '') + '">' + esc(lab(ch)) + '</span>' +
+          '<span class="sc">' + ar(cnt[ch] || 0) + '</span>' +
+          '<button class="chapbox' + (on ? ' on' : '') + '" data-act="pick-year" data-year="' + esc(ch) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '✓' : '') + '</button></div>';
+      }).join('') + '</div></div>';
   });
-  return html + '</div>';
+  return html + '</div>' + selSummary(order, groups, picked, cnt);
+}
+function selSummary(order, groups, picked, cnt){
+  var chapters = [];
+  order.forEach(function(name){ chapters = chapters.concat(groups[name]); });
+  var chosen = picked.length ? picked : chapters;
+  var n = chosen.reduce(function(a, ch){ return a + (cnt[ch] || 0); }, 0);
+  var names = picked.length ? order.filter(function(name){ return groups[name].some(function(ch){ return picked.indexOf(ch) > -1; }); }) : order;
+  return '<div class="summary"><div class="sbig">' + ar(n) + '</div><div class="slab">cards in your set</div>' +
+    '<div class="sfacts">' +
+    '<div class="sfact"><span>Mode</span><b>Repeat until known</b></div>' +
+    '<div class="sfact"><span>Chapters</span><b>' + esc(names.length ? names.join(', ') : 'None yet') + '</b></div>' +
+    '</div></div>';
 }
 function srcChip(val, text, n){
   return '<button class="btn ' + (state.src === val ? 'sel' : 'ghost') + ' impchip" data-act="pick-src" data-src="' + esc(val) + '">' +
@@ -1004,7 +1140,7 @@ function renderSetup(){
   var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button><span class="chip" id="cntchip">' + ar(list.length) + ' كارت</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
     (state.drug ? '<div class="row" style="margin:-2px 0 8px"><button class="btn ghost" data-act="all-drugs">كل الأدوية</button></div>' : '') +
-    '<p class="muted">اختار طريقة المذاكرة قبل ما تبدأ.</p>' + srcRow2 + impRow + (chapters.length ? selBar() : '') + chips +
+    '<p class="muted">اختار طريقة المذاكرة قبل ما تبدأ.</p>' + srcRow2 + impRow + chips + (chapters.length ? selBar() : '') +
     '<div class="panel"><h2>طريقة المذاكرة</h2>' +
     '<button class="modeopt ' + (state.mode === 'repeat' ? 'sel' : '') + '" data-act="mode" data-mode="repeat">' +
       '<span class="mt">كرر لحد ما أحفظ</span><span class="md">اللي تغلط فيه يرجع آخر الدور، ويفضل يرجع تاني لحد ما تعرفه. القسم ما يخلصش غير لما كل كروته تبقى معروفة.</span></button>' +
@@ -1094,7 +1230,7 @@ function renderKind(){
     var kcnt = chapterCounts(srcList);
     window.__chapCounts = kcnt; window.__chapAll = srcList.length;
     if(chipLab === 'الفصل'){
-      html += selBar() + '<div class="chapwrap" style="margin-bottom:12px">' + chapterRows(srcList, kcnt, selList()) + '</div>' + selBarFloat();
+      html += '<div class="chapwrap" style="margin-bottom:12px">' + chapterRows(srcList, kcnt, selList()) + '</div>' + selBar() + selBarFloat();
     } else {
       html += '<div class="row" style="margin-bottom:12px"><span class="muted" style="align-self:center">' + chipLab + ':</span>' +
         chipHTML(selList().length === 0, 'pick-year', '', chipAll, srcList.length) +
@@ -1607,15 +1743,36 @@ view.addEventListener('click', function(ev){
       var yi = selList().indexOf(yv);
       if(yi > -1) state.sel.splice(yi, 1); else state.sel.push(yv);
     }
-    updateSelUI(); return;
+    render(); return;
+  }
+  if(act === 'pick-show'){
+    state.show = el.getAttribute('data-show') || 'all';
+    store.set('maro.show.v1', state.show);
+    render(); return;
+  }
+  if(act === 'toggle-chap'){
+    var tc = el.getAttribute('data-chap') || '';
+    var os = chapOpenSet();
+    if(os[tc]) delete os[tc]; else os[tc] = 1;
+    render(); return;
+  }
+  if(act === 'pick-chap'){
+    var pc = el.getAttribute('data-chap') || '';
+    var pool = (window.__chapGroups || {})[pc] || [];
+    var pickedNow = selList();
+    var every = pool.every(function(ch){ return pickedNow.indexOf(ch) > -1; });
+    state.sel = every
+      ? pickedNow.filter(function(ch){ return pool.indexOf(ch) < 0; })
+      : pickedNow.concat(pool.filter(function(ch){ return pickedNow.indexOf(ch) < 0; }));
+    render(); return;
   }
   if(act === 'sel-all'){
     state.sel = chaptersOf(state.pendingKind && state.view === 'setup'
       ? ofKind(allCards(), state.pendingKind)
       : (state.kind === 'review' ? reviewCards() : (state.kind === 'all' ? allCards() : ofKind(allCards(), state.kind))));
-    updateSelUI(); return;
+    render(); return;
   }
-  if(act === 'sel-clear'){ state.sel = []; updateSelUI(); return; }
+  if(act === 'sel-clear'){ state.sel = []; render(); return; }
   if(act === 'only-hard'){
     state.onlyHard = !state.onlyHard;
     startRound(roundCards());
