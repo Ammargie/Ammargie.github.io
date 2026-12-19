@@ -92,13 +92,38 @@ p{margin:0 0 10px}
   body.landing .topbar .hbtn,body.landing .topbar .tctl,body.landing #acctBtn{display:none}
   .glink{border:0;background:none;color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;text-decoration:underline;padding:0}
 
+/* the hero: the two lines with the drawing beside them, then the two ways in */
+.banner.hero{display:block;border-radius:20px;border:1px solid var(--line);background:var(--card-grad);text-align:center;padding:28px 20px 24px;margin:0 0 14px}
+.banner.hero .herotop{display:flex;align-items:center;justify-content:center;gap:16px}
+.banner.hero .heroh{flex:0 1 auto;min-width:0;font-size:30px;line-height:1.18;font-weight:900;letter-spacing:-.9px;margin:0}
+.banner.hero .heroh em{font-style:italic;font-weight:800;color:var(--teal);letter-spacing:-.6px}
+.banner.hero .heroart{flex:0 0 108px;width:108px;height:92px;color:#a9761f;opacity:.95}
+.banner.hero .heroart svg{display:block;width:100%;height:100%;overflow:visible}
+.banner.hero .heros{font-size:14px;line-height:1.65;color:var(--muted);margin:12px auto 0;max-width:320px}
+[data-theme="dark"] .banner.hero .heroart{color:#c9a23f}
+@media (min-width:600px){
+  .banner.hero{padding:32px 24px 26px}
+  .banner.hero .herotop{gap:26px}
+  .banner.hero .heroh{font-size:36px}
+  .banner.hero .heroart{flex:0 0 126px;width:126px;height:88px}
+  .banner.hero .heros{font-size:15px;max-width:420px}
+}
+@media (prefers-reduced-motion: no-preference){
+  .banner.hero .heroart .hcard{transform-box:fill-box;transform-origin:center;animation:hcard 4s ease-in-out infinite}
+  .banner.hero .heroart .hhead{transform-box:fill-box;transform-origin:center;animation:hhead 4s ease-in-out infinite}
+  @keyframes hcard{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+  @keyframes hhead{0%,100%{transform:translateY(0)}50%{transform:translateY(1.6px)}}
+}
+
 @media (max-width:430px){
   .bname{display:inline}
   /* the home hero: two lines, one short line under it, then the two ways in */
-  .banner.hero{display:block;padding:30px 20px 26px;border-radius:20px;border:1px solid var(--line);background:var(--card-grad);text-align:center;margin:0 0 14px}
-  .banner.hero .heroh{font-size:29px;line-height:1.18;font-weight:900;letter-spacing:-1px;margin:0}
-  .banner.hero .heroh em{font-style:italic;font-weight:800;color:var(--teal);letter-spacing:-.8px}
-  .banner.hero .heros{font-size:13.5px;line-height:1.65;color:var(--muted);margin:12px auto 0;max-width:290px}
+  .banner.hero{padding:26px 18px 22px}
+  .banner.hero .herotop{gap:10px}
+  .banner.hero .heroart{flex:0 0 74px;width:74px;height:64px}
+  .banner.hero .heroh{font-size:29px;letter-spacing:-1px}
+  .banner.hero .heroh em{letter-spacing:-.8px}
+  .banner.hero .heros{max-width:290px}
 
 
   .topbar{gap:4px 5px}
@@ -1350,6 +1375,25 @@ function cardSection(c){
   if(c.kind === 'tarek') return 'tarek';
   return c.src || 'moussa';
 }
+/* the hero drawing: the same line figure as the climb, sitting at his desk with a card in hand */
+function heroArt(){
+  return '<div class="heroart" aria-hidden="true">' +
+    '<svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M14 78h92"/>' +
+      '<path d="M23 78v17M97 78v17"/>' +
+      '<g class="hhead"><circle cx="50" cy="42" r="9.5"/>' +
+        '<path d="M50 51.5V70" /></g>' +
+      '<path d="M50 56l15 12" />' +
+      '<path d="M50 70l-7 8M50 70l8 8" />' +
+      '<path d="M38 78h18" />' +
+      '<path d="M42 78v15M54 78v15" />' +
+      '<rect x="70" y="65" width="24" height="13" rx="2.5" />' +
+      '<path d="M70 65l24 13M94 65l-24 13" opacity=".45" />' +
+      '<g class="hcard"><rect x="62" y="30" width="17" height="12" rx="2.5" />' +
+        '<path d="M62 30l17 12M79 30l-17 12" opacity=".45" /></g>' +
+      '<path d="M88 24l3-4M97 30h3M86 15v-3" opacity=".7" />' +
+    '</svg></div>';
+}
 function renderHome(){
   var cards = allCards();
   var yCards = cards.filter(cardInYear);
@@ -1361,7 +1405,10 @@ function renderHome(){
   var chapters = 0, seenCh = {};
   EXPLAIN.forEach(function(e){ if(e.sec && !seenCh[e.sec]){ seenCh[e.sec] = 1; chapters++; } });
   var html = '<div class="banner hero">' +
+    '<div class="herotop">' +
     '<h1 class="heroh">Know it cold.<br><em>Walk in ready.</em></h1>' +
+    heroArt() +
+    '</div>' +
     '<p class="heros">Your own cards, your own pace. What you miss comes back until it sticks.</p>' +
     '</div>' +
     '<p class="muted">Pick a section and flip each card to see the answer. What you forget comes back at the end of the section, and a section only finishes when you know all of its cards.</p>' +
