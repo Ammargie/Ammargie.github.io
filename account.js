@@ -15,22 +15,40 @@ var sb = window.supabase.createClient(SB_URL, SB_KEY, {
 
 /* ---------------- helpers ---------------- */
 var ARD = '٠١٢٣٤٥٦٧٨٩';
-function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
+function ar(n){ if(document.documentElement.getAttribute('data-lang') === 'en') return String(n); return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 function byId(id){ return document.getElementById(id); }
 function toast(m){ try{ MARO.toast(m); }catch(e){} }
 function go(v){ MARO.state.view = v; MARO.render(); }
 function avSrc(a){ return 'avatars/' + (AVATARS.indexOf(a) > -1 ? a : 'a1') + '.png'; }
+function enNow(){ return document.documentElement.getAttribute('data-lang') === 'en'; }
 function when(iso){
   if(!iso) return '';
   var t = new Date(iso).getTime();
   if(!t) return '';
   var d = Math.floor((Date.now() - t) / 86400000);
+  if(enNow()){
+    if(d <= 0) return 'today';
+    if(d === 1) return 'yesterday';
+    if(d < 30) return d + ' days ago';
+    return Math.floor(d / 30) + ' months ago';
+  }
   if(d <= 0) return 'النهاردة';
   if(d === 1) return 'امبارح';
   if(d < 30) return 'من ' + ar(d) + ' يوم';
   return ar(Math.floor(d / 30)) + ' شهر';
 }
+function i18nNow(root){ try{ if(window.MARO_I18N) window.MARO_I18N(root || document.body); }catch(e){} }
+
+var SEC_NAME = {};
+(function(){
+  var ex = window.EXPLAIN || [];
+  ex.forEach(function(e){
+    var m = /^SECTION\s+(\d+)\s*:\s*(.+)$/.exec(e.sec || '');
+    if(m) SEC_NAME['SECTION ' + m[1]] = m[2].trim();
+  });
+})();
+function chapterLabel(ch){ return SEC_NAME[ch] || ch; }
 
 var css = ''
 + '.av{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:var(--card-2);display:block}'
@@ -65,6 +83,12 @@ var css = ''
 + '.statbox span{font-size:13px;color:var(--muted)}'
 + '.mini-av{display:flex;align-items:center;gap:8px}'
 + 'body.acctview #topnote{display:none}'
++ '.rank{width:22px;font-weight:800;color:var(--teal-d);font-size:15px;text-align:center}'
++ '.cmprow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}'
++ '.cmprow:last-of-type{border-bottom:0}'
++ '.cmprow .cn{flex:1;min-width:0;font-weight:700;direction:ltr;text-align:right;unicode-bidi:isolate;font-size:13.5px;letter-spacing:.2px}'
++ '.cmprow .cv{font-weight:800;color:var(--teal-d);white-space:nowrap}'
++ '.cmprow .cv i{font-style:normal;font-weight:600;color:var(--muted);font-size:12.5px}'
 + '@media (prefers-reduced-motion: reduce){.avopt{transition:none!important}}';
 (function(){ var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); })();
 
@@ -151,6 +175,12 @@ function loadProfile(){
 /* ---------------- sync ---------------- */
 var pushTimer = null, dirty = false, lastPull = 0;
 
+var SENT_KEY = 'maro.sent.v1';
+function getSent(){
+  try{ var v = JSON.parse(localStorage.getItem(SENT_KEY) || '{}'); return (v && typeof v === 'object') ? v : {}; }catch(e){ return {}; }
+}
+function setSent(o){ try{ localStorage.setItem(SENT_KEY, JSON.stringify(o || {})); }catch(e){} }
+
 function acctTag(){ try{ return localStorage.getItem('maro.acct.v1') || ''; }catch(e){ return ''; } }
 function setAcctTag(uid){ try{ localStorage.setItem('maro.acct.v1', uid); }catch(e){} }
 function stashLocal(uid){ try{ localStorage.setItem('maro.stash.' + uid, JSON.stringify(localSnap())); }catch(e){} }
@@ -159,7 +189,7 @@ function unstash(uid){ try{ var raw = localStorage.getItem('maro.stash.' + uid);
 function localSnap(){
   var l = MARO.local ? MARO.local() : {};
   return { v: 1, cards: l.cards || [], hard: l.hard || [], review: l.review || [],
-           status: l.status || {}, at: l.at || {}, updated: Date.now() };
+           status: l.status || {}, at: l.at || {}, sent: getSent(), updated: Date.now() };
 }
 function uniq(a){
   var seen = {}, out = [];
@@ -184,18 +214,26 @@ function mergeSnaps(remote, local){
     else status[id] = l || r;
     at[id] = Math.max(la[id] || 0, ra[id] || 0);
   });
+  var sent = {}, lsent = local.sent || {}, rsent = remote.sent || {};
+  Object.keys(lsent).concat(Object.keys(rsent)).forEach(function(uid){
+    var l = lsent[uid], r = rsent[uid];
+    if(!l) sent[uid] = r;
+    else if(!r) sent[uid] = l;
+    else sent[uid] = ((l.at || 0) >= (r.at || 0)) ? l : r;
+  });
   return {
     v: 1,
     cards: unionById(local.cards || [], remote.cards || []),
     hard: uniq((local.hard || []).concat(remote.hard || [])),
     review: uniq((local.review || []).concat(remote.review || [])),
-    status: status, at: at, updated: Date.now()
+    status: status, at: at, sent: sent, updated: Date.now()
   };
 }
 
 function applySnap(snap){
   if(!snap || !MARO.setLocal) return;
   applying = true;
+  setSent(snap.sent || {});
   try{
     MARO.setLocal({ cards: snap.cards || [], hard: snap.hard || [], review: snap.review || [], status: snap.status || {}, at: snap.at || {} });
   } finally { applying = false; }
@@ -323,18 +361,23 @@ function accountHTML(){
 function friendsHTML(){
   if(!session) return '<h1>أصدقائي</h1><div class="panel"><p class="muted">محتاج تعمل حساب الأول.</p><button class="btn primary" data-a="account">دخول / حساب جديد</button></div>';
   return '<h1>أصدقائي</h1>' +
+    '<div class="panel"><h2>الترتيب النهاردة</h2><div id="fr-rank"><p class="muted">بيحمّل…</p></div>' +
+    '<p class="muted" style="margin-top:8px">مين حلّ أكتر النهاردة، ومعاه كام معروف وكام باقي. أنت وأصحابك بس.</p></div>' +
+    '<div class="panel"><h2>صعب جالك من أصحابك</h2><div id="fr-sent"><p class="muted">بيحمّل…</p></div></div>' +
     '<div class="panel"><h2>دوّر على صاحبك</h2>' +
     '<p class="muted">اكتب اسمه في الموقع (مش الإيميل).</p>' +
     '<input class="inp" id="fr-q" type="text" placeholder="اسم المستخدم" style="direction:rtl;text-align:right">' +
     '<div class="row" style="margin-top:10px"><button class="btn secondary" data-a="search-friends">دوّر</button></div>' +
     '<div id="fr-results"></div></div>' +
     '<div class="panel"><h2>طلبات جاتلك</h2><div id="fr-incoming"><p class="muted">بيحمّل…</p></div></div>' +
-    '<div class="panel"><h2>أصحابك</h2><div id="fr-list"><p class="muted">بيحمّل…</p></div></div>' +
+    '<div class="panel"><h2>أصحابك</h2><div id="fr-list"><p class="muted">بيحمّل…</p></div><div id="fr-cmp"></div></div>' +
     '<div class="row"><button class="btn ghost" data-a="account">رجوع لحسابك</button><button class="btn ghost" data-act="home">الرئيسية</button></div>';
 }
 
 function loadFriends(){
   if(!session) return;
+  loadRank();
+  loadSent();
   sb.from('friendships').select('id,requester,addressee,status,created_at').then(function(r){
     if(r.error){ paintFriends({ error: r.error.message }); return; }
     var rows = r.data || [];
@@ -388,10 +431,118 @@ function paintFriends(opt){
     }
     html += friendsCache.friends.length ? friendsCache.friends.map(function(x){
       var uid = other(x);
-      return personRow(pm[uid], uid, '<button class="btn ghost" data-a="unfriend" data-id="' + esc(x.id) + '">شيل</button>');
+      var name = (pm[uid] && pm[uid].username) || '';
+      return personRow(pm[uid], uid,
+        '<button class="btn ghost" data-a="compare" data-id="' + esc(uid) + '" data-name="' + esc(name) + '">الفصول</button>' +
+        '<button class="btn ghost" data-a="unfriend" data-id="' + esc(x.id) + '">شيل</button>');
     }).join('') : '<p class="muted">لسه مفيش أصحاب. دوّر على اسم صاحبك فوق.</p>';
     list.innerHTML = html;
   }
+}
+
+/* ---- who solved more today ---- */
+function loadRank(){
+  if(!session) return;
+  var box = byId('fr-rank'); if(!box) return;
+  var start = new Date(); start.setHours(0, 0, 0, 0);
+  sb.rpc('friends_progress', { since_ms: start.getTime() }).then(function(r){
+    if(r.error){ box.innerHTML = '<p class="muted">مش قادر أجيب الأرقام: ' + esc(r.error.message) + '</p>'; return; }
+    var rows = r.data || [];
+    if(!rows.length){ box.innerHTML = '<p class="muted">مفيش أرقام لسه.</p>'; return; }
+    var base = MARO.cards().length - (MARO.local().cards || []).length;
+    rows = rows.slice().sort(function(a, b){
+      return (b.n_today - a.n_today) || (b.n_known - a.n_known);
+    });
+    var me = session.user.id;
+    box.innerHTML = rows.map(function(u, i){
+      var total = base + (u.n_custom || 0);
+      var left = Math.max(0, total - u.n_known);
+      return '<div class="lrow"><span class="rank">' + ar(i + 1) + '</span>' +
+        '<img class="av sm" src="' + avSrc(u.av) + '" alt="">' +
+        '<div class="who"><b>' + esc(u.uname || 'مستخدم جديد') + (u.u_id === me ? ' <span class="chip">أنت</span>' : '') + '</b>' +
+        '<span>النهاردة ' + ar(u.n_today) + ' · معروف ' + ar(u.n_known) + ' · باقي ' + ar(left) + '</span></div></div>';
+    }).join('');
+  });
+}
+
+/* ---- hard cards friends sent me ---- */
+function loadSent(){
+  if(!session) return;
+  var box = byId('fr-sent'); if(!box) return;
+  sb.rpc('friends_sent').then(function(r){
+    if(r.error){ box.innerHTML = '<p class="muted">' + esc(r.error.message) + '</p>'; return; }
+    var rows = (r.data || []).filter(function(x){ return x.ids && x.ids.length; });
+    if(!rows.length){ box.innerHTML = '<p class="muted">مفيش حد بعتلك صعبه لسه. لما صاحبك يدوس «ابعتله صعبي» هتلاقيه هنا.</p>'; return; }
+    box.innerHTML = rows.map(function(x){
+      return '<div class="lrow"><img class="av" src="' + avSrc(x.av) + '" alt="">' +
+        '<div class="who"><b>' + esc(x.uname || 'مستخدم جديد') + '</b>' +
+        '<span>' + ar((x.ids || []).length) + ' كارت صعب' + (x.sent_at ? ' · ' + when(new Date(x.sent_at).toISOString()) : '') + '</span></div>' +
+        '<button class="btn secondary" data-a="take-sent" data-id="' + esc(x.from_user) + '">ضيفهم للمراجعة</button></div>';
+    }).join('');
+  });
+}
+
+function takeSent(uid){
+  sb.rpc('friends_sent').then(function(r){
+    var row = (r.data || []).filter(function(x){ return x.from_user === uid; })[0];
+    if(!row || !row.ids || !row.ids.length){ toast('مفيش كروت.'); return; }
+    var review = (MARO.local().review || []).slice();
+    var added = 0;
+    row.ids.forEach(function(id){ if(review.indexOf(id) < 0){ review.push(id); added++; } });
+    MARO.setLocal({ review: review });
+    queuePush();
+    toast('اتضاف ' + ar(added) + ' كارت لقائمة المراجعة.');
+    loadSent();
+  });
+}
+
+function sendHard(uid, name){
+  var hard = MARO.local().hard || [];
+  if(!hard.length){ toast('مفيش عندك كروت معلّمة صعب.'); return; }
+  var sent = getSent();
+  sent[uid] = { ids: hard.slice(), at: Date.now() };
+  setSent(sent);
+  queuePush();
+  toast('اتبعت ' + ar(hard.length) + ' كارت صعب' + (name ? ' لـ' + name : '') + '.');
+}
+
+/* ---- one friend, chapter by chapter ---- */
+function showCompare(uid, name){
+  var box = byId('fr-cmp'); if(!box) return;
+  box.innerHTML = '<div class="panel"><h2>مقارنة الفصول</h2><p class="muted">بيحمّل…</p></div>';
+  var loc = MARO.local();
+  var mine = {};
+  Object.keys(loc.status || {}).forEach(function(k){ if(loc.status[k] === 'known') mine[k] = 1; });
+  sb.rpc('friend_known', { target: uid }).then(function(r){
+    if(r.error){
+      box.innerHTML = '<div class="panel"><h2>مقارنة الفصول</h2><p class="muted">' + esc(errText(r.error)) + '</p></div>';
+      return;
+    }
+    var theirs = {};
+    (r.data || []).forEach(function(id){ theirs[id] = 1; });
+    var tot = {}, myK = {}, thK = {}, order = [];
+    MARO.cards().forEach(function(c){
+      var ch = c.chapter || 'أخرى';
+      if(!tot[ch]){ tot[ch] = 0; myK[ch] = 0; thK[ch] = 0; order.push(ch); }
+      tot[ch]++;
+      if(mine[c.id]) myK[ch]++;
+      if(theirs[c.id]) thK[ch]++;
+    });
+    order.sort(function(a, b){
+      var na = /SECTION\s+(\d+)/.exec(a), nb = /SECTION\s+(\d+)/.exec(b);
+      if(na && nb) return (+na[1]) - (+nb[1]);
+      if(na) return -1; if(nb) return 1; return 0;
+    });
+    box.innerHTML = '<div class="panel"><h2>مقارنة الفصول' + (name ? ' — ' + esc(name) : '') + '</h2>' +
+      '<p class="muted">الفصل · أنت / هو · من إجمالي كام</p>' +
+      order.map(function(ch){
+        return '<div class="cmprow"><span class="cn">' + esc(chapterLabel(ch)) + '</span>' +
+          '<span class="cv">' + ar(myK[ch]) + ' / ' + ar(thK[ch]) + ' <i>من ' + ar(tot[ch]) + '</i></span></div>';
+      }).join('') +
+      '<div class="row" style="margin-top:14px"><button class="btn secondary" data-a="send-hard" data-id="' + esc(uid) + '" data-name="' + esc(name || '') + '">ابعتله صعبي</button>' +
+      '<button class="btn ghost" data-a="close-cmp">قفل</button></div></div>';
+    try{ box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }catch(e){}
+  });
 }
 
 function paintResults(rows, q){
@@ -651,6 +802,10 @@ document.addEventListener('click', function(ev){
   if(a === 'accept'){ setFriendStatus(el.getAttribute('data-id'), 'accepted'); return; }
   if(a === 'decline'){ removeFriend(el.getAttribute('data-id')); return; }
   if(a === 'unfriend'){ removeFriend(el.getAttribute('data-id')); return; }
+  if(a === 'compare'){ showCompare(el.getAttribute('data-id'), el.getAttribute('data-name')); return; }
+  if(a === 'close-cmp'){ var c = byId('fr-cmp'); if(c) c.innerHTML = ''; return; }
+  if(a === 'send-hard'){ sendHard(el.getAttribute('data-id'), el.getAttribute('data-name')); return; }
+  if(a === 'take-sent'){ takeSent(el.getAttribute('data-id')); return; }
 });
 
 /* keep two devices close: pull when the tab comes back, push anything pending */

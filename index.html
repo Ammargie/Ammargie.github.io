@@ -103,6 +103,15 @@ p{margin:0 0 10px}
 .row.two>.btn{flex:1}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .chip{background:var(--teal-soft);color:var(--teal-d);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+.btn .cnum{font-size:12px;font-weight:800;opacity:.6;margin-inline-start:5px}
+.chapwrap{display:flex;flex-direction:column;gap:8px;margin:8px 0 6px}
+.chapbtn{display:flex;align-items:center;gap:10px;width:100%;font-family:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;color:inherit;transition:border-color .12s ease,background .12s ease}
+.chapbtn .cc{order:1;font-size:13px;font-weight:800;color:var(--muted);min-width:36px;text-align:center;background:var(--card-2);border-radius:8px;padding:2px 6px;flex:none}
+.chapbtn .cn{order:2;flex:1;font-size:14px;font-weight:700;direction:ltr;text-align:left;unicode-bidi:isolate;letter-spacing:.2px;line-height:1.35}
+.chapbtn .cn.ar{direction:rtl;text-align:right;font-size:15px}
+.chapbtn.sel{border-color:var(--teal);background:var(--sel-bg);box-shadow:0 0 0 1px var(--teal) inset}
+.chapbtn.sel .cc{color:var(--teal-d);background:var(--teal-soft)}
+.chapbtn:active{transform:scale(.995)}
 .progress{height:8px;background:var(--track);border-radius:999px;overflow:hidden;margin:8px 0 16px}
 .progress>span{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .3s ease}
 .card{
@@ -179,6 +188,12 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
   try { var raw = localStorage.getItem('maro.theme.v1'); t = raw ? JSON.parse(raw) : null; } catch(e) {}
   if(t !== 'dark' && t !== 'light'){ t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
   document.documentElement.setAttribute('data-theme', t);
+  var l = null;
+  try { l = localStorage.getItem('maro.lang.v1'); } catch(e) {}
+  if(l !== 'en' && l !== 'ar'){ l = 'ar'; }
+  document.documentElement.setAttribute('data-lang', l);
+  document.documentElement.setAttribute('lang', l);
+  document.documentElement.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
 })();
 </script>
 </head>
@@ -186,7 +201,7 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 <div class="wrap">
   <div class="topbar noprint">
     <span class="brand">عمار / MARO</span>
-    <span style="display:flex;align-items:center;gap:8px"><button class="btn ghost" id="themeBtn" type="button" aria-label="تبديل الوضع">ليلي</button><span class="muted" id="topnote"></span></span>
+    <span style="display:flex;align-items:center;gap:8px"><button class="btn ghost" id="langBtn" type="button" aria-label="Language">EN</button><button class="btn ghost" id="themeBtn" type="button" aria-label="تبديل الوضع">ليلي</button><span class="muted" id="topnote"></span></span>
   </div>
   <div id="view"></div>
 </div>
@@ -195,6 +210,7 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 <div id="toast" class="toast" hidden></div>
 <div id="pdfstage" aria-hidden="true"></div>
 <script src="deck.js"></script>
+<script src="i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -209,7 +225,8 @@ var KINDS = [
   {kind:'patho', label:'PATHO', ar:'باثولوجي', prompt:'اشرح', important:true}
 ];
 var ARD = '٠١٢٣٤٥٦٧٨٩';
-function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
+function langNow(){ return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'ar'; }
+function ar(n){ if(langNow() === 'en') return String(n); return String(n).replace(/[0-9]/g, function(d){ return ARD[+d]; }); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 var store = {
   get: function(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
@@ -236,6 +253,40 @@ function addReview(id){ if(id && reviewIds.indexOf(id) < 0){ reviewIds.push(id);
 function reviewCards(){ var ids = reviewIds.slice(); return allCards().filter(function(c){ return ids.indexOf(c.id) > -1; }); }
 function kindInfo(k){ for(var i=0;i<KINDS.length;i++){ if(KINDS[i].kind===k) return KINDS[i]; } return KINDS[0]; }
 function isHard(id){ return hardIds.indexOf(id) > -1; }
+
+var SEC_NAME = {};
+EXPLAIN.forEach(function(e){
+  var m = /^SECTION\s+(\d+)\s*:\s*(.+)$/.exec(e.sec || '');
+  if(m) SEC_NAME['SECTION ' + m[1]] = m[2].trim();
+});
+function chapterLabel(ch){ return SEC_NAME[ch] || ch; }
+function chapterCounts(list){
+  var out = {};
+  list.forEach(function(c){ if(c.chapter) out[c.chapter] = (out[c.chapter] || 0) + 1; });
+  return out;
+}
+function sectionSort(a, b){
+  var na = /SECTION\s+(\d+)/.exec(a), nb = /SECTION\s+(\d+)/.exec(b);
+  if(na && nb) return (+na[1]) - (+nb[1]);
+  if(na) return -1; if(nb) return 1; return 0;
+}
+function chapRow(val, text, count, isSel){
+  var arabic = /[\u0600-\u06FF]/.test(text);
+  return '<button class="chapbtn' + (isSel ? ' sel' : '') + '" data-act="pick-year" data-year="' + esc(val) + '">' +
+    '<span class="cc">' + ar(count) + '</span><span class="cn' + (arabic ? ' ar' : '') + '">' + esc(text) + '</span></button>';
+}
+function chapterRows(list, cnt, sel){
+  var chapters = [];
+  list.forEach(function(c){ if(c.chapter && chapters.indexOf(c.chapter) < 0) chapters.push(c.chapter); });
+  chapters.sort(sectionSort);
+  var html = chapRow('', 'كل الفصول', list.length, sel === '');
+  chapters.forEach(function(ch){ html += chapRow(ch, chapterLabel(ch), cnt[ch] || 0, sel === ch); });
+  return html;
+}
+function chipHTML(isSel, act, val, text, count){
+  return '<button class="btn ' + (isSel ? 'sel' : 'ghost') + '" data-act="' + act + '" data-year="' + esc(val) + '">' +
+    esc(text) + (count == null ? '' : ' <span class="cnum">' + ar(count) + '</span>') + '</button>';
+}
 
 function allCards(){
   var out = [];
@@ -281,6 +332,7 @@ function toggleTheme(){
 
 function toast(msg){
   toastEl.textContent = msg;
+  if(window.MARO_I18N) window.MARO_I18N(toastEl);
   toastEl.hidden = false;
   clearTimeout(toast._t);
   toast._t = setTimeout(function(){ toastEl.hidden = true; }, 2600);
@@ -294,12 +346,13 @@ function statsFor(cards, k){
 
 function render(){
   modal.hidden = true;
-  if(window.MARO_VIEW && window.MARO_VIEW(state.view, view)){ try{ window.scrollTo(0,0); }catch(e){} return; }
+  if(window.MARO_VIEW && window.MARO_VIEW(state.view, view)){ try{ window.scrollTo(0,0); }catch(e){} if(window.MARO_I18N) window.MARO_I18N(document.body); return; }
   if(state.view === 'home') renderHome();
   else if(state.view === 'sheet') renderSheet();
   else if(state.view === 'setup') renderSetup();
   else if(state.view === 'review') renderReview();
   else renderKind();
+  if(window.MARO_I18N) window.MARO_I18N(document.body);
   window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
 }
 
@@ -381,10 +434,15 @@ function renderSetup(){
   var chips = '';
   if(chapters.length){
     var lab = /SECTION/.test(chapters[0]) ? 'الفصل' : 'السنة';
-    chips = '<div class="row" style="margin:6px 0 4px"><span class="muted" style="align-self:center">' + lab + ':</span>' +
-      '<button class="btn ' + (state.year === '' ? 'sel' : 'ghost') + '" data-act="pick-year" data-year="">' + (lab === 'الفصل' ? 'كل الفصول' : 'كل السنين') + '</button>' +
-      chapters.map(function(y){ return '<button class="btn ' + (state.year === y ? 'sel' : 'ghost') + '" data-act="pick-year" data-year="' + esc(y) + '">' + esc(y) + '</button>'; }).join('') +
-      '</div>';
+    var cnt = chapterCounts(list);
+    if(lab === 'الفصل'){
+      chips = '<div class="chapwrap">' + chapterRows(list, cnt, state.year) + '</div>';
+    } else {
+      chips = '<div class="row" style="margin:6px 0 4px"><span class="muted" style="align-self:center">' + lab + ':</span>' +
+        chipHTML(state.year === '', 'pick-year', '', 'كل السنين', list.length) +
+        chapters.map(function(y){ return chipHTML(state.year === y, 'pick-year', y, chapterLabel(y), cnt[y] || 0); }).join('') +
+        '</div>';
+    }
   }
   var html = '<div class="bar"><button class="btn ghost" data-act="home">كل الأقسام</button><span class="chip">' + ar(list.length) + ' كارت</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
@@ -446,14 +504,15 @@ function renderKind(){
   if(state.kind === 'patho' || years.length){
     var chipLab = years.length && /SECTION/.test(years[0]) ? 'الفصل' : 'السنة';
     var chipAll = chipLab === 'الفصل' ? 'كل الفصول' : 'كل السنين';
+    var kcnt = chapterCounts(allOfKind);
     if(chipLab === 'الفصل'){
-      var sel = state.year ? allOfKind.filter(function(c){ return c.chapter === state.year; })[0] : null;
-      html += '<p class="muted" style="margin:-4px 0 8px">' + (sel ? esc(sel.chapterFull) : 'Dr. Moussa / VIP Academy — Endocrine Pharmacology · كل الفصول') + '</p>';
+      html += '<div class="chapwrap" style="margin-bottom:12px">' + chapterRows(allOfKind, kcnt, state.year) + '</div>';
+    } else {
+      html += '<div class="row" style="margin-bottom:12px"><span class="muted" style="align-self:center">' + chipLab + ':</span>' +
+        chipHTML(state.year === '', 'pick-year', '', chipAll, allOfKind.length) +
+        years.map(function(y){ return chipHTML(state.year === y, 'pick-year', y, chapterLabel(y), kcnt[y] || 0); }).join('') +
+        '</div>';
     }
-    html += '<div class="row" style="margin-bottom:12px"><span class="muted" style="align-self:center">' + chipLab + ':</span>' +
-      '<button class="btn ' + (state.year === '' ? 'sel' : 'ghost') + '" data-act="pick-year" data-year="">' + chipAll + '</button>' +
-      years.map(function(y){ return '<button class="btn ' + (state.year === y ? 'sel' : 'ghost') + '" data-act="pick-year" data-year="' + esc(y) + '">' + esc(y) + '</button>'; }).join('') +
-      '</div>';
   }
   var current = state.queue.length ? byId(cards, state.queue[0]) : null;
   var done = state.total > 0 && state.queue.length === 0;
@@ -703,6 +762,7 @@ function showReminder(card){
   html += '<div class="row" style="margin-top:16px"><button class="btn secondary" data-act="close-modal">اقفل</button></div></div></div>';
   modal.innerHTML = html;
   modal.hidden = false;
+  if(window.MARO_I18N) window.MARO_I18N(modal);
 }
 modal.addEventListener('click', function(ev){
   var el = ev.target.closest('[data-act]');
@@ -851,7 +911,23 @@ function printSheet(list){
   }, 300);
 }
 
+function setLang(l){
+  l = (l === 'en') ? 'en' : 'ar';
+  try{ localStorage.setItem('maro.lang.v1', l); }catch(e){}
+  document.documentElement.setAttribute('data-lang', l);
+  document.documentElement.setAttribute('lang', l);
+  document.documentElement.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
+  paintLangBtn();
+  render();
+}
+function paintLangBtn(){
+  var b = document.getElementById('langBtn');
+  if(b) b.textContent = langNow() === 'en' ? 'AR' : 'EN';
+}
+function toggleLang(){ setLang(langNow() === 'en' ? 'ar' : 'en'); }
+
 window.MARO = {cards: allCards, hard: hardCards, buildPages: buildPdfPages, pdf: makePDF, theme: applyTheme,
+  lang: langNow, setLang: setLang,
   state: state, render: render, toast: toast, kindInfo: kindInfo,
   local: function(){ return {cards: mine, hard: hardIds, status: status, at: statusAt, review: reviewIds}; },
   setLocal: function(o){
@@ -866,6 +942,8 @@ window.MARO = {cards: allCards, hard: hardCards, buildPages: buildPdfPages, pdf:
   }};
 applyTheme(themeNow());
 document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+document.getElementById('langBtn').addEventListener('click', toggleLang);
+paintLangBtn();
 render();
 })();
 </script>
