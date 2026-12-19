@@ -162,9 +162,9 @@ p{margin:0 0 10px}
 .dialog .box .lab{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--teal-d);margin-bottom:4px}
 .dialog .box .block p{margin:0;font-size:15.5px;line-height:1.7}
 .chapwrap{display:block;margin:8px 0 4px}
-.chapscroll{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;overflow-y:visible;scroll-snap-type:x proximity;
+.chapscroll{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;
   -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;
-  padding:2px 2px 12px;margin:0 -2px}
+  padding:2px 2px 12px;margin:0 -2px;transition:height .18s ease}
 .chapscroll::-webkit-scrollbar{display:none}
 .subjcard{flex:0 0 min(78vw,330px);scroll-snap-align:start;background:var(--card);
   border:1px solid rgba(0,0,0,.05);border-radius:20px;box-shadow:0 10px 26px rgba(20,20,25,.08);
@@ -501,6 +501,31 @@ function chaptersOf(list){
   list.forEach(function(c){ if(c.chapter && out.indexOf(c.chapter) < 0) out.push(c.chapter); });
   return out;
 }
+function sizeStrip(){
+  var wrap = document.querySelector('.chapscroll');
+  if(!wrap) return;
+  var cards = wrap.querySelectorAll('.subjcard');
+  if(!cards.length) return;
+  var x = wrap.scrollLeft, best = null, bestD = Infinity;
+  for(var i = 0; i < cards.length; i++){
+    var d = Math.abs(cards[i].offsetLeft - x);
+    if(d < bestD){ bestD = d; best = cards[i]; }
+  }
+  if(best) wrap.style.height = best.offsetHeight + 'px';
+}
+function bindStrip(){
+  var wrap = document.querySelector('.chapscroll');
+  if(!wrap || wrap.dataset.sized) return;
+  wrap.dataset.sized = '1';
+  var queued = false;
+  wrap.addEventListener('scroll', function(){
+    if(queued) return;
+    queued = true;
+    requestAnimationFrame(function(){ queued = false; sizeStrip(); });
+  }, {passive:true});
+  window.addEventListener('resize', sizeStrip);
+  sizeStrip();
+}
 function selBarFloat(){
   return '<div class="selstart" id="selstart" hidden>' +
     '<button class="btn primary sstart" data-act="start" id="selstartbtn">Start</button></div>';
@@ -739,6 +764,7 @@ function render(){
   if(state.view === 'kind' && state.queue.length){ rememberPos(); }
   if(window.MARO_I18N) window.MARO_I18N(document.body);
   if(document.getElementById('selstart')) updateSelUI();
+  bindStrip();
   window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
 }
 
