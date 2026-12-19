@@ -2553,8 +2553,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "General Anesthetics",
   "book": "book p.28",
   "img": "pages/m/cn/p-09.webp",
-  "moa": "↓ RyR1 Ca²⁺ release",
-  "uses": "malignant hyperthermia"
+  "moa": "Dantrolene ↓ Ca²⁺ release from the sarcoplasmic reticulum.",
+  "uses": "Malignant hyperthermia: heritable skeletal muscle disorder triggered by volatile anesthetics and succinylcholine — muscle rigidity, hyperthermia, tachycardia, hypercapnia, hyperkalemia, metabolic acidosis (↑ free cytosolic Ca²⁺ in skeletal muscle, mutation in RyR1 gene). Treatment: dantrolene, cooling, electrolyte/acid-base correction; genetic counseling for family members."
  },
  {
   "id": "mm-nitrous-oxide",
@@ -2563,8 +2563,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "General Anesthetics",
   "book": "book p.29",
   "img": "pages/m/cn/p-09.webp",
-  "moa": "weak anaesthetic, analgesic",
-  "uses": "dental operations; labour analgesia"
+  "moa": "Inhaled anesthetic: potentiates GABAA Cl⁻ channels (major inhibitory target) and inhibits excitatory channels (glutamate AMPA/kainate/NMDA, nicotinic ACh, 5-HT2/5-HT3).",
+  "uses": "Gas: good analgesic and sedative effect; safe on CVS, respiratory system and vital organs; used in dental operations & labor. Weak anesthetic. Hematotoxicity: N₂O (prolonged >12h) → ↓ methionine synthase → megaloblastic anemia (concern for operating room personnel in inadequately ventilated suites)."
  },
  {
   "id": "mm-halothane",
@@ -2573,8 +2573,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "General Anesthetics",
   "book": "book p.29",
   "img": "pages/m/cn/p-09.webp",
-  "moa": "volatile, bronchodilator",
-  "uses": "bronchial asthma; controlled hypotension for a bloodless field in plastic surgery"
+  "moa": "Inhaled volatile liquid anesthetic: potentiates GABAA Cl⁻ channels and inhibits excitatory ion channels.",
+  "uses": "Produces bronchodilatation → useful in patients with bronchial asthma. Produces controlled hypotension → useful in plastic surgery to produce bloodless area. Weak analgesic. Halothane hepatitis: rare fulminant hepatic failure after prior halothane exposure, incidence 1:20,000–35,000."
  },
  {
   "id": "mm-isoflurane",
@@ -2583,8 +2583,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "General Anesthetics",
   "book": "book p.29",
   "img": "pages/m/cn/p-09.webp",
-  "moa": "volatile, pungent",
-  "uses": "maintenance of anaesthesia"
+  "moa": "Inhaled volatile liquid anesthetic with pungent odor: potentiates GABAA Cl⁻ channels and inhibits excitatory ion channels.",
+  "uses": "Has good analgesic and sedative effects; does not induce cardiac arrhythmias or sensitize the heart to catecholamines; no hepatotoxicity. Less acceptance (pungent odor)."
  },
  {
   "id": "mm-sevoflurane",
@@ -2593,8 +2593,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "General Anesthetics",
   "book": "book p.29",
   "img": "pages/m/cn/p-09.webp",
-  "moa": "volatile, pleasant",
-  "uses": "induction and maintenance in children"
+  "moa": "Inhaled volatile liquid anesthetic with pleasant odor: potentiates GABAA Cl⁻ channels and inhibits excitatory ion channels.",
+  "uses": "Pleasant odor: can be used in children. No cardiotoxicity. No hepatotoxicity."
  },
  {
   "id": "mm-midazolam-diazepam-lorazepam-thiopental-",
@@ -2603,8 +2603,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "General Anesthetics",
   "book": "book p.30",
   "img": "pages/m/cn/p-09.webp",
-  "moa": "GABA-A potentiation",
-  "uses": "premedication; co-induction; continuous infusion (midazolam) specific indications only; largely replaced by propofol"
+  "moa": "Benzodiazepines (midazolam, diazepam, lorazepam): potentiation of GABAA receptor Cl⁻ current — the only IV anesthetic class reversible by a specific antagonist (flumazenil). Barbiturates (thiopental, methohexital): bind within the Cl⁻ channel pore, ↑ duration of channel opening.",
+  "uses": "Premedication: midazolam is the only BDZ suitable for continuous infusion; less postoperative sedation. Barbiturates: largely replaced by propofol; thiopental remains for specific uses; recovery after a single bolus = redistribution; prolonged infusion → markedly prolonged recovery."
  },
  {
   "id": "mm-propofol",
@@ -2613,8 +2613,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "General Anesthetics",
   "book": "book p.31",
   "img": "pages/m/cn/p-10.webp",
-  "moa": "GABA-A potentiation",
-  "uses": "induction of anaesthesia, the most widely used agent; TIVA maintenance; sedation for procedures; ICU sedation; laryngeal mask insertion"
+  "moa": "Potentiation of GABAA receptor Cl⁻ current. Poorly water-soluble → formulated as lipid emulsion, milky white; sterile technique essential.",
+  "uses": "Most widely used induction agent worldwide; suitable for maintenance (TIVA), MAC sedation, ICU sedation. CNS effects: hypnotic (NO analgesia), anticonvulsant. Cardiovascular: most pronounced BP ↓ of the induction agents — profound vasodilation (↓ preload/afterload) plus some baroreflex inhibition → small compensatory ↑ HR → profound bradycardia/asystole reported."
  },
  {
   "id": "mm-ketamine",
@@ -2623,8 +2623,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "General Anesthetics",
   "book": "book p.31",
   "img": "pages/m/cn/p-10.webp",
-  "moa": "NMDA block",
-  "uses": "induction; analgesia; bronchospasm and asthma"
+  "moa": "Primary: NMDA receptor complex inhibition; also opioid, muscarinic.",
+  "uses": "Dissociative anesthesia: cataleptic state, eyes open with slow nystagmic gaze; significant analgesia (unlike other IV anesthetics); stimulates the sympathetic nervous system. Anticonvulsant properties. Emergency reactions: vivid colorful dreams, hallucinations, out-of-body experiences, fear/confusion (MAIN limiting factor). Cardiovascular: centrally mediated sympathetic stimulation → ↑ HR, ↑ BP, ↑ cardiac output, ↑ myocardial O₂ consumption; direct myocardial depressant (unmasked in critically ill patients)."
  },
  {
   "id": "mm-etomidate-2",
@@ -2633,8 +2633,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "General Anesthetics",
   "book": "book p.32",
   "img": "pages/m/cn/p-10.webp",
-  "moa": "Anaesthetic induction agent; inhibits adrenal steroidogenesis at 11β-hydroxylase even at subhypnotic doses.",
-  "uses": "Acute severe Cushing's syndrome — the ONLY parenteral medication for it."
+  "moa": "IV anesthetic induction agent; inhibits adrenal steroidogenesis at 11β-hydroxylase even at subhypnotic doses.",
+  "uses": "Cardiovascular stability; minimal BP change; drug of choice for hemodynamically compromised patients."
  },
  {
   "id": "mm-dexmedetomidine",
@@ -2643,8 +2643,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "General Anesthetics",
   "book": "book p.32",
   "img": "pages/m/cn/p-10.webp",
-  "moa": "α2 agonist",
-  "uses": "ICU sedation of intubated patients, short-term; adjunct to general anaesthesia; awake fibreoptic intubation; sedation for regional anaesthesia"
+  "moa": "Highly selective α₂-adrenergic agonist (α₂:α₁ selectivity ratio 1620:1).",
+  "uses": "Unique sedation quality: resembles physiologic sleep (activates endogenous sleep pathways) → cooperative, easily aroused — distinguishes it from other anesthetics. Clinical uses: ICU sedation of intubated/ventilated patients (short-term); adjunct to GA (↓ anesthetic requirements); awake fiberoptic intubation; regional anesthesia sedation. Cardiovascular: infusion ↓ HR, ↓ SVR, ↓ BP (moderate). Potential tolerance and dependence with prolonged use."
  },
  {
   "id": "mm-opioids",
@@ -2653,8 +2653,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "General Anesthetics",
   "book": "book p.32",
   "img": "pages/m/cn/p-10.webp",
-  "moa": "analgesia, no amnesia alone",
-  "uses": "intraoperative analgesia; postoperative pain, as part of balanced anaesthesia"
+  "moa": "Opioid analgesics in anesthesia: not general anesthetics or hypnotics; they do not prevent recall without hypnotic agents.",
+  "uses": "Routinely used for intraoperative analgesia + post-operative pain control as part of balanced anesthesia."
  },
  {
   "id": "mm-esters-cocaine-procaine-tetracaine-benzo",
