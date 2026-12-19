@@ -11,14 +11,14 @@ window.MCQ = window.MCQ || [];
 
 (function(){
   'use strict';
-  var LS = { notes: 'maro.mcq.notes.v1', hl: 'maro.mcq.hl.v1', mark: 'maro.mcq.mark.v1', level: 'maro.mcq.level.v1', tries: 'maro.mcq.tries.v1' };
+  var LS = { notes: 'maro.mcq.notes.v1', hl: 'maro.mcq.hl.v1', mark: 'maro.mcq.mark.v1', level: 'maro.mcq.level.v1', tries: 'maro.mcq.tries.v1', picks: 'maro.mcq.picks.v1' };
   var st = { i: 0, picked: null, submitted: false, removed: {}, tools: false, noteOpen: false, notesView: false, hlMode: false, levelOpen: false, draft: '' };
 
   function load(k){
     try{ var v = JSON.parse(localStorage.getItem(k) || '{}'); return (v && typeof v === 'object') ? v : {}; }catch(e){ return {}; }
   }
   function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-  var notes = load(LS.notes), hls = load(LS.hl), marked = load(LS.mark), levels = load(LS.level), tries = load(LS.tries);
+  var notes = load(LS.notes), hls = load(LS.hl), marked = load(LS.mark), levels = load(LS.level), tries = load(LS.tries), picks = load(LS.picks);
   /* the class numbers, straight from the mcq_stats view. nothing shows below CLASS_MIN attempts. */
   var CLASS_MIN = 5;
   var classStats = {}, classAsked = {};
@@ -36,6 +36,16 @@ window.MCQ = window.MCQ || [];
       try{ MARO.render(); }catch(e){}
     }, function(){});
   }
+  /* how many times this account picked each option on a question - the raw data behind the
+     per-choice share. Nothing is shown until a question has CLASS_MIN attempts behind it. */
+  function bumpPick(q, k){
+    if(!q || !k) return {};
+    var m = picks[q.id] || {};
+    m[k] = (+m[k] || 0) + 1;
+    picks[q.id] = m;
+    save(LS.picks, picks);
+    return m;
+  }
   function recordAttempt(q, right){
     var c = sb();
     if(!c || !signedIn() || !q) return;
@@ -43,7 +53,8 @@ window.MCQ = window.MCQ || [];
     var uid = me && me.user ? me.user.id : null;
     if(!uid) return;
     var prev = tries[q.id] || {};
-    var row = { user_id: uid, question_id: q.id, first_try: (prev.first ? prev.first === 'right' : !!right), tries: (+prev.n || 0), updated_at: new Date().toISOString() };
+    var row = { user_id: uid, question_id: q.id, first_try: (prev.first ? prev.first === 'right' : !!right), tries: (+prev.n || 0),
+                picks: (picks[q.id] || {}), updated_at: new Date().toISOString() };
     var local = classStats[q.id] || { attempts: 0, right: 0 };
     c.from('mcq_attempts').upsert(row, { onConflict: 'user_id,question_id' }).then(function(r){
       if(r && !r.error){
@@ -225,6 +236,7 @@ window.MCQ = window.MCQ || [];
           t.n = (t.n || 0) + 1;
           tries[q.id] = t;
           save(LS.tries, tries);
+          bumpPick(q, st.picked);
           recordAttempt(q, st.picked === q.correct);
         }
         MARO.render();
