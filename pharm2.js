@@ -1036,3 +1036,314 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "artemisinin-based combination therapy (ACT) is the international standard of care for uncomplicated falciparum malaria in nearly all endemic areas; effective against P. falciparum (including chloroquine-resistant strains), P. vivax, P. ovale, P. malariae"
  }
 ]);
+
+window.PHARM = (window.PHARM || []).concat([
+ {
+  "id": "mm-primaquine",
+  "name": "Primaquine",
+  "src": "moussa",
+  "sec": "Primaquine",
+  "book": "book p.100",
+  "img": "pages/m/am/p-37.webp",
+  "moa": "8-aminoquinoline, metabolized in the liver to active metabolites",
+  "uses": "primary tissue schizonticidal: acts on liver forms (hypnozoites); secondary tissue schizonticidal (anti-relapse = radical cure): effective in all species except P. falciparum, which has no hypnozoites; gametocidal: kills gametocytes of all Plasmodium species, preventing transmission to mosquitoes"
+ },
+ {
+  "id": "mm-chloroquine-phosphate",
+  "name": "Chloroquine phosphate",
+  "src": "moussa",
+  "sec": "Acute Attack — Clinical Cure",
+  "book": "book p.101",
+  "img": "pages/m/am/p-38.webp",
+  "moa": "inhibits the formation of haemozoin from the haem released by digestion of haemoglobin; free haem then lyses membranes and leads to parasite death",
+  "uses": "first choice for all sensitive species"
+ },
+ {
+  "id": "mm-amodiaquine",
+  "name": "Amodiaquine",
+  "src": "moussa",
+  "sec": "Acute Attack — Clinical Cure",
+  "book": "book p.101",
+  "img": "pages/m/am/p-38.webp",
+  "uses": "alternative to chloroquine"
+ },
+ {
+  "id": "mm-artemisinin-based-combination-therapy-ac",
+  "name": "Artemisinin-based combination therapy (ACT)",
+  "src": "moussa",
+  "sec": "Acute Attack — Clinical Cure",
+  "book": "book p.101",
+  "img": "pages/m/am/p-38.webp",
+  "moa": "activated by haem iron, it generates free radicals that alkylate and damage parasite proteins and DNA",
+  "uses": "international standard of care"
+ },
+ {
+  "id": "mm-quinine-then-fansidar-quinine-then-tetra",
+  "name": "Quinine then Fansidar; quinine then tetracycline; mefloquine",
+  "src": "moussa",
+  "sec": "Acute Attack — Clinical Cure",
+  "book": "book p.101",
+  "img": "pages/m/am/p-38.webp",
+  "uses": "alternatives for chloroquine-resistant P. falciparum"
+ },
+ {
+  "id": "mm-primaquine-phosphate",
+  "name": "Primaquine phosphate",
+  "src": "moussa",
+  "sec": "Radical Cure & Suppressive Prophylaxis",
+  "book": "book p.102",
+  "img": "pages/m/am/p-38.webp",
+  "moa": "8-aminoquinoline, metabolized in the liver to active metabolites",
+  "uses": "radical cure (anti-relapse): targets liver hypnozoites in all species except P. falciparum"
+ },
+ {
+  "id": "mm-chloroquine-pyrimethamine-proguanil",
+  "name": "Chloroquine, pyrimethamine, proguanil",
+  "src": "moussa",
+  "sec": "Radical Cure & Suppressive Prophylaxis",
+  "book": "book p.102",
+  "img": "pages/m/am/p-38.webp",
+  "moa": "inhibits the formation of haemozoin from the haem released by digestion of haemoglobin; free haem then lyses membranes and leads to parasite death",
+  "uses": "P. falciparum: no primaquine needed (no hypnozoites); use for blood stages"
+ },
+ {
+  "id": "mm-diloxanide-furoate-furamide",
+  "name": "Diloxanide furoate (Furamide)",
+  "src": "moussa",
+  "sec": "Luminal Amebicides",
+  "book": "book p.104",
+  "img": "pages/m/am/p-41.webp",
+  "moa": "direct amebicidal action",
+  "uses": "used for asymptomatic cyst carriers (cyst passers)"
+ },
+ {
+  "id": "mm-vioform-clioquinol",
+  "name": "Vioform (clioquinol)",
+  "src": "moussa",
+  "sec": "Luminal Amebicides",
+  "book": "book p.104",
+  "img": "pages/m/am/p-41.webp",
+  "moa": "partially absorbed orally; attacks amoeba from BOTH lumen AND bloodstream",
+  "uses": "intestinal amoebiasis; Trichomonas vaginalis"
+ },
+ {
+  "id": "mm-diodoquin-iodoquinol",
+  "name": "Diodoquin (iodoquinol)",
+  "src": "moussa",
+  "sec": "Luminal Amebicides",
+  "book": "book p.104",
+  "img": "pages/m/am/p-41.webp",
+  "moa": "not absorbed orally; attacks amoeba from the lumen ONLY",
+  "uses": "intestinal amoebiasis (cysts AND motile forms); Giardia lamblia"
+ },
+ {
+  "id": "mm-paromomycin-humatin",
+  "name": "Paromomycin (Humatin)",
+  "src": "moussa",
+  "sec": "Paromomycin, Tetracycline & Emetine",
+  "book": "book p.105",
+  "img": "pages/m/am/p-41.webp",
+  "moa": "oral aminoglycoside — direct amebicidal effect; not absorbed, acts in gut lumen only"
+ },
+ {
+  "id": "mm-tetracycline",
+  "name": "Tetracycline",
+  "src": "moussa",
+  "sec": "Paromomycin, Tetracycline & Emetine",
+  "book": "book p.105",
+  "img": "pages/m/am/p-41.webp",
+  "moa": "oral — destroys intestinal flora → starvation of amoeba → indirect amebicidal effect",
+  "uses": "luminal amebicide"
+ },
+ {
+  "id": "mm-emetine-hydrochloride-dehydroemetine",
+  "name": "Emetine hydrochloride, dehydroemetine",
+  "src": "moussa",
+  "sec": "Paromomycin, Tetracycline & Emetine",
+  "book": "book p.105",
+  "img": "pages/m/am/p-41.webp",
+  "moa": "direct tissue amebicide: causes degenerative effects on cytoplasm and nucleus; effective against motile vegetative trophozoites rather than cysts",
+  "uses": "amoebic dysentery; hepatic amoebiasis and amoebic abscess; ameboma and extra-intestinal amoebiasis"
+ },
+ {
+  "id": "mm-metronidazole",
+  "name": "Metronidazole",
+  "src": "moussa",
+  "sec": "Metronidazole (flagyl)",
+  "book": "book p.106",
+  "img": "pages/m/am/p-42.webp",
+  "moa": "reduced by anaerobic bacteria and protozoa → active metabolite → binds to DNA → inhibits nucleic acid formation TINIDAZOLE",
+  "uses": "amoebiasis (intestinal, extraintestinal, hepatic); trichomoniasis — both partners must be treated simultaneously; giardiasis; H. pylori (peptic ulcer) — first-line, part of triple therapy; pseudomembranous colitis (C. difficile) — alternative to vancomycin, oral route preferred; anaerobic bacterial infections: post-surgical sepsis, brain and lung abscess, intra-abdominal, osteomyelitis, septicaemia; anaerobic vaginitis (Gardnerella vaginalis) — oral or topical; acute ulcerative gingivitis and dental infections (Fusobacterium)"
+ },
+ {
+  "id": "mm-tinidazole-fasigyn",
+  "name": "Tinidazole (Fasigyn)",
+  "src": "moussa",
+  "sec": "Tinidazole",
+  "book": "book p.108",
+  "img": "pages/m/am/p-42.webp",
+  "moa": "similar to metronidazole in mechanism and spectrum TREATMENT CHOICES IN AMOEBIASIS",
+  "uses": "trichomoniasis and giardiasis; effective in shorter courses than metronidazole"
+ },
+ {
+  "id": "mm-asymptomatic-cyst-carrier",
+  "name": "Asymptomatic cyst carrier",
+  "src": "moussa",
+  "sec": "Treatment Choices In Amoebiasis",
+  "book": "book p.108",
+  "img": "pages/m/am/p-42.webp",
+  "uses": "first choice: diloxanide furoate; alternative/addition: diodoquin"
+ },
+ {
+  "id": "mm-mild-amoebic-colitis",
+  "name": "Mild amoebic colitis",
+  "src": "moussa",
+  "sec": "Treatment Choices In Amoebiasis",
+  "book": "book p.108",
+  "img": "pages/m/am/p-42.webp",
+  "moa": "reduced by anaerobic bacteria and protozoa → active metabolite → binds to DNA → inhibits nucleic acid formation",
+  "uses": "first choice: metronidazole + diloxanide or diodoquin; alternative: tetracycline + diloxanide or diodoquin"
+ },
+ {
+  "id": "mm-severe-amoebic-dysentery",
+  "name": "Severe amoebic dysentery",
+  "src": "moussa",
+  "sec": "Treatment Choices In Amoebiasis",
+  "book": "book p.108",
+  "img": "pages/m/am/p-42.webp",
+  "uses": "first choice: metronidazole IV then oral + diloxanide or diodoquin; alternative: emetine HCl deep SC or IM then metronidazole; also tetracyclines oral + diloxanide or diodoquin"
+ },
+ {
+  "id": "mm-amoebic-hepatitis-hepatic-abscess",
+  "name": "Amoebic hepatitis / hepatic abscess",
+  "src": "moussa",
+  "sec": "Treatment Choices In Amoebiasis",
+  "book": "book p.108",
+  "img": "pages/m/am/p-42.webp",
+  "moa": "reduced by anaerobic bacteria and protozoa → active metabolite → binds to DNA → inhibits nucleic acid formation",
+  "uses": "first choice: metronidazole IV or oral + diloxanide or diodoquin; alternative: emetine HCl then chloroquine; tetracycline + chloroquine + diloxanide or diodoquin"
+ },
+ {
+  "id": "mm-metronidazole-2",
+  "name": "Metronidazole",
+  "src": "moussa",
+  "sec": "Trichomoniasis & Giardiasis",
+  "book": "book p.109",
+  "img": "pages/m/am/p-43.webp",
+  "moa": "reduced by anaerobic bacteria and protozoa → active metabolite → binds to DNA → inhibits nucleic acid formation",
+  "uses": "trichomoniasis: drug of choice (both partners treated simultaneously); giardiasis: drug of choice"
+ },
+ {
+  "id": "mm-tinidazole",
+  "name": "Tinidazole",
+  "src": "moussa",
+  "sec": "Trichomoniasis & Giardiasis",
+  "book": "book p.109",
+  "img": "pages/m/am/p-43.webp",
+  "moa": "similar to metronidazole in mechanism and spectrum",
+  "uses": "trichomoniasis; giardiasis"
+ },
+ {
+  "id": "mm-vioform",
+  "name": "Vioform",
+  "src": "moussa",
+  "sec": "Trichomoniasis & Giardiasis",
+  "book": "book p.109",
+  "img": "pages/m/am/p-43.webp",
+  "uses": "topical for Trichomonas vaginalis"
+ },
+ {
+  "id": "mm-diodoquin-iodoquinol-2",
+  "name": "Diodoquin (iodoquinol)",
+  "src": "moussa",
+  "sec": "Trichomoniasis & Giardiasis",
+  "book": "book p.109",
+  "img": "pages/m/am/p-43.webp",
+  "uses": "giardiasis"
+ },
+ {
+  "id": "mm-chloroquine-phosphate-2",
+  "name": "Chloroquine phosphate",
+  "src": "moussa",
+  "sec": "Trichomoniasis & Giardiasis",
+  "book": "book p.109",
+  "img": "pages/m/am/p-43.webp",
+  "moa": "inhibits the formation of haemozoin from the haem released by digestion of haemoglobin; free haem then lyses membranes and leads to parasite death",
+  "uses": "giardiasis (alternative)"
+ },
+ {
+  "id": "mm-nitazoxanide",
+  "name": "Nitazoxanide",
+  "src": "moussa",
+  "sec": "Trichomoniasis & Giardiasis",
+  "book": "book p.109",
+  "img": "pages/m/am/p-43.webp",
+  "uses": "giardiasis: has activity against metronidazole-resistant protozoal strains; free of mutagenic effects"
+ },
+ {
+  "id": "mm-mirazid",
+  "name": "Mirazid",
+  "src": "moussa",
+  "sec": "Mirazid",
+  "book": "book p.111",
+  "img": "pages/m/am/p-45.webp",
+  "moa": "induces muscle contraction with affection of tegument and tubercles",
+  "uses": "natural alternative in schistosomiasis; also effective in fascioliasis"
+ },
+ {
+  "id": "mm-piperazine-antipar",
+  "name": "Piperazine (Antipar)",
+  "src": "moussa",
+  "sec": "Anthelmintic Drugs — Mechanisms",
+  "book": "book p.112",
+  "img": "pages/m/am/p-45.webp",
+  "moa": "curare-like → paralysis of Ascaris muscles → expulsion (vermifuge: worms expelled alive)"
+ },
+ {
+  "id": "mm-pyrantel-pamoate-combantrin",
+  "name": "Pyrantel pamoate (Combantrin)",
+  "src": "moussa",
+  "sec": "Anthelmintic Drugs — Mechanisms",
+  "book": "book p.112",
+  "img": "pages/m/am/p-45.webp",
+  "moa": "depolarising N-M blocker AND acetylcholinesterase inhibitor → spastic paralysis of worm",
+  "uses": "broad-spectrum anthelmintic"
+ },
+ {
+  "id": "mm-mebendazole-vermox",
+  "name": "Mebendazole (Vermox)",
+  "src": "moussa",
+  "sec": "Anthelmintic Drugs — Mechanisms",
+  "book": "book p.112",
+  "img": "pages/m/am/p-45.webp",
+  "moa": "irreversible inhibition of glucose uptake by the parasite",
+  "uses": "broad-spectrum anthelmintic; useful in mixed infestations"
+ },
+ {
+  "id": "mm-bilharziasis-schistosomiasis",
+  "name": "Bilharziasis (schistosomiasis)",
+  "src": "moussa",
+  "sec": "Treatment Of Trematodes & Cestodes",
+  "book": "book p.113",
+  "img": "pages/m/am/p-46.webp",
+  "uses": "drug of choice: praziquantel; alternative: mirazid (Commiphora)"
+ },
+ {
+  "id": "mm-fasciola-hepatica",
+  "name": "Fasciola hepatica",
+  "src": "moussa",
+  "sec": "Treatment Of Trematodes & Cestodes",
+  "book": "book p.113",
+  "img": "pages/m/am/p-46.webp",
+  "uses": "drug of choice: bithionol; alternative: triclabendazole or praziquantel"
+ },
+ {
+  "id": "mm-taenia-solium-taenia-saginata-hymenolepi",
+  "name": "Taenia solium, Taenia saginata, Hymenolepis nana",
+  "src": "moussa",
+  "sec": "Treatment Of Trematodes & Cestodes",
+  "book": "book p.113",
+  "img": "pages/m/am/p-46.webp",
+  "uses": "drug of choice: praziquantel; alternative: niclosamide on empty stomach then saline purge"
+ }
+]);
