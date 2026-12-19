@@ -66,6 +66,9 @@ p{margin:0 0 10px}
 .badge-important{background:#b3261e;color:#fff;border-radius:8px;padding:1px 9px;font-size:12px;font-weight:800;letter-spacing:.3px}
 .card .kind.k-patho{background:#fbe3e0;color:#9f1c12}
 .card .impdot{position:absolute;top:14px;right:76px;font-size:12px;font-weight:800;color:#fff;background:#b3261e;border-radius:8px;padding:2px 9px}
+.card .impdot.imp-red{background:#b3261e}
+.card .impdot.imp-yellow{background:#c99a12;color:#231a00}
+.card .impdot.imp-green{background:#3f6b46}
 .drug.long{font-size:19px;line-height:1.55;font-weight:800}
 .en-block{direction:ltr;text-align:left;unicode-bidi:isolate}
 .modeopt{display:block;width:100%;text-align:right;font-family:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer}
@@ -238,6 +241,7 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 <div id="toast" class="toast" hidden></div>
 <div id="pdfstage" aria-hidden="true"></div>
 <script src="deck.js"></script>
+<script src="patho.js"></script>
 <script src="avatars.js"></script>
 <script src="i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -247,6 +251,12 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 'use strict';
 var DRUGS = window.DECK || [];
 var EXPLAIN = window.EXPLAIN || [];
+var PATHO = (window.PATHO || []).slice().sort(function(a, b){
+  var rank = { red: 0, yellow: 1, green: 2 };
+  var ra = rank[a.imp || ''] == null ? 3 : rank[a.imp || ''];
+  var rb = rank[b.imp || ''] == null ? 3 : rank[b.imp || ''];
+  return ra - rb;
+});
 var KINDS = [
   {kind:'moa', label:'MOA', ar:'طريقة العمل', prompt:'إزاي بيشتغل؟'},
   {kind:'uses', label:'Uses', ar:'الاستخدامات', prompt:'بيستخدم في إيه؟'},
@@ -351,6 +361,10 @@ function allCards(){
       out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps, gloss:(d[k.kind + '_g'] || ''), lang:'en',
         chapter:(k.kind === 'explain' ? 'كيمو' : ''), chapterFull:(k.kind === 'explain' ? 'كيمو — الأدوية الستة' : '')});
     });
+  });
+  PATHO.forEach(function(e){
+    out.push({id:e.id, kind:'patho', name:e.q, prompt:'اشرح', answer:e.a, comps:[],
+      chapter:e.ch || '', chapterFull:e.ch || '', imp:e.imp || '', lang:'en', gloss:''});
   });
   EXPLAIN.forEach(function(e, i){
     var m = /SECTION\s+(\d+)/.exec(e.sec || '');
@@ -545,7 +559,7 @@ function renderSetup(){
   });
   var chips = '';
   if(chapters.length){
-    var lab = /SECTION/.test(chapters[0]) ? 'الفصل' : 'السنة';
+    var lab = (/SECTION/.test(chapters[0]) || kind === 'patho') ? 'الفصل' : 'السنة';
     var cnt = chapterCounts(list);
     if(lab === 'الفصل'){
       chips = '<div class="chapwrap">' + chapterRows(list, cnt, state.year) + '</div>';
@@ -616,7 +630,7 @@ function renderKind(){
     if(na) return -1; if(nb) return 1; return 0;
   });
   if(state.kind === 'patho' || years.length){
-    var chipLab = years.length && /SECTION/.test(years[0]) ? 'الفصل' : 'السنة';
+    var chipLab = (years.length && /SECTION/.test(years[0])) || state.kind === 'patho' ? 'الفصل' : 'السنة';
     var chipAll = chipLab === 'الفصل' ? 'كل الفصول' : 'كل السنين';
     var kcnt = chapterCounts(allOfKind);
     if(chipLab === 'الفصل'){
@@ -647,7 +661,7 @@ function renderKind(){
     var kk = kindInfo(current.kind);
     if(state.flipped){
       html += '<div class="card fade" data-act="flip"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
-        (current.important ? '<span class="impdot">مهم</span>' : '') + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') +
+        (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">مهم</span>' : '')) + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') +
         '<div><p class="sm-name en">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.name) + '</p>' +
         '<p class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + esc(current.answer) + '</p>' +
         (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') +
@@ -660,7 +674,7 @@ function renderKind(){
         '<span class="hint">دوس تاني ترجع للسؤال</span></div>';
     } else {
       html += '<div class="card fade" data-act="flip"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
-        (current.important ? '<span class="impdot">مهم</span>' : '') + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') +
+        (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">مهم</span>' : '')) + (isHard(current.id) ? '<span class="harddot">صعب</span>' : '') +
         '<div class="front-mid"><p class="drug' + (current.lang === 'en' ? ' long en-block' : ' en') + '">' + esc(current.name) + '</p>' +
         '<p class="prompt">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.prompt) + '</p></div>' +
         '<span class="hint">دوس على الكارت تشوف الإجابة</span></div>';
