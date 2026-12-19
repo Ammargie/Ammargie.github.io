@@ -282,7 +282,8 @@ function localSnap(){
   var l = MARO.local ? MARO.local() : {};
   return { v: 1, cards: l.cards || [], hard: l.hard || [], review: l.review || [],
            status: l.status || {}, at: l.at || {}, sent: getSent(),
-           done: l.done || [], pos: l.pos || {}, updated: Date.now() };
+           done: l.done || [], pos: l.pos || {},
+           year: (window.MARO_YEAR ? window.MARO_YEAR() : 'y3'), updated: Date.now() };
 }
 function uniq(a){
   var seen = {}, out = [];
@@ -334,6 +335,7 @@ function mergeSnaps(remote, local){
     review: uniq((local.review || []).concat(remote.review || [])),
     done: uniq((local.done || []).concat(remote.done || [])),
     pos: pos,
+    year: local.year || remote.year || 'y3',
     status: status, at: at, sent: sent, updated: Date.now()
   };
 }
@@ -342,6 +344,7 @@ function applySnap(snap){
   if(!snap || !MARO.setLocal) return;
   applying = true;
   setSent(snap.sent || {});
+  if(window.MARO_SET_YEAR && snap.year) window.MARO_SET_YEAR(snap.year);
   try{
     MARO.setLocal({ cards: snap.cards || [], hard: snap.hard || [], review: snap.review || [], status: snap.status || {}, at: snap.at || {}, done: snap.done || [], pos: snap.pos || {} });
   } finally { applying = false; }
