@@ -290,6 +290,10 @@ p{margin:0 0 10px}
 .chead .gname{font-size:12px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold)}
 .chead .gnum{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.3px}
 .cgroup .chapbtn:first-of-type{border-top:0}
+.chaprow{display:flex;align-items:center;gap:8px}
+.chaprow .chapbtn{flex:1;min-width:0}
+.cbtick{flex:0 0 30px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:transparent;font-size:14px;font-weight:800;cursor:pointer}
+.cbtick.on{background:var(--teal);border-color:var(--teal);color:#fff}
 .blab{display:inline-flex;align-items:center;gap:6px}
 .blab .bulb{width:15px;height:15px;flex:none;display:block}
 .pinbar{position:sticky;top:6px;z-index:40;display:flex;align-items:center;gap:9px;margin:0 0 10px;
@@ -1032,12 +1036,13 @@ function sectionSort(a, b){
 }
 function chapRow(val, text, count, isSel, doneKey){
   var arabic = /[\u0600-\u06FF]/.test(text);
-  var done = doneKey && isDone(doneKey);
-  return '<button class="chapbtn' + (isSel ? ' sel' : '') + (done ? ' done' : '') + '" data-act="pick-year" data-year="' + esc(val) + '"' +
-    ' aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
-    '<span class="cb' + (isSel ? ' on' : '') + '">' + (isSel ? '✓' : '') + '</span>' +
-    '<span class="cc">' + ar(count) + '</span><span class="cn' + (arabic ? ' ar' : '') + '">' + esc(text) + '</span>' +
-    (done ? '<span class="dtick">✓</span>' : '') + '</button>';
+  var finished = isDone('book:' + val);
+  return '<div class="chaprow">' +
+    '<button class="chapbtn' + (isSel ? ' sel' : '') + '" data-act="pick-book" data-book="' + esc(val) + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
+      '<span class="cc">' + ar(count) + '</span><span class="cn' + (arabic ? ' ar' : '') + '">' + esc(text) + '</span></button>' +
+    '<button class="cbtick' + (finished ? ' on' : '') + '" data-act="tick-book" data-book="' + esc(val) + '"' +
+      ' aria-pressed="' + (finished ? 'true' : 'false') + '" aria-label="Mark this book finished" title="Mark finished when you are done">' +
+      (finished ? '\u2713' : '') + '</button></div>';
 }
 function subjectOf(ch, book, card){
   var t = String(ch || '');
@@ -2409,6 +2414,24 @@ view.addEventListener('click', function(ev){
     state.view = 'home';
     render(); return;
   }
+  if(act === 'pick-book'){
+    var bk = el.getAttribute('data-book') || '';
+    var si = selList().indexOf(bk);
+    if(si > -1) state.sel.splice(si, 1); else state.sel.push(bk);
+    el.classList.toggle('sel', si < 0);
+    el.setAttribute('aria-pressed', si < 0 ? 'true' : 'false');
+    updateSelUI();
+    return;
+  }
+  if(act === 'tick-book'){
+    var tb = el.getAttribute('data-book') || '';
+    toggleDone('book:' + tb);
+    var on = isDone('book:' + tb);
+    el.classList.toggle('on', on);
+    el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    el.textContent = on ? '\u2713' : '';
+    return;
+  }
   if(act === 'pick-year'){
     var yv = el.getAttribute('data-year') || '';
     if(!yv){ state.sel = []; }
@@ -2865,12 +2888,15 @@ window.MARO = {cards: allCards, themeNow: themeNow, hard: hardCards, buildPages:
   setLocal: function(o){
     if(!o) return;
     if(Array.isArray(o.cards)){ mine = o.cards; }
-    if(Array.isArray(o.hard)){ hardIds = o.hard; }
-    if(Array.isArray(o.review)){ reviewIds = o.review; }
-    if(Array.isArray(o.done)){ doneIds = o.done; }
+    if(Array.isArray(o.hard)){ hardIds = hardIds.concat(o.hard.filter(function(k){ return hardIds.indexOf(k) < 0; })); }
+    if(Array.isArray(o.review)){ reviewIds = reviewIds.concat(o.review.filter(function(k){ return reviewIds.indexOf(k) < 0; })); }
+    /* never lose a mark that is on this device: the account copy is added to it, not put in place of it */
+    if(Array.isArray(o.done)){ doneIds = doneIds.concat(o.done.filter(function(k){ return doneIds.indexOf(k) < 0; })); }
     if(o.pos && typeof o.pos === 'object'){ posMap = o.pos; }
     if(o.last && typeof o.last === 'object'){ lastSec = o.last; writeLastSec(lastSec); }
-    if(o.status && typeof o.status === 'object'){ status = o.status; }
+    if(o.status && typeof o.status === 'object'){
+      Object.keys(o.status).forEach(function(k){ if(!(k in status)) status[k] = o.status[k]; });
+    }
     if(o.at && typeof o.at === 'object'){ statusAt = o.at; }
     store.set('maro.cards.v1', mine); store.set('maro.hard.v1', hardIds);
     store.set('maro.status.v1', status); store.set('maro.statusAt.v1', statusAt); store.set('maro.review.v1', reviewIds);

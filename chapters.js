@@ -11,6 +11,20 @@ window.BIGBOOK = {
     'Antimicrobials & Chemotherapy': ['Introduction', 'Cell Wall Synthesis Inhibitors', 'Protein Synthesis Inhibitors', 'Nucleic Acid Inhibitors', 'Antimycobacterial Drugs', 'Drugs Used in Leprosy', 'Antifungal Agents', 'Antiviral Agents', 'Antimalarial Drugs', 'Antiprotozoal Drugs', 'Antihelminths']
   },
   map: {
+    'section 1': ['Endocrine', 'Diabetes Mellitus'],
+    'section 2': ['Endocrine', 'Thyroid Gland'],
+    'section 3': ['Endocrine', 'Thyroid Gland'],
+    'section 4': ['Endocrine', 'Female Sex Hormones'],
+    'section 5': ['Endocrine', 'Male Sex Hormones'],
+    'section 6': ['Endocrine', 'Pituitary Gland'],
+    'section 7': ['Endocrine', 'Calcium Hemostasis'],
+    'section 1: diabetes mellitus': ['Endocrine', 'Diabetes Mellitus'],
+    'section 2: thyroid gland': ['Endocrine', 'Thyroid Gland'],
+    'section 3: adrenocortical hormones': ['Endocrine', 'Thyroid Gland'],
+    'section 4: female sex hormones': ['Endocrine', 'Female Sex Hormones'],
+    'section 5: male sex hormones': ['Endocrine', 'Male Sex Hormones'],
+    'section 6: hypothalamus & pituitary': ['Endocrine', 'Pituitary Gland'],
+    'section 7: calcium homeostasis & osteoporosis': ['Endocrine', 'Calcium Hemostasis'],
     /* ---- Endocrine ---- */
     'insulin': ['Endocrine', 'Diabetes Mellitus'],
     'sulfonylureas': ['Endocrine', 'Diabetes Mellitus'],
