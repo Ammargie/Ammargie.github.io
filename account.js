@@ -532,7 +532,7 @@ function accountHTML(){
            '<div class="row" style="margin-top:14px"><button class="btn primary" data-a="signup" ' + (busy ? 'disabled' : '') + '>اعمل حساب</button></div>' +
            '<p class="muted" style="margin-top:10px">بعد ما تعمل الحساب، كروتك اللي على الجهاز ده هتترفع معاك تلقائي.</p>';
     } else {
-      h += '<label class="field" for="au-email">الإيميل</label><input class="inp" id="au-email" type="email" autocomplete="email" placeholder="you@example.com" value="' + esc(draft.email) + '">' +
+      h += '<label class="field" for="au-email">Email or username</label><input class="inp" id="au-email" type="text" autocomplete="username" placeholder="ammar or you@example.com" value="' + esc(draft.email) + '">' +
            '<label class="field" for="au-pass">الباسورد</label><input class="inp" id="au-pass" type="password" autocomplete="current-password" value="' + esc(draft.pass) + '">' +
            '<div class="row" style="margin-top:14px"><button class="btn primary" data-a="signin" ' + (busy ? 'disabled' : '') + '>دخول</button></div>' +
            '<p class="muted" style="margin-top:10px">لو نسيت الباسورد، قولّي وأنا أعملك لينك تغييره.</p>';
@@ -946,11 +946,27 @@ function signUp(){
 }
 
 function signIn(){
-  var email = ((byId('au-email') || {}).value || '').trim();
+  var who = ((byId('au-email') || {}).value || '').trim();
   var pass = (byId('au-pass') || {}).value || '';
-  if(!email || !pass){ setNote('اكتب الإيميل والباسورد.', 'err'); MARO.render(); return; }
+  if(!who || !pass){ setNote('Type your email or username and password.', 'err'); MARO.render(); return; }
   busy = true; setNote('بندخل…', ''); MARO.render();
-  sb.auth.signInWithPassword({ email: email, password: pass }).then(function(r){
+  var emailP;
+  if(who.indexOf('@') > -1){
+    emailP = Promise.resolve(who);
+  } else {
+    emailP = sb.rpc('login_email', { uname: who, pass: pass }).then(function(r){
+      if(r.error) throw r.error;
+      var found = r.data;
+      if(Array.isArray(found)) found = found[0];
+      if(found && typeof found === 'object') found = found.email || null;
+      if(!found) throw { message: 'no-username' };
+      if(found === 'BAD') throw { message: 'bad-password' };
+      return found;
+    });
+  }
+  emailP.then(function(email){
+    return sb.auth.signInWithPassword({ email: email, password: pass });
+  }).then(function(r){
     if(r.error) throw r.error;
     busy = false;
     session = r.data.session;
@@ -959,7 +975,9 @@ function signIn(){
     return loadProfile().then(function(){ paintButton(); pullSync(true); MARO.render(); });
   }).catch(function(e){
     busy = false;
-    setNote(errText(e), 'err');
+    if(e && e.message === 'no-username') setNote('No account with that username.', 'err');
+    else if(e && e.message === 'bad-password') setNote('Wrong password.', 'err');
+    else setNote(errText(e), 'err');
     MARO.render();
   });
 }
