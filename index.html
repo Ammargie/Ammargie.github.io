@@ -452,14 +452,14 @@ p{margin:0 0 10px}
 .skiprail{position:fixed;left:2px;top:78px;bottom:58px;width:38px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;z-index:60;-webkit-overflow-scrolling:touch}
 .skiprail button{flex:0 0 auto;width:29px;height:29px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 12px/1 'Cairo',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}
 .skiprail button.cur{background:var(--gold);border-color:var(--gold);color:#231a00}
-.card .front-mid{padding-top:26px}
-.drug{font-size:30px;font-weight:900;line-height:1.2;margin:0 0 8px;direction:ltr;text-align:right;unicode-bidi:isolate}
-.prompt{font-size:19px;color:var(--muted);font-weight:600;margin:0}
+.card .front-mid{padding-top:6px}
+.drug{font-size:30px;font-weight:900;line-height:1.2;margin:0 0 8px;direction:ltr;text-align:left;unicode-bidi:isolate}
+.prompt{font-size:19px;color:var(--muted);font-weight:600;margin:0;text-align:left}
 .answer{font-size:19px;line-height:1.9;margin:6px 0 0;white-space:pre-wrap}
 .card .hint{font-size:13px;color:var(--hint);margin-top:16px}
-.card .sm-name{font-size:21px;font-weight:900;color:var(--amber);letter-spacing:.2px;line-height:1.3;margin:0 0 2px;direction:ltr;text-align:right;unicode-bidi:isolate}
+.card .sm-name{font-size:21px;font-weight:900;color:var(--amber);letter-spacing:.2px;line-height:1.3;margin:0 0 2px;direction:ltr;text-align:left;unicode-bidi:isolate}
 [data-theme="light"] .card .sm-name{color:#8a6a12}
-.card .ssub{font-size:11px;font-weight:800;letter-spacing:1.3px;color:var(--muted);margin:0 0 14px;direction:ltr;text-align:right;unicode-bidi:isolate}
+.card .ssub{font-size:11px;font-weight:800;letter-spacing:1.3px;color:var(--muted);margin:0 0 14px;direction:ltr;text-align:left;unicode-bidi:isolate}
 .answer .anslead{font-size:18px;line-height:1.8;margin:0 0 14px}
 .answer .stages{display:flex;flex-direction:column;gap:16px;margin:4px 0 0}
 .answer .stage{border-inline-start:3px solid rgba(214,178,92,.42);padding:2px 0 2px 13px}
@@ -1855,7 +1855,9 @@ function renderSetup(){
   if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
   var label = kind === 'all' ? 'All three together'
     : (kind === 'explain' ? 'Explain — Pharma'
-    : (kind === 'review' ? 'My mistakes' : (kind === 'uses' ? kindInfo(kind).label : kindInfo(kind).label + ' — ' + kindInfo(kind).ar)));
+    : (kind === 'review' ? 'My mistakes'
+    : (kind === 'uses' ? kindInfo(kind).label
+    : (kindInfo(kind).ar ? kindInfo(kind).label + ' — ' + kindInfo(kind).ar : kindInfo(kind).label))));
   if(state.drug) label = state.drug;
   var chapters = [];
   list.forEach(function(c){ if(c.chapter && chapters.indexOf(c.chapter) < 0) chapters.push(c.chapter); });
