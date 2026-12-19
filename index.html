@@ -135,6 +135,10 @@ p{margin:0 0 10px}
 .chapbtn .cn.ar{direction:rtl;text-align:right;font-size:15px}
 .chapbtn.sel{border-color:var(--teal);background:var(--sel-bg);box-shadow:0 0 0 1px var(--teal) inset}
 .chapbtn.sel .cc{color:var(--teal-d);background:var(--teal-soft)}
+.chapbtn.done .cn{opacity:.75}
+.dtick{color:var(--green);font-weight:900;font-size:13px;margin-inline-start:6px}
+.drow.done{border-color:var(--green)}
+.drow.done .dn{opacity:.8}
 .chapbtn:active{transform:scale(.995)}
 .progress{height:8px;background:var(--track);border-radius:999px;overflow:hidden;margin:8px 0 16px}
 .progress>span{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .3s ease}
@@ -262,6 +266,8 @@ var hardIds = store.get('maro.hard.v1', []); if(!Array.isArray(hardIds)) hardIds
 var status = store.get('maro.status.v1', {}); if(!status || typeof status !== 'object') status = {};
 var reviewIds = store.get('maro.review.v1', []); if(!Array.isArray(reviewIds)) reviewIds = [];
 var statusAt = store.get('maro.statusAt.v1', {}); if(!statusAt || typeof statusAt !== 'object') statusAt = {};
+var doneIds = store.get('maro.done.v1', []); if(!Array.isArray(doneIds)) doneIds = [];
+var posMap = store.get('maro.pos.v1', {}); if(!posMap || typeof posMap !== 'object') posMap = {};
 
 var view = document.getElementById('view');
 var modal = document.getElementById('modal');
@@ -274,6 +280,26 @@ function saveMine(){ store.set('maro.cards.v1', mine); fireChange(); }
 function saveHard(){ store.set('maro.hard.v1', hardIds); fireChange(); }
 function saveStatus(){ store.set('maro.status.v1', status); store.set('maro.statusAt.v1', statusAt); fireChange(); }
 function saveReview(){ store.set('maro.review.v1', reviewIds); fireChange(); }
+function saveDone(){ store.set('maro.done.v1', doneIds); fireChange(); }
+function savePos(){ store.set('maro.pos.v1', posMap); fireChange(); }
+function deckKey(kind, year, drug){
+  if(drug) return 'drug:' + drug;
+  if(year) return 'chapter:' + year;
+  return 'kind:' + (kind || 'all');
+}
+function isDone(key){ return doneIds.indexOf(key) > -1; }
+function toggleDone(key){
+  var i = doneIds.indexOf(key);
+  if(i > -1) doneIds.splice(i, 1); else doneIds.push(key);
+  saveDone();
+}
+function currentDeckKey(){ return deckKey(state.kind, state.year, state.drug); }
+function rememberPos(){
+  if(state.view !== 'kind' || !state.queue.length) return;
+  var key = currentDeckKey();
+  posMap[key] = { id: state.queue[0], at: Date.now() };
+  savePos();
+}
 function addReview(id){ if(id && reviewIds.indexOf(id) < 0){ reviewIds.push(id); saveReview(); } }
 function reviewCards(){ var ids = reviewIds.slice(); return allCards().filter(function(c){ return ids.indexOf(c.id) > -1; }); }
 function kindInfo(k){ for(var i=0;i<KINDS.length;i++){ if(KINDS[i].kind===k) return KINDS[i]; } return KINDS[0]; }
@@ -295,17 +321,19 @@ function sectionSort(a, b){
   if(na && nb) return (+na[1]) - (+nb[1]);
   if(na) return -1; if(nb) return 1; return 0;
 }
-function chapRow(val, text, count, isSel){
+function chapRow(val, text, count, isSel, doneKey){
   var arabic = /[\u0600-\u06FF]/.test(text);
-  return '<button class="chapbtn' + (isSel ? ' sel' : '') + '" data-act="pick-year" data-year="' + esc(val) + '">' +
-    '<span class="cc">' + ar(count) + '</span><span class="cn' + (arabic ? ' ar' : '') + '">' + esc(text) + '</span></button>';
+  var done = doneKey && isDone(doneKey);
+  return '<button class="chapbtn' + (isSel ? ' sel' : '') + (done ? ' done' : '') + '" data-act="pick-year" data-year="' + esc(val) + '">' +
+    '<span class="cc">' + ar(count) + '</span><span class="cn' + (arabic ? ' ar' : '') + '">' + esc(text) + '</span>' +
+    (done ? '<span class="dtick">✓</span>' : '') + '</button>';
 }
 function chapterRows(list, cnt, sel){
   var chapters = [];
   list.forEach(function(c){ if(c.chapter && chapters.indexOf(c.chapter) < 0) chapters.push(c.chapter); });
   chapters.sort(sectionSort);
-  var html = chapRow('', 'كل الفصول', list.length, sel === '');
-  chapters.forEach(function(ch){ html += chapRow(ch, chapterLabel(ch), cnt[ch] || 0, sel === ch); });
+  var html = chapRow('', 'كل الفصول', list.length, sel === '', deckKey('explain', '', ''));
+  chapters.forEach(function(ch){ html += chapRow(ch, chapterLabel(ch), cnt[ch] || 0, sel === ch, deckKey('explain', ch, '')); });
   return html;
 }
 function chipHTML(isSel, act, val, text, count){
@@ -397,6 +425,7 @@ function render(){
   else if(state.view === 'setup') renderSetup();
   else if(state.view === 'review') renderReview();
   else renderKind();
+  if(state.view === 'kind' && state.queue.length){ rememberPos(); }
   if(window.MARO_I18N) window.MARO_I18N(document.body);
   window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
 }
@@ -483,8 +512,10 @@ function renderHome(){
         '<span class="dcount">' + ar(g.drugs.length) + ' دواء</span></div>';
       g.drugs.forEach(function(d){
         var n = KINDS.filter(function(k){ return !!d[k.kind]; }).length;
-        html += '<button class="drow" data-act="open-drug" data-drug="' + esc(d.name) + '">' +
-          '<span class="dn en">' + esc(d.name) + '</span><span class="dc">' + ar(n) + ' كارت</span></button>';
+        var dk = deckKey('all', '', d.name);
+        html += '<button class="drow' + (isDone(dk) ? ' done' : '') + '" data-act="open-drug" data-drug="' + esc(d.name) + '">' +
+          '<span class="dn en">' + esc(d.name) + '</span>' +
+          '<span class="dc">' + ar(n) + ' كارت' + (isDone(dk) ? ' <b class="dtick">✓</b>' : '') + '</span></button>';
       });
       html += '</div>';
     });
@@ -536,7 +567,8 @@ function renderSetup(){
       '<span class="mt">سجّل وراجع بعدين</span><span class="md">بتعدي على الكروت مرة واحدة. اللي تغلط فيه بيتسجل في «قائمة المراجعة» وترجع له وقت ما تحب.</span></button>' +
     '<div class="row" style="margin-top:12px"><button class="btn ' + (state.onlyHard ? 'sel' : 'ghost') + '" data-act="only-hard-setup">الصعب بس</button>' +
       '<span class="muted" style="align-self:center">' + ar(list.filter(function(c){ return isHard(c.id); }).length) + ' كارت معلّم صعب</span></div>' +
-    '<div class="row" style="margin-top:14px"><button class="btn primary" data-act="start" style="flex:1">ابدأ</button></div></div>';
+    '<div class="row" style="margin-top:14px"><button class="btn primary" data-act="start" style="flex:1">ابدأ</button>' +
+      '<button class="btn ' + (isDone(deckKey(kind, state.year, state.drug)) ? 'sel' : 'ghost') + '" data-act="toggle-done">' + (isDone(deckKey(kind, state.year, state.drug)) ? '✓ خلصت' : 'علّم خلصت') + '</button></div></div>';
   view.innerHTML = html;
   document.getElementById('topnote').textContent = ar(hardCards().length) + ' كارت معلّم صعب';
 }
@@ -607,8 +639,10 @@ function renderKind(){
       '<button class="btn secondary" data-act="home">قسم تاني</button></div></div>';
   } else if(current){
     var pct = state.total ? Math.round(((state.total - state.queue.length) / state.total) * 100) : 0;
+    var dkey = currentDeckKey();
     html += '<div class="bar"><span class="chip">باقي ' + ar(state.queue.length) + ' من ' + ar(state.total) + '</span>' +
-      '<button class="btn ghost" data-act="restart">من الأول</button></div>' +
+      '<span style="display:flex;gap:8px"><button class="btn ' + (isDone(dkey) ? 'sel' : 'ghost') + '" data-act="toggle-done">' + (isDone(dkey) ? '✓ خلصت' : 'علّم خلصت') + '</button>' +
+      '<button class="btn ghost" data-act="restart">من الأول</button></span></div>' +
       '<div class="progress"><span style="width:' + pct + '%"></span></div>';
     var kk = kindInfo(current.kind);
     if(state.flipped){
@@ -686,6 +720,11 @@ function renderSheet(){
 
 function startRound(cards){
   state.queue = cards.map(function(c){ return c.id; });
+  var saved = posMap[deckKey(state.kind, state.year, state.drug)];
+  if(saved && saved.id){
+    var at = state.queue.indexOf(saved.id);
+    if(at > 0) state.queue = state.queue.slice(at).concat(state.queue.slice(0, at));
+  }
   state.total = cards.length;
   state.flipped = false; state.repeats = 0; state.note = '';
 }
@@ -808,6 +847,7 @@ view.addEventListener('click', function(ev){
     render(); return;
   }
   if(act === 'restart'){ startRound(roundCards()); render(); return; }
+  if(act === 'toggle-done'){ toggleDone(currentDeckKey()); render(); return; }
   if(act === 'flip'){ if(justSwiped) return; state.flipped = !state.flipped; render(); return; }
   if(act === 'knew'){ markKnew(); return; }
   if(act === 'forgot'){ markForgot(); return; }
@@ -1033,16 +1073,19 @@ function toggleLang(){ setLang(langNow() === 'en' ? 'ar' : 'en'); }
 window.MARO = {cards: allCards, hard: hardCards, buildPages: buildPdfPages, pdf: makePDF, theme: applyTheme,
   lang: langNow, setLang: setLang,
   state: state, render: render, toast: toast, kindInfo: kindInfo,
-  local: function(){ return {cards: mine, hard: hardIds, status: status, at: statusAt, review: reviewIds}; },
+  local: function(){ return {cards: mine, hard: hardIds, status: status, at: statusAt, review: reviewIds, done: doneIds, pos: posMap}; },
   setLocal: function(o){
     if(!o) return;
     if(Array.isArray(o.cards)){ mine = o.cards; }
     if(Array.isArray(o.hard)){ hardIds = o.hard; }
     if(Array.isArray(o.review)){ reviewIds = o.review; }
+    if(Array.isArray(o.done)){ doneIds = o.done; }
+    if(o.pos && typeof o.pos === 'object'){ posMap = o.pos; }
     if(o.status && typeof o.status === 'object'){ status = o.status; }
     if(o.at && typeof o.at === 'object'){ statusAt = o.at; }
     store.set('maro.cards.v1', mine); store.set('maro.hard.v1', hardIds);
     store.set('maro.status.v1', status); store.set('maro.statusAt.v1', statusAt); store.set('maro.review.v1', reviewIds);
+    store.set('maro.done.v1', doneIds); store.set('maro.pos.v1', posMap);
   }};
 applyTheme(themeNow());
 document.getElementById('themeBtn').addEventListener('click', toggleTheme);

@@ -241,7 +241,8 @@ function unstash(uid){ try{ var raw = localStorage.getItem('maro.stash.' + uid);
 function localSnap(){
   var l = MARO.local ? MARO.local() : {};
   return { v: 1, cards: l.cards || [], hard: l.hard || [], review: l.review || [],
-           status: l.status || {}, at: l.at || {}, sent: getSent(), updated: Date.now() };
+           status: l.status || {}, at: l.at || {}, sent: getSent(),
+           done: l.done || [], pos: l.pos || {}, updated: Date.now() };
 }
 function uniq(a){
   var seen = {}, out = [];
@@ -273,11 +274,20 @@ function mergeSnaps(remote, local){
     else if(!r) sent[uid] = l;
     else sent[uid] = ((l.at || 0) >= (r.at || 0)) ? l : r;
   });
+  var pos = {}, lpos = local.pos || {}, rpos = remote.pos || {};
+  Object.keys(lpos).concat(Object.keys(rpos)).forEach(function(k){
+    var l = lpos[k], r = rpos[k];
+    if(!l) pos[k] = r;
+    else if(!r) pos[k] = l;
+    else pos[k] = ((l.at || 0) >= (r.at || 0)) ? l : r;
+  });
   return {
     v: 1,
     cards: unionById(local.cards || [], remote.cards || []),
     hard: uniq((local.hard || []).concat(remote.hard || [])),
     review: uniq((local.review || []).concat(remote.review || [])),
+    done: uniq((local.done || []).concat(remote.done || [])),
+    pos: pos,
     status: status, at: at, sent: sent, updated: Date.now()
   };
 }
@@ -287,7 +297,7 @@ function applySnap(snap){
   applying = true;
   setSent(snap.sent || {});
   try{
-    MARO.setLocal({ cards: snap.cards || [], hard: snap.hard || [], review: snap.review || [], status: snap.status || {}, at: snap.at || {} });
+    MARO.setLocal({ cards: snap.cards || [], hard: snap.hard || [], review: snap.review || [], status: snap.status || {}, at: snap.at || {}, done: snap.done || [], pos: snap.pos || {} });
   } finally { applying = false; }
 }
 
