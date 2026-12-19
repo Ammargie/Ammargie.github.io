@@ -885,3 +885,154 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "boosted atazanavir is recommended in pregnancy"
  }
 ]);
+
+window.PHARM = (window.PHARM || []).concat([
+ {
+  "id": "mm-instis-dolutegravir",
+  "name": "INSTIs: dolutegravir",
+  "src": "moussa",
+  "sec": "Integrase Inhibitors",
+  "book": "book p.86",
+  "img": "pages/m/am/p-32.webp",
+  "moa": "bind integrase and inhibit strand transfer — the final step of provirus integration ENTRY INHIBITORS",
+  "uses": "dolutegravir is recommended in HIV-positive pregnant women"
+ },
+ {
+  "id": "mm-enfuvirtide-fusion-inhibitor",
+  "name": "Enfuvirtide (fusion inhibitor)",
+  "src": "moussa",
+  "sec": "Entry Inhibitors",
+  "book": "book p.86",
+  "img": "pages/m/am/p-32.webp",
+  "moa": "synthetic 36-amino-acid peptide: binds the gp41 subunit → prevents conformational changes required for viral-cellular membrane fusion"
+ },
+ {
+  "id": "mm-entecavir",
+  "name": "Entecavir",
+  "src": "moussa",
+  "sec": "Hepatitis B Oral Agents",
+  "book": "book p.88",
+  "img": "pages/m/am/p-33.webp",
+  "moa": "inhibits all three functions of HBV DNA polymerase: base priming, negative-strand reverse transcription, positive-strand synthesis",
+  "uses": "preferred oral agent for chronic HBV"
+ },
+ {
+  "id": "mm-tenofovir-df-tenofovir-alafenamide",
+  "name": "Tenofovir DF, tenofovir alafenamide",
+  "src": "moussa",
+  "sec": "Hepatitis B Oral Agents",
+  "book": "book p.88",
+  "img": "pages/m/am/p-33.webp",
+  "moa": "nucleoside/nucleotide analogs that suppress HBV DNA",
+  "uses": "preferred oral agents for chronic HBV; dual HIV/HBV activity"
+ },
+ {
+  "id": "mm-lamivudine-adefovir-dipivoxil",
+  "name": "Lamivudine, adefovir dipivoxil",
+  "src": "moussa",
+  "sec": "Hepatitis B Oral Agents",
+  "book": "book p.88",
+  "img": "pages/m/am/p-33.webp",
+  "moa": "HCV NS5A INHIBITORS & SOFOSBUVIR",
+  "uses": "dual HIV/HBV activity; adefovir is useful for resistant HBV"
+ },
+ {
+  "id": "mm-ns5a-inhibitors-asvir-velpatasvir",
+  "name": "NS5A inhibitors (‘-asvir’): velpatasvir",
+  "src": "moussa",
+  "sec": "HCV Ns5a Inhibitors & Sofosbuvir",
+  "book": "book p.92",
+  "img": "pages/m/am/p-33.webp",
+  "moa": "involved in viral replication and HCV assembly; exact mechanism remains unclear",
+  "uses": "HCV"
+ },
+ {
+  "id": "mm-ns3-4a-protease-inhibitors-previr-voxila",
+  "name": "NS3/4A protease inhibitors (‘-previr’): voxilaprevir",
+  "src": "moussa",
+  "sec": "HCV Protease Inhibitors & Ribavirin",
+  "book": "book p.93",
+  "img": "pages/m/am/p-34.webp",
+  "moa": "target NS3/4A serine protease, the enzyme involved in post-translational processing and HCV replication",
+  "uses": "fixed-dose combination with sofosbuvir + velpatasvir; first approved re-treatment option for NS5A inhibitor failures"
+ },
+ {
+  "id": "mm-ribavirin",
+  "name": "Ribavirin",
+  "src": "moussa",
+  "sec": "HCV Protease Inhibitors & Ribavirin",
+  "book": "book p.93",
+  "img": "pages/m/am/p-34.webp",
+  "moa": "guanosine analog: interferes with GTP synthesis, inhibits viral mRNA capping, inhibits RNA-dependent RNA polymerase NIRMATRELVIR/RITONAVIR",
+  "uses": "used with pegylated interferon for some HCV genotypes or in combination DAA regimens"
+ },
+ {
+  "id": "mm-nirmatrelvir-ritonavir",
+  "name": "Nirmatrelvir/ritonavir",
+  "src": "moussa",
+  "sec": "Nirmatrelvir/ritonavir",
+  "book": "book p.94",
+  "img": "pages/m/am/p-34.webp",
+  "uses": "89% reduction in COVID-related hospitalization or death vs placebo in unvaccinated high-risk adults"
+ },
+ {
+  "id": "mm-molnupiravir",
+  "name": "Molnupiravir",
+  "src": "moussa",
+  "sec": "Molnupiravir & Remdesivir",
+  "book": "book p.95",
+  "img": "pages/m/am/p-35.webp",
+  "moa": "oral prodrug of NHC (be ta-D-N4-hydroxycytidin e): incorporated into viral RNA by RNA-dependent RNA polymerase → viral mutations → lethal mutagenesis",
+  "uses": "30% reduction in hospitalization or death vs placebo"
+ },
+ {
+  "id": "mm-remdesivir",
+  "name": "Remdesivir",
+  "src": "moussa",
+  "sec": "Molnupiravir & Remdesivir",
+  "book": "book p.95",
+  "img": "pages/m/am/p-35.webp",
+  "moa": "adenosine nucleotide prodrug → triphosphate competes with ATP for incorporation into nascent RNA chains by SARS-CoV-2 RNA polymerase → chain termination ANTI-INFLUENZA AGENTS",
+  "uses": "FDA approved for hospitalized patients AND nonhospitalized high-risk patients with mild-to-moderate illness"
+ },
+ {
+  "id": "mm-baloxavir-marboxil-endonuclease-inhibito",
+  "name": "Baloxavir marboxil (endonuclease inhibitor)",
+  "src": "moussa",
+  "sec": "Anti-Influenza Agents",
+  "book": "book p.96",
+  "img": "pages/m/am/p-35.webp",
+  "moa": "first-in-class endonuclease inhibitor",
+  "uses": "must begin within 48 hours of symptom onset for treatment"
+ },
+ {
+  "id": "mm-oseltamivir-zanamivir-neuraminidase-inhi",
+  "name": "Oseltamivir, zanamivir (neuraminidase inhibitors)",
+  "src": "moussa",
+  "sec": "Anti-Influenza Agents",
+  "book": "book p.96",
+  "img": "pages/m/am/p-35.webp",
+  "moa": "competitively inhibit viral neuraminidase → virus clumps, spread halted within the respiratory tract",
+  "uses": "must start within 48 hours of illness onset; oseltamivir prophylaxis 70–90% effective"
+ },
+ {
+  "id": "mm-chloroquine-phosphate-amodiaquine",
+  "name": "Chloroquine phosphate, amodiaquine",
+  "src": "moussa",
+  "sec": "4-Aminoquinolines",
+  "book": "book p.98",
+  "img": "pages/m/am/p-37.webp",
+  "moa": "inhibits the formation of haemozoin from the haem released by digestion of haemoglobin; free haem then lyses membranes and leads to parasite death ARTEMISININS",
+  "uses": "antimalarial (primary use): blood (erythrocytic) schizonticidal — produces clinical cure; drug of choice for clinical cure of chloroquine-sensitive species; suppressive prophylaxis — suppresses merozoites before infecting RBCs; anti-amebic: hepatic amoebiasis only; anti-giardiasis; anti-inflammatory: rheumatoid arthritis, systemic lupus erythematosus"
+ },
+ {
+  "id": "mm-artesunate-artemether-dihydroartemisinin",
+  "name": "Artesunate, artemether, dihydroartemisinin",
+  "src": "moussa",
+  "sec": "Artemisinins",
+  "book": "book p.99",
+  "img": "pages/m/am/p-37.webp",
+  "moa": "activated by haem iron, it generates free radicals that alkylate and damage parasite proteins and DNA PRIMAQUINE",
+  "uses": "artemisinin-based combination therapy (ACT) is the international standard of care for uncomplicated falciparum malaria in nearly all endemic areas; effective against P. falciparum (including chloroquine-resistant strains), P. vivax, P. ovale, P. malariae"
+ }
+]);
