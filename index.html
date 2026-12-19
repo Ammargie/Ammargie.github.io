@@ -211,7 +211,7 @@ p{margin:0 0 10px}
 .card .impdot.imp-green{background:#3f6b46}
 .drug.long{font-size:19px;line-height:1.55;font-weight:800}
 .en-block{direction:ltr;text-align:left;unicode-bidi:isolate}
-.modeopt{display:block;width:100%;text-align:right;font-family:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.modeopt{display:block;width:100%;text-align:start;font-family:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer}
 .modeopt .mt{display:block;font-size:18px;font-weight:900;color:var(--teal-d)}
 .modeopt .md{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 .modeopt.sel{border-color:var(--teal);background:var(--sel-bg);box-shadow:0 0 0 1px var(--teal) inset}
@@ -1893,7 +1893,9 @@ function renderSetup(){
     var cnt = chapterCounts(list);
     window.__chapCounts = cnt; window.__chapAll = list.length;
     if(lab === 'Chapter'){
-      chips = '<div class="chapwrap">' + chapterRows(list, cnt, selList()) + '</div>';
+      /* one book only: there is nothing to choose, so no row, no tick, no empty progress bar */
+      var books = Object.keys(cnt).filter(function(k){ return (cnt[k] || 0) > 0; });
+      chips = books.length > 1 ? '<div class="chapwrap">' + chapterRows(list, cnt, selList()) + '</div>' : '';
     } else {
       chips = '<div class="row" style="margin:6px 0 4px"><span class="muted" style="align-self:center">' + lab + ':</span>' +
         chipHTML(selList().length === 0, 'pick-year', '', 'All years', list.length) +
@@ -1904,7 +1906,8 @@ function renderSetup(){
   var html = '<div class="bar"><button class="btn ghost" data-act="home">All sections</button><span class="chip" id="cntchip">' + ar(list.length) + ' cards</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
     (state.drug ? '<div class="row" style="margin:-2px 0 8px"><button class="btn ghost" data-act="all-drugs">All drugs</button></div>' : '') +
-    '<p class="muted">Choose how you want to study before you start.</p>' + srcRow2 + impRow + (chapters.length ? selBar() : '') + chips +
+    '<p class="muted">Choose how you want to study before you start.</p>' + srcRow2 + impRow +
+    (chapters.length && Object.keys(chapterCounts(list)).filter(function(k){ return (chapterCounts(list)[k] || 0) > 0; }).length > 1 ? selBar() : '') + chips +
     '<div class="panel"><h2>How to study</h2>' +
     '<button class="modeopt ' + (state.mode === 'repeat' ? 'sel' : '') + '" data-act="mode" data-mode="repeat">' +
       '<span class="mt">Repeat until I know it</span><span class="md">A card you miss goes to the end of the round and keeps coming back until you know it. The section only finishes when every card in it is known.</span></button>' +
