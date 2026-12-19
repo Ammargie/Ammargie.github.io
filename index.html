@@ -337,6 +337,7 @@ body.selon{padding-bottom:84px}
 <script src="explain2.js"></script>
 <script src="pharm.js"></script>
 <script src="explain3.js"></script>
+<script src="pharm2.js"></script>
 <script src="patho-hl.js"></script>
 <script src="patho.js"></script>
 <script src="avatars.js"></script>
@@ -598,7 +599,7 @@ function allCardsRaw(){
       var ans = d[k.kind];
       if(!ans) return;
       var comps = compsFor(d, k.kind);
-      out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps, drug:d.name, gloss:(d[k.kind + '_g'] || ''), lang:'en',
+      out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps, drug:d.name, img:(d.img || ''), book:(d.book || ''), gloss:(d[k.kind + '_g'] || ''), lang:'en',
         chapter:(d.sec ? d.sec : (k.kind === 'explain' ? 'كيمو' : '')), chapterFull:(d.sec ? d.sec : (k.kind === 'explain' ? 'كيمو — الأدوية الستة' : '')), src:(d.src || 'moussa')});
     });
   });
@@ -1023,7 +1024,7 @@ function renderKind(){
           if(!m.length) return '';
           return '<div class="mnem"><span class="mlab">بصمة MARO</span>' +
             m.map(function(l){ return '<b>' + l + '</b>'; }).join('<i>·</i>') + '</div>';
-        })() + (pageOf(current) ? '<button class="pimg" data-act="zoom" data-src="' + esc(pageOf(current)) + '"><span class="pwrap"><img src="' + esc(cropOf(current.id)) + '" loading="lazy" decoding="async" alt="">' + '</span><span>' + esc(pSrcLabel()) + ' · tap to zoom the whole page</span></button>' : '') + '</div>' +
+        })() + (pageOf(current) ? '<button class="pimg" data-act="zoom" data-src="' + esc(pageOf(current)) + '"><span class="pwrap"><img src="' + esc(cropOf(current.id)) + '" loading="lazy" decoding="async" alt="">' + '</span><span>' + esc(current.book ? (srcLabel(current.src) + ' · ' + current.book) : pSrcLabel()) + ' · tap to zoom the whole page</span></button>' : '') + '</div>' +
         '<span class="hint">دوس تاني ترجع للسؤال</span></div>';
     } else {
       html += '<div class="card fade" data-act="flip">' + swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
