@@ -2093,8 +2093,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.4",
   "img": "pages/m/cn/p-02.webp",
-  "moa": "GABA-A potentiation",
-  "uses": "generalised anxiety disorder, short-term relief; panic disorder (clonazepam, alprazolam); social anxiety; PTSD (limited evidence); insomnia, short- term 2–4 weeks"
+  "moa": "GABA-A Receptor is the primary Target of (BDZs, Barbiturates, Z-drugs). Structure: Ligand-gated Cl⁻ channel; pentamer, most common brain form: 2α + 2β + 1γ subunit. Multiple binding sites: GABA site (α-β interface); BDZ site (α-γ interface); barbiturate site (in channel pore). Bind to BDZ site → allosteric modulator → ↑ FREQUENCY of Cl⁻ channel opening in response to GABA (NOT in absence of GABA). ↑ Cl⁻ influx → hyperpolarization → ↓ neuronal excitability. BDZ subunit pharmacology: α1 sedation, amnesia, anticonvulsant effects; α2 anxiolysis, muscle relaxation, analgesia; α3 motor and cognitive effects; α5 cognitive/memory effects — all four required for full BDZ profile.",
+  "uses": "Uses (indications): 1. Anxiety disorders: GAD: first-line are SSRIs/SNRIs, BDZs for short-term relief; panic disorder: clonazepam, alprazolam (high potency); social anxiety; PTSD (limited evidence); BDZs work immediately. 2. Insomnia: Short-term (2–4 weeks); Temazepam and other intermediate BDZs: sleep maintenance; Triazolam for sleep-onset; Z-drugs preferred over BDZs for insomnia. 3. Seizures/status epilepticus: IV diazepam or IV/IM lorazepam first-line; rectal diazepam or nasal midazolam for home/prehospital use; clonazepam for absence and myoclonic seizures. 4. Alcohol withdrawal: BDZs (diazepam or chlordiazepoxide). 5. Procedural sedation: IV midazolam. 6. Muscle spasm: diazepam. 7. Anesthesia premedication: oral midazolam or diazepam."
  },
  {
   "id": "mm-temazepam",
@@ -2103,8 +2103,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.4",
   "img": "pages/m/cn/p-02.webp",
-  "moa": "α1-mediated sedation",
-  "uses": "insomnia, maintenance"
+  "moa": "Bind to BDZ site → allosteric modulator → ↑ FREQUENCY of Cl⁻ channel opening in response to GABA (NOT in absence of GABA). ↑ Cl⁻ influx → hyperpolarization → ↓ neuronal excitability.",
+  "uses": "Insomnia — Temazepam and other intermediate BDZs: sleep maintenance."
  },
  {
   "id": "mm-triazolam",
@@ -2113,7 +2113,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.4",
   "img": "pages/m/cn/p-02.webp",
-  "uses": "insomnia, onset"
+  "uses": "Triazolam for sleep-onset. Anterograde amnesia most prominent with triazolam. Short-acting: withdrawal onset within hours.",
+  "moa": "Bind to BDZ site → allosteric modulator → ↑ FREQUENCY of Cl⁻ channel opening in response to GABA."
  },
  {
   "id": "mm-diazepam",
@@ -2122,8 +2123,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.4",
   "img": "pages/m/cn/p-02.webp",
-  "moa": "GABA-A potentiation",
-  "uses": "status epilepticus (IV); acute seizures at home (rectal); alcohol withdrawal; acute muscle spasm, tetanus, spasticity; anaesthesia premedication (oral)"
+  "moa": "Bind to BDZ site → allosteric modulator → ↑ FREQUENCY of Cl⁻ channel opening in response to GABA. Highly lipid-soluble → rapidly enters the CNS (rapid onset), then redistributes to fat and muscle. Diazepam converts to desmethyl-diazepam (t½ up to 200h) → oxazepam → glucuronide, leading to cumulative effects with long-term use.",
+  "uses": "IV diazepam first-line for status epilepticus; rectal diazepam for home/prehospital use; alcohol withdrawal (diazepam or chlordiazepoxide); muscle spasm: acute muscle spasm, tetanus, spasticity; anesthesia premedication (oral); IV diazepam causes less hypotension than barbiturates."
  },
  {
   "id": "mm-lorazepam",
@@ -2132,7 +2133,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.4",
   "img": "pages/m/cn/p-02.webp",
-  "uses": "status epilepticus (IV or IM, first-line); alcohol withdrawal in liver disease"
+  "uses": "IV/IM lorazepam first-line for status epilepticus; preferred in liver disease (LOT); alcohol withdrawal when liver disease is present.",
+  "moa": "Bind to BDZ site → allosteric modulator → ↑ FREQUENCY of Cl⁻ channel opening in response to GABA. LOT drug: undergoes only Phase II glucuronidation, bypassing Phase I → prevents active metabolite accumulation, safest in elderly and hepatic impairment."
  },
  {
   "id": "mm-chlordiazepoxide",
@@ -2141,7 +2143,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.4",
   "img": "pages/m/cn/p-02.webp",
-  "uses": "alcohol withdrawal"
+  "uses": "Alcohol withdrawal: BDZs (diazepam or chlordiazepoxide) prevent and treat withdrawal seizures; long-acting preferred if liver function adequate.",
+  "moa": "Bind to BDZ site → allosteric modulator → ↑ FREQUENCY of Cl⁻ channel opening in response to GABA."
  },
  {
   "id": "mm-midazolam",
@@ -2150,8 +2153,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.4",
   "img": "pages/m/cn/p-02.webp",
-  "moa": "sedation + anterograde amnesia",
-  "uses": "procedural sedation (endoscopy, cardiac catheterization, surgery); acute seizures at home (nasal); anaesthesia premedication (oral); co- induction (IV)"
+  "moa": "Bind to BDZ site → allosteric modulator → ↑ FREQUENCY of Cl⁻ channel opening in response to GABA. CYP3A4 substrate: levels increase markedly with inhibitors (ketoconazole, itraconazole, nefazodone, HIV protease inhibitors), requiring dose reductions or avoidance.",
+  "uses": "Procedural sedation: IV midazolam for endoscopy, cardiac catheterization, surgical procedures — benzodiazepine-induced amnesia is clinically useful. Nasal midazolam for home/prehospital seizures. Anesthesia premedication and co-induction."
  },
  {
   "id": "mm-clonazepam-oxazepam",
@@ -2160,8 +2163,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.4",
   "img": "pages/m/cn/p-02.webp",
-  "moa": "GABA-A potentiation",
-  "uses": "panic disorder; absence and myoclonic seizures alcohol withdrawal in liver disease"
+  "moa": "Bind to BDZ site → allosteric modulator → ↑ FREQUENCY of Cl⁻ channel opening in response to GABA. Oxazepam is a LOT drug (Phase II glucuronidation only).",
+  "uses": "Clonazepam: panic disorder (high potency) and absence and myoclonic seizures. Oxazepam: preferred in liver disease and the elderly (LOT)."
  },
  {
   "id": "mm-flumazenil",
@@ -2170,8 +2173,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.7",
   "img": "pages/m/cn/p-02.webp",
-  "moa": "BDZ-site antagonist",
-  "uses": "BDZ overdose"
+  "moa": "Competitive antagonist at the BDZ site; no intrinsic activity.",
+  "uses": "BDZ overdose: 0.2 mg IV (repeat to max 3–5 mg) reverses sedation. Caution: t½ 1h → re-sedation possible; precipitates acute withdrawal in BDZ-dependent patients → seizures; does NOT reverse barbiturate or Z-drug effects."
  },
  {
   "id": "mm-z-drugs-zolpidem-zaleplon-eszopiclone",
@@ -2180,8 +2183,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.8",
   "img": "pages/m/cn/p-03.webp",
-  "moa": "α1-selective GABA-A",
-  "uses": "insomnia"
+  "moa": "Bind at same BDZ site but with SUBUNIT SELECTIVITY: zolpidem/zaleplon/eszopiclone preferentially bind α1-containing GABA-A → sleep-promoting without anxiolytic/anticonvulsant/muscle relaxant effects (which require α2/3 subtypes). Sleep architecture (α1-selective): ↓ sleep latency; less REM suppression.",
+  "uses": "Insomnia: Z-drugs preferred over BDZs for insomnia — less residual sedation, less sleep architecture disruption. Complex sleep behaviors: sleepwalking, sleep-eating, sleep-driving (FDA black box)."
  },
  {
   "id": "mm-barbiturates",
@@ -2190,8 +2193,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.8",
   "img": "pages/m/cn/p-03.webp",
-  "moa": "↑ duration of Cl⁻ opening",
-  "uses": "seizures; anaesthesia"
+  "moa": "Bind within Cl⁻ channel pore → ↑ DURATION of Cl⁻ channel opening. At high concentrations: directly open Cl⁻ channels (GABA-independent) → no ceiling effect → deep CNS depression → DEATH.",
+  "uses": "Declining use: BDZs have largely replaced barbiturates due to superior safety; still used for seizures, anesthesia, and refractory ICP. Classes: ultra-short-acting (thiopental, methohexital), short-intermediate (secobarbital, pentobarbital), long-acting (phenobarbital, t½ 80–120h). Enzyme induction: barbiturates (especially phenobarbital) are potent CYP inducers → ↓ levels of warfarin, OCP, corticosteroids and many other drugs. Safety margin: NARROW, unlike BDZs. Overdose: deep coma + fatal respiratory depression + cardiovascular collapse; NO specific antagonist; treatment supportive, charcoal hemoperfusion or hemodialysis for phenobarbital."
  },
  {
   "id": "mm-ramelteon",
@@ -2200,8 +2203,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.8",
   "img": "pages/m/cn/p-03.webp",
-  "moa": "MT1/MT2 agonist",
-  "uses": "sleep-onset insomnia; circadian rhythm disorders"
+  "moa": "Melatonin receptors: MT1 (↓ firing of neurons that promote wakefulness) + MT2 (shift circadian phase). No GABA-A activity. No tolerance or dependence. No abuse potential.",
+  "uses": "FDA-approved for sleep-onset insomnia."
  },
  {
   "id": "mm-suvorexant-lemborexant",
@@ -2210,8 +2213,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.8",
   "img": "pages/m/cn/p-03.webp",
-  "moa": "orexin receptor block",
-  "uses": "sleep-onset and sleep-maintenance insomnia"
+  "moa": "Blocks OX1R + OX2R → removes orexin-driven wakefulness. Unlike BDZs: does not suppress sleep architecture.",
+  "uses": "Insomnia: suvorexant approved for sleep-onset AND sleep-maintenance insomnia; no abuse potential, no muscle relaxation, no anticonvulsant effect; CYP3A4 substrate (Schedule IV). Advantages of orexin antagonists vs BDZs: preserves normal sleep architecture, less respiratory depression, less next-day impairment, less rebound insomnia."
  },
  {
   "id": "mm-buspirone",
@@ -2220,8 +2223,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.8",
   "img": "pages/m/cn/p-03.webp",
-  "moa": "5-HT1A partial agonist",
-  "uses": "chronic anxiety; not for PRN use, acute anxiety or alcohol withdrawal"
+  "moa": "Partial 5-HT1A agonist; NO GABA-A effect; anxiolytic without sedation, muscle relaxation, anticonvulsant effect, or abuse potential.",
+  "uses": "Anxiety: slow onset (2–4 weeks) → not for PRN use, acute anxiety or alcohol withdrawal."
  },
  {
   "id": "mm-zolpidem",
@@ -2230,8 +2233,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.9",
   "img": "pages/m/cn/p-03.webp",
-  "moa": "α1-selective, short",
-  "uses": "sleep-onset insomnia; extended release for maintenance"
+  "moa": "α1-selective → sleep-promoting with less anxiolysis/anticonvulsant/muscle relaxant effect, short t½ (1.5–2.5h).",
+  "uses": "Sleep-onset insomnia; extended-release for sleep maintenance. FDA: women lower dose (5 mg) due to slower metabolism."
  },
  {
   "id": "mm-zaleplon",
@@ -2240,8 +2243,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.9",
   "img": "pages/m/cn/p-03.webp",
-  "moa": "α1-selective, very short",
-  "uses": "sleep-onset insomnia; may be taken mid-night if ≥4 h remain in bed"
+  "moa": "Very short t½ (~1h) → sleep-onset ONLY.",
+  "uses": "Sleep-onset insomnia; can be taken in the night if ≥4h remain in bed; minimal next-day sedation."
  },
  {
   "id": "mm-eszopiclone",
@@ -2250,8 +2253,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.9",
   "img": "pages/m/cn/p-03.webp",
-  "moa": "α1-selective, longer",
-  "uses": "onset and maintenance insomnia; approved up to 6 months"
+  "moa": "Longer t½ (5–7h) → both sleep-onset AND sleep-maintenance.",
+  "uses": "Sleep-onset and sleep-maintenance insomnia; bitter metallic taste common; approved for long-term use (up to 6 months)."
  },
  {
   "id": "mm-phenobarbital",
@@ -2260,8 +2263,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.9",
   "img": "pages/m/cn/p-03.webp",
-  "moa": "long-acting barbiturate",
-  "uses": "tonic-clonic and partial seizures; neonatal seizures"
+  "moa": "Bind within Cl⁻ channel pore → ↑ DURATION of Cl⁻ channel opening. Potent CYP inducer.",
+  "uses": "Seizure disorders (tonic-clonic, partial); neonatal seizures. Long-acting (t½ 80–120h)."
  },
  {
   "id": "mm-thiopental-methohexital",
@@ -2270,8 +2273,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.9",
   "img": "pages/m/cn/p-03.webp",
-  "moa": "ultra-short IV barbiturate",
-  "uses": "IV induction of anaesthesia (largely replaced by propofol)"
+  "moa": "Ultra-short-acting barbiturate: binds within Cl⁻ channel pore → ↑ DURATION of Cl⁻ channel opening.",
+  "uses": "IV anesthesia induction (largely replaced by propofol)."
  },
  {
   "id": "mm-pentobarbital",
@@ -2280,8 +2283,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.9",
   "img": "pages/m/cn/p-03.webp",
-  "moa": "short/intermediate barbiturate",
-  "uses": "refractory status epilepticus"
+  "moa": "Short-intermediate-acting barbiturate: binds within Cl⁻ channel pore → ↑ DURATION of Cl⁻ channel opening.",
+  "uses": "Refractory status epilepticus."
  },
  {
   "id": "mm-suvorexant-lemborexant-2",
@@ -2290,8 +2293,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.9",
   "img": "pages/m/cn/p-03.webp",
-  "moa": "dual orexin antagonist",
-  "uses": "insomnia"
+  "moa": "Blocks OX1R + OX2R → removes orexin-driven wakefulness.",
+  "uses": "Sleep-onset and sleep-maintenance insomnia. Lemborexant: newer dual orexin antagonist, similar indications and profile; CYP3A4 substrate."
  },
  {
   "id": "mm-ramelteon-2",
@@ -2300,8 +2303,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sedative & Hypnotic",
   "book": "book p.9",
   "img": "pages/m/cn/p-03.webp",
-  "moa": "MT1/MT2 agonist",
-  "uses": "insomnia in patients with an abuse history"
+  "moa": "Melatonin receptors: MT1 (↓ firing of neurons that promote wakefulness) + MT2 (shift circadian phase). No GABA-A activity.",
+  "uses": "Sleep-onset insomnia: normalizes circadian rhythm without sleep architecture disruption; no abuse potential."
  },
  {
   "id": "mm-na-channel-blockers-phenytoin-carbamazep",
