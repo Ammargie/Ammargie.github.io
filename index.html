@@ -304,6 +304,7 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 <div id="toast" class="toast" hidden></div>
 <div id="pdfstage" aria-hidden="true"></div>
 <script src="deck.js"></script>
+<script src="explain2.js"></script>
 <script src="patho-hl.js"></script>
 <script src="patho.js"></script>
 <script src="avatars.js"></script>
@@ -450,7 +451,7 @@ function allCardsRaw(){
   EXPLAIN.forEach(function(e, i){
     var m = /SECTION\s+(\d+)/.exec(e.sec || '');
     out.push({id:'ex-' + (i + 1), kind:'explain', name:e.q, prompt:'اشرح', answer:e.a, comps:[],
-      chapter:(m ? 'SECTION ' + m[1] : ''), chapterFull:(e.sec || ''), important:!!e.imp, lang:'en', gloss:e.g || ''});
+      chapter:(m ? 'SECTION ' + m[1] : (e.sec || '')), chapterFull:(e.sec || ''), important:!!e.imp, lang:'en', gloss:e.g || ''});
   });
   mine.forEach(function(c){
     var k = kindInfo(c.kind);
