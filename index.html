@@ -446,17 +446,19 @@ p{margin:0 0 10px}
 .cprog i{display:block;height:100%;background:var(--green);border-radius:3px;transition:width .2s ease}
 .cprog.full{background:var(--green)}
 .card{position:relative}
-.navarrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:86px;border-radius:14px;border:1px solid var(--line);
+.navarrow{position:fixed;top:50%;width:40px;height:86px;border-radius:14px;border:1px solid var(--line);
   background:rgba(127,127,127,.10);color:var(--ink);font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center;
   padding:0;z-index:6;cursor:pointer}
 .navarrow:active{background:rgba(127,127,127,.22)}
-.nav-l{left:-2px}
-.nav-r{right:-2px}
+.nav-l{left:0;border-radius:0 14px 14px 0}
+.nav-r{right:0;border-radius:14px 0 0 14px}
 /* the card's own text keeps clear of the two arrows */
 .card{padding-left:48px;padding-right:48px}
 @media (max-width:430px){.navarrow{width:34px;height:74px;font-size:26px}.card{padding-left:40px;padding-right:40px}}
 .card .skipdot{font-size:12px;font-weight:800;color:var(--muted,#7a7f8c);background:rgba(127,133,148,.16);border-radius:8px;padding:2px 9px}
-.wrap.rail-on{padding-left:46px}
+/* the gutter for the skipped column is reserved from the start on a phone,
+   so the column appearing never shifts the card */
+@media (max-width:719px){#view{padding-left:30px}}
 .skiprail{position:fixed;left:7px;top:78px;bottom:58px;width:38px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;z-index:60;-webkit-overflow-scrolling:touch}
 .skiprail button{flex:0 0 auto;width:29px;height:29px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 12px/1 'Cairo',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}
 .skiprail button.cur{background:var(--gold);border-color:var(--gold);color:#231a00}
@@ -540,11 +542,12 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 }
 
 /* --- card header row: badges never overlap the question --- */
-.card .chead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;min-height:22px}
-.card .chead .cright{display:flex;align-items:center;gap:6px}
+.card .chead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 12px;min-height:22px;flex-wrap:wrap;row-gap:6px}
+.card .chead .cright{min-width:0}
+.card .chead .cright{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
 .card .chead .kind,.card .chead .impdot,.card .chead .harddot,.card .chead .skipdot{position:static;top:auto;left:auto;right:auto}
 .card .chead .catdot.rep{color:var(--teal);border-color:#cfe3df;background:var(--teal-soft)}
-.card .chead .catdot{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-line);background:var(--gold-soft);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.card .chead .catdot{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-line);background:var(--gold-soft);border-radius:999px;padding:2px 8px;white-space:normal;line-height:1.3;max-width:100%}
 .card .front-mid{padding-top:0}
 /* --- book page thumbnail on the card --- */
 .pimg{display:block;margin-top:14px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card-2);cursor:zoom-in;width:100%;font-family:inherit;text-align:start}
@@ -1546,6 +1549,30 @@ function screenKey(){
   return [state.view, state.kind, state.src, state.pendingKind, state.drug, state.grp,
           (state.view === 'kind' && state.queue.length ? state.queue[0] : '')].join('|');
 }
+/* the two edge arrows stay level with the card, whatever else is on the screen */
+function placeNav(){
+  var card = view.querySelector('[data-act="flip"]');
+  var l = view.querySelector('.nav-l'), r = view.querySelector('.nav-r');
+  if(!card || !l || !r) return;
+  var b = card.getBoundingClientRect();
+  var h = l.offsetHeight || 86;
+  var top = b.top + b.height / 2 - h / 2;
+  var maxTop = window.innerHeight - h - 84;
+  if(top < 76) top = 76;
+  if(maxTop > 76 && top > maxTop) top = maxTop;
+  l.style.top = top + 'px';
+  r.style.top = top + 'px';
+  /* the skipped column starts under the top bar, never over it */
+  var tb = document.querySelector('.topbar');
+  var rail = view.querySelector('.skiprail');
+  if(tb && rail){
+    var bb = tb.getBoundingClientRect();
+    rail.style.top = Math.max(78, bb.bottom + 10) + 'px';
+  }
+}
+window.addEventListener('scroll', function(){ placeNav(); }, {passive:true});
+window.addEventListener('resize', function(){ placeNav(); }, {passive:true});
+
 function render(){
   var _y = window.scrollY, _key = screenKey();
   modal.hidden = true;
@@ -1563,6 +1590,7 @@ function render(){
   if(window.MARO_I18N) window.MARO_I18N(document.body);
   if(document.getElementById('selstart')) updateSelUI();
   bindStrip();
+  setTimeout(placeNav, 0);
   if(window.__deep && state.view === 'home'){
     try{ location.hash = window.__deep; }catch(e){}
     window.__deepTries = (window.__deepTries || 0) + 1;
@@ -2052,7 +2080,7 @@ function renderKind(){
         (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') +
         (ans.key.length ? '<div class="mnem"><span class="mlab">MARO fingerprint</span>' +
             ans.key.map(function(x){ return '<b class="mc' + x.ci + '">' + x.l + '</b>'; }).join('<i>·</i>') + '</div>' : '') +
-        (pageOf(current) ? '<button class="pimg" data-act="zoom" data-src="' + esc(pageOf(current)) + '" data-page="' + esc(current.book || '') + '"><span class="pwrap"><img src="' + esc(cropOf(current.id)) + '" loading="lazy" decoding="async" alt="">' + '</span><span>' + esc(current.book ? (srcLabel(current.src) + ' · ' + current.book) : pSrcLabel()) + ' · tap to zoom the whole page</span></button>' : '') + '</div>' +
+        (pageOf(current) && showPageFor(current) ? '<button class="pimg" data-act="zoom" data-src="' + esc(pageOf(current)) + '" data-page="' + esc(current.book || '') + '"><span class="pwrap"><img src="' + esc(cropOf(current.id)) + '" loading="lazy" decoding="async" alt="">' + '</span><span>' + esc(current.book ? (srcLabel(current.src) + ' · ' + current.book) : pSrcLabel()) + ' · tap to zoom the whole page</span></button>' : '') + '</div>' +
         '<span class="hint">Tap again to go back to the question</span></div>';
     } else {
       html += '<div class="card fade" data-act="flip">' +
@@ -2244,11 +2272,9 @@ function shuffled(list){
   return a;
 }
 
+/* the card keeps its place: marking an answer changes what is on it, it does not throw it off the screen */
 function flyOut(dir, after){
-  var card = view.querySelector('[data-act="flip"]');
-  if(!card){ after(); return; }
-  card.classList.add(dir === 'right' ? 'fly-right' : 'fly-left');
-  setTimeout(after, 175);
+  after();
 }
 /* skipping: the counter moves, the card is marked, and the number stays in the column on the left */
 /* wiping his study progress: the cards themselves are never touched */
@@ -2542,8 +2568,6 @@ function bindSwipe(){
     if(!horiz && !vert && Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx) * 1.4){ vert = true; return; }
     if(!horiz) return;
     if(e.cancelable) e.preventDefault();
-    card.style.transform = 'translateX(' + Math.max(-90, Math.min(90, dx)) + 'px)';
-    card.style.opacity = String(1 - Math.min(0.25, Math.abs(dx) / 420));
     paintHint(dx);
   }, {passive:false});
   card.addEventListener('touchcancel', function(){
@@ -2871,6 +2895,11 @@ view.addEventListener('click', function(ev){
 
 function cropOf(id){ return (state.psrc === 'nemr' ? 'pages/n/c/' : 'pages/c/') + String(id) + '.webp'; }
 function pageOf(card){ if(!card) return ''; return state.psrc === 'nemr' ? (card.imgN || '') : (card.img || ''); }
+/* the book page is a pathology thing: a Pharma card is the question and the answer, nothing else */
+function showPageFor(card){
+  if(!card) return false;
+  return card.kind === 'patho' || card.kind === 'tarek';
+}
 function hlRect(id){
   var m = window.PATHO_HL || {};
   return m[id] || null;
