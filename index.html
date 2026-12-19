@@ -1216,7 +1216,8 @@ function allCardsRaw(){
     var m = /SECTION\s+(\d+)/.exec(e.sec || '');
     var dd = drugFor(e.q + ' ' + e.a);
     out.push({id:'ex-' + (i + 1), kind:'explain', name:e.q, prompt:'Explain', answer:e.a, comps:compsFor(dd, 'explain'), drug:(dd ? dd.name : ''),
-      chapter:(m ? 'SECTION ' + m[1] : (e.sec || '')), chapterFull:(e.sec || ''), important:!!e.imp, lang:'en', gloss:e.g || '', src:(e.src || 'moussa')});
+      chapter:(m ? 'SECTION ' + m[1] : (e.sec || '')), chapterFull:(e.sec || ''), important:!!e.imp, lang:'en', gloss:e.g || '', src:(e.src || 'moussa'),
+      img:(e.img || ''), book:(e.book || '')});
   });
   mine.forEach(function(c){
     var k = kindInfo(c.kind);
