@@ -461,7 +461,7 @@ p{margin:0 0 10px}
 /* the gutter for the skipped column is reserved from the start on a phone,
    so the column appearing never shifts the card */
 @media (max-width:719px){#view{padding-left:0;padding-right:40px}
-  #view.cardscreen{padding-left:34px;padding-right:34px}}
+  #view.cardscreen{padding-left:0;padding-right:34px}}
 .skiprail{position:fixed;left:auto;right:5px;top:78px;bottom:58px;width:38px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;z-index:60;-webkit-overflow-scrolling:touch}
 .skiprail button{flex:0 0 auto;width:29px;height:29px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 12px/1 'Cairo',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}
 .skiprail button.cur{background:var(--gold);border-color:var(--gold);color:#231a00}
@@ -1562,7 +1562,7 @@ function screenKey(){
           (state.view === 'kind' && state.queue.length ? state.queue[0] : '')].join('|');
 }
 /* the two edge arrows stay level with the card, whatever else is on the screen */
-function placeNav(){
+function placeNav_unused(){
   var card = view.querySelector('[data-act="flip"]');
   var l = view.querySelector('.nav-l'), r = view.querySelector('.nav-r');
   if(!card || !l || !r) return;
@@ -1588,8 +1588,6 @@ function placeNav(){
     }
   }
 }
-window.addEventListener('scroll', function(){ placeNav(); }, {passive:true});
-window.addEventListener('resize', function(){ placeNav(); }, {passive:true});
 
 function render(){
   var _y = window.scrollY, _key = screenKey();
@@ -1608,7 +1606,6 @@ function render(){
   if(window.MARO_I18N) window.MARO_I18N(document.body);
   if(document.getElementById('selstart')) updateSelUI();
   bindStrip();
-  setTimeout(placeNav, 0);
   if(window.__deep && state.view === 'home'){
     try{ location.hash = window.__deep; }catch(e){}
     window.__deepTries = (window.__deepTries || 0) + 1;
@@ -2076,8 +2073,6 @@ function renderKind(){
     var dkey = currentDeckKey();
     html += '<div class="bar"><button class="btn ghost" data-act="back-chapters">← Back</button>' +
       '<span style="display:flex;gap:8px;align-items:center">' +
-      '<button class="btn ghost" data-act="prev-card" aria-label="The question before" title="The question before">\u2039</button>' +
-      '<button class="btn ghost" data-act="next-card" aria-label="Skip to the next question" title="Skip to the next question">\u203a</button>' +
       (state.hist.length ? '<button class="btn ghost" data-act="undo" aria-label="Undo the last answer">\u21a9</button>' : '') +
       '<span class="chip" id="poschip">' + ar(Math.min((state.i || 0) + 1, state.total || 1)) + ' / ' + ar(state.total) + '</span>' +
       '<button class="btn ghost accarrow" data-act="acc" aria-label="Chapters">' + (state.acc ? '▴' : '▾') + '</button></span></div>' +
@@ -2107,7 +2102,8 @@ function renderKind(){
         '<span class="hint">Tap the card to see the answer</span></div>';
     }
     html += '<div class="row" style="margin-top:12px">' +
-      '<button class="btn ' + (isHard(current.id) ? 'sel' : 'ghost') + '" data-act="toggle-hard">' + (isHard(current.id) ? 'marked hard' : 'Mark hard') + '</button>';
+      '<button class="btn ' + (isHard(current.id) ? 'sel' : 'ghost') + '" data-act="toggle-hard">' + (isHard(current.id) ? 'marked hard' : 'Mark hard') + '</button>' +
+      '<button class="btn ghost" data-act="next-card">Skip \u203a</button>';
     if(current.comps.length && state.flipped){
       html += '<button class="btn secondary" data-act="reminder"><span class="blab">' + BULB_ICON +
         '<span>' + current.comps.map(function(c){ return kindInfo(c.kind).label; }).join(' & ') + '</span></span></button>';
@@ -2116,10 +2112,9 @@ function renderKind(){
     if(state.flipped){
       html += '<div class="row two" style="margin-top:12px"><button class="btn primary" data-act="knew">I knew it</button>' +
         '<button class="btn secondary" data-act="forgot">I forgot it</button></div>' +
-        '<div class="row" style="margin-top:8px"><button class="btn ghost" data-act="next-card" style="flex:1">Skip \u203a</button></div>' +
-        '<p class="muted" style="margin-top:8px;text-align:center">Or swipe the card: right = I knew it · left = I forgot it · down = skip</p>';
+        '<p class="muted" style="margin-top:8px;text-align:center">Swipe the card: right = I knew it · left = I forgot it</p>';
     } else {
-      html += '<p class="muted" style="margin-top:10px">Tap to see the answer, or swipe: right = I knew it, left = I forgot it, down = skip.</p>';
+      html += '<p class="muted" style="margin-top:10px">Tap to see the answer, or swipe: right = I knew it, left = I forgot it.</p>';
     }
     if(state.note) html += '<p class="muted" style="margin-top:8px">' + esc(state.note) + '</p>';
   } else {
@@ -2131,14 +2126,6 @@ function renderKind(){
   /* the two arrows sit outside the card: the card keeps its whole face as the flip target,
      and the arrow keeps only its own shape as its target */
   view.classList.toggle('cardscreen', !!view.querySelector('[data-act="flip"]'));
-  if(view.querySelector('[data-act="flip"]')){
-    var nw = document.createElement('div');
-    nw.className = 'navwrap';
-    nw.innerHTML = '<button class="navarrow nav-l" data-act="prev-card" aria-label="The question before">\u2039</button>' +
-                   '<button class="navarrow nav-r" data-act="next-card" aria-label="Skip to the next question">\u203a</button>';
-    nw.addEventListener('touchstart', function(e){ e.stopPropagation(); }, {passive:true});
-    view.appendChild(nw);
-  }
   bindSwipe();
   bindSound();
   prefetchThumbs();
@@ -2619,12 +2606,7 @@ function bindSwipe(){
     if(hr) hr.style.opacity = '0';
     clearTint();
     /* the gesture acts whether or not the answer is showing */
-    if(vert){
-      vert = false;
-      if(Math.abs(dy) < 70) return;
-      justSwiped = true; setTimeout(function(){ justSwiped = false; }, 500);
-      skipCard(); return;
-    }
+    if(vert){ vert = false; return; }
     if(!horiz) return;
     horiz = false;
     if(Math.abs(dx) < 60) return;
