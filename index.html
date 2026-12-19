@@ -292,6 +292,7 @@ footer.site b{color:var(--teal-d);letter-spacing:.6px}
 .selstart{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:60;display:flex;box-shadow:0 -6px 18px rgba(0,0,0,.10)}
 .selstart[hidden]{display:none}
 .selstart .sstart{flex:1;min-height:48px;font-weight:700}
+.swipe-tint{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .06s linear;z-index:3}
 body.selon{padding-bottom:84px}
 .chapbtn .cb{position:absolute;top:6px;right:6px;width:15px;height:15px;border:1.5px solid var(--line);border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1;flex:0 0 16px;background:var(--card)}
 .chapbtn .cn{padding-right:19px}
@@ -1197,11 +1198,29 @@ function bindSwipe(){
   if(!card) return;
   var sx = 0, sy = 0, active = false, horiz = false;
   var hl = card.querySelector('.shint-l'), hr = card.querySelector('.shint-r');
+  var tint = document.createElement('span');
+  tint.className = 'swipe-tint';
+  tint.setAttribute('aria-hidden', 'true');
+  card.appendChild(tint);
+  var KNOWN = '46, 160, 96';      /* green: he knows it */
+  var FORGOT = '198, 78, 66';     /* red: he forgot it */
+  function paintTint(dx){
+    var k = Math.min(1, Math.abs(dx) / 90);
+    var rgb = dx < 0 ? FORGOT : KNOWN;
+    tint.style.background = 'rgba(' + rgb + ',1)';
+    tint.style.opacity = String(0.06 + 0.26 * k);
+    card.style.boxShadow = 'inset 0 0 0 ' + (1 + 2 * k).toFixed(1) + 'px rgba(' + rgb + ',' + (0.25 + 0.55 * k).toFixed(2) + ')';
+  }
+  function clearTint(){
+    tint.style.opacity = '0';
+    card.style.boxShadow = '';
+  }
   function paintHint(dx){
     var k = Math.min(1, Math.abs(dx) / 90);
     var el = dx < 0 ? hl : hr, other = dx < 0 ? hr : hl;
     if(el){ el.style.opacity = String(k); el.style.transform = 'translateY(-50%) scale(' + (0.55 + 0.45 * k) + ')'; }
     if(other){ other.style.opacity = '0'; other.style.transform = 'translateY(-50%) scale(.55)'; }
+    paintTint(dx);
   }
   card.addEventListener('touchstart', function(e){
     var t = e.touches[0];
@@ -1226,6 +1245,7 @@ function bindSwipe(){
     card.style.transform = ''; card.style.opacity = '';
     if(hl) hl.style.opacity = '0';
     if(hr) hr.style.opacity = '0';
+    clearTint();
   }, {passive:true});
   card.addEventListener('touchend', function(e){
     if(!active) return; active = false;
@@ -1234,6 +1254,7 @@ function bindSwipe(){
     card.style.transform = ''; card.style.opacity = '';
     if(hl) hl.style.opacity = '0';
     if(hr) hr.style.opacity = '0';
+    clearTint();
     if(!horiz) return;
     horiz = false;
     if(!state.flipped || Math.abs(dx) < 60) return;
