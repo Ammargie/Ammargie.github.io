@@ -2621,6 +2621,8 @@ render();
     });
   }
   if(!bar) return;
+  /* the install prompt belongs at the end of the page, never above the hero */
+  try{ document.body.appendChild(bar); }catch(e){}
   function show(){ bar.hidden = false; }
   function hide(){ bar.hidden = true; }
   if(get(KEY_HIDE) === '1' || standalone){ return; }
