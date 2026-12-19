@@ -2663,7 +2663,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Local Anesthetic Drugs",
   "book": "book p.33",
   "img": "pages/m/cn/p-12.webp",
-  "uses": "topical anaesthesia; spinal anaesthesia"
+  "uses": "Surface and infiltration anesthesia. Metabolite (PABA) → allergic reactions.",
+  "moa": "Esters: cocaine, procaine, tetracaine, benzocaine. More prone to hydrolysis (plasma butyrylcholinesterase, pseudo-cholinesterase) → SHORTER duration. Rapid plasma esterase metabolism."
  },
  {
   "id": "mm-amides-lidocaine-bupivacaine-ropivacaine",
@@ -2672,8 +2673,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Local Anesthetic Drugs",
   "book": "book p.33",
   "img": "pages/m/cn/p-12.webp",
-  "moa": "Na⁺ channel block",
-  "uses": "infiltration; nerve block; neuraxial block"
+  "moa": "Amides: lidocaine, bupivacaine, ropivacaine, mepivacaine, prilocaine, articaine. More stable → LONGER duration. Hepatic microsomal metabolism (CYP450).",
+  "uses": "Nerve blocks, epidural and spinal anesthesia. Fewer allergic reactions. Toxicity more likely in: hepatic disease, or ↓ hepatic blood flow as in heart failure, volatile anesthetics."
  },
  {
   "id": "mm-local-anaesthetics",
@@ -2682,8 +2683,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Local Anesthetic Drugs",
   "book": "book p.34",
   "img": "pages/m/cn/p-12.webp",
-  "moa": "Na⁺ channel block, use- dependent",
-  "uses": "block conduction in all excitable tissue"
+  "moa": "Structural analogs bind to receptor at INNER VESTIBULE of Na+ channel. Uncharged form penetrates membrane → re-equilibrates to charged form → binds channel → BLOCKS Na+ current. State dependence: channels in rested state (at negative membrane potential) have LOW affinity for LAs; activated (open) and inactivated channels have HIGHER affinity → more effect at more positive potentials. Use dependence: effect more marked in rapidly firing axons than resting fibers.",
+  "uses": "Loss of sensation in a limited body region by disruption of afferent neural traffic via inhibition of impulse generation or propagation. Clinical implication: pain fibers (Aδ, C) fire at HIGH frequency → preferentially blocked; motor fibers fire SLOWER → relatively spared."
  },
  {
   "id": "mm-epinephrine",
@@ -2692,8 +2693,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Local Anesthetic Drugs",
   "book": "book p.34",
   "img": "pages/m/cn/p-12.webp",
-  "moa": "vasoconstrictor, ↓ absorption",
-  "uses": "prolongs the block (lidocaine 1–2 h to 2–4 h); lowers the risk of systemic toxicity"
+  "moa": "Vasoconstrictor: epinephrine added → ↓ local blood flow → ↓ systemic absorption → ↓ peak blood levels → ↓ toxicity risk.",
+  "uses": "Prolongs local anesthetic duration: most pronounced with shorter-acting, less potent, less lipid-soluble agents."
  },
  {
   "id": "mm-diazepam-midazolam",
@@ -2702,8 +2703,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Local Anesthetic Drugs",
   "book": "book p.36",
   "img": "pages/m/cn/p-12.webp",
-  "moa": "GABA-A potentiation",
-  "uses": "LA-induced seizures, first-line"
+  "moa": "Benzodiazepines potentiate GABAA receptor Cl⁻ current.",
+  "uses": "Local anesthetic systemic toxicity — seizure treatment: benzodiazepines FIRST-LINE (diazepam, midazolam)."
  },
  {
   "id": "mm-lipid-emulsion-20",
@@ -2712,8 +2713,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Local Anesthetic Drugs",
   "book": "book p.36",
   "img": "pages/m/cn/p-12.webp",
-  "moa": "lipid sink",
-  "uses": "LA cardiac arrest (lipid resuscitation)"
+  "moa": "'Lipid sink/shuttle': extracts lipophilic LA from aqueous plasma.",
+  "uses": "Lipid resuscitation (IV lipid emulsion) in local anesthetic systemic toxicity."
  },
  {
   "id": "mm-lidocaine",
@@ -2722,8 +2723,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Local Anesthetic Drugs",
   "book": "book p.37",
   "img": "pages/m/cn/p-13.webp",
-  "moa": "Na⁺ channel block",
-  "uses": "all blocks; spinal anaesthesia"
+  "moa": "Blocks the Na+ channel at its inner vestibule (charged form binds, uncharged form penetrates).",
+  "uses": "REFERENCE STANDARD local anesthetic. Excellent record except TNS with spinal use. Intermediate duration: 1–2h, 2–4h with epinephrine."
  },
  {
   "id": "mm-bupivacaine",
@@ -2732,8 +2733,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Local Anesthetic Drugs",
   "book": "book p.37",
   "img": "pages/m/cn/p-13.webp",
-  "moa": "Na⁺ block, long-acting",
-  "uses": "epidural and peripheral infusions; labour analgesia; spinal anaesthesia, drug of choice"
+  "moa": "Blocks cardiac Na+ channels → ↓ conduction velocity → arrhythmias; also ↓ cardiac contractility. Cardiac arrest can occur CONCURRENTLY with or BEFORE seizures and WITHOUT prior hypoxia/acidosis; may occur at doses as low as ⅔ those producing convulsions.",
+  "uses": "Duration LONG: 3–6h, highly protein bound → prolonged action. Safe uses ≤0.25%: epidural/peripheral infusions for postoperative pain; labor analgesia; drug of choice for spinal anesthesia. FDA banned 0.75% bupivacaine for obstetric epidural (12 cardiac arrests reported)."
  },
  {
   "id": "mm-levobupivacaine",
@@ -2742,8 +2743,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Local Anesthetic Drugs",
   "book": "book p.37",
   "img": "pages/m/cn/p-13.webp",
-  "moa": "less cardiotoxic",
-  "uses": "the same uses as bupivacaine"
+  "moa": "Less affinity for cardiac Na+ channels → modestly less cardiotoxic.",
+  "uses": "Alternative to bupivacaine where cardiotoxicity is a concern."
  },
  {
   "id": "mm-ropivacaine",
@@ -2752,7 +2753,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Local Anesthetic Drugs",
   "book": "book p.37",
   "img": "pages/m/cn/p-13.webp",
-  "uses": "regional anaesthesia"
+  "uses": "Alternative to bupivacaine for blocks and infusions.",
+  "moa": "Amide local anesthetic; perceived ↓ cardiotoxicity vs. bupivacaine."
  },
  {
   "id": "mm-prilocaine",
@@ -2761,8 +2763,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Local Anesthetic Drugs",
   "book": "book p.37",
   "img": "pages/m/cn/p-13.webp",
-  "moa": "lowest systemic toxicity",
-  "uses": "infiltration"
+  "moa": "Amide local anesthetic; lowest systemic toxicity risk.",
+  "uses": "Lowest systemic toxicity risk among amides; METHEMOGLOBINEMIA is its characteristic adverse effect."
  },
  {
   "id": "mm-articaine",
@@ -2771,8 +2773,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Local Anesthetic Drugs",
   "book": "book p.37",
   "img": "pages/m/cn/p-13.webp",
-  "moa": "amide with ester chain",
-  "uses": "dental anaesthesia"
+  "moa": "Amide local anesthetic.",
+  "uses": "Primary use in DENTAL ANESTHESIA. Persistent paresthesias."
  },
  {
   "id": "mm-cocaine",
@@ -2781,8 +2783,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Local Anesthetic Drugs",
   "book": "book p.38",
   "img": "pages/m/cn/p-13.webp",
-  "moa": "Na⁺ block + vasoconstriction",
-  "uses": "topical only, for ear, nose and throat procedures where vasoconstriction reduces bleeding"
+  "moa": "Only LA with significant VASOCONSTRICTION: inhibits catecholamine reuptake → sympathomimetic; prevents its own systemic absorption.",
+  "uses": "Current clinical use: TOPICAL ONLY — ear, nose, throat (ENT) procedures where vasoconstriction reduces bleeding. Diminishing due to systemic toxicity concerns and controlled substance handling inconvenience."
  },
  {
   "id": "mm-benzocaine",
@@ -2791,8 +2793,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Local Anesthetic Drugs",
   "book": "book p.38",
   "img": "pages/m/cn/p-13.webp",
-  "moa": "surface Na⁺ block",
-  "uses": "topical mucosal anaesthesia, over the counter"
+  "moa": "Ester local anesthetic.",
+  "uses": "Only topical mucosal anesthesia, over-the-counter (OTC)."
  },
  {
   "id": "mm-levodopa",
