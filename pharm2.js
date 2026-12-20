@@ -734,7 +734,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "HSV, VZV & CMV Agents",
   "book": "book p.73",
   "img": "pages/m/am/p-28.webp",
-  "moa": "cidofovir: IV, replaced by valganciclovir; letermovir: prophylaxis; maribavir: refractory disease HIV & HCV DRUG CLASSES",
+  "moa": "cidofovir: IV, replaced by valganciclovir; letermovir: prophylaxis; maribavir: refractory disease",
   "uses": "herpesviruses (CMV)"
  },
  {
@@ -784,7 +784,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "COVID-19 & Influenza Agents",
   "book": "book p.75",
   "img": "pages/m/am/p-29.webp",
-  "moa": "— (most effective oral agent; extensive CYP3A interactions)"
+  "moa": "— (most effective oral agent; extensive CYP3A interactions)",
+  "uses": "COVID-19"
  },
  {
   "id": "mm-molnupiravir",
@@ -803,7 +804,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "COVID-19 & Influenza Agents",
   "book": "book p.75",
   "img": "pages/m/am/p-29.webp",
-  "moa": "adenosine nucleotide prodrug: triphosphate competes with ATP and is incorporated into nascent RNA by SARS-CoV-2 RNA polymerase → chain termination"
+  "moa": "adenosine nucleotide prodrug: triphosphate competes with ATP and is incorporated into nascent RNA by SARS-CoV-2 RNA polymerase → chain termination",
+  "uses": "COVID-19"
  },
  {
   "id": "mm-acyclovir",
@@ -812,7 +814,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Acyclovir",
   "book": "book p.77",
   "img": "pages/m/am/p-30.webp",
-  "moa": "requires 3-step phosphorylation — first by virus-specified thymidine kinase, then to di- and triphosphate by host enzymes; competitive inhibition of viral DNA polymerase + chain termination VALACYCLOVIR & FAMCICLOVIR",
+  "moa": "requires 3-step phosphorylation — first by virus-specified thymidine kinase, then to di- and triphosphate by host enzymes; competitive inhibition of viral DNA polymerase + chain termination",
   "uses": "IV indications: herpes simplex encephalitis; neonatal HSV; serious HSV or VZV infections"
  },
  {
@@ -832,7 +834,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Valacyclovir & Famciclovir",
   "book": "book p.78",
   "img": "pages/m/am/p-30.webp",
-  "moa": "same mechanism as acyclovir"
+  "moa": "same mechanism as acyclovir",
+  "uses": "—"
  },
  {
   "id": "mm-ganciclovir",
@@ -841,7 +844,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Ganciclovir",
   "book": "book p.79",
   "img": "pages/m/am/p-31.webp",
-  "moa": "phosphorylated by viral UL97 kinase in CMV-infected cells → inhibits viral DNA polymerase and causes chain termination VALGANCICLOVIR & FOSCARNET",
+  "moa": "phosphorylated by viral UL97 kinase in CMV-infected cells → inhibits viral DNA polymerase and causes chain termination",
   "uses": "end-organ disease: retinitis, colitis, esophagitis, CNS disease, pneumonitis"
  },
  {
@@ -861,7 +864,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Valganciclovir & Foscarnet",
   "book": "book p.80",
   "img": "pages/m/am/p-31.webp",
-  "moa": "inorganic pyrophosphate analog: does NOT require phosphorylation; directly inhibits herpesvirus DNA polymerase, RNA polymerase and HIV reverse transcriptase NRTIS",
+  "moa": "inorganic pyrophosphate analog: does NOT require phosphorylation; directly inhibits herpesvirus DNA polymerase, RNA polymerase and HIV reverse transcriptase",
   "uses": "HSV, VZV, CMV, EBV, HHV-6, HHV-8, HIV-1, HIV-2"
  },
  {
