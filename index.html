@@ -840,10 +840,13 @@ function normTxt(x){
   });
   DRUG_TOKENS.sort(function(a, b){ return b.tok.length - a.tok.length; });
 })();
-function drugFor(text){
+function drugFor(text, src){
   var t = normTxt(text);
   for(var i = 0; i < DRUG_TOKENS.length; i++){
-    if(t.indexOf(DRUG_TOKENS[i].tok) > -1) return DRUG_TOKENS[i].drug;
+    var dd = DRUG_TOKENS[i].drug;
+    /* the reminder belongs to the doctor whose file the card is in: the other doctor's entry is never used */
+    if(src && (dd.src || 'moussa') !== src) continue;
+    if(t.indexOf(DRUG_TOKENS[i].tok) > -1) return dd;
   }
   return null;
 }
@@ -1384,7 +1387,7 @@ function allCardsRaw(){
   });
   EXPLAIN.forEach(function(e, i){
     var m = /SECTION\s+(\d+)/.exec(e.sec || '');
-    var dd = drugFor(e.q + ' ' + e.a);
+    var dd = drugFor(e.q + ' ' + e.a, e.src || 'moussa');
     out.push({id:'ex-' + (i + 1), kind:'explain', name:e.q, prompt:'Explain', answer:e.a, comps:compsFor(dd, 'explain'), drug:(dd ? dd.name : ''),
       chapter:(m ? 'SECTION ' + m[1] : (e.sec || '')), chapterFull:((e.src === 'yasser') ? String(e.sec || '').replace(/^Explain Why · \d\.\d+\s*/, '') : (e.sec || '')), important:!!e.imp, lang:'en', gloss:e.g || '', src:(e.src || 'moussa'),
       img:(e.img || ''), book:(e.book || '')});
@@ -1933,9 +1936,29 @@ function renderDoctor(){
     ? allCards().filter(function(c){ return c.kind === 'tarek' || c.kind === 'patho'; })
     : allCards().filter(function(c){ return c.kind !== 'patho' && c.kind !== 'tarek'; });
   var label = patho ? 'Patho' : 'Pharma';
-  var html = '<div class="bar"><button class="btn ghost" data-act="home">All sections</button>' +
+  if(!patho && !state.src){
+    /* each doctor is his own page: nothing on this screen mixes them */
+    var byDoc = { moussa: 0, yasser: 0 };
+    cards.forEach(function(c){ byDoc[(c.src || 'moussa') === 'yasser' ? 'yasser' : 'moussa']++; });
+    var dhtml = '<div class="bar"><button class="btn ghost" data-act="home">\u2190 Back</button>' +
+      '<span class="chip">' + ar(cards.length) + ' cards</span></div>' +
+      '<h1>' + esc(label) + '</h1>' +
+      '<p class="muted">Two files, two pages. Open one.</p><div class="sections" style="grid-template-columns:1fr;gap:0">';
+    [{ id:'moussa', sub:'Explain \u00b7 MOA \u00b7 Uses' }, { id:'yasser', sub:'Explain Why \u00b7 MOA \u00b7 Uses' }].forEach(function(dc){
+      dhtml += '<button class="section secondary" data-act="pick-doctor" data-src="' + dc.id + '" style="display:block;width:100%;text-align:start;margin:0 0 10px">' +
+        '<span class="ptop" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">' +
+        '<span class="name">' + esc(srcLabel(dc.id)) + '</span><span class="count">' + ar(byDoc[dc.id] || 0) + '</span></span>' +
+        '<span class="ar">' + esc(dc.sub) + '</span></button>';
+    });
+    dhtml += '</div>';
+    view.innerHTML = dhtml;
+    document.getElementById('topnote').textContent = ar(hardCards().length) + ' cards marked hard';
+    return;
+  }
+  var backAct = patho ? 'home' : 'doctor-back';
+  var html = '<div class="bar"><button class="btn ghost" data-act="' + backAct + '">\u2190 Back</button>' +
     '<span class="chip">' + ar(cards.length) + ' cards</span></div>' +
-    '<h1>' + esc(label) + '</h1>' +
+    '<h1>' + esc(patho ? label : srcLabel(state.src)) + '</h1>' +
     '<p class="muted">Choose the part you want to study.</p><div class="sections" style="grid-template-columns:1fr;gap:0">';
   if(patho){
     var tk = cards.filter(function(c){ return c.kind === 'tarek'; });
@@ -1998,16 +2021,8 @@ function renderSetup(){
     if(na && nb) return (+na[1]) - (+nb[1]);
     if(na) return -1; if(nb) return 1; return 0;
   });
+  /* the doctor is fixed by the page he opened; there is no switch here that could change file */
   var srcRow2 = '';
-  if(kind === 'moa' || kind === 'uses' || kind === 'explain'){
-    var hv = {};
-    srcAll.forEach(function(c){ hv[c.src || 'moussa'] = (hv[c.src || 'moussa'] || 0) + 1; });
-    var lv = SOURCES.filter(function(x){ return hv[x.id]; });
-    if(lv.length > 1){
-      srcRow2 = '<div class="improw">' +
-        lv.map(function(x){ return srcChip(x.id, x.label, hv[x.id]); }).join('') + '</div>';
-    }
-  }
   var impRow = '';
   var orderRow = '';
   if(kind === 'patho' && list.some(function(c){ return repOf(c) > 0 || !!c.cat; })){
@@ -2036,7 +2051,7 @@ function renderSetup(){
         '</div>';
     }
   }
-  var html = '<div class="bar"><button class="btn ghost" data-act="home">All sections</button><span class="chip" id="cntchip">' + ar(shownN) + ' cards</span></div>' +
+  var html = '<div class="bar"><button class="btn ghost" data-act="' + ((kind === 'moa' || kind === 'uses' || kind === 'explain') ? 'back-doctor' : 'home') + '">\u2190 Back</button><span class="chip" id="cntchip">' + ar(shownN) + ' cards</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
     (state.drug ? '<div class="row" style="margin:-2px 0 8px"><button class="btn ghost" data-act="all-drugs">All drugs</button></div>' : '') +
     '<p class="muted">Choose how you want to study before you start.</p>' + srcRow2 + orderRow + impRow +
@@ -2096,8 +2111,7 @@ function renderKind(){
     allOfKind.forEach(function(c){ have[c.src || 'moussa'] = (have[c.src || 'moussa'] || 0) + 1; });
     var liveSrc = SOURCES.filter(function(x){ return have[x.id]; });
     if(liveSrc.length > 1){
-      srcRow = '<div class="improw">' +
-        liveSrc.map(function(x){ return srcChip(x.id, x.label, have[x.id]); }).join('') + '</div>';
+      srcRow = '';
     }
   }
   var grpRow = '';
@@ -2794,8 +2808,21 @@ view.addEventListener('click', function(ev){
       '<div class="row" style="margin-top:12px"><button class="btn secondary" data-act="close-modal">Close</button></div></div></div>';
     modal.hidden = false; return;
   }
+  if(act === 'pick-doctor'){
+    state.src = el.getAttribute('data-src') || 'moussa';
+    state.view = 'doctor'; state.queue = []; state.total = 0; state.sel = [];
+    render(); return;
+  }
+  if(act === 'doctor-back'){
+    state.src = ''; state.view = 'doctor'; state.queue = []; state.total = 0; state.sel = [];
+    render(); return;
+  }
+  if(act === 'back-doctor'){
+    state.view = 'doctor'; state.queue = []; state.total = 0; state.acc = false;
+    render(); return;
+  }
   if(act === 'back-chapters'){
-    if(window.__route && window.__route !== '#/'){ state.acc = false; state.queue = []; state.total = 0; state.view = 'kind'; render(); return; }
+    /* one level up, always: the deck goes back to its own setup, and the setup back to the doctor's page */
     state.acc = false; state.pendingKind = state.kind; state.view = 'setup'; render(); return;
   }
   if(act === 'mode'){ state.mode = el.getAttribute('data-mode'); mistakeMode = state.mode; store.set('maro.mistmode.v1', mistakeMode); render(); return; }
@@ -2820,8 +2847,8 @@ view.addEventListener('click', function(ev){
   if(act === 'open'){
     state.pendingKind = el.getAttribute('data-kind');
     state.kind = state.pendingKind;
-    /* a section opens on one doctor's file; the other doctor is one tap away on the setup screen */
-    state.src = (state.kind === 'moa' || state.kind === 'uses' || state.kind === 'explain') ? 'moussa' : '';
+    /* the doctor was chosen on his own page; the deck opens on that file and never on both */
+    state.src = (state.kind === 'moa' || state.kind === 'uses' || state.kind === 'explain') ? (state.src || 'moussa') : '';
     state.onlyHard = false; state.skipOnly = false;
     state.sel = [];
     state.drug = '';
@@ -3448,7 +3475,7 @@ try{ if(location.hash && location.hash.length > 1){ applyRoute(); } else { rende
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var deferred = null, reg = null;
 
-  var BUILD = '2026-12-20-0759';
+  var BUILD = '2026-12-20-0801';
   function checkBuild(){
     try{
       fetch('build.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
