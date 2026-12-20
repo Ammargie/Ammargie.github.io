@@ -3475,7 +3475,7 @@ try{ if(location.hash && location.hash.length > 1){ applyRoute(); } else { rende
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var deferred = null, reg = null;
 
-  var BUILD = '2026-12-20-0816';
+  var BUILD = '2026-12-20-0826';
   function checkBuild(){
     try{
       fetch('build.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
@@ -3483,6 +3483,16 @@ try{ if(location.hash && location.hash.length > 1){ applyRoute(); } else { rende
         if(String(j.v) !== BUILD){
           var nb = document.getElementById('newver');
           if(nb){ nb.hidden = false; nb.onclick = function(){ location.reload(); }; }
+          /* an old build must not sit on his screen: when he is not in the middle of a deck,
+             take the new one by itself - once, so a build that cannot load never loops */
+          try{
+            var key = 'maro.auto.' + j.v;
+            var inDeck = window.MARO && MARO.state && MARO.state.view === 'kind' && (MARO.state.queue || []).length > 0;
+            if(!inDeck && document.visibilityState === 'visible' && !sessionStorage.getItem(key)){
+              sessionStorage.setItem(key, '1');
+              location.reload();
+            }
+          }catch(e){}
         }
       }).catch(function(){});
     }catch(e){}
