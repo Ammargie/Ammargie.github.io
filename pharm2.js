@@ -884,7 +884,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "NNRTIs",
   "book": "book p.84",
   "img": "pages/m/am/p-32.webp",
-  "moa": "bind directly to HIV-1 reverse transcriptase at a site near but distinct from the NRTI binding site → allosteric inhibition; do NOT require phosphorylation PROTEASE INHIBITORS"
+  "moa": "bind directly to HIV-1 reverse transcriptase at a site near but distinct from the NRTI binding site → allosteric inhibition; do NOT require phosphorylation"
  },
  {
   "id": "mm-pis-atazanavir-lopinavir-ritonavir",
@@ -893,7 +893,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Protease Inhibitors",
   "book": "book p.84",
   "img": "pages/m/am/p-32.webp",
-  "moa": "prevent post-translational cleavage of the Gag-Pol polyprotein → immature, non-infectious viral particles; do NOT require intracellular activation INTEGRASE INHIBITORS",
+  "moa": "prevent post-translational cleavage of the Gag-Pol polyprotein → immature, non-infectious viral particles; do NOT require intracellular activation",
   "uses": "boosted atazanavir is recommended in pregnancy"
  },
  {
@@ -903,7 +903,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Integrase Inhibitors",
   "book": "book p.86",
   "img": "pages/m/am/p-32.webp",
-  "moa": "bind integrase and inhibit strand transfer — the final step of provirus integration ENTRY INHIBITORS",
+  "moa": "bind integrase and inhibit strand transfer — the final step of provirus integration",
   "uses": "dolutegravir is recommended in HIV-positive pregnant women"
  },
  {
@@ -942,7 +942,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Hepatitis B Oral Agents",
   "book": "book p.88",
   "img": "pages/m/am/p-33.webp",
-  "moa": "HCV NS5A INHIBITORS & SOFOSBUVIR",
+  "moa": "nucleoside/nucleotide analogs that suppress HBV DNA",
   "uses": "dual HIV/HBV activity; adefovir is useful for resistant HBV"
  },
  {
@@ -972,7 +972,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "HCV Protease Inhibitors & Ribavirin",
   "book": "book p.93",
   "img": "pages/m/am/p-34.webp",
-  "moa": "guanosine analog: interferes with GTP synthesis, inhibits viral mRNA capping, inhibits RNA-dependent RNA polymerase NIRMATRELVIR/RITONAVIR",
+  "moa": "guanosine analog: interferes with GTP synthesis, inhibits viral mRNA capping, inhibits RNA-dependent RNA polymerase",
   "uses": "used with pegylated interferon for some HCV genotypes or in combination DAA regimens"
  },
  {
@@ -991,7 +991,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Molnupiravir & Remdesivir",
   "book": "book p.95",
   "img": "pages/m/am/p-35.webp",
-  "moa": "oral prodrug of NHC (be ta-D-N4-hydroxycytidin e): incorporated into viral RNA by RNA-dependent RNA polymerase → viral mutations → lethal mutagenesis",
+  "moa": "oral prodrug of NHC (beta-D-N4-hydroxycytidine): incorporated into viral RNA by RNA-dependent RNA polymerase → viral mutations → lethal mutagenesis",
   "uses": "30% reduction in hospitalization or death vs placebo"
  },
  {
@@ -1001,7 +1001,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Molnupiravir & Remdesivir",
   "book": "book p.95",
   "img": "pages/m/am/p-35.webp",
-  "moa": "adenosine nucleotide prodrug → triphosphate competes with ATP for incorporation into nascent RNA chains by SARS-CoV-2 RNA polymerase → chain termination ANTI-INFLUENZA AGENTS",
+  "moa": "adenosine nucleotide prodrug → triphosphate competes with ATP for incorporation into nascent RNA chains by SARS-CoV-2 RNA polymerase → chain termination",
   "uses": "FDA approved for hospitalized patients AND nonhospitalized high-risk patients with mild-to-moderate illness"
  },
  {
@@ -1031,7 +1031,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "4-Aminoquinolines",
   "book": "book p.98",
   "img": "pages/m/am/p-37.webp",
-  "moa": "inhibits the formation of haemozoin from the haem released by digestion of haemoglobin; free haem then lyses membranes and leads to parasite death ARTEMISININS",
+  "moa": "inhibits the formation of haemozoin from the haem released by digestion of haemoglobin; free haem then lyses membranes and leads to parasite death",
   "uses": "antimalarial (primary use): blood (erythrocytic) schizonticidal — produces clinical cure; drug of choice for clinical cure of chloroquine-sensitive species; suppressive prophylaxis — suppresses merozoites before infecting RBCs; anti-amebic: hepatic amoebiasis only; anti-giardiasis; anti-inflammatory: rheumatoid arthritis, systemic lupus erythematosus"
  },
  {
@@ -1041,7 +1041,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Artemisinins",
   "book": "book p.99",
   "img": "pages/m/am/p-37.webp",
-  "moa": "activated by haem iron, it generates free radicals that alkylate and damage parasite proteins and DNA PRIMAQUINE",
+  "moa": "activated by haem iron, it generates free radicals that alkylate and damage parasite proteins and DNA",
   "uses": "artemisinin-based combination therapy (ACT) is the international standard of care for uncomplicated falciparum malaria in nearly all endemic areas; effective against P. falciparum (including chloroquine-resistant strains), P. vivax, P. ovale, P. malariae"
  },
  {
@@ -1071,7 +1071,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Acute Attack — Clinical Cure",
   "book": "book p.101",
   "img": "pages/m/am/p-38.webp",
-  "uses": "alternative to chloroquine"
+  "uses": "alternative to chloroquine",
+  "moa": "inhibits the formation of haemozoin from the haem released by digestion of haemoglobin; free haem then lyses membranes and leads to parasite death"
  },
  {
   "id": "mm-artemisinin-based-combination-therapy-ac",
@@ -1178,7 +1179,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Metronidazole (Flagyl)",
   "book": "book p.106",
   "img": "pages/m/am/p-42.webp",
-  "moa": "reduced by anaerobic bacteria and protozoa → active metabolite → binds to DNA → inhibits nucleic acid formation TINIDAZOLE",
+  "moa": "reduced by anaerobic bacteria and protozoa → active metabolite → binds to DNA → inhibits nucleic acid formation",
   "uses": "amoebiasis (intestinal, extraintestinal, hepatic); trichomoniasis — both partners must be treated simultaneously; giardiasis; H. pylori (peptic ulcer) — first-line, part of triple therapy; pseudomembranous colitis (C. difficile) — alternative to vancomycin, oral route preferred; anaerobic bacterial infections: post-surgical sepsis, brain and lung abscess, intra-abdominal, osteomyelitis, septicaemia; anaerobic vaginitis (Gardnerella vaginalis) — oral or topical; acute ulcerative gingivitis and dental infections (Fusobacterium)"
  },
  {
@@ -1188,7 +1189,7 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Tinidazole",
   "book": "book p.108",
   "img": "pages/m/am/p-42.webp",
-  "moa": "similar to metronidazole in mechanism and spectrum TREATMENT CHOICES IN AMOEBIASIS",
+  "moa": "similar to metronidazole in mechanism and spectrum",
   "uses": "trichomoniasis and giardiasis; effective in shorter courses than metronidazole"
  },
  {
