@@ -207,8 +207,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Aminoglycosides & Spectinomycin",
   "book": "book p.25",
   "img": "pages/m/am/p-10.webp",
-  "moa": "binds irreversibly to the 30S ribosomal subunit → irreversible inhibition → bactericidal INDIVIDUAL AMINOGLYCOSIDES",
-  "uses": "used in combination: with β-lactams for serious gram-negative infections, with β-lactams/vancomycin for gram-positive endocarditis, with other agents for mycobacterial disease"
+  "moa": "Bactericidal inhibitors of protein synthesis. Act on the 30S ribosomal subunit. Spectrum: primarily aerobic gram-negative organisms; limited gram-positive activity (combo only). How aminoglycosides kill bacteria — entry: passive diffusion through outer membrane porin channels, then active (oxygen-dependent) transport across inner membrane. Uptake: low pH and anaerobic conditions block uptake. Cell-wall active drugs (penicillin, vancomycin) enhance uptake → basis of synergy. Drug binds irreversibly to 30S ribosomal subunit proteins. Net result: irreversible inhibition → cell death (bactericidal).",
+  "uses": "Used in combination — with β-lactams for serious gram-negative infections, with β-lactams/vancomycin for gram-positive endocarditis, with other agents for mycobacterial disease."
  },
  {
   "id": "mm-streptomycin",
@@ -217,8 +217,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Individual Aminoglycosides",
   "book": "book p.28",
   "img": "pages/m/am/p-10.webp",
-  "moa": "binds irreversibly to the 30S ribosomal subunit → irreversible inhibition → bactericidal",
-  "uses": "TB use: second-line agent"
+  "moa": "Drug binds irreversibly to 30S ribosomal subunit proteins. Net result: irreversible inhibition → cell death (bactericidal).",
+  "uses": "TB use: second-line agent."
  },
  {
   "id": "mm-gentamicin",
@@ -227,8 +227,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Individual Aminoglycosides",
   "book": "book p.28",
   "img": "pages/m/am/p-10.webp",
-  "moa": "binds irreversibly to the 30S ribosomal subunit → irreversible inhibition → bactericidal",
-  "uses": "topical / ocular, cream / ointment / solution"
+  "moa": "Drug binds irreversibly to 30S ribosomal subunit proteins. Net result: irreversible inhibition → cell death (bactericidal).",
+  "uses": "Can be used topical / ocular, cream / ointment / solution."
  },
  {
   "id": "mm-tobramycin",
@@ -237,8 +237,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Individual Aminoglycosides",
   "book": "book p.28",
   "img": "pages/m/am/p-10.webp",
-  "moa": "binds irreversibly to the 30S ribosomal subunit → irreversible inhibition → bactericidal",
-  "uses": "inhaled formulation for Pseudomonas in cystic fibrosis; ophthalmic formulations with minimal systemic absorption"
+  "moa": "Drug binds irreversibly to 30S ribosomal subunit proteins. Net result: irreversible inhibition → cell death (bactericidal).",
+  "uses": "Has an inhaled formulation for Pseudomonas in cystic fibrosis. Ophthalmic formulations with minimal systemic absorption."
  },
  {
   "id": "mm-amikacin",
@@ -247,8 +247,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Individual Aminoglycosides",
   "book": "book p.28",
   "img": "pages/m/am/p-10.webp",
-  "moa": "binds irreversibly to the 30S ribosomal subunit → irreversible inhibition → bactericidal",
-  "uses": "resistant to many enzymes that inactivate gentamicin and tobramycin; active vs MDR-M. tuberculosis including streptomycin-resistant strains"
+  "moa": "Drug binds irreversibly to 30S ribosomal subunit proteins. Net result: irreversible inhibition → cell death (bactericidal).",
+  "uses": "Resistant to many enzymes that inactivate gentamicin and tobramycin. Active vs. MDR-M. tuberculosis including streptomycin-resistant strains."
  },
  {
   "id": "mm-neomycin",
@@ -257,8 +257,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Individual Aminoglycosides",
   "book": "book p.28",
   "img": "pages/m/am/p-10.webp",
-  "moa": "binds irreversibly to the 30S ribosomal subunit → irreversible inhibition → bactericidal",
-  "uses": "topical and oral only (parenteral too toxic); bowel prep before elective surgery; hepatic encephalopathy (largely replaced by lactulose)"
+  "moa": "Drug binds irreversibly to 30S ribosomal subunit proteins. Net result: irreversible inhibition → cell death (bactericidal).",
+  "uses": "Topical and oral only: parenteral too toxic. Bowel prep before elective surgery. Hepatic encephalopathy: largely replaced by lactulose."
  },
  {
   "id": "mm-kanamycin",
@@ -267,8 +267,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Individual Aminoglycosides",
   "book": "book p.28",
   "img": "pages/m/am/p-10.webp",
-  "moa": "binds irreversibly to the 30S ribosomal subunit → irreversible inhibition → bactericidal",
-  "uses": "IM/IV for MDR-TB"
+  "moa": "Drug binds irreversibly to 30S ribosomal subunit proteins. Net result: irreversible inhibition → cell death (bactericidal).",
+  "uses": "IM/IV for MDR-TB."
  },
  {
   "id": "mm-tetracycline-doxycycline-minocycline-tig",
