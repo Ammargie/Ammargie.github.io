@@ -277,8 +277,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Tetracyclines",
   "book": "book p.29",
   "img": "pages/m/am/p-11.webp",
-  "moa": "bind reversibly to the 30S ribosomal subunit → prevent addition of amino acids to the growing peptide chain",
-  "uses": "rickettsial infections (Rocky Mountain spotted fever, Q fever, tick typhus) — drugs of choice; chlamydial infections: urogenital infections (doxycycline preferred), lymphogranuloma venereum, psittacosis and trachoma; Mycoplasma pneumoniae — community-acquired atypical pneumonia; Borrelia (Lyme disease) — doxycycline for most manifestations; H. pylori — combination regimens for gastric/duodenal ulcers; cholera — rapidly stop shedding of Vibrio cholerae; acne; exacerbations of bronchitis; community-acquired pneumonia"
+  "moa": "Protein synthesis inhibition: bind reversibly to 30S ribosomal subunit → prevent addition of amino acids to the growing peptide chain. Spectrum: broad-spectrum bacteriostatic antibiotics (bactericidal against certain organisms at higher concentrations). Active against: gram-positive and gram-negative bacteria, rickettsiae, chlamydiae, mycoplasmas, spirochetes, some anaerobes. Pharmacokinetics: distributed widely to tissues and body fluids except CSF; crosses placenta; excreted in breast milk; binds to and damages growing bones and teeth (calcium chelation). Elimination: mainly bile and urine (glomerular filtration). Doxycycline and tigecycline eliminated by nonrenal mechanisms — no dose adjustment in renal failure. Others accumulate in renal failure.",
+  "uses": "1- Rickettsial infections: Rocky Mountain spotted fever, Q fever, tick typhus — tetracyclines are drugs of choice. 2- Chlamydial infections: urogenital infections (doxycycline preferred), lymphogranuloma venereum, psittacosis and trachoma; effective for Chlamydia trachomatis in STIs. 3- Mycoplasma pneumoniae: excellent choice for community-acquired atypical pneumonia. 4- Borrelia (Lyme disease): doxycycline recommended for most manifestations. 5- H. pylori: used in combination regimens for gastric/duodenal ulcers. 6- Cholera: tetracyclines rapidly stop shedding of Vibrio cholerae (resistance is an increasing problem). 7- Doxycycline: alternative agent (CDC recommended) for primary and secondary syphilis in penicillin allergy, plague, tularemia, brucellosis and bartonellosis; prophylaxis/treatment of Plasmodium falciparum malaria. 8- Acne: tetracyclines used for acne, exacerbations of bronchitis, community-acquired pneumonia."
  },
  {
   "id": "mm-doxycycline",
@@ -287,7 +287,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Tetracyclines",
   "book": "book p.29",
   "img": "pages/m/am/p-11.webp",
-  "uses": "alternative agent (CDC recommended) for: primary and secondary syphilis in penicillin allergy, plague, tularemia, brucellosis and bartonellosis; prophylaxis/treatment of Plasmodium falciparum malaria"
+  "uses": "Preferred for urogenital chlamydial infections. Recommended for most manifestations of Borrelia (Lyme disease). Alternative agent (CDC recommended) for: primary and secondary syphilis in penicillin allergy, plague, tularemia, brucellosis and bartonellosis. Prophylaxis/treatment of Plasmodium falciparum malaria.",
+  "moa": "Bind reversibly to 30S ribosomal subunit → prevent addition of amino acids to the growing peptide chain."
  },
  {
   "id": "mm-tigecycline",
@@ -296,8 +297,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Tetracyclines",
   "book": "book p.29",
   "img": "pages/m/am/p-11.webp",
-  "moa": "MACROLIDES",
-  "uses": "skin/skin-structure infections; intra-abdominal infections; CAP (NOT for UTI or primary bacteremia)"
+  "moa": "Bind reversibly to 30S ribosomal subunit → prevent addition of amino acids to the growing peptide chain.",
+  "uses": "Approvals: 1. skin/skin-structure infections. 2. Intra-abdominal infections. 3. CAP. 4. NOT for UTI or primary bacteremia (low tissue / serum levels). BLACK BOX: reserved for situations where alternatives are not suitable."
  },
  {
   "id": "mm-erythromycin",
