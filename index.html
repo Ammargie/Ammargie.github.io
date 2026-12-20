@@ -462,8 +462,8 @@ p{margin:0 0 10px}
    so the column appearing never shifts the card */
 @media (max-width:719px){#view{padding-left:0;padding-right:40px}
   #view.cardscreen{padding-left:0;padding-right:34px}}
-.numstrip{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:6px 2px 8px;margin:0 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;touch-action:pan-x}
-.numstrip::-webkit-scrollbar{height:4px}
+.numstrip{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:6px 2px 8px;margin:0 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}
+.numstrip::-webkit-scrollbar{height:0;display:none}
 .numstrip .num{flex:0 0 auto;min-width:36px;height:36px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 12px/1 'Cairo',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:0 7px}
 .numstrip .num.g{background:#1e7a45;border-color:#1e7a45;color:#fff}
 .numstrip .num.r{background:#a8302a;border-color:#a8302a;color:#fff}
@@ -3342,7 +3342,7 @@ try{ if(location.hash && location.hash.length > 1){ applyRoute(); } else { rende
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var deferred = null, reg = null;
 
-  var BUILD = '2026-12-20-0225';
+  var BUILD = '2026-12-20-0227';
   function checkBuild(){
     try{
       fetch('build.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
