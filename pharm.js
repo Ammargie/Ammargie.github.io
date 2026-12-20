@@ -7,7 +7,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "1.1 Diabetes Mellitus",
   "moa": "Binds the α-subunit of a tyrosine kinase receptor → activates β-subunit tyrosine kinase → phosphorylation of intracellular proteins. GLUT-4 translocation → glucose uptake by adipose tissue and skeletal muscle. Insulin–receptor complex is internalized → insulin metabolism and receptor recycling.",
   "img": "pages/m/en/p-07.webp",
-  "book": "book p.4"
+  "book": "book p.4",
+  "qn": 1
  },
  {
   "id": "y-sulphonylureas",
@@ -16,7 +17,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "1.1 Diabetes Mellitus",
   "moa": "Block ATP-sensitive K⁺ channels (KATP) of β-cells → membrane depolarization → Ca²⁺ influx → insulin exocytosis. Require ~30% functional β-cells → ineffective in type 1 DM.",
   "img": "pages/m/en/p-13.webp",
-  "book": "book p.10"
+  "book": "book p.10",
+  "qn": 2
  },
  {
   "id": "y-metformin",
@@ -25,7 +27,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "1.1 Diabetes Mellitus",
   "moa": "Activates hepatic AMPK → ↓ hepatic gluconeogenesis and lipogenesis; ↑ muscle glucose uptake and fatty acid oxidation. ↓ Intestinal glucose absorption; ↑ anaerobic glycolysis.",
   "img": "pages/m/en/p-16.webp",
-  "book": "book p.13"
+  "book": "book p.13",
+  "qn": 3
  },
  {
   "id": "y-sitagliptin",
@@ -34,7 +37,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "1.1 Diabetes Mellitus",
   "moa": "Block DPP-4 → prolong endogenous GLP-1 and GIP action → ↑ insulin release, ↓ glucagon, slow gastric emptying. GLP-1 insulin release is glucose-dependent → acts mainly after meals.",
   "img": "pages/m/en/p-24.webp",
-  "book": "book p.21"
+  "book": "book p.21",
+  "qn": 4
  },
  {
   "id": "y-liraglutide",
@@ -43,7 +47,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "1.1 Diabetes Mellitus",
   "uses": "Type 2 diabetes mellitus. Obesity.",
   "img": "pages/m/en/p-63.webp",
-  "book": "book p.60"
+  "book": "book p.60",
+  "qn": 5
  },
  {
   "id": "y-dapagliflozin",
@@ -52,7 +57,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "1.1 Diabetes Mellitus",
   "uses": "Type 2 diabetes, alongside or after metformin. Patients with established CVD, heart failure or CKD, regardless of HbA1c.",
   "img": "pages/m/en/p-24.webp",
-  "book": "book p.21"
+  "book": "book p.21",
+  "qn": 6
  },
  {
   "id": "y-glucagon",
@@ -61,7 +67,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "1.1 Diabetes Mellitus",
   "uses": "Emergency treatment of severe hypoglycemia when the patient cannot take oral glucose and IV glucose is unavailable. IV in ERCP (relaxes the sphincter of Oddi). Beta-blocker overdose (positive inotropic / chronotropic).",
   "img": "pages/m/en/p-26.webp",
-  "book": "book p.23"
+  "book": "book p.23",
+  "qn": 7
  },
  {
   "id": "y-thioamides",
@@ -70,7 +77,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Carbimazole is a prodrug converted in the liver to methimazole. Inhibit thyroid peroxidase → block iodine organification and coupling of MIT and DIT. Do not block iodide uptake; affect synthesis, not release → onset after 3–4 weeks.",
   "src": "yasser",
   "img": "pages/m/en/p-32.webp",
-  "book": "book p.29"
+  "book": "book p.29",
+  "qn": 8
  },
  {
   "id": "y-ptu",
@@ -79,7 +87,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Inhibits thyroid peroxidase → blocks iodine organification and coupling of iodotyrosines. Also inhibits peripheral deiodination of T4 → T3 (methimazole does not).",
   "src": "yasser",
   "img": "pages/m/en/p-32.webp",
-  "book": "book p.29"
+  "book": "book p.29",
+  "qn": 9
  },
  {
   "id": "y-cortisol",
@@ -89,7 +98,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Replacement therapy: Addison's disease, acute adrenal insufficiency, congenital adrenal hyperplasia. Anti-inflammatory / immunosuppressive: bronchial asthma, allergic reactions, rheumatoid arthritis, SLE, organ transplants. Fetal lung maturation (betamethasone); cerebral edema (dexamethasone).",
   "src": "yasser",
   "img": "pages/m/en/p-37.webp",
-  "book": "book p.34"
+  "book": "book p.34",
+  "qn": 10
  },
  {
   "id": "y-spironolactone",
@@ -98,7 +108,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Primary aldosteronism. Hirsutism, acne and PCOS (anti-androgenic).",
   "src": "yasser",
   "img": "pages/m/en/p-46.webp",
-  "book": "book p.43"
+  "book": "book p.43",
+  "qn": 12
  },
  {
   "id": "y-finasteride",
@@ -107,7 +118,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Inhibits 5α-reductase type 2 → ↓ DHT in the prostate and hair follicles.",
   "src": "yasser",
   "img": "pages/m/en/p-57.webp",
-  "book": "book p.54"
+  "book": "book p.54",
+  "qn": 13
  },
  {
   "id": "y-estrogens",
@@ -116,7 +128,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Menopausal hormone replacement therapy (add progestogen if uterus intact). Primary hypogonadism (premature ovarian failure). Contraception (OCPs); acne and hirsutism; dysmenorrhea.",
   "src": "yasser",
   "img": "pages/m/en/p-49.webp",
-  "book": "book p.46"
+  "book": "book p.46",
+  "qn": 14
  },
  {
   "id": "y-aromatase",
@@ -125,7 +138,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Aromatase inhibitors block conversion of androgens to estrogens (anastrozole, letrozole: non-steroidal, reversible; exemestane: steroidal, irreversible).",
   "src": "yasser",
   "img": "pages/m/en/p-24.webp",
-  "book": "book p.21"
+  "book": "book p.21",
+  "qn": 15
  },
  {
   "id": "y-danazol",
@@ -134,7 +148,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Danazol: weak androgen, antiprogestin and antiestrogen; inhibits ovarian steroid synthesis → atrophic endometrium.",
   "src": "yasser",
   "img": "pages/m/en/p-56.webp",
-  "book": "book p.53"
+  "book": "book p.53",
+  "qn": 15
  },
  {
   "id": "y-octreotide",
@@ -143,7 +158,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Acromegaly. Carcinoid syndrome (diarrhea, flushing) and other secretory tumours. Esophageal variceal bleeding.",
   "src": "yasser",
   "img": "pages/m/en/p-60.webp",
-  "book": "book p.57"
+  "book": "book p.57",
+  "qn": 16
  },
  {
   "id": "y-vasopressin",
@@ -152,7 +168,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Esophageal variceal bleeding (infusion). Diverticular bleeding. Vasodilatory shock (second-line).",
   "src": "yasser",
   "img": "pages/m/en/p-64.webp",
-  "book": "book p.61"
+  "book": "book p.61",
+  "qn": 17
  },
  {
   "id": "y-leuprolide",
@@ -161,7 +178,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Prostate cancer (androgen deprivation). Endometriosis. Uterine fibroids (3–6 months preoperatively).",
   "src": "yasser",
   "img": "pages/m/en/p-61.webp",
-  "book": "book p.58"
+  "book": "book p.58",
+  "qn": 18
  },
  {
   "id": "y-oxytocin",
@@ -170,7 +188,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Induction and augmentation of labor (IV infusion). Postpartum hemorrhage (IM). Impaired milk ejection (nasal spray).",
   "src": "yasser",
   "img": "pages/m/en/p-64.webp",
-  "book": "book p.61"
+  "book": "book p.61",
+  "qn": 19
  },
  {
   "id": "y-teriparatide",
@@ -179,7 +198,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Intermittent SC PTH(1–34) activates osteoblasts more than osteoclasts → net bone formation. ↑ GI calcium absorption and renal Ca²⁺ reabsorption → ↑ bone mineral density.",
   "src": "yasser",
   "img": "pages/m/en/p-66.webp",
-  "book": "book p.63"
+  "book": "book p.63",
+  "qn": 20
  },
  {
   "id": "y-calcitonin",
@@ -188,7 +208,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Osteoporosis: increases bone mass and reduces spine fractures. Relief of pain of a recent osteoporotic vertebral fracture.",
   "src": "yasser",
   "img": "pages/m/en/p-69.webp",
-  "book": "book p.66"
+  "book": "book p.66",
+  "qn": 21
  },
  {
   "id": "y-bdz",
@@ -198,7 +219,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Anxiety disorders; insomnia (short-term). Status epilepticus; alcohol withdrawal. Procedure sedation; muscle spasm; anesthesia premedication.",
   "src": "yasser",
   "img": "pages/m/cn/p-15.webp",
-  "book": "book p.10"
+  "book": "book p.10",
+  "qn": 1
  },
  {
   "id": "y-phenobarbital",
@@ -207,7 +229,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Binds within the Cl⁻ channel (site distinct from BDZs) → ↑ duration of Cl⁻ channel opening; also ↓ glutamate release. High concentrations open the channel directly (GABA-independent) → no ceiling effect.",
   "src": "yasser",
   "img": "pages/m/cn/p-13.webp",
-  "book": "book p.8"
+  "book": "book p.8",
+  "qn": 2
  },
  {
   "id": "y-ramelteon",
@@ -217,7 +240,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Sleep-onset insomnia. Insomnia in patients with a history of abuse (no abuse potential).",
   "src": "yasser",
   "img": "pages/m/cn/p-11.webp",
-  "book": "book p.6"
+  "book": "book p.6",
+  "qn": 3
  },
  {
   "id": "y-midazolam",
@@ -226,7 +250,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Procedure sedation (endoscopy, cardiac catheterization). Premedication and co-induction of anesthesia. Acute seizures / status epilepticus (IV, intranasal, buccal, IM).",
   "src": "yasser",
   "img": "pages/m/cn/p-07.webp",
-  "book": "book p.2"
+  "book": "book p.2",
+  "qn": 5
  },
  {
   "id": "y-carbamazepine",
@@ -236,7 +261,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Focal and focal-to-bilateral tonic-clonic seizures. First choice for trigeminal neuralgia. Mood stabilizer in bipolar disorder.",
   "src": "yasser",
   "img": "pages/m/cn/p-18.webp",
-  "book": "book p.13"
+  "book": "book p.13",
+  "qn": 7
  },
  {
   "id": "y-valproate",
@@ -245,7 +271,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Blocks sustained Na⁺ channel firing. Blocks T-type Ca²⁺ channels. ↑ Brain GABA (may modulate GABA-T and GAD).",
   "src": "yasser",
   "img": "pages/m/cn/p-20.webp",
-  "book": "book p.15"
+  "book": "book p.15",
+  "qn": 8
  },
  {
   "id": "y-ethosuximide",
@@ -255,7 +282,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Drug of choice for absence seizures (childhood absence epilepsy). Ineffective in tonic-clonic or focal seizures.",
   "src": "yasser",
   "img": "pages/m/cn/p-15.webp",
-  "book": "book p.10"
+  "book": "book p.10",
+  "qn": 9
  },
  {
   "id": "y-phenytoin",
@@ -265,7 +293,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Generalized tonic-clonic seizures. Focal seizures. IV in status epilepticus (as fosphenytoin).",
   "src": "yasser",
   "img": "pages/m/cn/p-16.webp",
-  "book": "book p.11"
+  "book": "book p.11",
+  "qn": 10
  },
  {
   "id": "y-levetiracetam",
@@ -274,7 +303,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Binds synaptic vesicle protein 2A (SV2A) → modulates vesicle exocytosis → ↓ neurotransmitter (glutamate) release.",
   "src": "yasser",
   "img": "pages/m/cn/p-25.webp",
-  "book": "book p.20"
+  "book": "book p.20",
+  "qn": 11
  },
  {
   "id": "y-gabapentin",
@@ -283,7 +313,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Focal seizures only. Neuropathic pain (diabetic neuropathy, postherpetic neuralgia); anxiety; fibromyalgia.",
   "src": "yasser",
   "img": "pages/m/cn/p-26.webp",
-  "book": "book p.21"
+  "book": "book p.21",
+  "qn": 15
  },
  {
   "id": "y-ketamine",
@@ -293,7 +324,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Anesthesia with analgesia, especially with bronchospasm / asthma. Rapid-acting treatment of treatment-resistant depression.",
   "src": "yasser",
   "img": "pages/m/cn/p-36.webp",
-  "book": "book p.31"
+  "book": "book p.31",
+  "qn": 16
  },
  {
   "id": "y-propofol",
@@ -303,7 +335,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Induction of anesthesia (most widely used). Maintenance (TIVA). Procedural (MAC) sedation and ICU sedation.",
   "src": "yasser",
   "img": "pages/m/cn/p-12.webp",
-  "book": "book p.7"
+  "book": "book p.7",
+  "qn": 17
  },
  {
   "id": "y-lidocaine",
@@ -313,7 +346,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Topical anesthesia of mucous membranes and skin. Infiltration and peripheral nerve blocks. Neuraxial (epidural, spinal) anesthesia.",
   "src": "yasser",
   "img": "pages/m/cn/p-43.webp",
-  "book": "book p.38"
+  "book": "book p.38",
+  "qn": 20
  },
  {
   "id": "y-cocaine",
@@ -322,7 +356,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Ester local anesthetic: blocks Na⁺ channels → blocks nerve conduction. Blocks catecholamine reuptake.",
   "src": "yasser",
   "img": "pages/m/cn/p-39.webp",
-  "book": "book p.34"
+  "book": "book p.34",
+  "qn": 21
  },
  {
   "id": "y-ldopa",
@@ -331,7 +366,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "L-dopa crosses the BBB (L-amino acid transporter) → decarboxylated to dopamine in the brain. Carbidopa inhibits peripheral dopa decarboxylase and does not cross the BBB → ↓ peripheral side effects, ↓ L-dopa dose ~75%, more L-dopa reaches the brain.",
   "src": "yasser",
   "img": "pages/m/cn/p-48.webp",
-  "book": "book p.43"
+  "book": "book p.43",
+  "qn": 23
  },
  {
   "id": "y-amantadine",
@@ -340,7 +376,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Mild parkinsonism (adjunct). Reduces iatrogenic dyskinesias in advanced disease.",
   "src": "yasser",
   "img": "pages/m/cn/p-46.webp",
-  "book": "book p.41"
+  "book": "book p.41",
+  "qn": 24
  },
  {
   "id": "y-haloperidol",
@@ -349,7 +386,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "D2 block in mesolimbic–mesocortical pathway → antipsychotic effect. Nigrostriatal block → EPS; tuberoinfundibular block → hyperprolactinemia.",
   "src": "yasser",
   "img": "pages/m/cn/p-59.webp",
-  "book": "book p.54"
+  "book": "book p.54",
+  "qn": 25
  },
  {
   "id": "y-antipsychotics",
@@ -358,7 +396,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Schizophrenia; bipolar disorder. Psychotic depression, dementia-related and drug-induced psychosis.",
   "src": "yasser",
   "img": "pages/m/cn/p-48.webp",
-  "book": "book p.43"
+  "book": "book p.43",
+  "qn": 26
  },
  {
   "id": "y-tca",
@@ -368,7 +407,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Second / third-line for major depression. Neuropathic pain (low doses); OCD (clomipramine); enuresis.",
   "src": "yasser",
   "img": "pages/m/cn/p-71.webp",
-  "book": "book p.66"
+  "book": "book p.66",
+  "qn": 27
  },
  {
   "id": "y-fluoxetine",
@@ -377,7 +417,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Allosterically inhibit the serotonin transporter (SERT) → ↑ synaptic serotonin.",
   "src": "yasser",
   "img": "pages/m/cn/p-70.webp",
-  "book": "book p.65"
+  "book": "book p.65",
+  "qn": 28
  },
  {
   "id": "y-ssri",
@@ -386,7 +427,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Major depressive disorder. Anxiety disorders, OCD, PTSD. Eating disorders (bulimia).",
   "src": "yasser",
   "img": "pages/m/cn/p-70.webp",
-  "book": "book p.65"
+  "book": "book p.65",
+  "qn": 29
  },
  {
   "id": "y-morphine",
@@ -396,7 +438,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Acute severe pain and cancer pain. Acute pulmonary edema with myocardial ischemia. Anesthesia premedication.",
   "src": "yasser",
   "img": "pages/m/cn/p-77.webp",
-  "book": "book p.72"
+  "book": "book p.72",
+  "qn": 31
  },
  {
   "id": "y-naloxone",
@@ -405,7 +448,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Pure opioid antagonist (μ > δ > κ) → reverses all opioid effects within 1–3 min IV. t½ 1–2 h → re-dosing required.",
   "src": "yasser",
   "img": "pages/m/cn/p-83.webp",
-  "book": "book p.78"
+  "book": "book p.78",
+  "qn": 32
  },
  {
   "id": "y-naltrexone",
@@ -414,7 +458,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Pure opioid antagonist; oral or monthly depot → blocks opioid effects.",
   "src": "yasser",
   "img": "pages/m/cn/p-88.webp",
-  "book": "book p.83"
+  "book": "book p.83",
+  "qn": 33
  },
  {
   "id": "y-codeine",
@@ -423,7 +468,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Antitussive (15 mg). Mild to moderate pain (30–60 mg).",
   "src": "yasser",
   "img": "pages/m/cn/p-77.webp",
-  "book": "book p.72"
+  "book": "book p.72",
+  "qn": 35
  },
  {
   "id": "y-fentanyl",
@@ -432,7 +478,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Anesthesia and procedural sedation. Chronic cancer pain (transdermal patch). Breakthrough cancer pain (buccal lozenge).",
   "src": "yasser",
   "img": "pages/m/cn/p-78.webp",
-  "book": "book p.73"
+  "book": "book p.73",
+  "qn": 36
  },
  {
   "id": "y-methadone",
@@ -441,7 +488,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Opioid use disorder: oral once-daily supervised maintenance. Neuropathic and difficult-to-treat cancer pain.",
   "src": "yasser",
   "img": "pages/m/cn/p-52.webp",
-  "book": "book p.47"
+  "book": "book p.47",
+  "qn": 37
  },
  {
   "id": "y-narc-antag",
@@ -450,7 +498,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Naloxone: reversal of opioid overdose (also neonatal respiratory depression). Naltrexone: maintenance in opioid use disorder and alcohol dependence.",
   "src": "yasser",
   "img": "pages/m/cn/p-88.webp",
-  "book": "book p.83"
+  "book": "book p.83",
+  "qn": 38
  },
  {
   "id": "y-aspirin",
@@ -460,7 +509,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Analgesic and antipyretic (headache, toothache, myalgia, common cold). Rheumatic fever and rheumatoid arthritis. Antiplatelet (75–150 mg/day): prophylaxis against MI, stroke, TIA.",
   "src": "yasser",
   "img": "pages/m/cn/p-92.webp",
-  "book": "book p.87"
+  "book": "book p.87",
+  "qn": 39
  },
  {
   "id": "y-paracetamol",
@@ -470,7 +520,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Antipyretic / analgesic for mild-to-moderate pain. When aspirin is contraindicated: allergy, asthma, children with viral illness, peptic ulcer, gout.",
   "src": "yasser",
   "img": "pages/m/cn/p-90.webp",
-  "book": "book p.85"
+  "book": "book p.85",
+  "qn": 40
  },
  {
   "id": "y-colchicine",
@@ -480,7 +531,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Acute gout when NSAIDs and corticosteroids are contraindicated. Prophylaxis between attacks. Familial Mediterranean fever.",
   "src": "yasser",
   "img": "pages/m/cn/p-110.webp",
-  "book": "book p.105"
+  "book": "book p.105",
+  "qn": 43
  },
  {
   "id": "y-allopurinol",
@@ -489,7 +541,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Metabolized by xanthine oxidase to alloxanthine; both inhibit xanthine oxidase → ↓ uric acid formation.",
   "src": "yasser",
   "img": "pages/m/cn/p-110.webp",
-  "book": "book p.105"
+  "book": "book p.105",
+  "qn": 45
  },
  {
   "id": "y-methylphenidate",
@@ -499,7 +552,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "ADHD. Narcolepsy.",
   "src": "yasser",
   "img": "pages/m/cn/p-114.webp",
-  "book": "book p.109"
+  "book": "book p.109",
+  "qn": 46
  },
  {
   "id": "y-atomoxetine",
@@ -508,7 +562,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Selective NET inhibitor only (non-stimulant); methylphenidate blocks both DAT and NET.",
   "src": "yasser",
   "img": "pages/m/cn/p-114.webp",
-  "book": "book p.109"
+  "book": "book p.109",
+  "qn": 47
  },
  {
   "id": "y-methylxanthines",
@@ -517,7 +572,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Inhibit phosphodiesterase → ↑ cAMP / cGMP. Block adenosine receptors → CNS stimulation.",
   "src": "yasser",
   "img": "pages/m/cn/p-117.webp",
-  "book": "book p.112"
+  "book": "book p.112",
+  "qn": 48
  },
  {
   "id": "y-caffeine",
@@ -526,7 +582,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Apnoea of prematurity (caffeine citrate IV). Fatigue; acute migraine (with ergotamine); headache (with analgesics).",
   "src": "yasser",
   "img": "pages/m/cn/p-117.webp",
-  "book": "book p.112"
+  "book": "book p.112",
+  "qn": 50
  },
  {
   "id": "y-pentoxifylline",
@@ -536,7 +593,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Chronic occlusive arterial disease (intermittent claudication).",
   "src": "yasser",
   "img": "pages/m/cn/p-114.webp",
-  "book": "book p.109"
+  "book": "book p.109",
+  "qn": 51
  },
  {
   "id": "y-penicillins",
@@ -545,7 +603,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Bind penicillin-binding proteins (PBPs) → inhibit transpeptidation (cross-linking) of peptidoglycan → cell dies. Kill bacteria only when they are actively synthesizing a cell wall.",
   "src": "yasser",
   "img": "pages/m/am/p-11.webp",
-  "book": "book p.9"
+  "book": "book p.9",
+  "qn": 1
  },
  {
   "id": "y-probenecid",
@@ -554,7 +613,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Blocks tubular secretion of penicillin.",
   "src": "yasser",
   "img": "pages/m/am/p-11.webp",
-  "book": "book p.9"
+  "book": "book p.9",
+  "qn": 2
  },
  {
   "id": "y-blactam-res",
@@ -563,7 +623,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "β-lactamase hydrolysis of the β-lactam ring → inactive penicilloic acid (most common). Altered PBPs (methicillin-resistant staphylococci); impaired penetration and efflux in Gm-ve bacteria.",
   "src": "yasser",
   "img": "pages/m/am/p-09.webp",
-  "book": "book p.7"
+  "book": "book p.7",
+  "qn": 3
  },
  {
   "id": "y-benzathine",
@@ -572,7 +633,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Long-acting IM preparation: single 1.2 million units for streptococcal pharyngitis; every 3–4 weeks to prevent reinfection.",
   "src": "yasser",
   "img": "pages/m/am/p-11.webp",
-  "book": "book p.9"
+  "book": "book p.9",
+  "qn": 1
  },
  {
   "id": "y-penicillin-g",
@@ -581,7 +643,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Drug of choice for cocci, spirochetes (syphilis), Clostridium and Actinomyces.",
   "src": "yasser",
   "img": "pages/m/am/p-11.webp",
-  "book": "book p.9"
+  "book": "book p.9",
+  "qn": 5
  },
  {
   "id": "y-nafcillin",
@@ -590,7 +653,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Drugs of choice for serious staphylococcal infections, such as endocarditis.",
   "src": "yasser",
   "img": "pages/m/am/p-11.webp",
-  "book": "book p.9"
+  "book": "book p.9",
+  "qn": 6
  },
  {
   "id": "y-amoxicillin",
@@ -599,7 +663,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Otitis and lower respiratory tract infections. Shigella, E. coli, Salmonella and H. influenzae (non-β-lactamase strains).",
   "src": "yasser",
   "img": "pages/m/am/p-11.webp",
-  "book": "book p.9"
+  "book": "book p.9",
+  "qn": 7
  },
  {
   "id": "y-cephalosporins",
@@ -609,7 +674,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Surgical prophylaxis: cefazolin. Skin infections, UTI: cephalexin (oral). Meningitis: ceftriaxone, cefotaxime. Gonorrhea: ceftriaxone IM. Febrile neutropenia (empiric). MRSA skin infection and CAP: ceftaroline.",
   "src": "yasser",
   "img": "pages/m/am/p-14.webp",
-  "book": "book p.12"
+  "book": "book p.12",
+  "qn": 8
  },
  {
   "id": "y-ceftazidime",
@@ -618,7 +684,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "P. aeruginosa infections. Ceftazidime-avibactam: complicated intra-abdominal infection, complicated UTI, hospital-acquired / ventilator-associated pneumonia.",
   "src": "yasser",
   "img": "pages/m/am/p-15.webp",
-  "book": "book p.13"
+  "book": "book p.13",
+  "qn": 10
  },
  {
   "id": "y-ceftaroline",
@@ -627,7 +694,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "MRSA skin and soft tissue infections. Community-acquired pneumonia.",
   "src": "yasser",
   "img": "pages/m/am/p-17.webp",
-  "book": "book p.15"
+  "book": "book p.15",
+  "qn": 11
  },
  {
   "id": "y-aztreonam",
@@ -636,7 +704,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Monobactam active only against aerobic Gm-ve bacteria (including P. aeruginosa). Used in Gm-ve infections in patients with penicillin hypersensitivity.",
   "src": "yasser",
   "img": "pages/m/am/p-19.webp",
-  "book": "book p.17"
+  "book": "book p.17",
+  "qn": 12
  },
  {
   "id": "y-vancomycin",
@@ -646,7 +715,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "MRSA bloodstream infections and endocarditis. Enterococcal endocarditis (with gentamicin) in penicillin allergy; penicillin-resistant pneumococcal meningitis. Oral: C. difficile colitis only.",
   "src": "yasser",
   "img": "pages/m/am/p-23.webp",
-  "book": "book p.21"
+  "book": "book p.21",
+  "qn": 13
  },
  {
   "id": "y-carbapenems",
@@ -655,7 +725,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Infections caused by organisms resistant to available drugs (P. aeruginosa); mixed aerobic / anaerobic infections. Treatment of choice for serious infections with ESBL-producing Gm-ve bacteria.",
   "src": "yasser",
   "img": "pages/m/am/p-20.webp",
-  "book": "book p.18"
+  "book": "book p.18",
+  "qn": 14
  },
  {
   "id": "y-tetracyclines",
@@ -664,7 +735,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Bind reversibly to the 30S ribosomal subunit → prevent addition of amino acids to the growing peptide chain.",
   "src": "yasser",
   "img": "pages/m/am/p-32.webp",
-  "book": "book p.30"
+  "book": "book p.30",
+  "qn": 16
  },
  {
   "id": "y-doxycycline",
@@ -673,7 +745,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Rickettsial infections (drug of choice). Chlamydial and Mycoplasma infections; Lyme disease. H. pylori, cholera, acne.",
   "src": "yasser",
   "img": "pages/m/am/p-32.webp",
-  "book": "book p.30"
+  "book": "book p.30",
+  "qn": 17
  },
  {
   "id": "y-macrolides",
@@ -682,7 +755,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Corynebacterial infections (diphtheria) — drug of choice. Chlamydial infections. Endocarditis prophylaxis in penicillin allergy; gastroparesis.",
   "src": "yasser",
   "img": "pages/m/am/p-26.webp",
-  "book": "book p.24"
+  "book": "book p.24",
+  "qn": 18
  },
  {
   "id": "y-aminoglycosides",
@@ -692,7 +766,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Serious Gm-ve infections (with β-lactams). Gm+ve endocarditis (with β-lactams / vancomycin). Tuberculosis (streptomycin, amikacin); bowel preparation (neomycin).",
   "src": "yasser",
   "img": "pages/m/am/p-04.webp",
-  "book": "book p.2"
+  "book": "book p.2",
+  "qn": 19
  },
  {
   "id": "y-gentamicin",
@@ -701,7 +776,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Serious Gm-ve infections and endocarditis (in combination). Topical and ocular infections.",
   "src": "yasser",
   "img": "pages/m/am/p-29.webp",
-  "book": "book p.27"
+  "book": "book p.27",
+  "qn": 21
  },
  {
   "id": "y-tmp-smx",
@@ -710,7 +786,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Sulfamethoxazole inhibits dihydropteroate synthase (PABA → dihydrofolic acid). Trimethoprim inhibits dihydrofolate reductase. Sequential block of two steps → bactericidal.",
   "src": "yasser",
   "img": "pages/m/am/p-51.webp",
-  "book": "book p.49"
+  "book": "book p.49",
+  "qn": 22
  },
  {
   "id": "y-cotrimoxazole",
@@ -719,7 +796,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Pneumocystis jirovecii pneumonia (IV is drug of choice). UTIs, prostatitis, shigellosis, salmonellosis.",
   "src": "yasser",
   "img": "pages/m/am/p-49.webp",
-  "book": "book p.47"
+  "book": "book p.47",
+  "qn": 23
  },
  {
   "id": "y-fluoroquinolones",
@@ -728,7 +806,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Inhibit DNA gyrase → no relaxation of supercoiled DNA (main target in Gm-ve). Inhibit topoisomerase IV → no separation of replicated DNA (main target in Gm+ve).",
   "src": "yasser",
   "img": "pages/m/am/p-04.webp",
-  "book": "book p.2"
+  "book": "book p.2",
+  "qn": 24
  },
  {
   "id": "y-ciprofloxacin",
@@ -737,7 +816,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Urinary tract infections, including P. aeruginosa. Bacterial diarrhea (Shigella, Salmonella, Campylobacter). Anthrax (drug of choice).",
   "src": "yasser",
   "img": "pages/m/am/p-44.webp",
-  "book": "book p.42"
+  "book": "book p.42",
+  "qn": 25
  },
  {
   "id": "y-inh",
@@ -746,7 +826,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Inhibits synthesis of mycolic acids of the mycobacterial cell wall.",
   "src": "yasser",
   "img": "pages/m/am/p-52.webp",
-  "book": "book p.50"
+  "book": "book p.50",
+  "qn": 26
  },
  {
   "id": "y-rifampicin",
@@ -756,7 +837,8 @@ window.PHARM = (window.PHARM || []).concat([
   "uses": "Active TB (with INH and others); latent TB. Meningococcal and H. influenzae type b prophylaxis.",
   "src": "yasser",
   "img": "pages/m/am/p-03.webp",
-  "book": "book p.1"
+  "book": "book p.1",
+  "qn": 27
  },
  {
   "id": "y-amphotericin",
@@ -765,7 +847,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Binds ergosterol → forms pores → leakage of ions → fungal cell death.",
   "src": "yasser",
   "img": "pages/m/am/p-66.webp",
-  "book": "book p.64"
+  "book": "book p.64",
+  "qn": 29
  },
  {
   "id": "y-azoles",
@@ -774,7 +857,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Inhibit fungal CYP450 → ↓ ergosterol synthesis.",
   "src": "yasser",
   "img": "pages/m/am/p-67.webp",
-  "book": "book p.65"
+  "book": "book p.65",
+  "qn": 30
  },
  {
   "id": "y-acyclovir",
@@ -783,7 +867,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "First phosphorylated by viral thymidine kinase → accumulates only in infected cells. Inhibits viral DNA polymerase and causes chain termination.",
   "src": "yasser",
   "img": "pages/m/am/p-80.webp",
-  "book": "book p.78"
+  "book": "book p.78",
+  "qn": 31
  },
  {
   "id": "y-terbinafine",
@@ -792,7 +877,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Terbinafine inhibits fungal squalene epoxidase → toxic squalene accumulates → fungicidal. Griseofulvin deposits in newly forming skin and binds keratin → protects from new infection; does not kill the fungus.",
   "src": "yasser",
   "img": "pages/m/am/p-73.webp",
-  "book": "book p.71"
+  "book": "book p.71",
+  "qn": 32
  },
  {
   "id": "y-nrtis",
@@ -801,7 +887,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Competitive inhibition of HIV-1 reverse transcriptase; incorporation into the growing viral DNA → chain termination.",
   "src": "yasser",
   "img": "pages/m/am/p-84.webp",
-  "book": "book p.82"
+  "book": "book p.82",
+  "qn": 33
  },
  {
   "id": "y-maraviroc",
@@ -810,7 +897,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Binds the host CCR5 chemokine receptor → blocks HIV entry into CD4⁺ cells (CCR5-tropic HIV-1 only).",
   "src": "yasser",
   "img": "pages/m/am/p-76.webp",
-  "book": "book p.74"
+  "book": "book p.74",
+  "qn": 34
  },
  {
   "id": "y-chloroquine",
@@ -819,7 +907,8 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Inhibits formation of haemozoin from haem released by hemoglobin digestion → toxic haem kills the parasite.",
   "src": "yasser",
   "img": "pages/m/am/p-104.webp",
-  "book": "book p.102"
+  "book": "book p.102",
+  "qn": 35
  },
  {
   "id": "y-ivermectin",
@@ -828,6 +917,7 @@ window.PHARM = (window.PHARM || []).concat([
   "moa": "Potentiates GABA and blocks neuromuscular transmission in the worm → paralysis.",
   "src": "yasser",
   "img": "pages/m/am/p-114.webp",
-  "book": "book p.112"
+  "book": "book p.112",
+  "qn": 36
  }
 ]);

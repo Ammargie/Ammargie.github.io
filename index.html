@@ -469,6 +469,7 @@ p{margin:0 0 10px}
 .numstrip .num.r{background:#a8302a;border-color:#a8302a;color:#fff}
 .numstrip .num.k{background:#77777f;border-color:#77777f;color:#fff}
 .numstrip .num.cur{outline:2px solid var(--gold);outline-offset:1px}
+.navstep{min-width:34px;min-height:34px;padding:0 8px;font-size:20px;line-height:1}
 .donechap{width:100%;min-height:34px;padding:6px 12px;font-size:13px}
 .skiprail{position:fixed;left:auto;right:5px;top:78px;bottom:58px;width:38px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;z-index:60;-webkit-overflow-scrolling:touch}
 .skiprail button{flex:0 0 auto;width:29px;height:29px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 12px/1 'Cairo',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}
@@ -535,6 +536,7 @@ textarea{min-height:88px;resize:vertical}
 .sheet .item p{margin:4px 0 0;font-size:16px;line-height:1.85}
 footer.site{max-width:660px;margin:0 auto;padding:18px 14px 34px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line)}
 footer.site b{color:var(--teal-d);letter-spacing:.6px}
+.newver{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#8a6d1f;color:#fff;border:0;padding:9px 16px;border-radius:999px;font:700 14px/1 'Cairo',system-ui,-apple-system,sans-serif;z-index:81;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#16232b;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 #pdfstage{position:fixed;left:-12000px;top:0;width:794px;background:#fff;z-index:-1}
 .pdfpage{width:794px;height:1123px;background:#fff;color:#111;box-sizing:border-box;padding:46px 48px 92px;position:relative;font-family:'Cairo',system-ui,sans-serif}
@@ -762,6 +764,7 @@ body.selon{padding-bottom:84px}
 <footer class="site noprint">Revision cards - <b>عمار / MARO</b> · Cards you add, hard flags and stats are saved in this browser, and sync with your account if you sign in.</footer>
 <div id="modal" hidden></div>
 <div id="toast" class="toast" hidden></div>
+<button id="newver" class="newver" hidden>New version - tap to refresh</button>
 <div id="pdfstage" aria-hidden="true"></div>
 <script src="years.js"></script>
 <script src="exams.js"></script>
@@ -1311,7 +1314,7 @@ function allCardsRaw(){
       if(!ans) return;
       var comps = compsFor(d, k.kind);
       out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps, drug:d.name, img:(d.img || ''), book:(d.book || ''), gloss:(d[k.kind + '_g'] || ''), lang:'en', ord: drugIndex,
-        chapter:(d.sec ? d.sec : (k.kind === 'explain' ? 'Chemo' : '')), chapterFull:(d.sec ? d.sec : (k.kind === 'explain' ? 'Chemo - the six drugs' : '')), src:(d.src || 'moussa')});
+        chapter:(d.sec ? d.sec : (k.kind === 'explain' ? 'Chemo' : '')), chapterFull:(d.sec ? d.sec : (k.kind === 'explain' ? 'Chemo - the six drugs' : '')), src:(d.src || 'moussa'), qn:(d.qn || 0)});
     });
   });
   (window.TAREK || []).forEach(function(e){
@@ -2092,7 +2095,9 @@ function renderKind(){
     html += '<div class="bar"><button class="btn ghost" data-act="back-chapters">← Back</button>' +
       '<span style="display:flex;gap:8px;align-items:center">' +
       (state.hist.length ? '<button class="btn ghost" data-act="undo" aria-label="Undo the last answer">\u21a9</button>' : '') +
-      '<span class="chip" id="poschip">' + ar((state.numOf && state.numOf[state.queue[0]]) || Math.min((state.i || 0) + 1, state.total || 1)) + ' / ' + ar(state.total) + '</span>' +
+      '<button class="btn ghost navstep" data-act="nav-prev" aria-label="Previous question" title="Previous question">\u2039</button>' +
+      '<span class="chip" id="poschip">' + (esc((state.numLabel && state.numLabel[state.queue[0]]) || (state.numOf && state.numOf[state.queue[0]]) || Math.min((state.i || 0) + 1, state.total || 1))) + ' / ' + ar(state.total) + '</span>' +
+      '<button class="btn ghost navstep" data-act="nav-next" aria-label="Next question" title="Next question">\u203a</button>' +
       '<button class="btn ghost accarrow" data-act="acc" aria-label="Chapters">' + (state.acc ? '▴' : '▾') + '</button></span></div>' +
       (state.acc ? '<div class="accbox"><div class="row" style="margin-bottom:8px">' +
         '<button class="btn ' + (isDone(dkey) ? 'sel' : 'ghost') + '" data-act="toggle-done">' + (isDone(dkey) ? '✓ Done' : 'Mark done') + '</button>' +
@@ -2241,7 +2246,8 @@ function numStrip(){
     var st = status[id] || '';
     var cls = (st === 'known') ? 'g' : (st === 'forgot' ? 'r' : (isSkipped(id) ? 'k' : ''));
     if(id === cur) cls += ' cur';
-    parts.push('<button class="num ' + cls + '" data-act="jump-num" data-id="' + esc(id) + '" aria-label="Question ' + ar(state.numOf[id]) + '">' + ar(state.numOf[id]) + '</button>');
+    var lab = (state.numLabel && state.numLabel[id]) || ar(state.numOf[id]);
+    parts.push('<button class="num ' + cls + '" data-act="jump-num" data-id="' + esc(id) + '" aria-label="Question ' + esc(lab) + '">' + esc(lab) + '</button>');
   }
   return '<div class="numstrip" id="numstrip" aria-label="All the questions in this deck">' + parts.join('') + '</div>';
 }
@@ -2261,6 +2267,13 @@ function startRound(cards){
   state.numOrder = state.queue.slice();
   state.numOf = {};
   state.numOrder.forEach(function(id, ix){ state.numOf[id] = ix + 1; });
+  /* the label on a number is the question's own number from the booklet. Dr. Yasser's booklet
+     prints one for every question; Dr. Moussa's does not, so his decks keep booklet order. */
+  var qnMap = {}, allQn = cards.length > 0;
+  for(var qi = 0; qi < cards.length; qi++){ if(cards[qi].qn){ qnMap[cards[qi].id] = cards[qi].qn; } else { allQn = false; } }
+  state.numLabel = {};
+  state.numOrder.forEach(function(id, ix){ state.numLabel[id] = allQn ? String(qnMap[id]) : String(ix + 1); });
+  state.useQn = allQn;
   var _dk = deckKey(state.kind, selKey(), state.drug);
   var chapOfDeck = (selList().length === 1) ? selList()[0] : (cards.length ? chapKey(cards[0]) : '');
   state.chapterKey = chapOfDeck;
@@ -2793,6 +2806,27 @@ view.addEventListener('click', function(ev){
     render(); return;
   }
   if(act === 'flip'){ state.flipped = !state.flipped; render(); return; }
+  if(act === 'nav-next'){
+    /* walk the deck without marking, skipping or recording anything */
+    if(state.queue.length > 1){
+      state.navBack = state.navBack || [];
+      state.navBack.push(state.queue[0]);
+      state.queue = state.queue.slice(1).concat([state.queue[0]]);
+      state.flipped = false; state.note = '';
+      render();
+    }
+    return;
+  }
+  if(act === 'nav-prev'){
+    var pb = state.navBack || [];
+    if(pb.length){
+      var pid = pb.pop();
+      state.queue = [pid].concat(state.queue.filter(function(x){ return x !== pid; }));
+      state.flipped = false; state.note = '';
+      render();
+    }
+    return;
+  }
   if(act === 'jump-num'){
     var nid = el.getAttribute('data-id');
     if(!nid) return;
@@ -3308,6 +3342,21 @@ try{ if(location.hash && location.hash.length > 1){ applyRoute(); } else { rende
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var deferred = null, reg = null;
 
+  var BUILD = '2026-12-20-0215';
+  function checkBuild(){
+    try{
+      fetch('build.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+        if(!j || !j.v) return;
+        if(String(j.v) !== BUILD){
+          var nb = document.getElementById('newver');
+          if(nb){ nb.hidden = false; nb.onclick = function(){ location.reload(); }; }
+        }
+      }).catch(function(){});
+    }catch(e){}
+  }
+  checkBuild();
+  setInterval(checkBuild, 3 * 60 * 1000);
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') checkBuild(); });
   if('serviceWorker' in navigator){
     window.addEventListener('load', function(){
       navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(function(r){
