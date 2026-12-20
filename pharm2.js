@@ -367,8 +367,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "DNA Gyrase Inhibitors (Fluoroquinolones)",
   "book": "book p.41",
   "img": "pages/m/am/p-15.webp",
-  "moa": "inhibit DNA gyrase and topoisomerase IV",
-  "uses": "lower UTIs only"
+  "moa": "Two targets: bacterial topoisomerase II (DNA gyrase) & topoisomerase IV. 1. DNA gyrase inhibition: prevents relaxation of positively supercoiled DNA required for normal transcription and replication. 2. Topoisomerase IV inhibition: interferes with separation of replicated chromosomal DNA into daughter cells during cell division. Target affinity by organism: DNA gyrase = primary target for gram-negative organisms; topoisomerase IV = primary target for gram-positive organisms. Early quinolones (nalidixic acid): did not achieve systemic levels.",
+  "uses": "Only useful for lower UTIs."
  },
  {
   "id": "mm-fluoroquinolones-ciprofloxacin-levofloxa",
@@ -377,8 +377,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "DNA Gyrase Inhibitors (Fluoroquinolones)",
   "book": "book p.41",
   "img": "pages/m/am/p-15.webp",
-  "moa": "inhibit DNA gyrase (topoisomerase II) and topoisomerase IV → prevent relaxation of positively supercoiled DNA and interfere with separation of replicated DNA",
-  "uses": "UTIs (all except moxifloxacin), including P. aeruginosa; bacterial diarrhea: Shigella, Salmonella, toxigenic E. coli, Campylobacter; systemic infections: soft tissue, bone/joint, intra-abdominal, respiratory tract, including multidrug-resistant Pseudomonas and Enterobacter (all except norfloxacin); anthrax — ciprofloxacin is the drug of choice for prophylaxis and treatment, levofloxacin is also FDA-approved for anthrax prophylaxis; gonorrhea — ciprofloxacin and levofloxacin no longer recommended; chlamydia — levofloxacin is CDC-recommended alternative for chlamydial urethritis & cervicitis; lower respiratory tract infections including atypical pneumonia agents (levofloxacin, gemifloxacin, moxifloxacin, delafloxacin); TB/NTM — ciprofloxacin, levofloxacin or moxifloxacin occasionally used as part of TB/NTM regimens; meningococcal carrier eradication; neutropenic prophylaxis in cancer patients"
+  "moa": "Two targets: bacterial topoisomerase II (DNA gyrase) & topoisomerase IV. DNA gyrase inhibition prevents relaxation of positively supercoiled DNA required for normal transcription and replication; topoisomerase IV inhibition interferes with separation of replicated chromosomal DNA into daughter cells during cell division. DNA gyrase = primary target for gram-negative organisms; topoisomerase IV = primary target for gram-positive organisms. Delafloxacin (unique): balanced equal affinity for both target sites, broader spectrum and reduced resistance induction. Fluoroquinolones achieve bactericidal levels in blood and tissues; excellent gram-negative coverage; subsequent improved gram-positive activity. Activity by agent. Ciprofloxacin: most active against gram-negative organisms, especially P. aeruginosa. Levofloxacin: greater gram-positive activity than ciprofloxacin, especially S. pneumoniae. Moxifloxacin: respiratory fluoroquinolone; improved gram-positive and anaerobic coverage; lacks P. aeruginosa activity; hepatic clearance (low urinary levels). Delafloxacin: 3-5x more potent against gram-positive organisms, pneumococci, beta-hemolytic streptococci, MSSA, MRSA; similar gram-negative activity to ciprofloxacin including P. aeruginosa. Atypical pneumonia agents: active against Mycoplasma, Chlamydiae, Legionella. Mycobacteria: active against M. tuberculosis and M. avium complex. Absorption: impaired by divalent and trivalent cations, antacids, calcium, iron, zinc; take 2 hours BEFORE or 4-6 hours AFTER such products. Distribution: widely distributed in body fluids and tissues. Elimination: most fluoroquinolones are renally eliminated; dose adjustment needed for CrCl <50 mL/min; moxifloxacin exception, hepatically metabolized, no renal dose adjustment, use with caution in hepatic failure.",
+  "uses": "1. UTIs: all fluoroquinolones except moxifloxacin (low urinary levels) are effective, including for P. aeruginosa. 2. Bacterial diarrhea: Shigella, Salmonella, toxigenic E. coli, Campylobacter. 3. Systemic infections: soft tissue, bone/joint, intra-abdominal, respiratory tract, including multidrug-resistant Pseudomonas and Enterobacter, all except norfloxacin. 4. Anthrax: ciprofloxacin is the drug of choice for prophylaxis and treatment; levofloxacin is also FDA-approved for anthrax prophylaxis. 5. Gonorrhea: ciprofloxacin and levofloxacin are NO longer recommended due to widespread resistance. 6. Chlamydia: levofloxacin is CDC-recommended alternative for chlamydial urethritis & cervicitis."
  },
  {
   "id": "mm-sulfamethoxazole",
@@ -387,8 +387,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sulfonamides — Mechanism & Uses",
   "book": "book p.46",
   "img": "pages/m/am/p-15.webp",
-  "moa": "inhibit dihydropteroate synthase",
-  "uses": "available only as the fixed-dose combination TMP-SMZ (trimethoprim-sulfamethoxazole)"
+  "moa": "Structural analogs of p-aminobenzoic acid (PABA). Inhibit dihydropteroate synthase, blocking conversion of PABA to dihydrofolic acid. Selectivity: bacteria (unlike mammals) cannot use exogenous folate, they must synthesize it from PABA, which is why sulfonamides are selective. Net effect: block purine synthesis and ultimately nucleic acid production. Synergy with TMP/pyrimethamine: sequential inhibition, sulfonamide blocks step 1 (PABA to dihydrofolate), trimethoprim/pyrimethamine blocks step 2 (dihydrofolate reductase); the combination is bactericidal vs. bacteriostatic alone. Spectrum of activity: gram-positive, Staphylococcus sp.; gram-negative enteric, E. coli, Klebsiella pneumoniae, Salmonella, Shigella, Enterobacter sp.; other, Nocardia sp., Chlamydia trachomatis, some protozoa; rickettsiae NOT inhibited (growth may actually be stimulated); anaerobes, poor activity; P. aeruginosa intrinsically resistant to all sulfonamide antibiotics. Pharmacokinetics: oral absorption from stomach and small intestine; distributed widely to tissues, body fluids, CNS/CSF, placenta and fetus; protein binding varies 20-90%; hepatic metabolism, partial acetylation or glucuronidation; cleared by the kidney, sulfonamides and inactive metabolites excreted in urine mainly by glomerular filtration.",
+  "uses": "Available only as the fixed-dose combination TMP-SMZ (trimethoprim-sulfamethoxazole)."
  },
  {
   "id": "mm-sulfadiazine-pyrimethamine",
@@ -397,8 +397,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sulfonamides — Mechanism & Uses",
   "book": "book p.46",
   "img": "pages/m/am/p-15.webp",
-  "moa": "inhibit dihydropteroate synthase",
-  "uses": "first-line therapy for acute toxoplasmosis (sequential folate blockade)"
+  "moa": "Structural analogs of p-aminobenzoic acid (PABA). Inhibit dihydropteroate synthase, blocking conversion of PABA to dihydrofolic acid. Selectivity: bacteria (unlike mammals) cannot use exogenous folate, they must synthesize it from PABA, which is why sulfonamides are selective. Net effect: block purine synthesis and ultimately nucleic acid production. Synergy with TMP/pyrimethamine: sequential inhibition, sulfonamide blocks step 1, trimethoprim/pyrimethamine blocks step 2; the combination is bactericidal vs. bacteriostatic alone.",
+  "uses": "First-line therapy for acute toxoplasmosis (sequential folate blockade)."
  },
  {
   "id": "mm-sulfadoxine-fansidar",
@@ -407,8 +407,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sulfonamides — Mechanism & Uses",
   "book": "book p.46",
   "img": "pages/m/am/p-15.webp",
-  "moa": "inhibit dihydropteroate synthase",
-  "uses": "long-acting sulfonamide combined with pyrimethamine; used as second-line malaria treatment"
+  "moa": "Structural analogs of p-aminobenzoic acid (PABA). Inhibit dihydropteroate synthase, blocking conversion of PABA to dihydrofolic acid. Selectivity: bacteria (unlike mammals) cannot use exogenous folate, they must synthesize it from PABA, which is why sulfonamides are selective. Net effect: block purine synthesis and ultimately nucleic acid production. Synergy with TMP/pyrimethamine: sequential inhibition, sulfonamide blocks step 1, trimethoprim/pyrimethamine blocks step 2; the combination is bactericidal vs. bacteriostatic alone.",
+  "uses": "Long-acting sulfonamide combined with pyrimethamine; used as second-line malaria treatment."
  },
  {
   "id": "mm-sulfasalazine",
@@ -417,8 +417,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sulfonamides — Mechanism & Uses",
   "book": "book p.46",
   "img": "pages/m/am/p-15.webp",
-  "moa": "inhibit dihydropteroate synthase",
-  "uses": "used for inflammatory bowel disease"
+  "moa": "Structural analogs of p-aminobenzoic acid (PABA). Inhibit dihydropteroate synthase, blocking conversion of PABA to dihydrofolic acid. Selectivity: bacteria (unlike mammals) cannot use exogenous folate, they must synthesize it from PABA, which is why sulfonamides are selective. Net effect: block purine synthesis and ultimately nucleic acid production. Synergy with TMP/pyrimethamine: sequential inhibition, sulfonamide blocks step 1, trimethoprim/pyrimethamine blocks step 2; the combination is bactericidal vs. bacteriostatic alone.",
+  "uses": "Used for inflammatory bowel disease."
  },
  {
   "id": "mm-sodium-sulfacetamide",
@@ -427,8 +427,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Sulfonamides — Mechanism & Uses",
   "book": "book p.46",
   "img": "pages/m/am/p-15.webp",
-  "moa": "inhibit dihydropteroate synthase",
-  "uses": "ophthalmic solution/ointment for bacterial conjunctivitis; second-line due to allergic reaction risk"
+  "moa": "Structural analogs of p-aminobenzoic acid (PABA). Inhibit dihydropteroate synthase, blocking conversion of PABA to dihydrofolic acid. Selectivity: bacteria (unlike mammals) cannot use exogenous folate, they must synthesize it from PABA, which is why sulfonamides are selective. Net effect: block purine synthesis and ultimately nucleic acid production. Synergy with TMP/pyrimethamine: sequential inhibition, sulfonamide blocks step 1, trimethoprim/pyrimethamine blocks step 2; the combination is bactericidal vs. bacteriostatic alone.",
+  "uses": "Ophthalmic solution/ointment for bacterial conjunctivitis; second-line due to allergic reaction risk."
  },
  {
   "id": "mm-tmp-smz",
@@ -437,8 +437,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Trimethoprim-Sulfamethoxazole",
   "book": "book p.49",
   "img": "pages/m/am/p-16.webp",
-  "moa": "sequential blockade: sulfonamide blocks step 1 (PABA → dihydrofolate), trimethoprim blocks step 2 (dihydrofolate reductase) → bactericidal",
-  "uses": "Pneumocystis jirovecii pneumonia (PCP); UTIs, prostatitis; shigellosis, salmonellosis; soft tissue/skin infections; nontuberculous mycobacteria; recurrent UTI prophylaxis (SS tablet 3 times weekly); intravenous TMP-SMZ is the drug of choice for moderately severe to severe PCP pneumonia"
+  "moa": "Sequential blockade: sulfonamide blocks step 1 (PABA to dihydrofolate), trimethoprim blocks step 2 (dihydrofolate reductase). The combination is often bactericidal vs. bacteriostatic activity of sulfonamide alone.",
+  "uses": "Standard DS tablet: trimethoprim 160 mg + sulfamethoxazole 800 mg. SS tablet (prophylaxis): trimethoprim 80 mg + sulfamethoxazole 400 mg, 3 times weekly for recurrent UTI prophylaxis. Key indications: 1. Pneumocystis jirovecii pneumonia (PCP). 2. UTIs, prostatitis. 3. Shigellosis, salmonellosis, soft tissue/skin infections. 4. Nontuberculous mycobacteria. 5. Active against most S. aureus strains (MSSA and MRSA), Haemophilus sp., Moraxella catarrhalis, K. pneumoniae, NOT Mycoplasma pneumoniae. 6. Intravenous TMP-SMZ: drug of choice for moderately severe to severe PCP pneumonia. Adverse effects: 1. Antifolate effects, megaloblastic anemia, leukopenia, granulocytopenia. 2. Combined toxicity, all sulfonamide adverse effects plus nausea, vomiting, drug fever, vasculitis, renal damage, CNS disturbances. 3. AIDS patients particularly: high frequency of adverse reactions."
  },
  {
   "id": "mm-rifampin",
