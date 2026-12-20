@@ -7,7 +7,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Penicillins",
   "book": "book p.6",
   "img": "pages/m/am/p-04.webp",
-  "uses": "drug of choice for infections caused by: streptococci, meningococci, some enterococci; penicillin-susceptible pneumococci; staphylococci confirmed to be non-β-lactamase-producing; Treponema pallidum and certain other spirochetes; some Clostridium species, Actinomyces, and certain other gram +ve rods; non-β-lactamase-producing gram-negative anaerobic organisms"
+  "uses": "Drug of choice for infections caused by: streptococci, meningococci, some enterococci; penicillin-susceptible pneumococci; staphylococci confirmed to be non-β-lactamase-producing; Treponema pallidum and certain other spirochetes; some Clostridium species, Actinomyces, and certain other gram +ve rods; non-β-lactamase-producing gram-negative anaerobic organisms. Pharmacokinetics: oral absorption impaired by food (amoxicillin is the exception); penicillin is rapidly excreted by the kidneys — tubular secretion accounts for about 90% of renal excretion, so the dose must be adjusted in renal impairment; probenecid blocks tubular secretion and substantially increases serum levels.",
+  "moa": "Penicillin-binding protein (PBP), an enzyme, removes the terminal alanine → cross-links that give the cell wall its rigidity. The binding of penicillin inhibits the transpeptidation reaction and halts peptidoglycan synthesis → the cell dies. Beta-lactam antibiotics kill bacterial cells only when they are actively growing and synthesizing a cell wall."
  },
  {
   "id": "mm-penicillin-v",
@@ -16,7 +17,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Penicillins",
   "book": "book p.6",
   "img": "pages/m/am/p-04.webp",
-  "uses": "indicated only in minor infections because of relatively poor bioavailability, need for dosing four times a day, and a narrow antibacterial spectrum"
+  "uses": "Penicillin V (oral form) is indicated only in minor infections because of: relatively poor bioavailability; need for dosing four times a day; a narrow antibacterial spectrum. Amoxicillin is often used instead.",
+  "moa": "Inhibits the transpeptidation reaction of bacterial cell wall synthesis → halts peptidoglycan synthesis → the cell dies."
  },
  {
   "id": "mm-benzathine-penicillin-g",
@@ -25,7 +27,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Penicillins",
   "book": "book p.6",
   "img": "pages/m/am/p-04.webp",
-  "uses": "single injection of 1.2 million units IM for streptococcal pharyngitis; given IM β-hemolytic once every 3–4 weeks, prevents reinfection"
+  "uses": "Long-acting IM preparation: a single injection of 1.2 million units IM is effective treatment for β-hemolytic streptococcal pharyngitis; given IM once every 3–4 weeks, it prevents reinfection.",
+  "moa": "Inhibits the transpeptidation reaction of bacterial cell wall synthesis."
  },
  {
   "id": "mm-procaine-penicillin-g",
@@ -34,8 +37,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Penicillins",
   "book": "book p.6",
   "img": "pages/m/am/p-04.webp",
-  "moa": "inhibit transpeptidation by binding penicillin-binding protein (PBP) → halt peptidoglycan synthesis",
-  "uses": "rarely used now"
+  "moa": "Inhibits the transpeptidation reaction of bacterial cell wall synthesis.",
+  "uses": "Procaine penicillin G: rarely used now."
  },
  {
   "id": "mm-anti-staphylococcal-penicillins-methicil",
@@ -44,7 +47,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Penicillins",
   "book": "book p.6",
   "img": "pages/m/am/p-04.webp",
-  "uses": "infections caused by β-lactamase-producing staphylococci; dicloxacillin: mild to moderately localized staphylococcal infections; methicillin: used in the lab for susceptibility testing; oxacillin and nafcillin: drugs of choice for serious staphylococcal infections (endocarditis)"
+  "uses": "Indicated for infections caused by β-lactamase-producing staphylococci, although penicillin-susceptible strains of streptococci and pneumococci are also susceptible. Dicloxacillin: suitable for mild to moderately localized staphylococcal infections. Methicillin: no longer used clinically due to high rates of adverse effects, but used in the lab for susceptibility testing. Oxacillin and nafcillin: drugs of choice for serious staphylococcal infections (endocarditis).",
+  "moa": "Semisynthetic penicillins resistant to staphylococcal β-lactamase: methicillin, nafcillin, oxacillin, dicloxacillin. They inhibit the transpeptidation reaction of cell wall synthesis."
  },
  {
   "id": "mm-aminopenicillins-ampicillin-amoxicillin",
@@ -53,7 +57,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Penicillins",
   "book": "book p.6",
   "img": "pages/m/am/p-04.webp",
-  "uses": "amoxicillin (orally): otitis and LRTIs, Shigella-susceptible strains, β-lactamase-negative strains of E. coli and Salmonella sp., H. influenzae (non-β-lactamase-producing); ampicillin: can no longer be used for empiric therapy of UTI and typhoid fever"
+  "uses": "Ampicillin and amoxicillin have very similar spectra of activity, but amoxicillin is better absorbed orally. Amoxicillin (orally) for otitis and LRTIs, Shigella-susceptible strains, β-lactamase-negative strains of E. coli and Salmonella sp., and non-β-lactamase-producing H. influenzae. Due to β-lactamase production, ampicillin can no longer be used for empiric therapy of UTI and typhoid fever.",
+  "moa": "Extended-spectrum penicillins with greater activity than penicillin against gram-negative bacteria due to enhanced ability to penetrate the gram-negative outer membrane, but they are inactivated by many β-lactamases."
  },
  {
   "id": "mm-piperacillin-ureidopenicillin",
@@ -62,7 +67,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Penicillins",
   "book": "book p.6",
   "img": "pages/m/am/p-04.webp",
-  "uses": "active against many gram-negative bacilli, such as Klebsiella pneumoniae and P. aeruginosa; available only as a co-formulation with the β-lactamase inhibitor tazobactam"
+  "uses": "Active against many gram-negative bacilli, such as Klebsiella pneumoniae and P. aeruginosa. Available only as a co-formulation with the β-lactamase inhibitor tazobactam.",
+  "moa": "Ureidopenicillin: extended-spectrum penicillin with greater gram-negative activity through enhanced penetration of the outer membrane."
  },
  {
   "id": "mm-1st-generation-cefazolin-iv-cephalexin-p",
