@@ -462,6 +462,14 @@ p{margin:0 0 10px}
    so the column appearing never shifts the card */
 @media (max-width:719px){#view{padding-left:0;padding-right:40px}
   #view.cardscreen{padding-left:0;padding-right:34px}}
+.numstrip{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:6px 2px 8px;margin:0 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.numstrip::-webkit-scrollbar{height:4px}
+.numstrip .num{flex:0 0 auto;min-width:31px;height:31px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 12px/1 'Cairo',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:0 7px}
+.numstrip .num.g{background:#1e7a45;border-color:#1e7a45;color:#fff}
+.numstrip .num.r{background:#a8302a;border-color:#a8302a;color:#fff}
+.numstrip .num.k{background:#77777f;border-color:#77777f;color:#fff}
+.numstrip .num.cur{outline:2px solid var(--gold);outline-offset:1px}
+.donechap{width:100%;min-height:34px;padding:6px 12px;font-size:13px}
 .skiprail{position:fixed;left:auto;right:5px;top:78px;bottom:58px;width:38px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;z-index:60;-webkit-overflow-scrolling:touch}
 .skiprail button{flex:0 0 auto;width:29px;height:29px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 12px/1 'Cairo',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}
 .skiprail button.cur{background:var(--gold);border-color:var(--gold);color:#231a00}
@@ -861,6 +869,12 @@ var reviewIds = store.get('maro.review.v1', []); if(!Array.isArray(reviewIds)) r
 var statusAt = store.get('maro.statusAt.v1', {}); if(!statusAt || typeof statusAt !== 'object') statusAt = {};
 var doneIds = store.get('maro.done.v1', []); if(!Array.isArray(doneIds)) doneIds = [];
 var posMap = store.get('maro.pos.v1', {}); if(!posMap || typeof posMap !== 'object') posMap = {};
+/* the point he stopped on, fixed when he taps "I'm done with this chapter" */
+var stopMap = store.get('maro.stop.v1', {}); if(!stopMap || typeof stopMap !== 'object') stopMap = {};
+function saveStop(){ store.set('maro.stop.v1', stopMap); fireChange(); }
+/* the last card he touched, whatever deck he was in: lets Continue find his place from any door */
+var lastStop = store.get('maro.laststop.v1', null); if(!lastStop || typeof lastStop !== 'object') lastStop = null;
+function saveLastStop(o){ lastStop = o; store.set('maro.laststop.v1', lastStop); }
 /* cards he moved past with the arrows: kept so he can find his way back to them */
 var skipped = store.get('maro.skipped.v1', {}); if(!skipped || typeof skipped !== 'object') skipped = {};
 /* the numbers he skipped in each deck, so the column on the left survives a reload */
@@ -916,9 +930,10 @@ function inSel(c){ var s = selList(); if(!s.length) return true; return s.indexO
 function currentDeckKey(){ return deckKey(state.kind, selKey(), state.drug); }
 function rememberPos(){
   if(state.view !== 'kind' || !state.queue.length) return;
-  /* the card he is looking at, and how far into the round he is: the queue keeps its length
-     while he walks with the arrows, so the length cannot be used for the counter */
-  var rec = { id: state.queue[0], i: Math.max(0, state.i || 0), at: Date.now() };
+  /* a fresh start must never overwrite a point he had already reached */
+  if(!state.resumed && !state.roundMarks) return;
+  var rec = { id: state.queue[0], i: Math.max(0, state.i || 0),
+              n: (state.numOf && state.numOf[state.queue[0]]) || 0, at: Date.now() };
   var keys = [currentDeckKey()];
   var c = null, all = allCards();
   for(var i = 0; i < all.length; i++){ if(all[i].id === rec.id){ c = all[i]; break; } }
@@ -928,7 +943,9 @@ function rememberPos(){
      so the place is saved under each of those names */
   keys.forEach(function(k){ posMap[k] = rec; });
   savePos();
+  saveLastStop(rec);
 }
+
 function addReview(id){ if(id && reviewIds.indexOf(id) < 0){ reviewIds.push(id); saveReview(); } }
 function reviewCards(){ var ids = reviewIds.slice(); return allCards().filter(function(c){ return ids.indexOf(c.id) > -1; }); }
 function kindInfo(k){ for(var i=0;i<KINDS.length;i++){ if(KINDS[i].kind===k) return KINDS[i]; } return KINDS[0]; }
@@ -1606,6 +1623,7 @@ function render(){
   if(window.MARO_I18N) window.MARO_I18N(document.body);
   if(document.getElementById('selstart')) updateSelUI();
   bindStrip();
+  try{ var _st = document.getElementById('numstrip'); if(_st){ var _cu = _st.querySelector('.num.cur'); if(_cu){ _st.scrollLeft = Math.max(0, _cu.offsetLeft - _st.clientWidth / 2 + _cu.offsetWidth / 2); } } }catch(e){}
   if(window.__deep && state.view === 'home'){
     try{ location.hash = window.__deep; }catch(e){}
     window.__deepTries = (window.__deepTries || 0) + 1;
@@ -2074,12 +2092,13 @@ function renderKind(){
     html += '<div class="bar"><button class="btn ghost" data-act="back-chapters">← Back</button>' +
       '<span style="display:flex;gap:8px;align-items:center">' +
       (state.hist.length ? '<button class="btn ghost" data-act="undo" aria-label="Undo the last answer">\u21a9</button>' : '') +
-      '<span class="chip" id="poschip">' + ar(Math.min((state.i || 0) + 1, state.total || 1)) + ' / ' + ar(state.total) + '</span>' +
+      '<span class="chip" id="poschip">' + ar((state.numOf && state.numOf[state.queue[0]]) || Math.min((state.i || 0) + 1, state.total || 1)) + ' / ' + ar(state.total) + '</span>' +
       '<button class="btn ghost accarrow" data-act="acc" aria-label="Chapters">' + (state.acc ? '▴' : '▾') + '</button></span></div>' +
       (state.acc ? '<div class="accbox"><div class="row" style="margin-bottom:8px">' +
         '<button class="btn ' + (isDone(dkey) ? 'sel' : 'ghost') + '" data-act="toggle-done">' + (isDone(dkey) ? '✓ Done' : 'Mark done') + '</button>' +
         '<button class="btn ghost" data-act="restart">From the start</button></div>' + grpRow + '</div>' : '') +
-      '<div class="progress"><span style="width:' + pct + '%"></span></div>' + skipRail() + pinBar(current);
+      '<div class="progress"><span style="width:' + pct + '%"></span></div>' + numStrip() +
+      '<div class="row" style="margin:0 0 10px"><button class="btn ghost donechap" data-act="done-chapter">\u2713 I\'m done with this chapter</button></div>' + pinBar(current);
     var kk = kindInfo(current.kind);
     var ans = answerHTML(current);
     if(state.flipped){
@@ -2210,6 +2229,22 @@ function undoStep(){
   state.flipped = false; state.note = '';
   render();
 }
+/* every question number in the deck, one row he can push sideways: green knew it, red forgot it,
+   grey skipped; tapping a number goes to that question */
+function numStrip(){
+  var order = state.numOrder || [];
+  if(order.length < 2) return '';
+  var cur = state.queue.length ? state.queue[0] : '';
+  var parts = [];
+  for(var i = 0; i < order.length; i++){
+    var id = order[i];
+    var st = status[id] || '';
+    var cls = (st === 'known') ? 'g' : (st === 'forgot' ? 'r' : (isSkipped(id) ? 'k' : ''));
+    if(id === cur) cls += ' cur';
+    parts.push('<button class="num ' + cls + '" data-act="jump-num" data-id="' + esc(id) + '" aria-label="Question ' + ar(state.numOf[id]) + '">' + ar(state.numOf[id]) + '</button>');
+  }
+  return '<div class="numstrip" id="numstrip" aria-label="All the questions in this deck">' + parts.join('') + '</div>';
+}
 /* the column of numbers he skipped, on the left: tap one to go back to that question */
 function skipRail(){
   var l = state.skipList || [];
@@ -2222,36 +2257,49 @@ function skipRail(){
 }
 function startRound(cards){
   state.queue = cards.map(function(c){ return c.id; });
+  /* the deck's own numbering, in booklet order: the strip shows these and a jump goes to them */
+  state.numOrder = state.queue.slice();
+  state.numOf = {};
+  state.numOrder.forEach(function(id, ix){ state.numOf[id] = ix + 1; });
   var _dk = deckKey(state.kind, selKey(), state.drug);
+  var chapOfDeck = (selList().length === 1) ? selList()[0] : (cards.length ? chapKey(cards[0]) : '');
+  state.chapterKey = chapOfDeck;
   lastSec = { key: _dk, act: state.kind, src: state.src || '', kind: state.kind,
               label: (kindInfo(state.kind) || {}).label || '', total: cards.length,
               drug: state.drug || '', at: Date.now() };
   writeLastSec(lastSec);
-  var saved = posMap[_dk];
-  /* coming back to a book he was in: the deck key can differ once the selection is cleared,
-     so fall back to the position saved for that book */
-  if(!saved && cards.length){
-    var firstKey = chapKey(cards[0]);
-    saved = posMap['chapter:' + firstKey] || posMap['kind:' + state.kind];
+  /* where he stopped: the exact deck, then the chapter he fixed as done, then the last card he
+     touched, then the chapter of the first card, then the whole section */
+  var cands = [posMap[_dk],
+               chapOfDeck ? stopMap['chapter:' + chapOfDeck] : null,
+               lastStop,
+               cards.length ? posMap['chapter:' + chapKey(cards[0])] : null,
+               posMap['kind:' + state.kind]];
+  var saved = null;
+  for(var ci = 0; ci < cands.length; ci++){
+    var cd = cands[ci];
+    if(cd && cd.id && state.queue.indexOf(cd.id) > -1){ saved = cd; break; }
   }
-  /* a place saved in one chapter must not drag a different chapter to its middle */
-  if(saved && saved.id && state.queue.indexOf(saved.id) < 0) saved = null;
   var _resumedAt = -1;
-  if(saved && (saved.id || typeof saved.i === 'number')){
-    var at = saved.id ? state.queue.indexOf(saved.id) : -1;
-    if(at < 0 && typeof saved.i === 'number') at = Math.min(Math.max(0, saved.i), Math.max(0, state.queue.length - 1));
+  if(saved){
+    var at = state.queue.indexOf(saved.id);
     if(at > 0) state.queue = state.queue.slice(at).concat(state.queue.slice(0, at));
     _resumedAt = at;
   }
   state.total = cards.length;
   state.flipped = false; state.repeats = 0; state.note = ''; state.hist = []; state.acc = false; state.back = []; state.i = 0;
   var _sk = skipLog[_dk]; state.skipList = Array.isArray(_sk) ? _sk.slice() : [];
-  /* resuming: the counter must show the number he stopped on, not 1 */
   if(saved){
-    if(typeof saved.i === 'number' && saved.i > 0) state.i = saved.i;
-    else if(_resumedAt > 0) state.i = _resumedAt;
+    /* the counter shows the number of the card he is on, not 1 */
+    state.i = (_resumedAt > 0) ? _resumedAt : (typeof saved.i === 'number' ? saved.i : 0);
+    if(state.numOf && state.numOf[saved.id]) state.i = state.numOf[saved.id] - 1;
+    /* keep the exact deck key on the same card, so the next Start finds it first */
+    posMap[_dk] = { id: saved.id, i: state.i, n: (state.numOf && state.numOf[saved.id]) || 0, at: saved.at || Date.now() };
   }
+  state.resumed = !!saved;
+  state.roundMarks = 0;
 }
+
 function roundCards(){
   var cards = allCards();
   var list = state.kind === 'review' ? reviewCards() : (state.kind === 'all' ? cards : ofKind(cards, state.kind));
@@ -2317,7 +2365,8 @@ function skipCard(){
   var skId = state.queue[0];
   pushHist();
   state.i = (state.i || 0) + 1;
-  skipped[skId] = { n: state.i, t: Date.now() };
+  state.roundMarks = (state.roundMarks || 0) + 1;
+  skipped[skId] = { n: (state.numOf && state.numOf[skId]) || state.i, t: Date.now() };
   var dk = currentDeckKey();
   state.skipList = (state.skipList || []).filter(function(x){ return x.id !== skId; });
   state.skipList.push({ n: state.i, id: skId });
@@ -2336,6 +2385,7 @@ function markKnew(){
     pushHist();
     if(state.queue.length){
       status[state.queue[0]] = 'known'; statusAt[state.queue[0]] = Date.now(); saveStatus(); clearSkip(state.queue[0]);
+      state.roundMarks = (state.roundMarks || 0) + 1;
       state.i = (state.i || 0) + 1;
       /* the last card is not taken away: the deck stays open on it until he taps Back */
       if(state.queue.length > 1){ state.queue.shift(); state.note = ''; }
@@ -2350,7 +2400,7 @@ function markForgot(){
 function markForgotNow(){
   pushHist();
   var id = state.queue[0];
-  if(id){ status[id] = 'forgot'; statusAt[id] = Date.now(); saveStatus(); clearSkip(id); state.i = (state.i || 0) + 1; }
+  if(id){ status[id] = 'forgot'; statusAt[id] = Date.now(); saveStatus(); clearSkip(id); state.i = (state.i || 0) + 1; state.roundMarks = (state.roundMarks || 0) + 1; }
   if(state.mode === 'log'){
     addReview(id);
     if(state.queue.length > 1){ state.queue.shift(); state.note = 'Saved to My mistakes - you will find it there.'; }
@@ -2743,6 +2793,29 @@ view.addEventListener('click', function(ev){
     render(); return;
   }
   if(act === 'flip'){ state.flipped = !state.flipped; render(); return; }
+  if(act === 'jump-num'){
+    var nid = el.getAttribute('data-id');
+    if(nid && state.queue.indexOf(nid) > -1){
+      state.queue = [nid].concat(state.queue.filter(function(x){ return x !== nid; }));
+      state.i = Math.max(0, ((state.numOf && state.numOf[nid]) || 1) - 1);
+      state.flipped = false; state.note = '';
+      render();
+    }
+    return;
+  }
+  if(act === 'done-chapter'){
+    var did = state.queue[0];
+    if(!did){ render(); return; }
+    var dch = state.chapterKey || (selList().length === 1 ? selList()[0] : chapKey(byId(allCards(), did)));
+    var drec = { id: did, i: Math.max(0, state.i || 0), n: (state.numOf && state.numOf[did]) || 0, at: Date.now(), done: true };
+    if(dch){ stopMap['chapter:' + dch] = drec; saveStop(); posMap['chapter:' + dch] = drec; }
+    posMap[currentDeckKey()] = drec; savePos();
+    saveLastStop(drec);
+    var ddk = currentDeckKey();
+    if(doneIds.indexOf(ddk) < 0){ doneIds.push(ddk); saveDone(); }
+    toast('Saved. This chapter starts again from this card.');
+    render(); return;
+  }
   if(act === 'jump-skip'){
     var jid = el.getAttribute('data-id');
     var jn = 0, jl = state.skipList || [];
@@ -3144,8 +3217,8 @@ window.MARO_CONTINUE = function(){
 window.MARO_RESUME = function(){
   var ls = readLastSec();
   if(!ls) return null;
-  var p = ls.key ? posMap[ls.key] : null;
-  var i = p ? (typeof p.i === 'number' ? p.i : 0) : 0;
+  var p = (ls.key ? posMap[ls.key] : null) || lastStop;
+  var i = p ? ((p.n ? (p.n - 1) : (typeof p.i === 'number' ? p.i : 0))) : 0;
   var total = ls.total || (p && p.total) || 0;
   return { label: ls.label || '', act: ls.act || '', src: ls.src || '', drug: ls.drug || '',
            i: i, total: total, at: (p && p.at) || ls.at || 0 };
