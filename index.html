@@ -744,6 +744,9 @@ body.selon{padding-bottom:84px}
 .guestcard{margin-top:14px;text-align:center}
 .guestbtn{width:100%;min-height:54px;font-size:16.5px;font-weight:800}
 .guestnote{margin:10px 2px 0;font-size:13px;line-height:1.5}
+
+/* the chapter a card belongs to: small and grey, under the card's own top line */
+.card .chaptag{font-size:12px;font-weight:600;letter-spacing:.3px;color:var(--muted);margin:0 0 10px;opacity:.9}
 </style>
 <script>
 (function(){
@@ -1461,16 +1464,34 @@ function keyPlan(card){
   if(key.length < 3) return {marks:[], key:[]};
   return {marks:marks, key:key};
 }
-function ansHead(card){
+/* the chapter a card belongs to, in small grey on the card itself */
+var CHAP_DISPLAY = { 'Calcium Hemostasis': 'Calcium and Osteoporosis' };
+function dispChap(x){ var t = String(x || ''); return CHAP_DISPLAY[t] || t; }
+function chapterNameOf(c){
+  if(!c) return '';
+  var bc = bigChapterOf(c) || ['', ''];
+  var ch = bc[1] || '';
+  ch = CHAP_DISPLAY[ch] || ch;
+  return ch || c.chapterFull || c.chapter || '';
+}
+/* the tag is dropped when the card already prints that same line in its own words */
+function chapterTag(c, alreadyShown){
+  var ch = chapterNameOf(c);
+  if(!ch) return '';
+  if(alreadyShown && String(alreadyShown).trim().toLowerCase() === String(ch).trim().toLowerCase()) return '';
+  return '<div class="chaptag">' + esc(ch) + '</div>';
+}
+function ansHead(card, chapName){
   var main = '', sub = '';
   if(card.lang === 'en'){
     if(card.kind === 'patho'){ main = card.name || ''; sub = card.chapterFull || card.chapter || ''; }
     else {
       main = card.name || card.chapterFull || card.chapter || '';
-      var ch = card.chapterFull || card.chapter || '';
+      var ch = dispChap(card.chapterFull || card.chapter || '');
       sub = (ch && ch.toLowerCase() !== String(main).toLowerCase()) ? ch : '';
     }
   } else { main = card.name || ''; }
+  if(chapName && sub && String(sub).trim().toLowerCase() === String(chapName).trim().toLowerCase()) sub = '';
   return '<p class="sm-name en">' + esc(main) + '</p>' + (sub ? '<p class="ssub en">' + esc(sub) + '</p>' : '');
 }
 /* An answer written as numbered points ("1. Congestion: 24 hrs." then "- ..." lines)
@@ -2190,7 +2211,7 @@ function renderKind(){
       html += '<div class="card fade" data-act="flip">' +
         '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
         '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '" title="Importance: ' + current.imp + '" aria-label="Importance ' + current.imp + '"></span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isSkipped(current.id) ? '<span class="skipdot">Skipped</span>' : '') + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
-        '<div>' + ansHead(current) +
+        '<div>' + chapterTag(current) + ansHead(current, chapterNameOf(current)) +
         '<div class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + ans.html + '</div>' +
         (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') +
         (ans.key.length ? '<div class="mnem"><span class="mlab">MARO fingerprint</span>' +
@@ -2201,8 +2222,9 @@ function renderKind(){
       html += '<div class="card fade" data-act="flip">' +
         '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
         '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '" title="Importance: ' + current.imp + '" aria-label="Importance ' + current.imp + '"></span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isSkipped(current.id) ? '<span class="skipdot">Skipped</span>' : '') + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
-        '<div class="front-mid"><p class="drug' + (current.lang === 'en' ? ' long en-block' : ' en') + '">' + esc(current.name) + '</p>' +
-        '<p class="prompt">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.prompt) + '</p></div>' +
+        chapterTag(current) + '<div class="front-mid"><p class="drug' + (current.lang === 'en' ? ' long en-block' : ' en') + '">' + esc(current.name) + '</p>' +
+        ((current.lang === 'en' && String(dispChap(current.chapterFull || current.chapter)).trim().toLowerCase() === chapterNameOf(current).trim().toLowerCase()) ? '' :
+        '<p class="prompt">' + esc(current.lang === 'en' ? dispChap(current.chapterFull || current.chapter) : current.prompt) + '</p>') + '</div>' +
         '<span class="hint">Tap the card to see the answer</span></div>';
     }
     html += '<div class="row" style="margin-top:12px">' +
@@ -3475,7 +3497,7 @@ try{ if(location.hash && location.hash.length > 1){ applyRoute(); } else { rende
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var deferred = null, reg = null;
 
-  var BUILD = '2026-12-20-0827';
+  var BUILD = '2026-12-20-1155';
   function checkBuild(){
     try{
       fetch('build.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
