@@ -3342,7 +3342,7 @@ try{ if(location.hash && location.hash.length > 1){ applyRoute(); } else { rende
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var deferred = null, reg = null;
 
-  var BUILD = '2026-12-20-0227';
+  var BUILD = '2026-12-20-0231';
   function checkBuild(){
     try{
       fetch('build.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){

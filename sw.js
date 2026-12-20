@@ -1,5 +1,5 @@
 /* MARO offline shell: core cached on install, the rest cached as used, plus an optional full download. */
-var V = 'maro-v10';
+var V = 'maro-v11';
 var CORE = ['./', 'index.html', 'manifest.webmanifest', 'offline-list.json',
   'deck.js', 'explain2.js', 'explain3.js', 'pharm.js', 'pharm2.js', 'patho.js', 'patho-hl.js',
   'tarek.js', 'years.js', 'exams.js', 'mcq.js', 'i18n.js', 'account.js', 'avatars.js',
@@ -56,6 +56,11 @@ self.addEventListener('fetch', function(e){
   /* the code itself (scripts, styles, the manifest) always tries the network first, so an
      installed app picks up a new build on its next open instead of running an old one forever.
      images, fonts and the rest stay cache first, and everything falls back to the cache offline. */
+  /* the build stamp must never come from a cache: it is how the page learns a new build exists */
+  if(/\/build\.json$/.test(url.pathname)){
+    e.respondWith(fetch(new Request(req.url, {cache:'no-store'})).catch(function(){ return caches.open(V).then(function(c){ return c.match(req); }); }));
+    return;
+  }
   var isCode = /\.(js|css|webmanifest)$/.test(url.pathname) || url.pathname.slice(-1) === '/';
   e.respondWith(
     caches.open(V).then(function(c){
