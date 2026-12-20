@@ -118,7 +118,7 @@ window.PHARM = (window.PHARM || []).concat([
   "book": "book p.17",
   "img": "pages/m/am/p-06.webp",
   "moa": "Resemble β-lactam molecules but have very weak antibacterial action. Potent inhibitors of many (but not all) bacterial β-lactamases. Most active against: staphylococci, H. influenzae, N. gonorrhoeae, Salmonella, Shigella, E. coli, K. pneumoniae. NOT effective against: Enterobacter, Citrobacter, S. marcescens, P. aeruginosa.",
-  "uses": "Traditional inhibitors: clavulanic acid, sulbactam, tazobactam. Novel non-β-lactam inhibitors: avibactam & vaborbactam. Fixed combinations: ampicillin-sulbactam, amoxicillin-clavulanate, piperacillin-tazobactam, ceftazidime-avibactam, meropenem-vaborbactam. An inhibitor extends the spectrum of its companion β-lactam ONLY IF the inactivity of a given organism is due to a β-lactamase that the inhibitor can actually inhibit."
+  "uses": "Traditional inhibitors: clavulanic acid, sulbactam, tazobactam. Novel non-β-lactam inhibitors: avibactam & vaborbactam. Fixed combinations: ampicillin-sulbactam, amoxicillin-clavulanate, piperacillin-tazobactam, ceftazidime-avibactam, meropenem-vaborbactam. An inhibitor extends the spectrum of its companion β-lactam ONLY IF inactivity of a given organism is due to a β-lactamase that the inhibitor can actually inhibit. Example limitation: if P. aeruginosa is resistant to piperacillin, ALSO resistant to piperacillin-tazobactam. β-Lactam–β-lactamase inhibitor combinations are used empirically for broad-spectrum coverage."
  },
  {
   "id": "mm-aztreonam-monobactam",
@@ -127,8 +127,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "β-Lactamase",
   "book": "book p.17",
   "img": "pages/m/am/p-06.webp",
-  "moa": "β-lactam: active only against aerobic gram-negative organisms CARBAPENEMS",
-  "uses": "serious gram-negative infections (pneumonia, meningitis, sepsis) in patients with immediate penicillin hypersensitivity"
+  "moa": "Active ONLY against aerobic gram-negative organisms, including P. aeruginosa. NO activity against gram-positive bacteria or anaerobes. Penetrates well into cerebrospinal fluid.",
+  "uses": "Serious gram-negative infections (pneumonia, meningitis, sepsis) in patients with immediate penicillin hypersensitivity. Occasional causes skin rashes and elevated serum aminotransferases."
  },
  {
   "id": "mm-meropenem-doripenem",
@@ -157,7 +157,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Glycopeptides",
   "book": "book p.20",
   "img": "pages/m/am/p-07.webp",
-  "moa": "very similar to vancomycin in mechanism of action & antibacterial spectrum LIPOGLYCOPEPTIDES & DAPTOMYCIN"
+  "moa": "Very similar to vancomycin in mechanism of action & antibacterial spectrum.",
+  "uses": "Advantage over vancomycin: can be given IM as well as IV. Long half-life (45–70 hours) permits once-daily dosing."
  },
  {
   "id": "mm-telavancin",
@@ -176,8 +177,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Fosfomycin, Bacitracin, Cycloserine",
   "book": "book p.23",
   "img": "pages/m/am/p-08.webp",
-  "moa": "early cell wall synthesis inhibition",
-  "uses": "single 3 g oral dose for uncomplicated lower UTI in women"
+  "moa": "Early cell wall synthesis inhibition: active against BOTH gram-positive and gram-negative organisms. Active drug excreted by kidney; urinary concentrations exceed MICs for most UTI pathogens.",
+  "uses": "FDA-approved use: single 3 g oral dose for uncomplicated lower UTI in women."
  },
  {
   "id": "mm-bacitracin",
@@ -186,8 +187,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Fosfomycin, Bacitracin, Cycloserine",
   "book": "book p.23",
   "img": "pages/m/am/p-08.webp",
-  "moa": "cell wall active; highly nephrotoxic when given systemically",
-  "uses": "topical use only"
+  "moa": "Highly nephrotoxic when administered systemically.",
+  "uses": "Used TOPICALLY only. Poorly absorbed topically → local activity only."
  },
  {
   "id": "mm-cycloserine",
@@ -196,8 +197,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Fosfomycin, Bacitracin, Cycloserine",
   "book": "book p.23",
   "img": "pages/m/am/p-08.webp",
-  "moa": "structural analog of D-alanine; inhibits incorporation of D-alanine into peptidoglycan pentapeptide",
-  "uses": "almost exclusively for tuberculosis caused by strains of M. tuberculosis resistant to first-line agents"
+  "moa": "Structural analog of D-alanine. Inhibits incorporation of D-alanine into peptidoglycan pentapeptide.",
+  "uses": "Used almost EXCLUSIVELY to treat tuberculosis caused by strains of Mycobacterium tuberculosis resistant to first-line agents."
  },
  {
   "id": "mm-aminoglycosides-class",
