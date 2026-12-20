@@ -467,6 +467,8 @@ p{margin:0 0 10px}
 .numstrip .num.k{background:#77777f;border-color:#77777f;color:#fff}
 .numstrip .num.cur{outline:2px solid var(--gold);outline-offset:1px}
 .navstep{min-width:34px;min-height:34px;padding:0 8px;font-size:20px;line-height:1}
+.docav{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:center 18%;border:1px solid var(--line);flex:0 0 auto}
+.tarekname{display:inline-flex;align-items:center;gap:9px}
 .donechap{width:100%;min-height:34px;padding:6px 12px;font-size:13px}
 .skiprail{position:fixed;left:auto;right:5px;top:78px;bottom:58px;width:38px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;z-index:60;-webkit-overflow-scrolling:touch}
 .skiprail button{flex:0 0 auto;width:29px;height:29px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 12px/1 'Cairo',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:0}
@@ -1879,7 +1881,7 @@ function renderDoctor(){
     var pk = cards.filter(function(c){ return c.kind === 'patho'; });
     html += '<button class="section primary" data-act="open" data-kind="tarek" style="display:block;width:100%;text-align:start;margin:0 0 10px">' +
       '<span class="ptop" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">' +
-      '<span class="name">Dr. Tarek \u00b7 repeated questions</span><span class="count">' + ar(tk.length) + '</span></span>' +
+      '<span class="name tarekname"><img class="docav" src="icons/tarek-360.png" alt="Dr. Tarek" width="34" height="34">Dr. Tarek \u00b7 repeated questions</span><span class="count">' + ar(tk.length) + '</span></span>' +
       '<span class="ar">Systemic pathology, by system</span></button>';
     html += '<button class="section secondary" data-act="open" data-kind="patho" style="display:block;width:100%;text-align:start;margin:0">' +
       '<span class="ptop" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">' +
@@ -3339,7 +3341,7 @@ try{ if(location.hash && location.hash.length > 1){ applyRoute(); } else { rende
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var deferred = null, reg = null;
 
-  var BUILD = '2026-12-20-0250';
+  var BUILD = '2026-12-20-0740';
   function checkBuild(){
     try{
       fetch('build.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
