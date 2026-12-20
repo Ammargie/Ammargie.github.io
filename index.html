@@ -738,6 +738,11 @@ body.selon{padding-bottom:84px}
 [data-theme="dark"] .answer .sname.hls2{color:#8fc0f0}
 [data-theme="dark"] .answer .sname.hls3{color:#9ad3a6}
 [data-theme="dark"] .answer .sname.hls4{color:#cba8e0}
+
+/* the way in without an account: a full-width button, not a line of small print */
+.guestcard{margin-top:14px;text-align:center}
+.guestbtn{width:100%;min-height:54px;font-size:16.5px;font-weight:800}
+.guestnote{margin:10px 2px 0;font-size:13px;line-height:1.5}
 </style>
 <script>
 (function(){
@@ -3394,7 +3399,7 @@ try{ if(location.hash && location.hash.length > 1){ applyRoute(); } else { rende
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var deferred = null, reg = null;
 
-  var BUILD = '2026-12-20-0745';
+  var BUILD = '2026-12-20-0749';
   function checkBuild(){
     try{
       fetch('build.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){

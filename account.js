@@ -434,13 +434,17 @@ function boot(){
   mountButton();
   gateHide();
   if(startRecovery()) return;
-  /* a visitor lands in the app itself, never on a sign-in screen: the account is one tap
-     away from the mark in the header, and the site opens for anyone with the link. */
+  /* a device that has never signed in lands on the account page, with a clear way past it.
+     A device that has signed in goes straight into the app, even with no connection. */
+  /* never take an open deck away from him: the account page is only a landing screen */
+  var inDeck = MARO.state && MARO.state.view === 'kind' && (MARO.state.queue || []).length > 0;
+  if(!gateSigned() && !inDeck){ landing = true; MARO.state.view = 'account'; }
   paintButton();
   if(landing) MARO.render();
   sb.auth.getSession().then(function(r){
     session = (r && r.data && r.data.session) || null;
     if(session){ gateMark(true); leaveLanding(); afterSignIn(); }
+    else if(!gateSigned() && !(MARO.state.view === 'kind' && (MARO.state.queue || []).length)){ landing = true; MARO.state.view = 'account'; MARO.render(); }
     else paintButton();
   }).catch(function(){ paintButton(); });
   sb.auth.onAuthStateChange(function(ev, s){
@@ -963,8 +967,10 @@ function accountHTML(){
       '<button type="button" class="glink" data-a="about">' + (showAbout ? 'Hide' : 'What an account gives you') + '</button>' +
       '</p>' +
       (showAbout ? '<p class="muted aboutbody">An account keeps your cards and stats with you on any device, and lets you add friends. Without an account the site works exactly as it is, with everything saved on this device.</p>' : '') +
-      '<p class="anonline"><button type="button" class="glink" data-a="anon">Continue without an account</button>' +
-      '<span> - everything stays on this device.</span></p>';
+      '<div class="guestcard">' +
+        '<button type="button" class="btn secondary guestbtn" data-a="anon">Continue without an account</button>' +
+        '<p class="muted guestnote">Everything works without one: the cards, the book pages and your progress. It all stays on this device.</p>' +
+      '</div>';
     return h;
   }
 
