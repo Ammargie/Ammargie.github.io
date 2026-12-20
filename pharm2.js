@@ -77,7 +77,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Cephalosporin Uses",
   "book": "book p.14",
   "img": "pages/m/am/p-05.webp",
-  "uses": "oral use: UTIs, staphylococcal/streptococcal skin and soft tissue infections (cellulitis, abscesses); cefazolin IV: drug of choice for streptococcal/staphylococcal surgical prophylaxis, many infections requiring IV therapy, E. coli or K. pneumoniae infections when susceptible"
+  "uses": "1st generation: cefazolin (IV), cephalexin (PO). Very active against gram-positive organisms. Cefazolin does NOT penetrate the CNS — cannot treat meningitis.",
+  "moa": "Cephalosporins are similar to penicillins but more stable to many bacterial β-lactamases → broader spectrum of activity. Like penicillins they inhibit cell wall synthesis."
  },
  {
   "id": "mm-3rd-generation-ceftriaxone-cefotaxime",
@@ -86,8 +87,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Cephalosporin Uses",
   "book": "book p.14",
   "img": "pages/m/am/p-05.webp",
-  "moa": "β-lactam: inhibit cell wall synthesis by binding penicillin-binding proteins",
-  "uses": "ceftriaxone (IM): regimen of choice for treating gonococcal infections; ceftriaxone and cefotaxime are approved for meningitis (pneumococcal, meningococcal, H. influenzae, susceptible enteric gram-negatives)"
+  "moa": "β-lactam cell wall synthesis inhibition, more stable to many β-lactamases than penicillins.",
+  "uses": "3rd generation: cefotaxime, ceftazidime, ceftriaxone; oral cefixime, cefpodoxime proxetil, cefdinir, ceftibuten; cefoperazone. Broader gram-negative coverage. Ceftriaxone: half-life 7–8 hours — dosed once every 24 hours; single daily 1 g dose for most serious infections; 2 g every 12 hours for meningitis; 2 g every 24 hours for endocarditis/osteomyelitis. Other 3rd-gen IV agents: half-life 1–1.7 hours."
  },
  {
   "id": "mm-4th-generation-cefepime",
@@ -96,7 +97,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Cephalosporin Uses",
   "book": "book p.14",
   "img": "pages/m/am/p-05.webp",
-  "uses": "commonly used empirically for febrile neutropenia (in combination with other agents)"
+  "uses": "4th generation: cefepime — the only fourth-generation agent. Broad spectrum; penetrates well into cerebrospinal fluid.",
+  "moa": "β-lactam cell wall synthesis inhibition."
  },
  {
   "id": "mm-ceftaroline-fosamil",
@@ -105,8 +107,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Anti-MRSA & Newer Cephalosporins",
   "book": "book p.15",
   "img": "pages/m/am/p-05.webp",
-  "moa": "first cephalosporin approved with activity against MRSA; β-lactam cell wall inhibition",
-  "uses": "skin and soft tissue infections; community-acquired pneumonia"
+  "moa": "β-lactam cell wall synthesis inhibition.",
+  "uses": "First cephalosporin approved with activity against methicillin-resistant staphylococci (MRSA). Approved indications: skin and soft tissue infections; community-acquired pneumonia."
  },
  {
   "id": "mm-clavulanic-acid-sulbactam-tazobactam-avi",
@@ -115,8 +117,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "β-Lactamase",
   "book": "book p.17",
   "img": "pages/m/am/p-06.webp",
-  "moa": "resemble β-lactam molecules but have very weak antibacterial action; potent inhibitors of many bacterial β-lactamases",
-  "uses": "fixed combinations are used empirically for broad-spectrum coverage"
+  "moa": "Resemble β-lactam molecules but have very weak antibacterial action. Potent inhibitors of many (but not all) bacterial β-lactamases. Most active against: staphylococci, H. influenzae, N. gonorrhoeae, Salmonella, Shigella, E. coli, K. pneumoniae. NOT effective against: Enterobacter, Citrobacter, S. marcescens, P. aeruginosa.",
+  "uses": "Traditional inhibitors: clavulanic acid, sulbactam, tazobactam. Novel non-β-lactam inhibitors: avibactam & vaborbactam. Fixed combinations: ampicillin-sulbactam, amoxicillin-clavulanate, piperacillin-tazobactam, ceftazidime-avibactam, meropenem-vaborbactam. An inhibitor extends the spectrum of its companion β-lactam ONLY IF the inactivity of a given organism is due to a β-lactamase that the inhibitor can actually inhibit."
  },
  {
   "id": "mm-aztreonam-monobactam",
@@ -135,8 +137,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Carbapenems",
   "book": "book p.18",
   "img": "pages/m/am/p-06.webp",
-  "moa": "similar to imipenem, not degraded by renal dehydropeptidase",
-  "uses": "infections caused by susceptible organisms resistant to other available drugs (P. aeruginosa); mixed aerobic/anaerobic infections; ESBL-producing organisms (treatment of choice for serious infections)"
+  "moa": "Carbapenems: broadest spectrum, resistant to most β-lactamases but NOT to serine carbapenemases or metallo-β-lactamases. Meropenem/doripenem are similar to imipenem but with slightly greater activity against gram-negative aerobes and slightly less against gram-positives. NOT degraded by renal dehydropeptidase, so they do not require cilastatin.",
+  "uses": "Serious polymicrobial and resistant gram-negative infections. All carbapenems penetrate body fluids; excessive imipenem levels in renal failure can cause seizures."
  },
  {
   "id": "mm-colistin-polymyxin-e-polymyxin-b",
@@ -145,8 +147,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Colistin & Polymyxin B",
   "book": "book p.19",
   "img": "pages/m/am/p-07.webp",
-  "moa": "cyclic polypeptide antibiotics acting on the outer membrane of gram-negative bacteria, increasing permeability and causing rapid cell death GLYCOPEPTIDES",
-  "uses": "last-resort therapy for infections caused by carbapenem-resistant gram-negative organisms, notably Enterobacterales (CRE), Acinetobacter baumannii, Pseudomonas aeruginosa, when no effective alternatives remain"
+  "moa": "Cyclic polypeptide antibiotics acting on the outer membrane of Gram-negative bacteria, increasing permeability and causing rapid cell death.",
+  "uses": "Reserved as last-resort therapy for infections caused by carbapenem-resistant Gram-negative organisms, notably Enterobacterales (CRE), Acinetobacter baumannii and Pseudomonas aeruginosa, when no effective alternatives remain."
  },
  {
   "id": "mm-teicoplanin",
@@ -164,8 +166,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Lipoglycopeptides & Daptomycin",
   "book": "book p.22",
   "img": "pages/m/am/p-07.webp",
-  "moa": "dual mechanism: inhibits cell wall synthesis by binding the D-Ala-D-Ala terminus, and increases membrane permeability and disrupts bacterial cell membrane potential",
-  "uses": "complicated skin/soft tissue infections; hospital-acquired pneumonia"
+  "moa": "Dual mechanism: inhibits cell wall synthesis (like vancomycin) by binding the D-Ala-D-Ala terminus; increases membrane permeability and disrupts bacterial cell membrane potential.",
+  "uses": "Approved for complicated skin and soft tissue infections caused by gram-positive organisms including MRSA."
  },
  {
   "id": "mm-fosfomycin",
