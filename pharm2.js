@@ -307,8 +307,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Macrolides",
   "book": "book p.32",
   "img": "pages/m/am/p-11.webp",
-  "moa": "inhibits protein synthesis by binding to the 50S ribosomal RNA near the peptidyl transferase site (transpeptidation)",
-  "uses": "corynebacterial infections: diphtheria, corynebacterial sepsis and erythrasma; chlamydial infections: respiratory, neonatal, ocular, genital, CAP (historically); endocarditis prophylaxis in valvular heart disease patients with penicillin allergy undergoing dental procedures; gastroparesis (off-label)"
+  "moa": "Inhibits protein synthesis by binding to the 50S ribosomal RNA near the peptidyl transferase site (transpeptidation). Activity: active vs gram-positive organisms (especially pneumococci, streptococci, staphylococci), Mycoplasma pneumoniae, Legionella pneumophila, Chlamydia trachomatis/psittaci/pneumoniae, H. pylori, Listeria monocytogenes, some mycobacteria (M. kansasii, M. scrofulaceum), Bordetella pertussis, Bartonella, Treponema pallidum, Campylobacter sp. Pharmacokinetics: erythromycin base destroyed by stomach acid → must use enteric coating. Widely distributed except brain and CSF; taken up by leukocytes and macrophages; crosses placenta, reaches fetus. Large amounts excreted in bile; only ~5% in urine; NOT removed by dialysis.",
+  "uses": "1- Corynebacterial infections: diphtheria, corynebacterial sepsis and erythrasma. 2- Chlamydial infections: respiratory, neonatal, ocular, genital, CAP (historically); newer macrolides now preferred. 3- Macrolide resistance growing in S. pneumoniae and Group A streptococci — less attractive as first-line for pharyngitis / skin-soft tissue. 4- Endocarditis prophylaxis: in valvular heart disease patients with penicillin allergy undergoing dental procedures (largely replaced by clindamycin). 5- Gastroparesis (off-label): GI motility-stimulating side effect can be used therapeutically."
  },
  {
   "id": "mm-clindamycin",
@@ -317,8 +317,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Clindamycin",
   "book": "book p.34",
   "img": "pages/m/am/p-12.webp",
-  "moa": "binds the 50S ribosomal subunit (same site as macrolides) STREPTOGRAMINS",
-  "uses": "skin & soft-tissue infections: streptococcal and staphylococcal infections, increasingly used vs community-acquired MRSA; anaerobic infections: septic abortion, pelvic abscesses, pelvic inflammatory disease, penetrating abdominal wounds and lung/periodontal abscesses; endocarditis prophylaxis for dental procedures in valvular heart disease patients with significant penicillin allergies; PCP (Pneumocystis jirovecii) in AIDS patients"
+  "moa": "Binds the 50S ribosomal subunit (same site as macrolides). Spectrum: used on streptococci, staphylococci, pneumococci; resistant organisms: enterococci, gram-negative aerobic organisms. Bacteroides sp. and other anaerobes are often susceptible; resistance increasing in gram-negative anaerobes. Distribution: penetrates well into most tissues including abscesses; actively taken up and concentrated by phagocytic cells; brain/CSF poor penetration. Metabolism: hepatic; both active drug and active metabolites are excreted in bile and urine.",
+  "uses": "1- Skin & soft-tissue infections: streptococcal and staphylococcal infections; increasingly used vs community-acquired MRSA. 2- Anaerobic infections: Bacteroides sp. and other anaerobes — septic abortion, pelvic abscesses, pelvic inflammatory disease, penetrating abdominal wounds and lung/periodontal abscesses. 3- Endocarditis prophylaxis: dental procedures in valvular heart disease patients with significant penicillin allergies. 4- PCP (Pneumocystis jirovecii) in AIDS patients."
  },
  {
   "id": "mm-quinupristin-dalfopris-tin",
@@ -327,8 +327,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Streptogramins",
   "book": "book p.36",
   "img": "pages/m/am/p-12.webp",
-  "moa": "quinupristin binds the same 50S site as macrolides and clindamycin, blocking peptide elongation; dalfopristin binds an adjacent site, causing a conformational change that enhances quinupristin binding → synergistic inhibition",
-  "uses": "infections caused by staphylococci (including MRSA) or vancomycin-resistant E. faecium (NOT E. faecalis)"
+  "moa": "Quinupristin (streptogramin B) binds the same 50S ribosomal site as macrolides and clindamycin, blocking peptide elongation. Dalfopristin (streptogramin A) binds a distinct adjacent site on the 50S subunit causing a conformational change that enhances quinupristin binding → synergistic inhibition → bactericidal against most susceptible organisms (except E. faecium, where bacteriostatic). Combination agent: quinupristin-dalfopristin, 30:70 ratio of streptogramin B (quinupristin) and streptogramin A (dalfopristin). Spectrum: gram-positive cocci, multidrug-resistant streptococci, MRSA, penicillin-resistant S. pneumoniae, methicillin-susceptible and resistant staphylococci, E. faecium (NOT E. faecalis). Elimination: primarily biliary (hepatic); dose adjustment NOT needed for renal failure. CYP3A4 inhibition: significantly inhibits CYP3A4 → increased levels of warfarin, diazepam, quetiapine, simvastatin.",
+  "uses": "Infections caused by staphylococci (including MRSA) or vancomycin-resistant E. faecium (NOT E. faecalis). Toxicity: infusion-related events — pain at infusion site; arthralgia-myalgia syndrome. These are the principal toxicities and can be severe."
  },
  {
   "id": "mm-chloramphenicol",
@@ -337,8 +337,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Chloramphenicol",
   "book": "book p.37",
   "img": "pages/m/am/p-13.webp",
-  "moa": "binds reversibly to the 50S ribosomal subunit → inhibits peptide bond formation OXAZOLIDINONES",
-  "uses": "serious rickettsial infections: typhus, Rocky Mountain spotted fever — may be considered; bacterial meningitis: alternative to β-lactam antibiotics in patients with major hypersensitivity reactions to penicillin"
+  "moa": "Inhibitor of microbial protein synthesis. Binds reversibly to the 50S ribosomal subunit → inhibits peptide bond formation (step 2, same as macrolides at 50S). Spectrum: broad — active against gram-positive, gram-negative (aerobic and anaerobic), rickettsiae, chlamydiae; NOT Pseudomonas or Proteus species. Distribution: widely distributed to virtually all tissues and body fluids including CNS and CSF; concentration in brain tissue may equal serum. Metabolism: primarily hepatic conjugation with glucuronic acid. Toxicity: 1. GI effects (minor) — adults: nausea, vomiting, diarrhea occasionally. 2. Candidiasis — oral/vaginal, from alteration of normal flora. 3. Gray baby syndrome — neonates lack effective glucuronic acid conjugation → drug accumulates: vomiting, flaccidity, hypothermia, gray color, shock.",
+  "uses": "Rarely used due to potential toxicity and availability of effective alternatives. 1. Serious rickettsial infections: typhus, Rocky Mountain spotted fever — may be considered. 2. Bacterial meningitis: alternative to beta-lactam antibiotics in patients with major hypersensitivity reactions to penicillin."
  },
  {
   "id": "mm-linezolid-tedizolid",
@@ -347,8 +347,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Oxazolidinones",
   "book": "book p.38",
   "img": "pages/m/am/p-13.webp",
-  "moa": "inhibit the 50S ribosomal subunit PLEUROMUTILINS",
-  "uses": "VRE (E. faecium): infections including health care–associated pneumonia; MRSA: skin/soft-tissue infections, CA and nosocomial pneumonia; complicated/uncomplicated ABSSSI caused by susceptible gram-positive bacteria; off-label: multidrug-resistant tuberculosis, Nocardia infections"
+  "moa": "Inhibit the 50S ribosomal subunit. Spectrum: gram-positive organisms — staphylococci, streptococci, enterococci; gram-positive anaerobes; Nocardia sp.; L. monocytogenes. Bacteriostatic vs most; bactericidal vs streptococci. Also active vs Mycobacterium tuberculosis. Bioavailability: 100% oral bioavailability — oral and IV formulations are interchangeable. CSF penetration: reaches ~60–70% of serum level.",
+  "uses": "Indications — linezolid: 1. VRE (E. faecium): infections including health care–associated pneumonia. 2. MRSA: skin/soft-tissue infections, CA and nosocomial pneumonia. 3. Complicated/uncomplicated ABSSSI caused by susceptible gram-positive bacteria. 4. Off-label: multidrug-resistant tuberculosis, Nocardia infections. Toxicity — linezolid & tedizolid: 1. Hematologic toxicity (linezolid): thrombocytopenia is most common (duration-dependent, especially >2 weeks); anemia and neutropenia also occur; effects are reversible and generally mild. 2. Serotonin syndrome when coadministered with serotonergic drugs (especially SSRIs/SNRIs) — FDA warning; case reports. Tedizolid advantages: 1. Lower risk of bone marrow suppression. 2. No formal evaluation of serotonin reuptake inhibitor interaction. 3. No dose adjustment needed for renal/hepatic."
  },
  {
   "id": "mm-lefamulin",
@@ -357,8 +357,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Pleuromutilins",
   "book": "book p.40",
   "img": "pages/m/am/p-13.webp",
-  "moa": "binds the 50S ribosomal subunit — unique binding site",
-  "uses": "organisms commonly seen in lower respiratory tract infections: S. pneumoniae, H. influenzae, M. pneumoniae, Legionella pneumophila, atypical pathogens; also active vs STI organisms (Mycoplasma genitalium, Neisseria gonorrhoeae, Chlamydia trachomatis)"
+  "moa": "Binds 50S ribosomal subunit — unique binding. Bactericidal vs most susceptible organisms; bacteriostatic against some. First systemic agent: novel antibacterial approved 2019; first systemic agent in the pleuromutilin class for human use (previously veterinary-only).",
+  "uses": "Active vs organisms commonly seen in lower respiratory tract infections: S. pneumoniae, H. influenzae, M. pneumoniae, Legionella pneumophila, atypical pathogens. Also active vs STI organisms (Mycoplasma genitalium, Neisseria gonorrhoeae, Chlamydia trachomatis). Lacks activity vs: Enterococcus faecalis, Pseudomonas aeruginosa, Acinetobacter baumannii, Enterobacteriaceae. Pregnancy: avoid — animal studies show increased risk of congenital malformations; not studied in pregnant humans."
  },
  {
   "id": "mm-nalidixic-acid-early-quinolones",
