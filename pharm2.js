@@ -567,8 +567,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Amphotericin B",
   "book": "book p.62",
   "img": "pages/m/am/p-23.webp",
-  "moa": "binds ergosterol → inserts into the membrane, forming pores → leakage of intracellular ions and macromolecules → cell death FLUCYTOSINE (5-FC)",
-  "uses": "induction therapy: often used first to rapidly reduce fungal burden in severe/life-threatening infections, then stepped down to azole; severe immunosuppression; severe fungal pneumonia; cryptococcal meningitis; disseminated histoplasmosis or coccidioidomycosis; intrathecal option for refractory CNS fungal infection; topical: mycotic corneal ulcers/keratitis (drops or subconjunctival injection), fungal arthritis (intra-articular), candiduria (bladder irrigation)"
+  "moa": "Selective toxicity: exploits the difference between fungal membranes (contain ergosterol) and mammalian/bacterial membranes (contain cholesterol). Pore formation: binds ergosterol → inserts into the membrane, forming pores → leakage of intracellular ions and macromolecules → cell death. Human toxicity: some binding to human cholesterol occurs → toxicity. Spectrum (broadest of all antifungals): yeasts — Candida albicans, Cryptococcus neoformans; endemic mycoses — Histoplasma capsulatum, Blastomyces dermatitidis, Coccidioides immitis; molds — Aspergillus fumigatus, agents of mucormycosis.",
+  "uses": "Clinical role: induction therapy, often used first to rapidly reduce fungal burden in severe/life-threatening infections, then stepped down to azole. Indications: 1. Severe immunosuppression. 2. Severe fungal pneumonia. 3. Cryptococcal meningitis. 4. Disseminated histoplasmosis or coccidioidomycosis. IV dosing: 0.5–1 mg/kg/d by slow IV infusion for systemic disease. Intrathecal option for refractory CNS fungal infection. Topical uses: 1. Mycotic corneal ulcers/keratitis — topical drops or subconjunctival injection. 2. Fungal arthritis (intra-articular). 3. Candiduria (bladder irrigation). Adverse effects — A. Infusion-related (nearly universal): fever, chills, muscle spasms, vomiting, headache, hypotension; management: slow the infusion rate, reduce daily dose, premedicate with antipyretics, antihistamines, meperidine or corticosteroids; test dose 1 mg IV to guide premedication strategy. B. Cumulative toxicity: 1. Nephrotoxicity (most significant) — occurs in nearly all patients on clinically significant doses; reversible component is decreased renal perfusion (prerenal failure); irreversible component is renal tubular injury, usually after >4 g cumulative dose, attenuated by sodium loading — normal saline co-infusion is standard practice. 2. Intrathecal toxicity: seizures, serious neurologic sequelae."
  },
  {
   "id": "mm-ketoconazole",
@@ -577,8 +577,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Azoles — Choice by Infection",
   "book": "book p.66",
   "img": "pages/m/am/p-23.webp",
-  "moa": "Potent nonselective inhibitor of adrenal and gonadal steroid synthesis (blocks cholesterol side-chain cleavage, P450c17, C17,20-lyase, 3β-HSD, P450c11).",
-  "uses": "ACTH-independent Cushing's syndrome. Hepatotoxicity is the key adverse effect."
+  "moa": "Inhibit fungal cytochrome P450 enzymes → reduced ergosterol synthesis → disruption of membrane integrity. Selectivity: triazoles are more selective for fungal CYP450 than imidazoles → fewer drug interactions and adverse effects; imidazoles are less selective → more toxicity.",
+  "uses": "First oral azole, now largely abandoned systemically: due to inhibition of mammalian CYP450. Less selective than triazoles. Inhibits steroid hormone synthesis. NOT recommended for nail/skin infections. Topical forms (shampoo, cream): 1. Seborrheic dermatitis. 2. Pityriasis versicolor."
  },
  {
   "id": "mm-voriconazole",
@@ -587,8 +587,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Voriconazole & Posaconazole",
   "book": "book p.67",
   "img": "pages/m/am/p-24.webp",
-  "moa": "inhibit fungal cytochrome P450 enzymes → reduced ergosterol synthesis → disruption of membrane integrity",
-  "uses": "treatment of choice: invasive aspergillosis; some environmental molds"
+  "moa": "Inhibit fungal cytochrome P450 enzymes → reduced ergosterol synthesis → disruption of membrane integrity.",
+  "uses": "Oral and IV. Spectrum: excellent Candida activity, including some fluconazole-resistant C. krusei; dimorphic fungi. Treatment of choice: 1. Invasive aspergillosis. 2. Some environmental molds. CYP interactions: clinically significant CYP3A4 inhibitor. Adverse effects: 1. Visual disturbances in up to 30% of IV patients — blurring, changes in color vision/brightness; onset immediately after dose, resolves within 30 min. 2. Skin toxicity: photosensitivity dermatitis."
  },
  {
   "id": "mm-posaconazole",
@@ -597,8 +597,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Voriconazole & Posaconazole",
   "book": "book p.67",
   "img": "pages/m/am/p-24.webp",
-  "moa": "ISAVUCONAZOLE & OTESECONAZOLE",
-  "uses": "salvage therapy for invasive aspergillosis; prophylaxis during leukemia induction chemotherapy and allogeneic BMT with GVHD"
+  "moa": "Inhibit fungal cytochrome P450 enzymes → reduced ergosterol synthesis → disruption of membrane integrity.",
+  "uses": "Formulations: oral liquid and IV; absorption improved with high-fat meals. Broadest azole spectrum: active against most Candida and Aspergillus species. First azole with significant activity against mucoromycosis agents. Licensed uses: 1. Salvage therapy for invasive aspergillosis. 2. Prophylaxis during leukemia induction chemotherapy; allogeneic BMT with GVHD. Rare side effect: hyperaldosteronism → hypertension and hypokalemia. Drug interactions: increases CYP3A4 substrates."
  },
  {
   "id": "mm-isavuconazole",
@@ -607,8 +607,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Isavuconazole & Oteseconazole",
   "book": "book p.68",
   "img": "pages/m/am/p-24.webp",
-  "moa": "inhibit fungal cytochrome P450 enzymes → reduced ergosterol synthesis → disruption of membrane integrity",
-  "uses": "invasive aspergillosis; invasive mucormycosis"
+  "moa": "Inhibit fungal cytochrome P450 enzymes → reduced ergosterol synthesis → disruption of membrane integrity.",
+  "uses": "Spectrum similar to posaconazole. Licensed uses: 1. Invasive aspergillosis. 2. Invasive mucormycosis."
  },
  {
   "id": "mm-caspofungin",
