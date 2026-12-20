@@ -209,6 +209,7 @@ p{margin:0 0 10px}
 .card .impdot.imp-red{background:#b3261e}
 .card .impdot.imp-yellow{background:#c99a12;color:#231a00}
 .card .impdot.imp-green{background:#3f6b46}
+.card .impdot:empty{width:11px;height:11px;min-width:11px;padding:0;border-radius:50%;display:inline-block;vertical-align:middle}
 .drug.long{font-size:19px;line-height:1.55;font-weight:800}
 .en-block{direction:ltr;text-align:left;unicode-bidi:isolate}
 .modeopt{display:block;width:100%;text-align:start;font-family:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer}
@@ -906,7 +907,7 @@ var modal = document.getElementById('modal');
 var toastEl = document.getElementById('toast');
 
 var mistakeMode = store.get('maro.mistmode.v1', 'repeat'); if(mistakeMode !== 'repeat' && mistakeMode !== 'log') mistakeMode = 'repeat';
-var state = { year:(store.get('maro.year.v1','y3') || 'y3'), show:(store.get('maro.show.v1','all') || 'all'), view:'home', kind:'moa', queue:[], total:0, i:0, skipOnly:false, skipList:[], flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imps:[], src:'', sel:[], psrc:(store.get('maro.psrc.v1', 'mapoma') || 'mapoma'), order:(store.get('maro.order.v1', 'rep') || 'rep') };
+var state = { year:(store.get('maro.year.v1','y3') || 'y3'), show:(store.get('maro.show.v1','all') || 'all'), view:'home', kind:'moa', queue:[], total:0, i:0, skipOnly:false, skipList:[], flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imps:[], cats:[], src:'', sel:[], psrc:(store.get('maro.psrc.v1', 'mapoma') || 'mapoma'), order:(store.get('maro.order.v1', 'rep') || 'rep') };
 if(!pSrcInfo(state.psrc).ready) state.psrc = 'mapoma';
 
 window.MARO_SETMODE = function(m){
@@ -1126,11 +1127,26 @@ function syncChapRows(){
     if(cb){ if(on){ cb.classList.add('on'); cb.textContent = '✓'; } else { cb.classList.remove('on'); cb.textContent = ''; } }
   }
 }
+/* the number of cards the current filters would actually start: the letter, the colour, the doctor, the chapters */
+function shownCountNow(){
+  var kind = state.pendingKind || state.kind;
+  var list = kind === 'all' ? allCards() : (kind === 'review' ? reviewCards() : ofKind(allCards(), kind));
+  if(state.kind === 'patho' && state.grp === 'p2') list = list.filter(function(c){ return c.grp === 'p2'; });
+  if(state.src) list = list.filter(function(c){ return (c.src || '') === state.src; });
+  if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
+  if((state.imps || []).length) list = list.filter(function(c){ return (state.imps || []).indexOf(c.imp || '') > -1; });
+  if((state.cats || []).length){
+    var wc = (state.cats || []).map(function(x){ return x === '_' ? '' : x; });
+    list = list.filter(function(c){ return wc.indexOf(c.cat || '') > -1; });
+  }
+  if(selList().length) list = list.filter(inSel);
+  return list.length;
+}
 function updateSelUI(){
   syncChapRows();
   var t = selTotals();
   var chip = document.getElementById('cntchip');
-  if(chip) chip.textContent = ar(t.cards) + ' cards';
+  if(chip) chip.textContent = ar(shownCountNow()) + ' cards';
   var sum = document.getElementById('sumcards');
   if(sum) sum.textContent = ar(t.cards);
   var lab = document.getElementById('selcount');
@@ -1293,6 +1309,28 @@ function selSummary(order, groups, picked, cnt){
 function srcChip(val, text, n){
   return '<button class="btn ' + (state.src === val ? 'sel' : 'ghost') + ' impchip" data-act="pick-src" data-src="' + esc(val) + '">' +
     esc(text) + ' <span class="cnum">' + ar(n) + '</span></button>';
+}
+function catChip(val, text, n){
+  var on = val ? (state.cats || []).indexOf(val) > -1 : !(state.cats || []).length;
+  return '<button class="btn ' + (on ? 'sel' : 'ghost') + ' impchip" data-act="pick-cat" data-cat="' + esc(val) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+    esc(text) + ' <span class="cnum">' + ar(n) + '</span></button>';
+}
+/* two gradings, kept apart: the letter the card carries, then the importance colour of the topic */
+function pathoFilterRows(srcList){
+  var cc = { A: 0, B: 0, C: 0, '': 0 };
+  srcList.forEach(function(c){ cc[c.cat || ''] = (cc[c.cat || ''] || 0) + 1; });
+  var ic = { red: 0, yellow: 0, green: 0, '': 0 };
+  srcList.forEach(function(c){ ic[c.imp || ''] = (ic[c.imp || ''] || 0) + 1; });
+  return '<div class="improw"><span class="muted" style="align-self:center">Written</span>' +
+      catChip('', 'All', srcList.length) +
+      catChip('A', 'A', cc.A || 0) + catChip('B', 'B', cc.B || 0) + catChip('C', 'C', cc.C || 0) +
+      (cc[''] ? catChip('_', 'No letter', cc[''] || 0) : '') +
+      '<button class="btn ghost impinfo" data-act="imp-info" aria-label="What the letters and the colours mean">i</button></div>' +
+    '<div class="improw"><span class="muted" style="align-self:center">Importance</span>' +
+      impChip('', 'All', srcList.length) +
+      impChip('red', 'Red', ic.red || 0) +
+      impChip('yellow', 'Yellow', ic.yellow || 0) +
+      impChip('green', 'Green', ic.green || 0) + '</div>';
 }
 function impChip(val, text, n){
   var on = val ? (state.imps || []).indexOf(val) > -1 : !(state.imps || []).length;
@@ -1938,6 +1976,15 @@ function renderSetup(){
   var srcAll = list.slice();
   if(state.src) list = list.filter(function(c){ return (c.src || '') === state.src; });
   if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
+  /* the count in the bar follows the filters he has on, so it never disagrees with Start */
+  var shownN = list.filter(function(c){
+    if((state.imps || []).length && (state.imps || []).indexOf(c.imp || '') < 0) return false;
+    if((state.cats || []).length){
+      var wc = (state.cats || []).map(function(x){ return x === '_' ? '' : x; });
+      if(wc.indexOf(c.cat || '') < 0) return false;
+    }
+    return true;
+  }).length;
   var label = kind === 'all' ? 'All three together'
     : (kind === 'explain' ? 'Explain — Pharma'
     : (kind === 'review' ? 'My mistakes'
@@ -1972,16 +2019,7 @@ function renderSetup(){
       orderChip('rep', 'Most repeated') + orderChip('cat', 'A \u2192 B \u2192 C') + orderChip('book', 'Booklet order') +
       '</div><p class="muted" style="margin:0 0 8px;font-size:13px;line-height:1.35">' + esc(oHint) + '</p>';
   }
-  if(kind === 'patho'){
-    var ic = { red: 0, yellow: 0, green: 0, '': 0 };
-    list.forEach(function(c){ ic[c.imp || ''] = (ic[c.imp || ''] || 0) + 1; });
-    impRow = pSrcRow() + '<div class="improw">' +
-      impChip('', 'All', list.length) +
-      impChip('red', 'A · Red', ic.red || 0) +
-      impChip('yellow', 'B · Yellow', ic.yellow || 0) +
-      impChip('green', 'C · Green', ic.green || 0) +
-      '<button class="btn ghost impinfo" data-act="imp-info" aria-label="What the colours mean">i</button></div>';
-  }
+  if(kind === 'patho'){ impRow = pSrcRow() + pathoFilterRows(list); }
   var chips = '';
   if(chapters.length){
     var lab = (kind === 'patho' || kind === 'tarek' || kind === 'explain' || kind === 'moa' || kind === 'uses' || /SECTION/.test(chapters[0] || '')) ? 'Chapter' : 'Year';
@@ -1998,7 +2036,7 @@ function renderSetup(){
         '</div>';
     }
   }
-  var html = '<div class="bar"><button class="btn ghost" data-act="home">All sections</button><span class="chip" id="cntchip">' + ar(list.length) + ' cards</span></div>' +
+  var html = '<div class="bar"><button class="btn ghost" data-act="home">All sections</button><span class="chip" id="cntchip">' + ar(shownN) + ' cards</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
     (state.drug ? '<div class="row" style="margin:-2px 0 8px"><button class="btn ghost" data-act="all-drugs">All drugs</button></div>' : '') +
     '<p class="muted">Choose how you want to study before you start.</p>' + srcRow2 + orderRow + impRow +
@@ -2045,6 +2083,11 @@ function renderKind(){
   if(state.src) list = list.filter(function(c){ return (c.src || '') === state.src; });
   var srcList = list.slice();
   if((state.imps || []).length) list = list.filter(function(c){ return (state.imps || []).indexOf(c.imp || '') > -1; });
+  if((state.cats || []).length){
+    /* the letter written on the card is the letter; "_" is a card the file leaves unmarked */
+    var wantCat = (state.cats || []).map(function(x){ return x === '_' ? '' : x; });
+    list = list.filter(function(c){ return wantCat.indexOf(c.cat || '') > -1; });
+  }
   if(selList().length) list = list.filter(inSel);
   var current = state.queue.length ? byId(cards, state.queue[0]) : null;
   var srcRow = '';
@@ -2058,16 +2101,7 @@ function renderKind(){
     }
   }
   var grpRow = '';
-  if(state.kind === 'patho' && (!current || state.acc)){
-    var cnt = { red: 0, yellow: 0, green: 0, '': 0 };
-    srcList.forEach(function(c){ cnt[c.imp || ''] = (cnt[c.imp || ''] || 0) + 1; });
-    grpRow = pSrcRow() + '<div class="improw">' +
-      impChip('', 'All', srcList.length) +
-      impChip('red', 'A · Red', cnt.red || 0) +
-      impChip('yellow', 'B · Yellow', cnt.yellow || 0) +
-      impChip('green', 'C · Green', cnt.green || 0) +
-      '<button class="btn ghost impinfo" data-act="imp-info" aria-label="What the colours mean">i</button></div>';
-  }
+  if(state.kind === 'patho' && (!current || state.acc)){ grpRow = pSrcRow() + pathoFilterRows(srcList); }
   var label = state.kind === 'all' ? 'All three together'
     : (state.kind === 'explain' ? 'Explain — Pharma'
     : (state.kind === 'review' ? 'My mistakes'
@@ -2141,7 +2175,7 @@ function renderKind(){
     if(state.flipped){
       html += '<div class="card fade" data-act="flip">' +
         '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
-        '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isSkipped(current.id) ? '<span class="skipdot">Skipped</span>' : '') + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
+        '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '" title="Importance: ' + current.imp + '" aria-label="Importance ' + current.imp + '"></span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isSkipped(current.id) ? '<span class="skipdot">Skipped</span>' : '') + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
         '<div>' + ansHead(current) +
         '<div class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + ans.html + '</div>' +
         (current.gloss ? '<div class="gloss" dir="rtl">' + esc(current.gloss) + '</div>' : '') +
@@ -2152,7 +2186,7 @@ function renderKind(){
     } else {
       html += '<div class="card fade" data-act="flip">' +
         '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
-        '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isSkipped(current.id) ? '<span class="skipdot">Skipped</span>' : '') + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
+        '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '" title="Importance: ' + current.imp + '" aria-label="Importance ' + current.imp + '"></span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isSkipped(current.id) ? '<span class="skipdot">Skipped</span>' : '') + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
         '<div class="front-mid"><p class="drug' + (current.lang === 'en' ? ' long en-block' : ' en') + '">' + esc(current.name) + '</p>' +
         '<p class="prompt">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.prompt) + '</p></div>' +
         '<span class="hint">Tap the card to see the answer</span></div>';
@@ -2385,6 +2419,11 @@ function roundCards(){
   var list = state.kind === 'review' ? reviewCards() : (state.kind === 'all' ? cards : ofKind(cards, state.kind));
   if(state.kind === 'patho' && state.grp === 'p2') list = list.filter(function(c){ return c.grp === 'p2'; });
   if((state.imps || []).length) list = list.filter(function(c){ return (state.imps || []).indexOf(c.imp || '') > -1; });
+  if((state.cats || []).length){
+    /* the letter written on the card is the letter; "_" is a card the file leaves unmarked */
+    var wantCat = (state.cats || []).map(function(x){ return x === '_' ? '' : x; });
+    list = list.filter(function(c){ return wantCat.indexOf(c.cat || '') > -1; });
+  }
   if(state.src) list = list.filter(function(c){ return (c.src || '') === state.src; });
   if(selList().length) list = list.filter(inSel);
   if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
@@ -2719,6 +2758,17 @@ view.addEventListener('click', function(ev){
     if(!pSrcInfo(pid).ready){ toast(pSrcInfo(pid).label + ' has not sent his file yet.'); return; }
     state.psrc = pid; store.set('maro.psrc.v1', pid); render(); return;
   }
+  if(act === 'pick-cat'){
+    var cv = el.getAttribute('data-cat') || '';
+    if(!cv){ state.cats = []; }
+    else {
+      state.cats = state.cats || [];
+      var ci = state.cats.indexOf(cv);
+      if(ci > -1) state.cats.splice(ci, 1); else state.cats.push(cv);
+    }
+    state.pendingKind = 'patho'; state.kind = 'patho'; state.view = 'setup'; state.acc = false;
+    render(); return;
+  }
   if(act === 'pick-imp'){
     var iv = el.getAttribute('data-imp') || '';
     if(!iv){ state.imps = []; }
@@ -2737,11 +2787,10 @@ view.addEventListener('click', function(ev){
   }
   if(act === 'imp-info'){
     modal.innerHTML = '<div class="dialog" data-act="close-modal"><div class="box" onclick="event.stopPropagation()">' +
-      '<span class="kick">Importance</span><h3>What the colours mean</h3>' +
-      '<p><b>A · Red</b> - most important. Know it cold.</p>' +
-      '<p><b>B · Yellow</b> - important. Read it more than once.</p>' +
-      '<p><b>C · Green</b> - least important. Read it once.</p>' +
-      '<p class="muted" style="margin-top:10px">The grading is copied from the importance file for the subject. Nothing here is guessed: a topic the file leaves unmarked carries no letter.</p>' +
+      '<span class="kick">Two gradings</span><h3>The letter, and the colour</h3>' +
+      '<p><b>The letter (Written A / B / C)</b> is the one written on the card, from the written-categories file. It is the truth: nothing overrides it, and a card the file leaves unmarked carries no letter.</p>' +
+      '<p style="margin-top:10px"><b>The colour (Red / Yellow / Green)</b> is a separate grading of the topic, from the importance file - red most important, then yellow, then green. It does not change the letter, and the two need not agree.</p>' +
+      '<p class="muted" style="margin-top:10px">Neither is guessed: a topic the file leaves unmarked carries no mark.</p>' +
       '<div class="row" style="margin-top:12px"><button class="btn secondary" data-act="close-modal">Close</button></div></div></div>';
     modal.hidden = false; return;
   }
@@ -3399,7 +3448,7 @@ try{ if(location.hash && location.hash.length > 1){ applyRoute(); } else { rende
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var deferred = null, reg = null;
 
-  var BUILD = '2026-12-20-0749';
+  var BUILD = '2026-12-20-0753';
   function checkBuild(){
     try{
       fetch('build.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
