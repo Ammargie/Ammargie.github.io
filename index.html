@@ -462,9 +462,9 @@ p{margin:0 0 10px}
    so the column appearing never shifts the card */
 @media (max-width:719px){#view{padding-left:0;padding-right:40px}
   #view.cardscreen{padding-left:0;padding-right:34px}}
-.numstrip{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:6px 2px 8px;margin:0 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.numstrip{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:6px 2px 8px;margin:0 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;touch-action:pan-x}
 .numstrip::-webkit-scrollbar{height:4px}
-.numstrip .num{flex:0 0 auto;min-width:31px;height:31px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 12px/1 'Cairo',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:0 7px}
+.numstrip .num{flex:0 0 auto;min-width:36px;height:36px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:pan-x;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 12px/1 'Cairo',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:0 7px}
 .numstrip .num.g{background:#1e7a45;border-color:#1e7a45;color:#fff}
 .numstrip .num.r{background:#a8302a;border-color:#a8302a;color:#fff}
 .numstrip .num.k{background:#77777f;border-color:#77777f;color:#fff}
@@ -2795,12 +2795,18 @@ view.addEventListener('click', function(ev){
   if(act === 'flip'){ state.flipped = !state.flipped; render(); return; }
   if(act === 'jump-num'){
     var nid = el.getAttribute('data-id');
-    if(nid && state.queue.indexOf(nid) > -1){
+    if(!nid) return;
+    /* a number is never dead: a card he already answered has left the queue, so it is put back
+       at the front and he can look at it again */
+    if(state.queue.indexOf(nid) < 0){
+      state.queue = [nid].concat(state.queue);
+      if(state.total < state.queue.length) state.total = state.queue.length;
+    } else {
       state.queue = [nid].concat(state.queue.filter(function(x){ return x !== nid; }));
-      state.i = Math.max(0, ((state.numOf && state.numOf[nid]) || 1) - 1);
-      state.flipped = false; state.note = '';
-      render();
     }
+    state.i = Math.max(0, ((state.numOf && state.numOf[nid]) || 1) - 1);
+    state.flipped = false; state.note = '';
+    render();
     return;
   }
   if(act === 'done-chapter'){
