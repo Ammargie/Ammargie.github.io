@@ -1288,12 +1288,12 @@ function allCards(){
 }
 function allCardsRaw(){
   var out = [];
-  DRUGS.forEach(function(d){
+  DRUGS.forEach(function(d, drugIndex){
     KINDS.forEach(function(k){
       var ans = d[k.kind];
       if(!ans) return;
       var comps = compsFor(d, k.kind);
-      out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps, drug:d.name, img:(d.img || ''), book:(d.book || ''), gloss:(d[k.kind + '_g'] || ''), lang:'en',
+      out.push({id: d.id + '-' + k.kind, kind:k.kind, name:d.name, prompt:k.prompt, answer:ans, comps:comps, drug:d.name, img:(d.img || ''), book:(d.book || ''), gloss:(d[k.kind + '_g'] || ''), lang:'en', ord: drugIndex,
         chapter:(d.sec ? d.sec : (k.kind === 'explain' ? 'Chemo' : '')), chapterFull:(d.sec ? d.sec : (k.kind === 'explain' ? 'Chemo - the six drugs' : '')), src:(d.src || 'moussa')});
     });
   });
@@ -2084,7 +2084,7 @@ function renderKind(){
     var ans = answerHTML(current);
     if(state.flipped){
       html += '<div class="card fade" data-act="flip">' +
-        swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
+        '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
         '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isSkipped(current.id) ? '<span class="skipdot">Skipped</span>' : '') + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
         '<div>' + ansHead(current) +
         '<div class="answer' + (current.lang === 'en' ? ' en-block' : '') + '">' + ans.html + '</div>' +
@@ -2095,7 +2095,7 @@ function renderKind(){
         '<span class="hint">Tap again to go back to the question</span></div>';
     } else {
       html += '<div class="card fade" data-act="flip">' +
-        swipeHints() + '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
+        '<div class="chead"><span class="kind' + (current.kind === 'patho' ? ' k-patho' : '') + '">' + kk.label + '</span>' +
         '<span class="cright">' + gradeChips(current) + (current.imp ? '<span class="impdot imp-' + current.imp + '">' + (current.imp === 'red' ? 'A' : current.imp === 'yellow' ? 'B' : 'C') + '</span>' : (current.important ? '<span class="impdot">Important</span>' : '')) + (isSkipped(current.id) ? '<span class="skipdot">Skipped</span>' : '') + (isHard(current.id) ? '<span class="harddot">Hard</span>' : '') + '</span></div>' +
         '<div class="front-mid"><p class="drug' + (current.lang === 'en' ? ' long en-block' : ' en') + '">' + esc(current.name) + '</p>' +
         '<p class="prompt">' + esc(current.lang === 'en' ? (current.chapterFull || current.chapter) : current.prompt) + '</p></div>' +
@@ -2112,9 +2112,9 @@ function renderKind(){
     if(state.flipped){
       html += '<div class="row two" style="margin-top:12px"><button class="btn primary" data-act="knew">I knew it</button>' +
         '<button class="btn secondary" data-act="forgot">I forgot it</button></div>' +
-        '<p class="muted" style="margin-top:8px;text-align:center">Swipe the card: right = I knew it · left = I forgot it</p>';
+        '<p class="muted" style="margin-top:8px;text-align:center">Use the buttons below: I knew it, or I forgot it.</p>';
     } else {
-      html += '<p class="muted" style="margin-top:10px">Tap to see the answer, or swipe: right = I knew it, left = I forgot it.</p>';
+      html += '<p class="muted" style="margin-top:10px">Tap the card to see the answer, then mark it with the buttons.</p>';
     }
     if(state.note) html += '<p class="muted" style="margin-top:8px">' + esc(state.note) + '</p>';
   } else {
@@ -2126,7 +2126,6 @@ function renderKind(){
   /* the two arrows sit outside the card: the card keeps its whole face as the flip target,
      and the arrow keeps only its own shape as its target */
   view.classList.toggle('cardscreen', !!view.querySelector('[data-act="flip"]'));
-  bindSwipe();
   bindSound();
   prefetchThumbs();
   if(current && current.id !== lastCardId){
@@ -2271,12 +2270,16 @@ function roundCards(){
   }
   if(state.kind === 'all') list = shuffled(list);
   else list = list.slice().sort(function(a, b){
-    /* book first, then the book's own page order, then the order the cards were written in */
+    /* book first, then the booklet's own order */
     var d = bookRank(a) - bookRank(b);
     if(d) return d;
+    if(a.src === 'yasser' || b.src === 'yasser'){
+      /* Dr. Yasser's booklet is a numbered list of questions: his own order, not a page number */
+      return (a.ord || 0) - (b.ord || 0);
+    }
     var pa = pageNo(a) || 9999, pb = pageNo(b) || 9999;
     if(pa !== pb) return pa - pb;
-    return 0;
+    return (a.ord || 0) - (b.ord || 0);
   });
   if(state.skipOnly) list = list.filter(function(c){ return isSkipped(c.id); });
   return state.onlyHard ? list.filter(function(c){ return isHard(c.id); }) : list;
@@ -2359,7 +2362,6 @@ function markForgotNow(){
   state.queue.push(state.queue.shift());
   state.repeats++; state.flipped = false; state.note = 'Moved to the end of the section. It will come back.'; render();
 }
-var justSwiped = false;
 function swipeHints(){
   var left = state.mode === 'log'
     ? '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
@@ -2549,76 +2551,6 @@ function sndLoad(){
     if(typeof v.vol === 'number') snd.vol = v.vol;
     snd.muted = !!v.muted;
   }
-}
-function bindSwipe(){
-  var card = view.querySelector('[data-act="flip"]');
-  if(!card) return;
-  var sx = 0, sy = 0, active = false, horiz = false, vert = false;
-  var hl = card.querySelector('.shint-l'), hr = card.querySelector('.shint-r');
-  var tint = document.createElement('span');
-  tint.className = 'swipe-tint';
-  tint.setAttribute('aria-hidden', 'true');
-  card.appendChild(tint);
-  var KNOWN = '46, 160, 96';      /* green: he knows it */
-  var FORGOT = '198, 78, 66';     /* red: he forgot it */
-  function paintTint(dx){
-    var k = Math.min(1, Math.abs(dx) / 90);
-    var rgb = dx < 0 ? FORGOT : KNOWN;
-    tint.style.background = 'rgba(' + rgb + ',1)';
-    tint.style.opacity = String(0.06 + 0.26 * k);
-    card.style.boxShadow = 'inset 0 0 0 ' + (1 + 2 * k).toFixed(1) + 'px rgba(' + rgb + ',' + (0.25 + 0.55 * k).toFixed(2) + ')';
-  }
-  function clearTint(){
-    tint.style.opacity = '0';
-    card.style.boxShadow = '';
-  }
-  function paintHint(dx){
-    var k = Math.min(1, Math.abs(dx) / 90);
-    var el = dx < 0 ? hl : hr, other = dx < 0 ? hr : hl;
-    if(el){ el.style.opacity = String(k); el.style.transform = 'translateY(-50%) scale(' + (0.55 + 0.45 * k) + ')'; }
-    if(other){ other.style.opacity = '0'; other.style.transform = 'translateY(-50%) scale(.55)'; }
-    paintTint(dx);
-  }
-  card.addEventListener('touchstart', function(e){
-    var t = e.touches[0];
-    /* do not start a drag inside the screen-edge zone: that is the browser back gesture */
-    if(t.clientX < 26 || t.clientX > (window.innerWidth - 26)){ active = false; return; }
-    sx = t.clientX; sy = t.clientY; active = true; horiz = false; vert = false;
-    card.style.transition = 'none';
-  }, {passive:true});
-  card.addEventListener('touchmove', function(e){
-    if(!active) return;
-    var t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-    if(!horiz && !vert && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) horiz = true;
-    if(!horiz && !vert && Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx) * 1.4){ vert = true; return; }
-    if(!horiz) return;
-    if(e.cancelable) e.preventDefault();
-    paintHint(dx);
-  }, {passive:false});
-  card.addEventListener('touchcancel', function(){
-    active = false; horiz = false;
-    card.style.transition = 'transform .18s ease, opacity .18s ease';
-    card.style.transform = ''; card.style.opacity = '';
-    if(hl) hl.style.opacity = '0';
-    if(hr) hr.style.opacity = '0';
-    clearTint();
-  }, {passive:true});
-  card.addEventListener('touchend', function(e){
-    if(!active) return; active = false;
-    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    card.style.transition = 'transform .18s ease, opacity .18s ease';
-    card.style.transform = ''; card.style.opacity = '';
-    if(hl) hl.style.opacity = '0';
-    if(hr) hr.style.opacity = '0';
-    clearTint();
-    /* the gesture acts whether or not the answer is showing */
-    if(vert){ vert = false; return; }
-    if(!horiz) return;
-    horiz = false;
-    if(Math.abs(dx) < 60) return;
-    justSwiped = true; setTimeout(function(){ justSwiped = false; }, 500);
-    if(dx > 0) markKnew(); else markForgot();
-  }, {passive:true});
 }
 view.addEventListener('click', function(ev){
   var el = ev.target.closest('[data-act]');
@@ -2810,7 +2742,7 @@ view.addEventListener('click', function(ev){
     startRound(roundCards());
     render(); return;
   }
-  if(act === 'flip'){ if(justSwiped) return; state.flipped = !state.flipped; render(); return; }
+  if(act === 'flip'){ state.flipped = !state.flipped; render(); return; }
   if(act === 'jump-skip'){
     var jid = el.getAttribute('data-id');
     var jn = 0, jl = state.skipList || [];
