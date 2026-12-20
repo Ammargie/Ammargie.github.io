@@ -447,8 +447,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Rifampin",
   "book": "book p.54",
   "img": "pages/m/am/p-18.webp",
-  "moa": "binds the β-subunit of bacterial DNA-dependent RNA polymerase → inhibits RNA synthesis ETHAMBUTOL",
-  "uses": "active TB (with INH or other anti-tuberculous drugs); atypical mycobacteria & leprosy (in combination with other agents); latent TB monotherapy for 4 months; meningococcal prophylaxis — eliminates nasopharyngeal carriage; H. influenzae type b prophylaxis for contacts of children with disease; staphylococcal infections — combination therapy for osteomyelitis, prosthetic joint infections, prosthetic valve endocarditis"
+  "moa": "Target: binds β-subunit of bacterial DNA-dependent RNA polymerase → inhibits RNA synthesis; human RNA polymerase not inhibited. Spectrum: active in vitro against gram-positive organisms, some gram-negatives (Neisseria, Haemophilus), mycobacteria, chlamydiae. Bactericidal for mycobacteria: penetrates phagocytic cells, reaches organisms in abscesses and lung cavities. Resistance emerges rapidly: selected if used as a single agent in active infection. Pharmacokinetics: well absorbed orally. Widely distributed in body fluids and tissues. CNS penetration: relatively highly protein-bound, adequate CSF levels only with meningeal inflammation. CYP450 induction (major effect): strongly induces CYP1A2, 2C9, 2C19, 2D6 and 3A4 → markedly reduces levels of many drugs. Excreted mainly through liver into bile (enterohepatic recirculation).",
+  "uses": "Tuberculosis, in combination. Also used in leprosy at 600 mg/d, given with at least one other drug to prevent resistance."
  },
  {
   "id": "mm-ethambutol",
@@ -457,8 +457,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Ethambutol",
   "book": "book p.56",
   "img": "pages/m/am/p-18.webp",
-  "moa": "inhibits mycobacterial arabinosyl transferases involved in arabinoglycan polymerization",
-  "uses": "standard TB therapy in combination with INH, rifampin and PZA during the intensive phase"
+  "moa": "Inhibits mycobacterial arabinosyl transferases involved in arabinoglycan polymerization, an essential cell wall component. Pharmacokinetics: well absorbed orally; excretion 20% in feces, 50% in urine unchanged; accumulates in renal failure.",
+  "uses": "Standard TB therapy: 15–25 mg/kg/d as a single daily dose in combination with INH, rifampin and PZA during the intensive phase. Always in combination: resistance emerges rapidly when used alone. Toxicity: retrobulbar neuritis, the most serious adverse reaction — loss of visual acuity and red-green color blindness, dose-related and may be permanent; baseline and monthly visual acuity and color discrimination testing, especially on higher doses or with renal impairment. Pediatric caution: relatively contraindicated in young children unable to report visual changes."
  },
  {
   "id": "mm-pyrazinamide-pza",
@@ -467,8 +467,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Pyrazinamide & Fluoroquinolones in TB",
   "book": "book p.57",
   "img": "pages/m/am/p-18.webp",
-  "moa": "pyrazinoic acid disrupts mycobacterial cell membrane metabolism and transport in acidic macrophage lysosomes",
-  "uses": "key sterilizing agent in short-course therapy: active against residual intracellular organisms that may cause relapse, allows total therapy duration to be reduced to 6 months"
+  "moa": "Pyrazinoic acid disrupts mycobacterial cell membrane metabolism and transport in acidic macrophage lysosomes.",
+  "uses": "Role in short-course therapy: key sterilizing agent active against residual intracellular organisms that may cause relapse, allows total therapy duration to be reduced to 6 months. Toxicity: 1. Hepatotoxicity in 1–5% of patients, the most significant toxicity. 2. Photosensitivity — skin reactions with sun exposure. 3. Hyperuricemia — occurs uniformly, by itself not a reason to stop if asymptomatic."
  },
  {
   "id": "mm-rifabutin",
@@ -477,8 +477,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Second-Line Drugs for Tuberculosis",
   "book": "book p.58",
   "img": "pages/m/am/p-19.webp",
-  "moa": "derived from rifamycin",
-  "uses": "significant activity against M. tuberculosis, MAC & M. fortuitum"
+  "moa": "Derived from rifamycin.",
+  "uses": "Significant activity against M. tuberculosis, MAC and M. fortuitum. Second-line for TB: used on resistance to first-line agents, failure of conventional therapy, or serious treatment-limiting adverse reactions."
  },
  {
   "id": "mm-streptomycin-2",
@@ -487,8 +487,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Second-Line Drugs for Tuberculosis",
   "book": "book p.58",
   "img": "pages/m/am/p-19.webp",
-  "moa": "aminoglycoside: 30S inhibition",
-  "uses": "used when an injectable drug is needed or for infections resistant to other drugs"
+  "moa": "Bactericidal aminoglycoside: binds irreversibly to the 30S ribosomal subunit → irreversible inhibition of protein synthesis → cell death.",
+  "uses": "Used when an injectable drug is needed, or for infections resistant to other drugs."
  },
  {
   "id": "mm-bedaquiline",
@@ -497,8 +497,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Second-Line Drugs for Tuberculosis",
   "book": "book p.58",
   "img": "pages/m/am/p-19.webp",
-  "moa": "inhibits mycobacterial ATP synthase",
-  "uses": "second-line TB agent (resistance to first-line agents, failure of conventional therapy, treatment-limiting adverse reactions)"
+  "moa": "Inhibits mycobacterial ATP synthase (adenosine 5'-triphosphate synthase). Potent CYP3A4 inhibitors or inducers cause clinically significant interactions.",
+  "uses": "Second-line antituberculous agent. Black-box warning: QTc prolongation and associated mortality; reserve for patients without better options."
  },
  {
   "id": "mm-capreomycin",
@@ -507,8 +507,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Second-Line Drugs for Tuberculosis",
   "book": "book p.58",
   "img": "pages/m/am/p-19.webp",
-  "moa": "peptide protein synthesis inhibitor",
-  "uses": "active against many mycobacteria including MDR strains"
+  "moa": "Peptide protein synthesis inhibitor.",
+  "uses": "Active against many mycobacteria including MDR strains."
  },
  {
   "id": "mm-cycloserine-2",
@@ -517,8 +517,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Second-Line Drugs for Tuberculosis",
   "book": "book p.58",
   "img": "pages/m/am/p-19.webp",
-  "moa": "structural analog of D-alanine; inhibits cell wall synthesis",
-  "uses": "second-line TB agent (resistance to first-line agents, failure of conventional therapy, treatment-limiting adverse reactions)"
+  "moa": "Structural analog of D-alanine. Inhibits cell wall synthesis.",
+  "uses": "Second-line antituberculous agent. Most serious toxicity: peripheral neuropathy, CNS dysfunction (depression)."
  },
  {
   "id": "mm-ethionamide",
@@ -527,7 +527,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Second-Line Drugs for Tuberculosis",
   "book": "book p.58",
   "img": "pages/m/am/p-19.webp",
-  "moa": "chemically related to isoniazid, blocks mycolic acid synthesis"
+  "moa": "Chemically related to isoniazid; similarly blocks mycolic acid synthesis.",
+  "uses": "Second-line antituberculous agent. Poorly water soluble; oral only."
  },
  {
   "id": "mm-aminosalicylic-acid-pas",
@@ -536,8 +537,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Second-Line Drugs for Tuberculosis",
   "book": "book p.58",
   "img": "pages/m/am/p-19.webp",
-  "moa": "folate synthesis antagonist, structurally similar to PABA; mechanism similar to sulfonamides",
-  "uses": "active almost exclusively against M. tuberculosis"
+  "moa": "Folate synthesis antagonist. Structurally similar to PABA; mechanism similar to sulfonamides.",
+  "uses": "Active almost exclusively against M. tuberculosis."
  },
  {
   "id": "mm-dapsone-other-sulfones",
@@ -546,8 +547,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Drugs Used in Leprosy",
   "book": "book p.59",
   "img": "pages/m/am/p-21.webp",
-  "moa": "inhibits folate synthesis",
-  "uses": "dapsone + rifampin commonly used for leprosy with lower organism burden; prevent and treat Pneumocystis jirovecii pneumonia in immunocompromised patients"
+  "moa": "Dapsone inhibits folate synthesis. It tends to be retained in skin, muscle, liver and kidney — skin heavily infected with M. leprae may contain several times more drug than normal skin.",
+  "uses": "Dapsone + rifampin commonly used for leprosy with lower organism burden. Prevent and treat Pneumocystis jirovecii pneumonia in immunocompromised patients. Can cause: 1. Hemolysis — common, especially in G6PD deficiency. 2. Methemoglobinemia — common but usually not clinically significant."
  },
  {
   "id": "mm-rifampin-in-leprosy",
@@ -556,8 +557,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Drugs Used in Leprosy",
   "book": "book p.59",
   "img": "pages/m/am/p-21.webp",
-  "moa": "binds the β-subunit of DNA-dependent RNA polymerase",
-  "uses": "600 mg/d is highly effective; given with ≥1 other drug to prevent resistance"
+  "moa": "Binds the β-subunit of bacterial DNA-dependent RNA polymerase → inhibits RNA synthesis.",
+  "uses": "600 mg/d is highly effective; given with at least one other drug to prevent resistance."
  },
  {
   "id": "mm-amphotericin-b",
