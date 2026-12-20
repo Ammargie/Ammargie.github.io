@@ -741,7 +741,6 @@ body.selon{padding-bottom:84px}
 </script>
 </head>
 <body>
-<div id="maint" dir="rtl" style="position:fixed;inset:0;z-index:9999;background:#0d0d10;color:#f3e6c4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:28px;font-family:'Cairo',system-ui,-apple-system,sans-serif"><img src="icons/maro-180.png" alt="" width="72" height="72" style="border-radius:18px"><div style="font:800 24px/1.7 'Cairo',system-ui,sans-serif">الموقع مغلق للصيانة</div></div>
 <div class="wrap">
   <div class="topbar noprint">
     <button class="hbtn" type="button" data-act="home" aria-label="Home" title="Home">
@@ -3340,7 +3339,7 @@ try{ if(location.hash && location.hash.length > 1){ applyRoute(); } else { rende
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var deferred = null, reg = null;
 
-  var BUILD = '2026-12-20-0245';
+  var BUILD = '2026-12-20-0250';
   function checkBuild(){
     try{
       fetch('build.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
