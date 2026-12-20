@@ -907,7 +907,7 @@ var modal = document.getElementById('modal');
 var toastEl = document.getElementById('toast');
 
 var mistakeMode = store.get('maro.mistmode.v1', 'repeat'); if(mistakeMode !== 'repeat' && mistakeMode !== 'log') mistakeMode = 'repeat';
-var state = { year:(store.get('maro.year.v1','y3') || 'y3'), show:(store.get('maro.show.v1','all') || 'all'), view:'home', kind:'moa', queue:[], total:0, i:0, skipOnly:false, skipList:[], flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imps:[], cats:[], src:'', sel:[], psrc:(store.get('maro.psrc.v1', 'mapoma') || 'mapoma'), order:(store.get('maro.order.v1', 'rep') || 'rep') };
+var state = { year:(store.get('maro.year.v1','y3') || 'y3'), show:(store.get('maro.show.v1','all') || 'all'), view:'home', kind:'moa', queue:[], total:0, i:0, skipOnly:false, skipList:[], flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imps:[], cats:[], src:'moussa', sel:[], psrc:(store.get('maro.psrc.v1', 'mapoma') || 'mapoma'), order:(store.get('maro.order.v1', 'rep') || 'rep') };
 if(!pSrcInfo(state.psrc).ready) state.psrc = 'mapoma';
 
 window.MARO_SETMODE = function(m){
@@ -1894,7 +1894,7 @@ function renderHome(){
     '<h1 style="margin:2px 0 4px">All sections</h1>' +
     '<p class="muted" style="margin:0 0 14px">Three doctors. Open one and solve.</p>' +
     '<div class="panel">' +
-      door('Pharma', 'Dr. Moussa and Dr. Yasser · Explain · MOA · Uses', n.moussa + n.yasser, 'open-pharma', '') +
+      door('Pharma', 'Dr. Moussa · Dr. Yasser - each file on its own', n.moussa + n.yasser, 'open-pharma', '') +
       door('Patho', 'Dr. Tarek and Mapoma · repeated questions and pathology', n.tarek, 'open-patho', '') +
     '</div>' +
     '<div class="row" style="margin-top:14px"><button class="btn ghost" data-act="reset-progress" style="flex:1">Reset progress</button></div>';
@@ -1953,18 +1953,18 @@ function renderDoctor(){
     document.getElementById('topnote').textContent = ar(hardCards().length) + ' cards marked hard';
     return;
   }
+  var docSrc = state.src || 'moussa';
   ['explain','moa','uses'].forEach(function(k){
-    var list = cards.filter(function(c){ return c.kind === k; });
+    var list = cards.filter(function(c){ return c.kind === k && (c.src || 'moussa') === docSrc; });
     if(!list.length) return;
     var kk = kindInfo(k);
     var lbl = (state.src === 'yasser' && k === 'explain') ? 'Explain Why' : kk.label;
     html += '<button class="section secondary" data-act="open" data-kind="' + k + '" style="display:block;width:100%;text-align:start;margin:0 0 10px">' +
       '<span class="ptop" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">' +
       '<span class="name">' + esc(lbl) + '</span><span class="count">' + ar(list.length) + '</span></span>' +
-      '<span class="ar">' + esc(kk.ar) + ' · Dr. Moussa and Dr. Yasser</span></button>';
+      '<span class="ar">' + esc(kk.ar) + ' · ' + esc(srcLabel(state.src || 'moussa')) + '\u2019s file</span></button>';
   });
-  html += '</div><div class="row" style="margin-top:10px">' +
-    '<button class="btn secondary" data-act="open" data-kind="all">Study all three together</button></div></div>';
+  html += '</div></div>';
   view.innerHTML = html;
   document.getElementById('topnote').textContent = ar(hardCards().length) + ' cards marked hard';
 }
@@ -2004,7 +2004,7 @@ function renderSetup(){
     srcAll.forEach(function(c){ hv[c.src || 'moussa'] = (hv[c.src || 'moussa'] || 0) + 1; });
     var lv = SOURCES.filter(function(x){ return hv[x.id]; });
     if(lv.length > 1){
-      srcRow2 = '<div class="improw">' + srcChip('', 'All doctors', srcAll.length) +
+      srcRow2 = '<div class="improw">' +
         lv.map(function(x){ return srcChip(x.id, x.label, hv[x.id]); }).join('') + '</div>';
     }
   }
@@ -2096,7 +2096,7 @@ function renderKind(){
     allOfKind.forEach(function(c){ have[c.src || 'moussa'] = (have[c.src || 'moussa'] || 0) + 1; });
     var liveSrc = SOURCES.filter(function(x){ return have[x.id]; });
     if(liveSrc.length > 1){
-      srcRow = '<div class="improw">' + srcChip('', 'All doctors', allOfKind.length) +
+      srcRow = '<div class="improw">' +
         liveSrc.map(function(x){ return srcChip(x.id, x.label, have[x.id]); }).join('') + '</div>';
     }
   }
@@ -2820,8 +2820,8 @@ view.addEventListener('click', function(ev){
   if(act === 'open'){
     state.pendingKind = el.getAttribute('data-kind');
     state.kind = state.pendingKind;
-    /* a section opens on every doctor's cards; he narrows to one doctor himself if he wants */
-    state.src = '';
+    /* a section opens on one doctor's file; the other doctor is one tap away on the setup screen */
+    state.src = (state.kind === 'moa' || state.kind === 'uses' || state.kind === 'explain') ? 'moussa' : '';
     state.onlyHard = false; state.skipOnly = false;
     state.sel = [];
     state.drug = '';
