@@ -727,6 +727,17 @@ body.selon{padding-bottom:84px}
 .yopt .yname{font-weight:800;font-size:15px}
 .yopt .yname i{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
 .yopt .ycount{font-size:12px;font-weight:700;color:var(--muted)}
+
+/* the four stages of lobar pneumonia: bold and coloured so they read at a glance */
+.answer .sname.hls{font-weight:900}
+.answer .sname.hls1{color:#a5301f}
+.answer .sname.hls2{color:#1c5c96}
+.answer .sname.hls3{color:#2f6b3a}
+.answer .sname.hls4{color:#7a3f8f}
+[data-theme="dark"] .answer .sname.hls1{color:#f0a196}
+[data-theme="dark"] .answer .sname.hls2{color:#8fc0f0}
+[data-theme="dark"] .answer .sname.hls3{color:#9ad3a6}
+[data-theme="dark"] .answer .sname.hls4{color:#cba8e0}
 </style>
 <script>
 (function(){
@@ -890,7 +901,7 @@ var modal = document.getElementById('modal');
 var toastEl = document.getElementById('toast');
 
 var mistakeMode = store.get('maro.mistmode.v1', 'repeat'); if(mistakeMode !== 'repeat' && mistakeMode !== 'log') mistakeMode = 'repeat';
-var state = { year:(store.get('maro.year.v1','y3') || 'y3'), show:(store.get('maro.show.v1','all') || 'all'), view:'home', kind:'moa', queue:[], total:0, i:0, skipOnly:false, skipList:[], flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imps:[], src:'', sel:[], psrc:(store.get('maro.psrc.v1', 'mapoma') || 'mapoma') };
+var state = { year:(store.get('maro.year.v1','y3') || 'y3'), show:(store.get('maro.show.v1','all') || 'all'), view:'home', kind:'moa', queue:[], total:0, i:0, skipOnly:false, skipList:[], flipped:false, repeats:0, note:'', onlyHard:false, reminder:null, year:'', grp:'p1', mode:mistakeMode, pendingKind:'moa', drug:'', hist:[], acc:false, imps:[], src:'', sel:[], psrc:(store.get('maro.psrc.v1', 'mapoma') || 'mapoma'), order:(store.get('maro.order.v1', 'rep') || 'rep') };
 if(!pSrcInfo(state.psrc).ready) state.psrc = 'mapoma';
 
 window.MARO_SETMODE = function(m){
@@ -1283,6 +1294,10 @@ function impChip(val, text, n){
   return '<button class="btn ' + (on ? 'sel' : 'ghost') + ' impchip" data-act="pick-imp" data-imp="' + esc(val) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
     esc(text) + ' <span class="cnum">' + ar(n) + '</span></button>';
 }
+function orderChip(val, text){
+  var on = (state.order || 'rep') === val;
+  return '<button class="btn ' + (on ? 'sel' : 'ghost') + ' impchip" data-act="pick-order" data-order="' + esc(val) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(text) + '</button>';
+}
 function chipHTML(isSel, act, val, text, count){
   return '<button class="btn ' + (isSel ? 'sel' : 'ghost') + '" data-act="' + act + '" data-year="' + esc(val) + '">' +
     esc(text) + (count == null ? '' : ' <span class="cnum">' + ar(count) + '</span>') + '</button>';
@@ -1322,7 +1337,7 @@ function allCardsRaw(){
   });
   PATHO.forEach(function(e){
     out.push({id:e.id, kind:'patho', name:e.q, prompt:(e.head ? 'Section heading in the book' : 'Explain'), head:!!e.head, answer:e.a, comps:[],
-      chapter:e.ch || '', chapterFull:e.ch || '', imp:e.imp || '', cat:e.cat || '', catWhy:e.catWhy || '', rep:(e.rep || 0), lang:'en', gloss:'', img:e.img || '', grp:e.grp || 'p1', src:'patho'});
+      chapter:e.ch || '', chapterFull:e.ch || '', imp:e.imp || '', cat:e.cat || '', catWhy:e.catWhy || '', rep:(e.rep || 0), hl:(e.hl || 0), lang:'en', gloss:'', img:e.img || '', grp:e.grp || 'p1', src:'patho'});
   });
   EXPLAIN.forEach(function(e, i){
     var m = /SECTION\s+(\d+)/.exec(e.sec || '');
@@ -1433,11 +1448,14 @@ function answerBlocks(txt){
   });
   return {blocks:blocks, plain:plain};
 }
-function blocksHTML(parsed){
+function blocksHTML(parsed, card){
+  /* a card that carries "hl" gets its block headings bold and coloured, so the eye lands on them */
+  var hl = !!(card && card.hl);
   var h = parsed.plain.length ? '<p class="anslead">' + esc(parsed.plain.join(' ')) + '</p>' : '';
-  h += '<div class="stages">' + parsed.blocks.map(function(b){
+  h += '<div class="stages">' + parsed.blocks.map(function(b, bi){
+    var sn = 'sname' + (hl ? ' hls hls' + ((bi % 4) + 1) : '');
     return '<div class="stage"><div class="shead"><span class="snum">' + esc(b.n) + '</span>' +
-      (b.name ? '<span class="sname">' + esc(b.name) + '</span>' : '') + '</div>' +
+      (b.name ? '<span class="' + sn + '">' + esc(b.name) + '</span>' : '') + '</div>' +
       (b.desc ? '<p class="sdesc">' + esc(b.desc) + '</p>' : '') +
       (b.bullets.length ? '<ul class="sbul">' + b.bullets.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
       '</div>';
@@ -1455,7 +1473,7 @@ function answerHTML(card){
       if(!/[A-Z]/.test(L)) return;
       bk.push({l:L, ci:(bk.length % KEY_COLORS) + 1});
     });
-    return {html: blocksHTML(parsed), key: bk.length >= 3 ? bk : []};
+    return {html: blocksHTML(parsed, card), key: bk.length >= 3 ? bk : []};
   }
   var plan = keyPlan(card);
   if(!plan.marks.length) return {html: esc(txt), key: []};
@@ -1939,6 +1957,16 @@ function renderSetup(){
     }
   }
   var impRow = '';
+  var orderRow = '';
+  if(kind === 'patho' && list.some(function(c){ return repOf(c) > 0 || !!c.cat; })){
+    var oHint = state.order === 'book' ? 'The booklet\u2019s own order, page by page.'
+      : (state.order === 'cat' ? 'A first, then B, then C. Inside each letter the most repeated comes first.'
+      : 'The questions Dr. Tarek repeated most come first, then A, then B, then C.');
+    orderRow = '<div class="row" style="margin:10px 0 2px;flex-wrap:wrap;align-items:center">' +
+      '<span class="muted" style="align-self:center">Order:</span>' +
+      orderChip('rep', 'Most repeated') + orderChip('cat', 'A \u2192 B \u2192 C') + orderChip('book', 'Booklet order') +
+      '</div><p class="muted" style="margin:0 0 8px;font-size:13px;line-height:1.35">' + esc(oHint) + '</p>';
+  }
   if(kind === 'patho'){
     var ic = { red: 0, yellow: 0, green: 0, '': 0 };
     list.forEach(function(c){ ic[c.imp || ''] = (ic[c.imp || ''] || 0) + 1; });
@@ -1968,7 +1996,7 @@ function renderSetup(){
   var html = '<div class="bar"><button class="btn ghost" data-act="home">All sections</button><span class="chip" id="cntchip">' + ar(list.length) + ' cards</span></div>' +
     '<h1>' + esc(label) + '</h1>' +
     (state.drug ? '<div class="row" style="margin:-2px 0 8px"><button class="btn ghost" data-act="all-drugs">All drugs</button></div>' : '') +
-    '<p class="muted">Choose how you want to study before you start.</p>' + srcRow2 + impRow +
+    '<p class="muted">Choose how you want to study before you start.</p>' + srcRow2 + orderRow + impRow +
     (chapters.length && Object.keys(chapterCounts(list)).filter(function(k){ return (chapterCounts(list)[k] || 0) > 0; }).length > 1 ? selBar() : '') + chips +
     '<div class="panel"><h2>How to study</h2>' +
     '<button class="modeopt ' + (state.mode === 'repeat' ? 'sel' : '') + '" data-act="mode" data-mode="repeat">' +
@@ -2312,6 +2340,41 @@ function startRound(cards){
   state.roundMarks = 0;
 }
 
+/* the booklet's own order: book first, then the page, then the item's number on that page */
+function bookOrder(a, b){
+  var d = bookRank(a) - bookRank(b);
+  if(d) return d;
+  if(a.src === 'yasser' || b.src === 'yasser'){
+    /* Dr. Yasser's booklet is a numbered list of questions: his own order, not a page number */
+    return (a.ord || 0) - (b.ord || 0);
+  }
+  var pa = pageNo(a) || 9999, pb = pageNo(b) || 9999;
+  if(pa !== pb) return pa - pb;
+  return (a.ord || 0) - (b.ord || 0);
+}
+/* Pathology study order. The letters are the ones his importance file gives a topic (A most important);
+   the count is how many times Dr. Tarek repeated the question. Neither is computed here. */
+var CAT_RANK = { 'A': 0, 'B': 1, 'C': 2 };
+function catRankOf(c){ var r = CAT_RANK[(c && c.cat) || '']; return r == null ? 3 : r; }
+function repOf(c){ return (c && c.rep) ? c.rep : 0; }
+function pathoOrdered(list){
+  var o = state.order || 'rep';
+  var out = list.slice();
+  if(o === 'book') return out.sort(bookOrder);
+  return out.sort(function(a, b){
+    if(o === 'rep'){
+      var d = repOf(b) - repOf(a);
+      if(d) return d;
+    }
+    var c = catRankOf(a) - catRankOf(b);
+    if(c) return c;
+    if(o !== 'rep'){
+      var d2 = repOf(b) - repOf(a);
+      if(d2) return d2;
+    }
+    return bookOrder(a, b);
+  });
+}
 function roundCards(){
   var cards = allCards();
   var list = state.kind === 'review' ? reviewCards() : (state.kind === 'all' ? cards : ofKind(cards, state.kind));
@@ -2321,26 +2384,12 @@ function roundCards(){
   if(selList().length) list = list.filter(inSel);
   if(state.drug) list = list.filter(function(c){ return c.name === state.drug; });
   if(state.kind === 'patho'){
-    /* his written categories: A first, then B, then C, then whatever the file does not categorise */
-    var catRank = { 'A':0, 'B':1, 'C':2 };
-    list = list.slice().sort(function(a, b){
-      var ra = (a.cat in catRank) ? catRank[a.cat] : 3, rb = (b.cat in catRank) ? catRank[b.cat] : 3;
-      return ra - rb;
-    });
+    /* the order he picks on the setup screen: the questions Dr. Tarek repeated most, or his written
+       categories A then B then C, or the booklet's own order. The booklet order breaks every tie. */
+    list = pathoOrdered(list);
   }
-  if(state.kind === 'all') list = shuffled(list);
-  else list = list.slice().sort(function(a, b){
-    /* book first, then the booklet's own order */
-    var d = bookRank(a) - bookRank(b);
-    if(d) return d;
-    if(a.src === 'yasser' || b.src === 'yasser'){
-      /* Dr. Yasser's booklet is a numbered list of questions: his own order, not a page number */
-      return (a.ord || 0) - (b.ord || 0);
-    }
-    var pa = pageNo(a) || 9999, pb = pageNo(b) || 9999;
-    if(pa !== pb) return pa - pb;
-    return (a.ord || 0) - (b.ord || 0);
-  });
+  else if(state.kind === 'all') list = shuffled(list);
+  else list = list.slice().sort(bookOrder);
   if(state.skipOnly) list = list.filter(function(c){ return isSkipped(c.id); });
   return state.onlyHard ? list.filter(function(c){ return isHard(c.id); }) : list;
 }
@@ -2676,6 +2725,10 @@ view.addEventListener('click', function(ev){
     /* picking a colour narrows the list; he can pick several, and Start takes them all */
     state.pendingKind = 'patho'; state.kind = 'patho'; state.view = 'setup'; state.acc = false;
     render(); return;
+  }
+  if(act === 'pick-order'){
+    var ov = el.getAttribute('data-order') || 'rep';
+    state.order = ov; store.set('maro.order.v1', ov); render(); return;
   }
   if(act === 'imp-info'){
     modal.innerHTML = '<div class="dialog" data-act="close-modal"><div class="box" onclick="event.stopPropagation()">' +
@@ -3341,7 +3394,7 @@ try{ if(location.hash && location.hash.length > 1){ applyRoute(); } else { rende
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var deferred = null, reg = null;
 
-  var BUILD = '2026-12-20-0740';
+  var BUILD = '2026-12-20-0745';
   function checkBuild(){
     try{
       fetch('build.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
