@@ -617,7 +617,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Echinocandins",
   "book": "book p.69",
   "img": "pages/m/am/p-25.webp",
-  "uses": "disseminated and mucocutaneous candidiasis; febrile neutropenia — empiric therapy (largely replaced amphotericin B); invasive aspergillosis — salvage only, not first-line"
+  "uses": "1. Disseminated and mucocutaneous candidiasis. 2. Febrile neutropenia: empiric therapy in (largely replaced amphotericin B). 3. Invasive aspergillosis: (SALVAGE only — not first-line).",
+  "moa": "Formulation: IV only. No oral formulations. Spectrum: Active against Candida and Aspergillus. NOT mucormycosis. Mechanism: Inhibit β(1–3)-glucan synthase → disruption of fungal cell wall → cell death. Unique target not present in mammalian cells. Adverse effects: Extremely well tolerated. Infrequent minor GI side effects and flushing."
  },
  {
   "id": "mm-micafungin",
@@ -626,8 +627,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Echinocandins",
   "book": "book p.69",
   "img": "pages/m/am/p-25.webp",
-  "moa": "inhibit β(1–3)-glucan synthase → disruption of fungal cell wall → cell death",
-  "uses": "mucocutaneous candidiasis; candidemia; prophylaxis in BMT patients"
+  "moa": "Formulation: IV only. No oral formulations. Spectrum: Active against Candida and Aspergillus. NOT mucormycosis. Mechanism: Inhibit β(1–3)-glucan synthase → disruption of fungal cell wall → cell death. Unique target not present in mammalian cells. Adverse effects: Extremely well tolerated. Infrequent minor GI side effects and flushing.",
+  "uses": "1. Mucocutaneous candidiasis. 2. Candidemia. 3. Prophylaxis in BMT patients."
  },
  {
   "id": "mm-anidulafungin",
@@ -636,8 +637,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Echinocandins",
   "book": "book p.69",
   "img": "pages/m/am/p-25.webp",
-  "moa": "IBREXAFUNGERP",
-  "uses": "esophageal candidiasis; invasive candidiasis including candidemia"
+  "moa": "Formulation: IV only. No oral formulations. Spectrum: Active against Candida and Aspergillus. NOT mucormycosis. Mechanism: Inhibit β(1–3)-glucan synthase → disruption of fungal cell wall → cell death. Unique target not present in mammalian cells. Adverse effects: Extremely well tolerated. Infrequent minor GI side effects and flushing.",
+  "uses": "1. Esophageal candidiasis. 2. Invasive candidiasis including candidemia."
  },
  {
   "id": "mm-ibrexafungerp",
@@ -646,8 +647,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Ibrexafungerp",
   "book": "book p.70",
   "img": "pages/m/am/p-25.webp",
-  "moa": "first-in-class oral triterpenoid: like echinocandins, inhibits β(1–3)-glucan synthase → fungal cell wall disruption → cell death",
-  "uses": "vulvovaginal candidiasis in adults and post-menarche pediatric females"
+  "moa": "Like echinocandins, inhibits β(1–3)-glucan synthase → fungal cell wall disruption → cell death. Spectrum: Fungicidal against most Candida, including azole-resistant isolates. In vitro activity against Aspergillus.",
+  "uses": "FDA indication — Vulvovaginal candidiasis: in adults and post-menarche pediatric females. Contraindication: Pregnant females, potential fetal harm. Verify pregnancy status before use. Drug interactions: CYP3A4 metabolism — avoid moderate-to-strong CYP3A4 inducers (rifampin); dose adjust with CYP3A4 inhibitors."
  },
  {
   "id": "mm-griseofulvin",
@@ -656,8 +657,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Oral Drugs for Mucocutaneous Fungal Infections",
   "book": "book p.71",
   "img": "pages/m/am/p-26.webp",
-  "moa": "unclear at cellular level: deposited in newly forming skin where it binds keratin, protecting from new infection; works by preventing reinfection, not by killing the fungus directly",
-  "uses": "systemic treatment of dermatophytosis only"
+  "moa": "Unclear at cellular levels: deposited in newly forming skin where it binds keratin, protecting from new infection. Works by preventing reinfection, not by killing the fungus directly.",
+  "uses": "Systemic treatment of dermatophytosis only. Must treat 2–6 weeks for skin/hair infections. Nail infections require months and often relapse. Adverse effects: 1. Serum sickness-like syndrome. 2. Serious skin reactions. 3. Lupus-like syndrome. 4. Hepatotoxicity. Largely replaced by itraconazole and terbinafine."
  },
  {
   "id": "mm-terbinafine-oral",
@@ -666,8 +667,8 @@ window.PHARM = (window.PHARM || []).concat([
   "sec": "Oral Drugs for Mucocutaneous Fungal Infections",
   "book": "book p.71",
   "img": "pages/m/am/p-26.webp",
-  "moa": "inhibits fungal squalene epoxidase → accumulation of toxic squalene; fungicidal TOPICAL ANTIFUNGAL THERAPY",
-  "uses": "dermatophytoses, especially onychomycosis"
+  "moa": "Inhibits fungal squalene epoxidase → accumulation of toxic squalene. Fungicidal (unlike griseofulvin, which is fungistatic).",
+  "uses": "Dermatophytoses: especially onychomycosis. Efficacy: up to 90% cure rate for onychomycosis, superior to griseofulvin or itraconazole. Adverse effects: 1. Rare: GI upset, headache. 2. Serious hepatotoxicity reported. Drug interactions: Does NOT affect CYP P450 system. No significant interactions reported."
  },
  {
   "id": "mm-nystatin-polyene-macrolide",
