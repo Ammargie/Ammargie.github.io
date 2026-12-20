@@ -454,14 +454,11 @@ p{margin:0 0 10px}
 .navarrow:active{background:rgba(127,127,127,.22)}
 .nav-l{left:0;border-left:0;border-radius:0 12px 12px 0}
 .nav-r{right:0;border-right:0;border-radius:12px 0 0 12px}
-/* the card's own text keeps clear of the two arrows */
-.card{padding-left:48px;padding-right:48px}
-@media (max-width:430px){.navarrow{width:28px;height:58px;font-size:22px}.card{padding-left:34px;padding-right:34px}}
+@media (max-width:430px){.navarrow{width:28px;height:58px;font-size:22px}}
 .card .skipdot{font-size:12px;font-weight:800;color:var(--muted,#7a7f8c);background:rgba(127,133,148,.16);border-radius:8px;padding:2px 9px}
 /* the gutter for the skipped column is reserved from the start on a phone,
    so the column appearing never shifts the card */
-@media (max-width:719px){#view{padding-left:0;padding-right:40px}
-  #view.cardscreen{padding-left:0;padding-right:34px}}
+@media (max-width:719px){#view{padding-left:0;padding-right:8px}}
 .numstrip{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:6px 2px 8px;margin:0 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}
 .numstrip::-webkit-scrollbar{height:0;display:none}
 .numstrip .num{flex:0 0 auto;min-width:36px;height:36px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 12px/1 'Cairo',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:0 7px}
@@ -3342,7 +3339,7 @@ try{ if(location.hash && location.hash.length > 1){ applyRoute(); } else { rende
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var deferred = null, reg = null;
 
-  var BUILD = '2026-12-20-0231';
+  var BUILD = '2026-12-20-0233';
   function checkBuild(){
     try{
       fetch('build.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
