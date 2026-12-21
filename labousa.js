@@ -95,7 +95,7 @@ function cardHTML(c){
     return '<div class="lb-card' + (c.c ? ' ' + c.c : '') + '" data-lb="flip">' +
       '<div class="lb-chead">' + badge + '<span class="lb-meta">' + meta + '</span></div>' + chap +
       '<p class="lb-q">' + E(c.q) + '</p>' +
-      '<span class="lb-hint">اضغط على الكارت تشوف الإجابة · اسحب يمين أو شمال تنقل</span></div>';
+      '<span class="lb-hint">اضغط على الكارت تشوف الإجابة · اسحب يمين = صح، شمال = غلط</span></div>';
   }
   return '<div class="lb-card' + (c.c ? ' ' + c.c : '') + '" data-lb="flip">' +
     '<div class="lb-chead">' + badge + '<span class="lb-meta">' + meta + '</span></div>' + chap +
@@ -177,7 +177,8 @@ function swipe(card){
     x0 = null;
     if(!moved || Math.abs(dx) < 45) return;
     ev.preventDefault();
-    if(dx < 0) next(); else prev();
+    /* right = correct (عرفتها), left = wrong (نسيتها). No other swipe gesture. */
+    if(dx > 0) knew(); else forgot();
   });
 }
 
