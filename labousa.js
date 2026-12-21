@@ -61,7 +61,7 @@ var ICON = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" f
 function boxHTML(){
   var k = counts();
   return '<div class="lb-red lb-noi18n" id="lb-red">' +
-    '<div class="lb-red-head"><span class="lb-red-t"><span class="lb-ico">' + ICON + '</span>اللبوسة</span>' +
+    '<div class="lb-red-head"><span class="lb-red-t"><span class="lb-ico">' + ICON + '</span>المنحوسة</span>' +
     '<span class="lb-red-s">خلطة الرايق لتجنب الحرايق</span></div>' +
     '<div class="lb-red-btns">' +
       '<button type="button" class="lb-red-b green" data-lb="go" data-mode="match">ماتش <i>' + A(k.green) + '</i></button>' +
@@ -113,7 +113,7 @@ function render(el){
     '<span class="lb-chip">' + (st.queue.length ? 'فاضل ' + A(st.queue.length) + ' من ' + A(pool().length) : A(0)) + '</span>' +
     '<button type="button" class="btn ghost" data-lb="download">⬇ نزّل الملف</button>' +
     '</div>' +
-    '<h1 class="lb-h1">اللبوسة</h1>' +
+    '<h1 class="lb-h1">المنحوسة</h1>' +
     '<div class="lb-modes">' +
       '<button type="button" class="lb-m' + (st.mode === 'match' ? ' on' : '') + '" data-lb="mode" data-mode="match">ماتش ' + A(k.green) + '</button>' +
       '<button type="button" class="lb-m' + (st.mode === 'riten' ? ' on' : '') + '" data-lb="mode" data-mode="riten">ريتن ' + A(k.yellow) + '</button>' +
@@ -123,7 +123,7 @@ function render(el){
     var kn = 0, fo = 0;
     for(var n in st.known){ if(st.known[n] && pool().some(function(c){ return c.n == n; })) kn++; }
     for(var n2 in st.forgot){ if(st.forgot[n2] && pool().some(function(c){ return c.n == n2; })) fo++; }
-    h += '<div class="panel done"><span class="tick">✓</span><div class="big">خلصت اللبوسة</div>' +
+    h += '<div class="panel done"><span class="tick">✓</span><div class="big">خلصت المنحوسة</div>' +
       '<p class="muted"><b class="lb-pct">' + A(tally().pct) + '٪</b> · ' + A(kn) + ' عرفتهم · ' + A(fo) + ' محتاجين مراجعة</p>' +
       '<div class="row two" style="margin-top:12px">' +
       '<button type="button" class="btn primary" data-lb="restart">ابدأ تاني</button>' +
@@ -203,7 +203,7 @@ function forgot(){
 function download(){
   var k = counts();
   var L = [];
-  L.push('اللبوسة — PAT310 · أسئلة غير MCQ');
+  L.push('المنحوسة — PAT310 · أسئلة غير MCQ');
   L.push('أخضر = ماتش (' + k.green + ') · أصفر = ريتن (' + k.yellow + ') · من غير لون = مش مظلل · الإجمالي ' + k.both);
   L.push('');
   CARDS.forEach(function(c){
