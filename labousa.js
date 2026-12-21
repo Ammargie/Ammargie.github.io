@@ -10,7 +10,7 @@ if(!CARDS.length) return;
 var byN = {};
 CARDS.forEach(function(c){ byN[c.n] = c; });
 var LS = 'maro.labousa.v1';
-var st = { mode: 'both', queue: [], pos: 0, flipped: false, done: false, known: {}, forgot: {}, wrong: {} };
+var st = { mode: 'both', queue: [], pos: 0, flipped: false, done: false, fresh: true, known: {}, forgot: {}, wrong: {} };
 
 try{
   var sv = JSON.parse(localStorage.getItem(LS) || '{}');
@@ -106,6 +106,9 @@ function cardHTML(c){
 function render(el){
   el = el || document.getElementById('view');
   if(!el) return;
+  /* the page stays exactly where he is: answering must not move the scroll */
+  var keepY = st.fresh ? 0 : (window.pageYOffset || document.documentElement.scrollTop || 0);
+  st.fresh = false;
   if(!st.queue.length && !st.done && !st.started){ resetQueue(); st.started = true; }
   var k = counts();
   var h = '<div class="lb-top">' +
@@ -155,7 +158,7 @@ function render(el){
   var cur1 = el.querySelector('.lb-num.cur');
   if(cur1){ var strip1 = el.querySelector('.lb-strip'); if(strip1) strip1.scrollLeft = Math.max(0, cur1.offsetLeft - strip1.clientWidth / 2 + cur1.offsetWidth / 2); }
   swipe(el.querySelector('.lb-card'));
-  try{ window.scrollTo(0, 0); }catch(e){}
+  try{ window.scrollTo(0, keepY); }catch(e){}
 }
 
 function swipe(card){
@@ -227,6 +230,7 @@ document.addEventListener('click', function(ev){
   if(!t) return;
   var a = t.getAttribute('data-lb');
   if(a === 'go'){
+    st.fresh = true;
     st.mode = t.getAttribute('data-mode') || 'both';
     save(); resetQueue(); st.started = true;
     var g = document.getElementById('authgate');
