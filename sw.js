@@ -1,5 +1,5 @@
 /* MARO offline shell: core cached on install, the rest cached as used, plus an optional full download. */
-var V = 'maro-v26';
+var V = 'maro-v27';
 var CORE = ['./', 'index.html', 'manifest.webmanifest', 'offline-list.json',
   'deck.js', 'explain2.js', 'explain3.js', 'pharm.js', 'pharm2.js', 'patho.js', 'patho-hl.js',
   'tarek.js', 'years.js', 'exams.js', 'mcq.js', 'i18n.js', 'account.js', 'avatars.js', 'labousa.js',

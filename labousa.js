@@ -307,6 +307,34 @@ var CSS = '' +
 '.lb-nav{display:flex;gap:8px;align-items:center;margin-top:12px}' +
 '.lb-nav .btn{flex:1}' +
 
+'/* --- the card surface is the site\'s own card surface, in light and dark --- */' +
+'.lb-card{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--line);border-radius:22px;padding:22px 20px 18px;box-shadow:var(--shadow);min-height:230px}' +
+'.lb-card.green{border-inline-start-color:#2f8f4e;background:var(--card)}' +
+'.lb-card.yellow{border-inline-start-color:#c9a227;background:var(--card)}' +
+'.lb-q{color:var(--ink)}' +
+'.lb-q.small{color:var(--muted)}' +
+'.lb-a{color:var(--ink);border-top-color:var(--line)}' +
+'.lb-meta{color:var(--muted)}' +
+'.lb-hint{color:var(--muted)}' +
+'.lb-top2{color:var(--ink);opacity:.85}' +
+'.lb-sec{background:var(--teal-soft);color:var(--teal-d);border:0;border-radius:8px;padding:2px 9px;font-size:12px;letter-spacing:.4px}' +
+'.lb-m{background:var(--card);border:1px solid var(--line);color:var(--ink)}' +
+'.lb-m.on{background:var(--teal);border-color:var(--teal);color:#fff}' +
+'.lb-stats{color:var(--muted)}' +
+'.lb-sc{background:rgba(127,127,127,.12)}' +
+'.lb-sc.ok{background:rgba(47,143,78,.16);color:var(--green)}' +
+'.lb-sc.wr{background:rgba(198,40,40,.14);color:var(--red)}' +
+'.lb-sc.fo{background:rgba(201,162,39,.18);color:var(--amber)}' +
+'.lb-pct{color:var(--red)}' +
+'.lb-chip{color:var(--muted)}' +
+'[data-theme="dark"] .lb-red{background:linear-gradient(180deg,#2a1111,#351515);border-color:#e2483c;animation-name:lbflashdark}' +
+'[data-theme="dark"] .lb-red-t{color:#ff9c91}' +
+'[data-theme="dark"] .lb-red-s,[data-theme="dark"] .lb-red-foot{color:#efb4ac}' +
+'[data-theme="dark"] .lb-red-b{background:#1c1111;color:#ffb3aa;border-color:#e2483c}' +
+'[data-theme="dark"] .lb-red-b.green{background:#12210f;color:#a9e6b4;border-color:#2f8f4e}' +
+'[data-theme="dark"] .lb-red-b.yellow{background:#241f08;color:#f2d98a;border-color:#c9a227}' +
+'[data-theme="dark"] .lb-red-b.both{background:#c62828;color:#fff}' +
+'@keyframes lbflashdark{0%,84%,100%{box-shadow:0 6px 18px rgba(226,72,60,.18);border-color:#e2483c;background:linear-gradient(180deg,#2a1111,#351515)}88%{box-shadow:0 0 0 4px rgba(226,72,60,.45),0 0 26px rgba(226,72,60,.75);border-color:#ff6a5a;background:linear-gradient(180deg,#3d1414,#4a1717)}93%{box-shadow:0 0 0 2px rgba(226,72,60,.22),0 0 12px rgba(226,72,60,.4);border-color:#e2483c;background:linear-gradient(180deg,#311313,#3a1616)}}' +
 '';
 function injectCSS(){ if(document.getElementById('lb-css')) return; var s = document.createElement('style'); s.id = 'lb-css'; s.textContent = CSS; document.head.appendChild(s); }
 injectCSS();
