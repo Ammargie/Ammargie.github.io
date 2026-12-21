@@ -799,6 +799,7 @@ body.selon{padding-bottom:84px}
 <script src="tarek.js"></script>
 <script src="avatars.js"></script>
 <script src="i18n.js"></script>
+<script src="labousa.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -1599,6 +1600,7 @@ function routeHash(){
     return '#/book/' + encodeURIComponent(state.kind || '');
   }
   if(v === 'mcq') return '#/mcq';
+  if(v === 'labousa') return '#/labousa';
   if(v === 'review') return '#/review';
   if(v === 'sheet') return '#/sheet';
   return '#/';
@@ -1635,6 +1637,8 @@ function applyRoute(){
     } else if((m = /^#\/book\/([^\/]+)(\/run)?$/.exec(h))){
       state.kind = decodeURIComponent(m[1] || ''); state.view = 'kind';
       state.queue = []; state.total = 0; state.acc = false; render();
+    } else if(h === '#/labousa'){
+      state.view = 'labousa'; render();
     } else if(h === '#/mcq'){
       state.view = 'mcq'; render();
     } else if(h === '#/review'){
@@ -1697,6 +1701,7 @@ function render(){
   var _y = window.scrollY, _key = screenKey();
   modal.hidden = true;
   if(window.MARO_VIEW && window.MARO_VIEW(state.view, view)){ try{ window.scrollTo(0,0); }catch(e){} if(window.MARO_I18N) window.MARO_I18N(document.body); return; }
+  if(state.view === 'labousa' && window.LABOUSA_RENDER){ window.LABOUSA_RENDER(view); try{ window.scrollTo(0,0); }catch(e){} if(window.MARO_I18N) window.MARO_I18N(view); return; }
   if(state.view === 'mcq'){ view.innerHTML = window.MCQ_RENDER(state); if(window.MARO_I18N) window.MARO_I18N(view); return; }
   if(state.view === 'home') renderHome();
   if(state.view === 'home' && window.MARO_DECORATE){ try{ window.MARO_DECORATE(); }catch(e){} }
@@ -1913,7 +1918,7 @@ function renderHome(){
           '<span class="el-what">' + esc(afterTxt) + '</span></div>' : '');
     }
   }catch(e){}
-  var html = examLine +
+  var html = (window.LABOUSA_BOX ? window.LABOUSA_BOX() : '') + examLine +
     '<div class="bar"><span class="chip">' + ar(cards.length) + ' cards</span></div>' +
     '<h1 style="margin:2px 0 4px">All sections</h1>' +
     '<p class="muted" style="margin:0 0 14px">Three doctors. Open one and solve.</p>' +

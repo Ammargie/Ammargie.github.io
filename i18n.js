@@ -365,7 +365,7 @@ var RULES = [
 var ARABIC = /[\u0600-\u06FF]/;
 var KEYS_BY_LEN = Object.keys(DICT).sort(function(a, b){ return b.length - a.length; });
 
-var SKIP = '.gloss, .en, .en-block, .drug, .answer, .sm-name, script, style, noscript';
+var SKIP = '.gloss, .en, .en-block, .drug, .answer, .sm-name, .lb-noi18n, script, style, noscript';
 
 function translateText(t){
   var trimmed = t.trim();

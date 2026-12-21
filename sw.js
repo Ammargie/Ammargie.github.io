@@ -1,8 +1,8 @@
 /* MARO offline shell: core cached on install, the rest cached as used, plus an optional full download. */
-var V = 'maro-v22';
+var V = 'maro-v24';
 var CORE = ['./', 'index.html', 'manifest.webmanifest', 'offline-list.json',
   'deck.js', 'explain2.js', 'explain3.js', 'pharm.js', 'pharm2.js', 'patho.js', 'patho-hl.js',
-  'tarek.js', 'years.js', 'exams.js', 'mcq.js', 'i18n.js', 'account.js', 'avatars.js',
+  'tarek.js', 'years.js', 'exams.js', 'mcq.js', 'i18n.js', 'account.js', 'avatars.js', 'labousa.js',
   'icons/maro-16.png', 'icons/maro-32.png', 'icons/maro-180.png', 'icons/maro-192.png', 'icons/maro-512.png', 'icons/favicon.ico',
   'icons/maro-gold-180.png', 'icons/tarek-360.png'];
 
