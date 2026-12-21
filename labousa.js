@@ -62,7 +62,7 @@ function boxHTML(){
   var k = counts();
   return '<div class="lb-red lb-noi18n" id="lb-red">' +
     '<div class="lb-red-head"><span class="lb-red-t"><span class="lb-ico">' + ICON + '</span>اللبوسة</span>' +
-    '<span class="lb-red-s">أسئلة PAT310 اللي مش MCQ · كل سؤال مع إجابته</span></div>' +
+    '<span class="lb-red-s">خلطة الرايق لتجنب الحرايق</span></div>' +
     '<div class="lb-red-btns">' +
       '<button type="button" class="lb-red-b green" data-lb="go" data-mode="match">ماتش <i>' + A(k.green) + '</i></button>' +
       '<button type="button" class="lb-red-b yellow" data-lb="go" data-mode="riten">ريتن <i>' + A(k.yellow) + '</i></button>' +
