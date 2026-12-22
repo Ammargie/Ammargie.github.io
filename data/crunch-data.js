@@ -3,11 +3,11 @@ window.CRUNCH = {
  "books": [
   {
    "id": "immuno17",
-   "title": "Immunity — CH 1–7 (د. هشام)",
+   "title": "Immunity — CH 1–7 (د. هشام عصمت · Zatoona)",
    "chapters": [
     {
      "id": "c17-sheet1",
-     "title": "Sheet 1 — CH 1–7",
+     "title": "شيت 1 — CH 1–7 · د. هشام عصمت",
      "sections": [
       {
        "hotspots": [
@@ -787,7 +787,7 @@ window.CRUNCH = {
     },
     {
      "id": "c17-sheet2",
-     "title": "Sheet 2 — CH 1–7",
+     "title": "شيت 2 — CH 1–7 · د. هشام عصمت",
      "sections": [
       {
        "title": ". Thev include:",
@@ -1639,7 +1639,7 @@ window.CRUNCH = {
     },
     {
      "id": "c17-sheet3",
-     "title": "Sheet 3 — CH 1–7",
+     "title": "شيت 3 — CH 1–7 · د. هشام عصمت",
      "sections": [
       {
        "title": "7 The variable domains:",
@@ -2606,11 +2606,11 @@ window.CRUNCH = {
   },
   {
    "id": "immuno813",
-   "title": "Immunity — CH 8–13 (د. هشام)",
+   "title": "Immunity — CH 8–13 (د. هشام عصمت · Zatoona)",
    "chapters": [
     {
      "id": "c813-sheet1",
-     "title": "Sheet 1 — CH 8–13",
+     "title": "شيت 1 — CH 8–13 · د. هشام عصمت",
      "sections": [
       {
        "title": "Th2 cells",
@@ -3920,7 +3920,7 @@ window.CRUNCH = {
     },
     {
      "id": "c813-sheet2",
-     "title": "Sheet 2 — CH 8–13",
+     "title": "شيت 2 — CH 8–13 · د. هشام عصمت",
      "sections": [
       {
        "title": "▪ Antibodies bind to soluble antigens → immune complexes",
@@ -4704,7 +4704,7 @@ window.CRUNCH = {
     },
     {
      "id": "c813-sheet3",
-     "title": "Sheet 3 — CH 8–13",
+     "title": "شيت 3 — CH 8–13 · د. هشام عصمت",
      "sections": [
       {
        "title": "Acute Rejection",

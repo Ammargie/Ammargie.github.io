@@ -331,3 +331,12 @@ mark{background:var(--goldsoft);color:var(--gold2);padding:0 3px;border-radius:4
 .karameter{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin:0 0 8px}
 .karameter .karabar{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
 .karameter .karabar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .2s ease}
+
+.brand{gap:8px;flex-direction:row;align-items:center}
+.brandtxt{display:flex;flex-direction:column;line-height:1.1}
+.docav{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid var(--gold)}
+.credits{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
+.credits img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:0 0 auto}
+.credits div{display:flex;flex-direction:column;gap:2px}
+.credits b{font-size:12px;color:var(--gold)}
+.credits span{font-size:11px;color:var(--muted);line-height:1.6}

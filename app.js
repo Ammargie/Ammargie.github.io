@@ -216,6 +216,11 @@
       html += '<div class="arlabel">💬 شرح مبسط — إضافة من عندنا (مش من الكتاب)</div>';
       html += '<div class="arexplain' + (hidden ? ' covered' : '') + '">' + esc(s.ar) + '</div>';
     }
+    html += '<div class="credits">' +
+      '<img src="icons/hesham.jpg" alt="Dr. Hesham Esmat">' +
+      '<div><b>Dr. Hesham Esmat · Zatoona — Module 311</b>' +
+      '<span>المحتوى منقول من كتاب د. هشام عصمت، والحقوق محفوظة له. الموقع أداة مذاكرة شخصية وليس بديلًا عن الكتاب.</span></div>' +
+      '</div>';
     $('#paneContent').innerHTML = html;
     $$('#paneContent [data-hot]').forEach(function (el) {
       el.addEventListener('click', function () {
