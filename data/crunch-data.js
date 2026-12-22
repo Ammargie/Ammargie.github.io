@@ -1756,1308 +1756,274 @@ window.CRUNCH = {
      "title": "Sheet 1 — CH 8–13",
      "sections": [
       {
-       "title": "Th2 cells",
+       "hotspots": [
+        {
+         "x": 3.521,
+         "y": 11.404,
+         "w": 27.219,
+         "h": 1.456
+        },
+        {
+         "x": 3.521,
+         "y": 11.404,
+         "w": 27.219,
+         "h": 1.456
+        },
+        {
+         "x": 4.945,
+         "y": 16.882,
+         "w": 7.925,
+         "h": 1.256
+        }
+       ],
+       "id": "c813s1-th",
+       "title": "Th1 vs Th2 cells — cytokines & immunity promoted",
        "page": 1,
        "pageImg": "pages/c813/p1.webp",
        "points": [
-        "IL-2, IFN-Y, TNF",
-        "IL-4, IL-5, IL-6",
-        "Cytokines produced",
-        "IFN-Y",
-        "IL-4",
-        "Development promted by",
-        "IEN-Y",
-        "IL-4",
-        "Development inhibited by",
-        "Promote"
+        "Th1 cells: cytokines produced IL-2, IFN-γ, TNF — development promoted by IFN-γ — development inhibited by IL-4 — promote cell-mediated immunity — activate macrophages.",
+        "Th2 cells: cytokines produced IL-4, IL-5, IL-6 — development promoted by IL-4 — development inhibited by IFN-γ — promote humoral immunity — activate B cells."
        ],
+       "src": [
+        "Th1 cells: cytokines produced IL-2, IFN-γ, TNF — development promoted by IFN-γ — development inhibited by IL-4 — promote cell-mediated immunity — activate macrophages.",
+        "Th2 cells: cytokines produced IL-4, IL-5, IL-6 — development promoted by IL-4 — development inhibited by IFN-γ — promote humoral immunity — activate B cells."
+       ],
+       "ar": "الخلية المساعدة بتتفرّع لاتجاهين بيتنافسوا: Th1 بتفرز IL-2 وIFN-γ وTNF، وبتنشّط الماكروفاج وتقوّي المناعة الخلوية، وتطوّرها بيحفّزه IFN-γ وبيثبّطه IL-4. وTh2 بتفرز IL-4 وIL-5 وIL-6، وبتنشّط خلايا B وتقوّي المناعة الخلطية، وتطوّرها بيحفّزه IL-4 وبيثبّطه IFN-γ. يعني كل واحدة بتقوّي نفسها وبتثبّط التانية.",
+       "mn": "«Th1 = IFN-γ وماكروفاج، Th2 = IL-4 وخلايا B» — وكل واحدة بتثبّط التانية",
        "blocks": [
         {
          "t": "h",
-         "x": "Th2 cells"
+         "x": "Th1 vs Th2 cells — cytokines & immunity promoted"
         },
         {
          "t": "li",
-         "x": "IL-2, IFN-Y, TNF"
+         "x": "Th1 cells: cytokines produced IL-2, IFN-γ, TNF — development promoted by IFN-γ — development inhibited by IL-4 — promote cell-mediated immunity — activate macrophages."
         },
         {
          "t": "li",
-         "x": "IL-4, IL-5, IL-6"
-        },
-        {
-         "t": "li",
-         "x": "Cytokines produced"
-        },
-        {
-         "t": "li",
-         "x": "IFN-Y"
-        },
-        {
-         "t": "li",
-         "x": "IL-4"
-        },
-        {
-         "t": "li",
-         "x": "Development promted by"
-        },
-        {
-         "t": "li",
-         "x": "IEN-Y"
-        },
-        {
-         "t": "li",
-         "x": "IL-4"
-        },
-        {
-         "t": "li",
-         "x": "Development inhibited by"
-        },
-        {
-         "t": "li",
-         "x": "Promote"
-        },
-        {
-         "t": "li",
-         "x": "Cell-mediated immunity"
-        },
-        {
-         "t": "li",
-         "x": "Humoral immunity"
-        },
-        {
-         "t": "li",
-         "x": "Activates"
-        },
-        {
-         "t": "li",
-         "x": "Macrophages"
-        },
-        {
-         "t": "li",
-         "x": "B cells"
+         "x": "Th2 cells: cytokines produced IL-4, IL-5, IL-6 — development promoted by IL-4 — development inhibited by IFN-γ — promote humoral immunity — activate B cells."
         }
        ],
-       "written": "IL-2, IFN-Y, TNF\nIL-4, IL-5, IL-6\nCytokines produced\nIFN-Y\nIL-4\nDevelopment promted by\nIEN-Y\nIL-4\nDevelopment inhibited by\nPromote\nCell-mediated immunity\nHumoral immunity\nActivates\nMacrophages\nB cells"
+       "q": "قارن بين Th1 وTh2 في السيتوكينات، وعامل التطوير والتثبيط، والمناعة اللي بيقووها.",
+       "ans": "Th1: IL-2, IFN-γ, TNF; development promoted by IFN-γ and inhibited by IL-4; promotes cell-mediated immunity and activates macrophages. Th2: IL-4, IL-5, IL-6; development promoted by IL-4 and inhibited by IFN-γ; promotes humoral immunity and activates B cells.",
+       "written": "Th1: IL-2, IFN-γ, TNF; development promoted by IFN-γ and inhibited by IL-4; promotes cell-mediated immunity and activates macrophages. Th2: IL-4, IL-5, IL-6; development promoted by IL-4 and inhibited by IFN-γ; promotes humoral immunity and activates B cells.",
+       "hy": false
       },
       {
-       "title": "IgD",
+       "hotspots": [
+        {
+         "x": 3.458,
+         "y": 23.686,
+         "w": 26.632,
+         "h": 1.456
+        }
+       ],
+       "id": "c813s1-igg",
+       "title": "IgG",
        "page": 1,
        "pageImg": "pages/c813/p1.webp",
        "points": [
-        "Percentage: %75",
-        "Percentage:",
-        "Percentage:",
-        "Very trace amount",
-        "Percentage:",
-        "10%",
-        "15%",
-        "<1%",
-        "Monomer",
-        "Pentamer"
+        "Percentage: 75% — monomer.",
+        "Major antibody of the secondary immune response.",
+        "Crosses placenta → protects the newborn during the first few months of life (passive immunity).",
+        "Neutralization, opsonization, complement activation, ADCC.",
+        "Anti-Rh antibodies are IgG."
        ],
+       "src": [
+        "Percentage: 75% — monomer.",
+        "Major antibody of the secondary immune response.",
+        "Crosses placenta → protects the newborn during the first few months of life (passive immunity).",
+        "Neutralization, opsonization, complement activation, ADCC.",
+        "Anti-Rh antibodies are IgG."
+       ],
+       "ar": "الـ IgG أكتر جسم مضاد في الدم (٧٥٪) وشكله مونومر. هو العمود الفقري للاستجابة الثانوية، وبيعبر المشيمة فبيحمي الطفل أول شهور (مناعة سلبية طبيعية). بيعمل تعطيل للميكروب وopsonization وتنشيط كومبليمنت وADCC، والأجسام المضادة ضد Rh من نوع IgG.",
+       "mn": "«75% + ثانوي + مشيمة + 4 وظايف» (IgG = الجندي الشامل)",
        "blocks": [
         {
          "t": "h",
-         "x": "IgD"
+         "x": "IgG"
         },
         {
          "t": "li",
-         "x": "Percentage: %75"
+         "x": "Percentage: 75% — monomer."
         },
         {
          "t": "li",
-         "x": "Percentage:"
+         "x": "Major antibody of the secondary immune response."
         },
         {
          "t": "li",
-         "x": "Percentage:"
+         "x": "Crosses placenta → protects the newborn during the first few months of life (passive immunity)."
         },
         {
          "t": "li",
-         "x": "Very trace amount"
+         "x": "Neutralization, opsonization, complement activation, ADCC."
         },
         {
          "t": "li",
-         "x": "Percentage:"
-        },
-        {
-         "t": "li",
-         "x": "10%"
-        },
-        {
-         "t": "li",
-         "x": "15%"
-        },
-        {
-         "t": "li",
-         "x": "<1%"
-        },
-        {
-         "t": "li",
-         "x": "Monomer"
-        },
-        {
-         "t": "li",
-         "x": "Pentamer"
-        },
-        {
-         "t": "li",
-         "x": "Monomer (Blood IgA)"
-        },
-        {
-         "t": "li",
-         "x": "Monomer"
-        },
-        {
-         "t": "li",
-         "x": "Monomer"
-        },
-        {
-         "t": "li",
-         "x": "Dimer (Secretory IgA)"
-        },
-        {
-         "t": "li",
-         "x": "Major antibody"
-        },
-        {
-         "t": "li",
-         "x": "Major antibody"
-        },
-        {
-         "t": "li",
-         "x": "Mucosal surfaces"
-        },
-        {
-         "t": "li",
-         "x": "Important"
-        },
-        {
-         "t": "li",
-         "x": "Acts as an"
-        },
-        {
-         "t": "li",
-         "x": "of the secondary"
-        },
-        {
-         "t": "li",
-         "x": "of the primary"
-        },
-        {
-         "t": "li",
-         "x": "protection"
-        },
-        {
-         "t": "li",
-         "x": "role in Type |"
-        },
-        {
-         "t": "li",
-         "x": "antigen"
-        },
-        {
-         "t": "li",
-         "x": "immune response"
-        },
-        {
-         "t": "li",
-         "x": "immune"
-        },
-        {
-         "t": "li",
-         "x": "hypersensitivity"
-        },
-        {
-         "t": "li",
-         "x": "receptor"
-        },
-        {
-         "t": "li",
-         "x": "response"
-        },
-        {
-         "t": "li",
-         "x": "(allergy)"
-        },
-        {
-         "t": "li",
-         "x": "(BCR)"
-        },
-        {
-         "t": "li",
-         "x": "Crosses placenta"
-        },
-        {
-         "t": "li",
-         "x": "Most efficient"
-        },
-        {
-         "t": "li",
-         "x": "Neutralization"
-        },
-        {
-         "t": "li",
-         "x": "Has a role aganist"
-        },
-        {
-         "t": "li",
-         "x": "agglutinating"
-        },
-        {
-         "t": "li",
-         "x": "(prevents"
-        },
-        {
-         "t": "li",
-         "x": "parasite infections"
-        },
-        {
-         "t": "li",
-         "x": "& complement"
-        },
-        {
-         "t": "li",
-         "x": "attachment of"
-        },
-        {
-         "t": "li",
-         "x": "fixing antibody"
-        },
-        {
-         "t": "li",
-         "x": "organisms)"
-        },
-        {
-         "t": "li",
-         "x": "+ Fix complement"
-        },
-        {
-         "t": "li",
-         "x": "B cell receptor"
-        },
-        {
-         "t": "li",
-         "x": "Opsonin"
-        },
-        {
-         "t": "li",
-         "x": "+ Anti-Rh"
-        },
-        {
-         "t": "li",
-         "x": "+ Anti-ABO"
+         "x": "Anti-Rh antibodies are IgG."
         }
        ],
-       "written": "Percentage: %75\nPercentage:\nPercentage:\nVery trace amount\nPercentage:\n10%\n15%\n<1%\nMonomer\nPentamer\nMonomer (Blood IgA)\nMonomer\nMonomer\nDimer (Secretory IgA)\nMajor antibody\nMajor antibody\nMucosal surfaces\nImportant\nActs as an\nof the secondary\nof the primary\nprotection\nrole in Type |\nantigen\nimmune response\nimmune\nhypersensitivity\nreceptor\nresponse\n(allergy)\n(BCR)\nCrosses placenta\nMost efficient\nNeutralization\nHas a role aganist\nagglutinating\n(prevents\nparasite infections\n& complement\nattachment of\nfixing antibody\norganisms)\n+ Fix complement\nB cell receptor\nOpsonin\n+ Anti-Rh\n+ Anti-ABO"
+       "q": "اذكر نسبة وتركيب IgG ووظايفه الأساسية.",
+       "ans": "75% of immunoglobulins, monomer; major antibody of the secondary immune response; crosses the placenta protecting the newborn during the first few months; functions: neutralization, opsonization, complement activation, ADCC; anti-Rh antibodies are IgG.",
+       "written": "75% of immunoglobulins, monomer; major antibody of the secondary immune response; crosses the placenta protecting the newborn during the first few months; functions: neutralization, opsonization, complement activation, ADCC; anti-Rh antibodies are IgG.",
+       "hy": false
       },
       {
-       "title": "T-Independent (TI)",
+       "hotspots": [
+        {
+         "x": 3.458,
+         "y": 23.686,
+         "w": 26.632,
+         "h": 1.456
+        }
+       ],
+       "id": "c813s1-igm",
+       "title": "IgM",
        "page": 1,
        "pageImg": "pages/c813/p1.webp",
        "points": [
-        "T-helper cell role",
-        "Vital role",
-        "No role",
-        "Antigen Nature",
-        "Protein",
-        "Capsular polysaccharide",
-        "Class Switching",
-        "Present",
-        "Absent",
-        "Memory Cells"
+        "Percentage: 10% — pentamer.",
+        "Major antibody of the primary immune response.",
+        "Most efficient at agglutination & complement fixation.",
+        "Found on the surface of B cells forming the BCR."
        ],
+       "src": [
+        "Percentage: 10% — pentamer.",
+        "Major antibody of the primary immune response.",
+        "Most efficient at agglutination & complement fixation.",
+        "Found on the surface of B cells forming the BCR."
+       ],
+       "ar": "الـ IgM حوالي ١٠٪ وشكله بنتامر (٥ وحدات)، وده اللي بيخليه الأقوى في التلزيم وتثبيت الكومبليمنت. هو جسم المضاد الأساسي في الاستجابة الأولية، وموجود على سطح خلايا B في صورة مستقبل (BCR).",
+       "mn": "«IgM = خمسة + أول استجابة + أقوى تلزيم»",
        "blocks": [
         {
          "t": "h",
-         "x": "T-Independent (TI)"
+         "x": "IgM"
         },
         {
          "t": "li",
-         "x": "T-helper cell role"
+         "x": "Percentage: 10% — pentamer."
         },
         {
          "t": "li",
-         "x": "Vital role"
+         "x": "Major antibody of the primary immune response."
         },
         {
          "t": "li",
-         "x": "No role"
+         "x": "Most efficient at agglutination & complement fixation."
         },
         {
          "t": "li",
-         "x": "Antigen Nature"
-        },
-        {
-         "t": "li",
-         "x": "Protein"
-        },
-        {
-         "t": "li",
-         "x": "Capsular polysaccharide"
-        },
-        {
-         "t": "li",
-         "x": "Class Switching"
-        },
-        {
-         "t": "li",
-         "x": "Present"
-        },
-        {
-         "t": "li",
-         "x": "Absent"
-        },
-        {
-         "t": "li",
-         "x": "Memory Cells"
-        },
-        {
-         "t": "li",
-         "x": "Produced"
-        },
-        {
-         "t": "li",
-         "x": "Not produced"
-        },
-        {
-         "t": "li",
-         "x": "Ig produced"
-        },
-        {
-         "t": "li",
-         "x": "Produce All types"
-        },
-        {
-         "t": "li",
-         "x": "Produce IgM only"
+         "x": "Found on the surface of B cells forming the BCR."
         }
        ],
-       "written": "T-helper cell role\nVital role\nNo role\nAntigen Nature\nProtein\nCapsular polysaccharide\nClass Switching\nPresent\nAbsent\nMemory Cells\nProduced\nNot produced\nIg produced\nProduce All types\nProduce IgM only"
+       "q": "ليه IgM أقوى في التلزيم، وإيه دوره في الاستجابة المناعية؟",
+       "ans": "10%, pentamer (5 units), which makes it the most efficient at agglutination and complement fixation; it is the major antibody of the primary immune response and is found on the surface of B cells forming the BCR.",
+       "written": "10%, pentamer (5 units), which makes it the most efficient at agglutination and complement fixation; it is the major antibody of the primary immune response and is found on the surface of B cells forming the BCR.",
+       "hy": false
       },
       {
-       "title": "(Tc)",
+       "hotspots": [
+        {
+         "x": 3.458,
+         "y": 23.686,
+         "w": 26.632,
+         "h": 1.456
+        }
+       ],
+       "id": "c813s1-iga",
+       "title": "IgA",
        "page": 1,
        "pageImg": "pages/c813/p1.webp",
        "points": [
-        "Innate immune",
-        "Acquired",
-        "Type of immunity",
-        "cell",
-        "immune cell",
-        "The ability to recognize and kill abnormal cells",
-        "Present",
-        "Absent",
-        "without need for antigen-specific- MHC activation",
-        "specificity to cells bearing a certain antigen"
+        "Percentage: 15%.",
+        "Monomer in blood (blood IgA) — dimer in secretions (secretory IgA).",
+        "Provides mucosal surface protection.",
+        "Neutralization — prevents attachment of pathogens."
        ],
+       "src": [
+        "Percentage: 15%.",
+        "Monomer in blood (blood IgA) — dimer in secretions (secretory IgA).",
+        "Provides mucosal surface protection.",
+        "Neutralization — prevents attachment of pathogens."
+       ],
+       "ar": "الـ IgA حوالي ١٥٪: في الدم مونومر، وفي الإفرازات دايمر (secretory IgA). شغله الأساسي حماية الأسطح المخاطية، وبيعمل تعطيل للميكروب فيمنع التصاقه بالخلايا — وده سبب إنه أهم جسم مضاد في اللعاب واللبن والأمعاء.",
+       "mn": "«IgA = مخاط وإفرازات، دايمر برّه»",
        "blocks": [
         {
          "t": "h",
-         "x": "(Tc)"
+         "x": "IgA"
         },
         {
          "t": "li",
-         "x": "Innate immune"
+         "x": "Percentage: 15%."
         },
         {
          "t": "li",
-         "x": "Acquired"
+         "x": "Monomer in blood (blood IgA) — dimer in secretions (secretory IgA)."
         },
         {
          "t": "li",
-         "x": "Type of immunity"
+         "x": "Provides mucosal surface protection."
         },
         {
          "t": "li",
-         "x": "cell"
-        },
-        {
-         "t": "li",
-         "x": "immune cell"
-        },
-        {
-         "t": "li",
-         "x": "The ability to recognize and kill abnormal cells"
-        },
-        {
-         "t": "li",
-         "x": "Present"
-        },
-        {
-         "t": "li",
-         "x": "Absent"
-        },
-        {
-         "t": "li",
-         "x": "without need for antigen-specific- MHC activation"
-        },
-        {
-         "t": "li",
-         "x": "specificity to cells bearing a certain antigen"
-        },
-        {
-         "t": "li",
-         "x": "Absent"
-        },
-        {
-         "t": "li",
-         "x": "Present"
-        },
-        {
-         "t": "li",
-         "x": "The ability to recognize abnormal cells (ADCC) by"
-        },
-        {
-         "t": "li",
-         "x": "Present"
-        },
-        {
-         "t": "li",
-         "x": "Absent"
-        },
-        {
-         "t": "li",
-         "x": "the help of antibodies"
+         "x": "Neutralization — prevents attachment of pathogens."
         }
        ],
-       "written": "Innate immune\nAcquired\nType of immunity\ncell\nimmune cell\nThe ability to recognize and kill abnormal cells\nPresent\nAbsent\nwithout need for antigen-specific- MHC activation\nspecificity to cells bearing a certain antigen\nAbsent\nPresent\nThe ability to recognize abnormal cells (ADCC) by\nPresent\nAbsent\nthe help of antibodies"
+       "q": "إيه شكل IgA في الدم والإفرازات وإيه وظيفته؟",
+       "ans": "15%; monomer in blood and dimer in secretions (secretory IgA); provides mucosal surface protection by neutralization, preventing attachment of pathogens.",
+       "written": "15%; monomer in blood and dimer in secretions (secretory IgA); provides mucosal surface protection by neutralization, preventing attachment of pathogens.",
+       "hy": false
       },
       {
-       "title": "Alternative pathway",
+       "hotspots": [
+        {
+         "x": 3.458,
+         "y": 23.686,
+         "w": 26.632,
+         "h": 1.456
+        },
+        {
+         "x": 3.458,
+         "y": 23.686,
+         "w": 26.632,
+         "h": 1.456
+        }
+       ],
+       "id": "c813s1-ige-igd",
+       "title": "IgE & IgD",
        "page": 1,
        "pageImg": "pages/c813/p1.webp",
        "points": [
-        "Type of",
-        "Acquired (Specific)",
-        "Innate (Non-specific)",
-        "Innate (Non-specific)",
-        "Antigen-antibody",
-        "Lectin binding to",
-        "Deposition of C3b on",
-        "Initiation",
-        "complex",
-        "pathogen surface"
+        "IgE: very trace amount — monomer — important role in Type I hypersensitivity (allergy) — has a role against parasite infections.",
+        "IgD: <1% — monomer — acts as an antigen receptor (BCR)."
        ],
+       "src": [
+        "IgE: very trace amount — monomer — important role in Type I hypersensitivity (allergy) — has a role against parasite infections.",
+        "IgD: <1% — monomer — acts as an antigen receptor (BCR)."
+       ],
+       "ar": "الـ IgE موجود بكميات ضئيلة جدًا، مونومر، ودوره الأساسي في حساسية النوع الأول (الأليرجي) وكمان في مقاومة الديدان. والـ IgD أقل من ١٪، مونومر، ووظيفته إنه مستقبل للأنتيجن على خلايا B (BCR).",
+       "mn": "«IgE = أليرجي وديدان، IgD = مستقبل B»",
        "blocks": [
         {
          "t": "h",
-         "x": "Alternative pathway"
+         "x": "IgE & IgD"
         },
         {
          "t": "li",
-         "x": "Type of"
+         "x": "IgE: very trace amount — monomer — important role in Type I hypersensitivity (allergy) — has a role against parasite infections."
         },
         {
          "t": "li",
-         "x": "Acquired (Specific)"
-        },
-        {
-         "t": "li",
-         "x": "Innate (Non-specific)"
-        },
-        {
-         "t": "li",
-         "x": "Innate (Non-specific)"
-        },
-        {
-         "t": "li",
-         "x": "Antigen-antibody"
-        },
-        {
-         "t": "li",
-         "x": "Lectin binding to"
-        },
-        {
-         "t": "li",
-         "x": "Deposition of C3b on"
-        },
-        {
-         "t": "li",
-         "x": "Initiation"
-        },
-        {
-         "t": "li",
-         "x": "complex"
-        },
-        {
-         "t": "li",
-         "x": "pathogen surface"
-        },
-        {
-         "t": "li",
-         "x": "microbial surface"
-        },
-        {
-         "t": "li",
-         "x": "Role of"
-        },
-        {
-         "t": "li",
-         "x": "Needed for initiation"
-        },
-        {
-         "t": "li",
-         "x": "Have no role"
-        },
-        {
-         "t": "li",
-         "x": "Have no role"
-        },
-        {
-         "t": "li",
-         "x": "antibody"
-        },
-        {
-         "t": "li",
-         "x": "(Activation of C1)"
-        },
-        {
-         "t": "li",
-         "x": "IMMONITY"
+         "x": "IgD: <1% — monomer — acts as an antigen receptor (BCR)."
         }
        ],
-       "written": "Type of\nAcquired (Specific)\nInnate (Non-specific)\nInnate (Non-specific)\nAntigen-antibody\nLectin binding to\nDeposition of C3b on\nInitiation\ncomplex\npathogen surface\nmicrobial surface\nRole of\nNeeded for initiation\nHave no role\nHave no role\nantibody\n(Activation of C1)\nIMMONITY"
-      },
-      {
-       "title": "Immunity to Extracellular Bacteria",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "Pyogenic cocci",
-        "Examples",
-        ". Some enteric bacteria",
-        "Phagocytosis",
-        ". Complement activation",
-        "Innate",
-        "(Alternative pathway)",
-        "Antibodies protect by:",
-        ". Opsonization",
-        ". Agglutination"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Immunity to Extracellular Bacteria"
-        },
-        {
-         "t": "li",
-         "x": "Pyogenic cocci"
-        },
-        {
-         "t": "li",
-         "x": "Examples"
-        },
-        {
-         "t": "li",
-         "x": ". Some enteric bacteria"
-        },
-        {
-         "t": "li",
-         "x": "Phagocytosis"
-        },
-        {
-         "t": "li",
-         "x": ". Complement activation"
-        },
-        {
-         "t": "li",
-         "x": "Innate"
-        },
-        {
-         "t": "li",
-         "x": "(Alternative pathway)"
-        },
-        {
-         "t": "li",
-         "x": "Antibodies protect by:"
-        },
-        {
-         "t": "li",
-         "x": ". Opsonization"
-        },
-        {
-         "t": "li",
-         "x": ". Agglutination"
-        },
-        {
-         "t": "li",
-         "x": "Humoral"
-        },
-        {
-         "t": "li",
-         "x": ". Neutralization"
-        },
-        {
-         "t": "li",
-         "x": "immune"
-        },
-        {
-         "t": "li",
-         "x": "Complement activation"
-        },
-        {
-         "t": "li",
-         "x": "response"
-        },
-        {
-         "t": "li",
-         "x": "— Classical pathway"
-        },
-        {
-         "t": "li",
-         "x": "Bacteria are internalized by APCs"
-        },
-        {
-         "t": "li",
-         "x": "— Presented to CD4T helper cells"
-        },
-        {
-         "t": "li",
-         "x": "T-Cell"
-        },
-        {
-         "t": "li",
-         "x": "— T helper is activated"
-        },
-        {
-         "t": "li",
-         "x": "response"
-        },
-        {
-         "t": "li",
-         "x": "— Release cytokines"
-        }
-       ],
-       "written": "Pyogenic cocci\nExamples\n. Some enteric bacteria\nPhagocytosis\n. Complement activation\nInnate\n(Alternative pathway)\nAntibodies protect by:\n. Opsonization\n. Agglutination\nHumoral\n. Neutralization\nimmune\nComplement activation\nresponse\n— Classical pathway\nBacteria are internalized by APCs\n— Presented to CD4T helper cells\nT-Cell\n— T helper is activated\nresponse\n— Release cytokines"
-      },
-      {
-       "title": "▪ Inappropriate immune responses to certain Ags → Tissue damage",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "a 1 contact induces immune response (Sensitization)"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "▪ Inappropriate immune responses to certain Ags → Tissue damage"
-        },
-        {
-         "t": "li",
-         "x": "a 1 contact induces immune response (Sensitization)"
-        }
-       ],
-       "written": "a 1 contact induces immune response (Sensitization)"
-      },
-      {
-       "title": "▪ lgE-mediated exaggerated immune response to environmental Ags → (Allergens)",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        ". Occur in hypersensitivity (Not during autoimmune disease or graft rejection)"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "▪ lgE-mediated exaggerated immune response to environmental Ags → (Allergens)"
-        },
-        {
-         "t": "li",
-         "x": ". Occur in hypersensitivity (Not during autoimmune disease or graft rejection)"
-        }
-       ],
-       "written": ". Occur in hypersensitivity (Not during autoimmune disease or graft rejection)"
-      },
-      {
-       "title": "A. Mechanism:",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "© Sensitization phase (First exposure):"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "A. Mechanism:"
-        },
-        {
-         "t": "li",
-         "x": "© Sensitization phase (First exposure):"
-        }
-       ],
-       "written": "© Sensitization phase (First exposure):"
-      },
-      {
-       "title": "▪ Certain individuals → respond to certain Ags (Allergens) by forming",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "large amounts of IgE"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "▪ Certain individuals → respond to certain Ags (Allergens) by forming"
-        },
-        {
-         "t": "li",
-         "x": "large amounts of IgE"
-        }
-       ],
-       "written": "large amounts of IgE"
-      },
-      {
-       "title": "▪ TH2 cells produce IL-4 → Class switching from lgM to lgE → High",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "levels of allergen-specific IgE",
-        "IgE binds to Fe receptors on mast cells & basophils, sensitizing them",
-        "Effector phase (Re-exposure to the same allergen):",
-        ". Allergen binds & cross-links IgE on sensitized mast cells",
-        "This triggers mast cell degranulation and release of mediators:"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "▪ TH2 cells produce IL-4 → Class switching from lgM to lgE → High"
-        },
-        {
-         "t": "li",
-         "x": "levels of allergen-specific IgE"
-        },
-        {
-         "t": "li",
-         "x": "IgE binds to Fe receptors on mast cells & basophils, sensitizing them"
-        },
-        {
-         "t": "li",
-         "x": "Effector phase (Re-exposure to the same allergen):"
-        },
-        {
-         "t": "li",
-         "x": ". Allergen binds & cross-links IgE on sensitized mast cells"
-        },
-        {
-         "t": "li",
-         "x": "This triggers mast cell degranulation and release of mediators:"
-        }
-       ],
-       "written": "levels of allergen-specific IgE\nIgE binds to Fe receptors on mast cells & basophils, sensitizing them\nEffector phase (Re-exposure to the same allergen):\n. Allergen binds & cross-links IgE on sensitized mast cells\nThis triggers mast cell degranulation and release of mediators:"
-      },
-      {
-       "title": "▪ Late phase (5-6 hrs after exposure) → Newly synthesized mediators",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "as LTs & PGs"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "▪ Late phase (5-6 hrs after exposure) → Newly synthesized mediators"
-        },
-        {
-         "t": "li",
-         "x": "as LTs & PGs"
-        }
-       ],
-       "written": "as LTs & PGs"
-      },
-      {
-       "title": "B. Clinical Forms:",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "© Systemic anaphylaxis:"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "B. Clinical Forms:"
-        },
-        {
-         "t": "li",
-         "x": "© Systemic anaphylaxis:"
-        }
-       ],
-       "written": "© Systemic anaphylaxis:"
-      },
-      {
-       "title": "▪ The most severe form of type I HSR → Severe bronchoconstriction &",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "hypotension (shock)",
-        ". May occur due to previous sensitization by foreign antigens as:",
-        "° Antitoxic serum prepared in animals",
-        "Drugs as penicillin",
-        "Localized anaphylaxis (Atopy):",
-        ". Symptoms are localized in one organ or system"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "▪ The most severe form of type I HSR → Severe bronchoconstriction &"
-        },
-        {
-         "t": "li",
-         "x": "hypotension (shock)"
-        },
-        {
-         "t": "li",
-         "x": ". May occur due to previous sensitization by foreign antigens as:"
-        },
-        {
-         "t": "li",
-         "x": "° Antitoxic serum prepared in animals"
-        },
-        {
-         "t": "li",
-         "x": "Drugs as penicillin"
-        },
-        {
-         "t": "li",
-         "x": "Localized anaphylaxis (Atopy):"
-        },
-        {
-         "t": "li",
-         "x": ". Symptoms are localized in one organ or system"
-        }
-       ],
-       "written": "hypotension (shock)\n. May occur due to previous sensitization by foreign antigens as:\n° Antitoxic serum prepared in animals\nDrugs as penicillin\nLocalized anaphylaxis (Atopy):\n. Symptoms are localized in one organ or system"
-      },
-      {
-       "title": "Immunity to Intracellular Bacteria",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "M. tuberculosis",
-        "M. leprae",
-        "Usually ineffective as I.C. bacteria are",
-        "resistant to degradation within phagocytes",
-        "NK cells > produce IFN-y > Activates",
-        "macrophages to kill I.C. M.O.",
-        "IC. bacteria are inaccessible to Abs",
-        "— No role",
-        "IC. bacteria induce TH1 responses",
-        "— Release IFN-y"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Immunity to Intracellular Bacteria"
-        },
-        {
-         "t": "li",
-         "x": "M. tuberculosis"
-        },
-        {
-         "t": "li",
-         "x": "M. leprae"
-        },
-        {
-         "t": "li",
-         "x": "Usually ineffective as I.C. bacteria are"
-        },
-        {
-         "t": "li",
-         "x": "resistant to degradation within phagocytes"
-        },
-        {
-         "t": "li",
-         "x": "NK cells > produce IFN-y > Activates"
-        },
-        {
-         "t": "li",
-         "x": "macrophages to kill I.C. M.O."
-        },
-        {
-         "t": "li",
-         "x": "IC. bacteria are inaccessible to Abs"
-        },
-        {
-         "t": "li",
-         "x": "— No role"
-        },
-        {
-         "t": "li",
-         "x": "IC. bacteria induce TH1 responses"
-        },
-        {
-         "t": "li",
-         "x": "— Release IFN-y"
-        },
-        {
-         "t": "li",
-         "x": "— Activates macrophages"
-        },
-        {
-         "t": "li",
-         "x": "— Kill intracellular organisms"
-        },
-        {
-         "t": "li",
-         "x": "(3)"
-        }
-       ],
-       "written": "M. tuberculosis\nM. leprae\nUsually ineffective as I.C. bacteria are\nresistant to degradation within phagocytes\nNK cells > produce IFN-y > Activates\nmacrophages to kill I.C. M.O.\nIC. bacteria are inaccessible to Abs\n— No role\nIC. bacteria induce TH1 responses\n— Release IFN-y\n— Activates macrophages\n— Kill intracellular organisms\n(3)"
-      },
-      {
-       "title": "HYPERSENSITIVITY REACTIONS",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        ": a am",
-        "NK cells — Kill virus-infected cells early in infection",
-        "— Produced by infected cells\"",
-        "— Limit viral replication and spread.",
-        "Mainly # free viruses before entering cells",
-        ". Antibody functions:",
-        ". Neutralization",
-        "e Opsonization",
-        ": Important antibody types:",
-        ". IgA: Protects mucosal surfaces"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "HYPERSENSITIVITY REACTIONS"
-        },
-        {
-         "t": "li",
-         "x": ": a am"
-        },
-        {
-         "t": "li",
-         "x": "NK cells — Kill virus-infected cells early in infection"
-        },
-        {
-         "t": "li",
-         "x": "— Produced by infected cells\""
-        },
-        {
-         "t": "li",
-         "x": "— Limit viral replication and spread."
-        },
-        {
-         "t": "li",
-         "x": "Mainly # free viruses before entering cells"
-        },
-        {
-         "t": "li",
-         "x": ". Antibody functions:"
-        },
-        {
-         "t": "li",
-         "x": ". Neutralization"
-        },
-        {
-         "t": "li",
-         "x": "e Opsonization"
-        },
-        {
-         "t": "li",
-         "x": ": Important antibody types:"
-        },
-        {
-         "t": "li",
-         "x": ". IgA: Protects mucosal surfaces"
-        },
-        {
-         "t": "li",
-         "x": ". IgM & IgG: In blood # Circulating viruses"
-        },
-        {
-         "t": "li",
-         "x": "Cytotoxic T cells (TC):"
-        },
-        {
-         "t": "li",
-         "x": ". Main defense against virus-infected cells"
-        },
-        {
-         "t": "li",
-         "x": "Kill infected cells before new virions released"
-        },
-        {
-         "t": "li",
-         "x": "Helper T cells (TH1 ):"
-        },
-        {
-         "t": "li",
-         "x": ". Secretes IL-2 and IFN-y"
-        }
-       ],
-       "written": ": a am\nNK cells — Kill virus-infected cells early in infection\n— Produced by infected cells\"\n— Limit viral replication and spread.\nMainly # free viruses before entering cells\n. Antibody functions:\n. Neutralization\ne Opsonization\n: Important antibody types:\n. IgA: Protects mucosal surfaces\n. IgM & IgG: In blood # Circulating viruses\nCytotoxic T cells (TC):\n. Main defense against virus-infected cells\nKill infected cells before new virions released\nHelper T cells (TH1 ):\n. Secretes IL-2 and IFN-y"
-      },
-      {
-       "title": "Type I: Immediate (Anaphylactic) Hypersenstivity",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "Symptoms: Bronchial asthma, urticaria, conjunctivitis, Gl symptoms",
-        "or allergic rhinitiss"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Type I: Immediate (Anaphylactic) Hypersenstivity"
-        },
-        {
-         "t": "li",
-         "x": "Symptoms: Bronchial asthma, urticaria, conjunctivitis, Gl symptoms"
-        },
-        {
-         "t": "li",
-         "x": "or allergic rhinitiss"
-        }
-       ],
-       "written": "Symptoms: Bronchial asthma, urticaria, conjunctivitis, Gl symptoms\nor allergic rhinitiss"
-      },
-      {
-       "title": "▪ Skin test: Positive cases → Wheal & flare reaction within 15-25 minutes",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "Measurement of levels of total IgE & IgE specific for a particular allergen"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "▪ Skin test: Positive cases → Wheal & flare reaction within 15-25 minutes"
-        },
-        {
-         "t": "li",
-         "x": "Measurement of levels of total IgE & IgE specific for a particular allergen"
-        }
-       ],
-       "written": "Measurement of levels of total IgE & IgE specific for a particular allergen"
-      },
-      {
-       "title": "D. Therapeutic Measures:",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "oO Management of anaphylactic shock:"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "D. Therapeutic Measures:"
-        },
-        {
-         "t": "li",
-         "x": "oO Management of anaphylactic shock:"
-        }
-       ],
-       "written": "oO Management of anaphylactic shock:"
-      },
-      {
-       "title": "▪Emergency → Must be dealt with immediately by administration of:",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "e Adrenaline e Corticosteroids . Oxygen inhalation",
-        "@ Management of Atopy:",
-        ". Avoidance of allergen",
-        "Specific immunotherapy (Desensitization):",
-        "Administration of gradually increasing doses of allergen over time"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "▪Emergency → Must be dealt with immediately by administration of:"
-        },
-        {
-         "t": "li",
-         "x": "e Adrenaline e Corticosteroids . Oxygen inhalation"
-        },
-        {
-         "t": "li",
-         "x": "@ Management of Atopy:"
-        },
-        {
-         "t": "li",
-         "x": ". Avoidance of allergen"
-        },
-        {
-         "t": "li",
-         "x": "Specific immunotherapy (Desensitization):"
-        },
-        {
-         "t": "li",
-         "x": "Administration of gradually increasing doses of allergen over time"
-        }
-       ],
-       "written": "e Adrenaline e Corticosteroids . Oxygen inhalation\n@ Management of Atopy:\n. Avoidance of allergen\nSpecific immunotherapy (Desensitization):\nAdministration of gradually increasing doses of allergen over time"
-      },
-      {
-       "title": "→ Shifting I.R. from TH2 to Th1 → Down-regulation of lgE",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "Drugs:",
-        "e Antihistaminics, corticosteroids and anti-leukotrienes",
-        "Monoclonal anti-IgE antibodies"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "→ Shifting I.R. from TH2 to Th1 → Down-regulation of lgE"
-        },
-        {
-         "t": "li",
-         "x": "Drugs:"
-        },
-        {
-         "t": "li",
-         "x": "e Antihistaminics, corticosteroids and anti-leukotrienes"
-        },
-        {
-         "t": "li",
-         "x": "Monoclonal anti-IgE antibodies"
-        }
-       ],
-       "written": "Drugs:\ne Antihistaminics, corticosteroids and anti-leukotrienes\nMonoclonal anti-IgE antibodies"
-      },
-      {
-       "title": "A. About:",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "Mediated by IgG or IgM antibodies directed # cell bound Ags",
-        "This antigen may be:",
-        ". Naturally present on cell surface",
-        ". Attached to the cell as haptens",
-        "This cell may then undergo one of the following:",
-        "Cell destruction: Antibody binding leads to elimination of target cells",
-        "Functional alteration (Without cell death):"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "A. About:"
-        },
-        {
-         "t": "li",
-         "x": "Mediated by IgG or IgM antibodies directed # cell bound Ags"
-        },
-        {
-         "t": "li",
-         "x": "This antigen may be:"
-        },
-        {
-         "t": "li",
-         "x": ". Naturally present on cell surface"
-        },
-        {
-         "t": "li",
-         "x": ". Attached to the cell as haptens"
-        },
-        {
-         "t": "li",
-         "x": "This cell may then undergo one of the following:"
-        },
-        {
-         "t": "li",
-         "x": "Cell destruction: Antibody binding leads to elimination of target cells"
-        },
-        {
-         "t": "li",
-         "x": "Functional alteration (Without cell death):"
-        }
-       ],
-       "written": "Mediated by IgG or IgM antibodies directed # cell bound Ags\nThis antigen may be:\n. Naturally present on cell surface\n. Attached to the cell as haptens\nThis cell may then undergo one of the following:\nCell destruction: Antibody binding leads to elimination of target cells\nFunctional alteration (Without cell death):"
-      },
-      {
-       "title": "B. Examples:",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "Blood group (ABO or Rh) incompatibility",
-        "Drug reaction",
-        "Neutrophils:",
-        ". Most important cells against fungal infections",
-        "Kill fungi by phagocytosis & release fungicidals |",
-        ". Neutropenia > t risk to fungal infections",
-        ". Macrophages",
-        "Antibodies are produced against fungi",
-        "Have limited or no major protective role",
-        "Main protective mechanism"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "B. Examples:"
-        },
-        {
-         "t": "li",
-         "x": "Blood group (ABO or Rh) incompatibility"
-        },
-        {
-         "t": "li",
-         "x": "Drug reaction"
-        },
-        {
-         "t": "li",
-         "x": "Neutrophils:"
-        },
-        {
-         "t": "li",
-         "x": ". Most important cells against fungal infections"
-        },
-        {
-         "t": "li",
-         "x": "Kill fungi by phagocytosis & release fungicidals |"
-        },
-        {
-         "t": "li",
-         "x": ". Neutropenia > t risk to fungal infections"
-        },
-        {
-         "t": "li",
-         "x": ". Macrophages"
-        },
-        {
-         "t": "li",
-         "x": "Antibodies are produced against fungi"
-        },
-        {
-         "t": "li",
-         "x": "Have limited or no major protective role"
-        },
-        {
-         "t": "li",
-         "x": "Main protective mechanism"
-        }
-       ],
-       "written": "Blood group (ABO or Rh) incompatibility\nDrug reaction\nNeutrophils:\n. Most important cells against fungal infections\nKill fungi by phagocytosis & release fungicidals |\n. Neutropenia > t risk to fungal infections\n. Macrophages\nAntibodies are produced against fungi\nHave limited or no major protective role\nMain protective mechanism"
-      },
-      {
-       "title": "Immunity to Fungi",
-       "page": 1,
-       "pageImg": "pages/c813/p1.webp",
-       "points": [
-        "Autoimmune diseases",
-        "Graft rejection"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Immunity to Fungi"
-        },
-        {
-         "t": "li",
-         "x": "Autoimmune diseases"
-        },
-        {
-         "t": "li",
-         "x": "Graft rejection"
-        }
-       ],
-       "written": "Autoimmune diseases\nGraft rejection"
+       "q": "إيه دور IgE وIgD؟",
+       "ans": "IgE: very trace amount, monomer, important role in Type I hypersensitivity (allergy) and against parasite infections. IgD: <1%, monomer, acts as an antigen receptor (BCR).",
+       "written": "IgE: very trace amount, monomer, important role in Type I hypersensitivity (allergy) and against parasite infections. IgD: <1%, monomer, acts as an antigen receptor (BCR).",
+       "hy": false
       }
      ]
     },
