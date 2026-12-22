@@ -27,8 +27,14 @@
     clearTimeout(saveT);
     saveT = setTimeout(function () {
       try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+      if (window.CRUNCH_ONSAVE) { try { window.CRUNCH_ONSAVE(); } catch (e) {} }
     }, 120);
   }
+  window.CRUNCH_SNAPSHOT = function () {
+    var done = [];
+    allSections().forEach(function (x) { if (S.done[x.key]) done.push(x.key); });
+    return { done: done, total: allSections().length, known: Object.keys(S.known || {}).length };
+  };
 
   /* ---------------- data helpers ---------------- */
   function books() { return (DATA.books || []).filter(Boolean); }

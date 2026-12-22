@@ -280,3 +280,22 @@ mark{background:var(--goldsoft);color:var(--gold2);padding:0 3px;border-radius:4
   .ovcard{border:0;max-height:none}
   body{background:#fff;color:#000}
 }
+
+/* ---------- account / friends ---------- */
+.accform{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.accform label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted);font-weight:700}
+.accmsg{font-size:12.5px;color:var(--muted);margin-top:6px}
+.accmsg.bad{color:var(--bad)}
+.accme{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.accme img{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card2)}
+.accme div{flex:1;display:flex;flex-direction:column}
+.acch{font-size:13px;color:var(--gold);margin:6px 0 10px}
+.avrow{display:flex;gap:6px;overflow-x:auto;padding:2px 0}
+.avpick{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:2px solid transparent;background:var(--card2);padding:0;cursor:pointer;overflow:hidden}
+.avpick img{width:100%;height:100%;display:block}
+.avpick.on{border-color:var(--gold)}
+.frrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.frrow img{width:38px;height:38px;border-radius:50%;background:var(--card2)}
+.frrow div{flex:1;display:flex;flex-direction:column;min-width:0}
+.frrow b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frrow .btn{padding:7px 12px;font-size:12.5px}
