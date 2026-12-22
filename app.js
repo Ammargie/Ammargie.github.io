@@ -190,37 +190,42 @@
       (s.page ? ' · ص ' + s.page : '') + (S.done[key] ? ' · ✓' : '');
     setHash();
 
-    /* content pane */
+    /* content pane — a page reader, like a PDF */
     var sid0 = s.id || key;
     var hidden = !!(S.hide && S.hide[sid0]);
+    var pageSecs = ss;
     var html = '';
+    html += '<div class="reader">';
+    html += '<div class="pagewrap' + (hidden ? ' covered' : '') + '" id="pagewrap">';
     if (s.pageImg) {
       var hs = (s.hotspots || []).map(function (b, i) {
         return '<button class="hot" style="left:' + b.x + '%;top:' + b.y + '%;width:' + b.w + '%;height:' + b.h + '%" data-hot="' + i + '" aria-label="سؤال"></button>';
       }).join('');
-      html += '<div class="pwrap' + (hidden ? ' covered' : '') + '">' +
-        '<img class="pimg" src="' + esc(s.pageImg) + '" alt="' + esc(s.title || 'page') + '" loading="lazy" decoding="async">' +
-        hs + '<a class="pzoomlink" href="' + esc(s.pageImg) + '" target="_blank" rel="noopener">تكبير</a></div>';
-    }
-    html += '<div class="sec-eyebrow">' + esc(b.title || '') + '</div>';
-    html += '<h2 class="sec-title" dir="auto">' + esc(s.title || ('جزئية ' + (S.sec + 1))) + '</h2>';
-    if (s.src && s.src.length) {
-      html += '<div class="srclabel">📖 من الكتاب — المصدر</div>';
-      html += '<div class="blocks' + (hidden ? ' covered' : '') + '" id="kara">' + s.src.map(function (x) {
-        return '<p>' + words(x) + '</p>';
-      }).join('') + '</div>';
+      html += '<div class="pimgbox" id="pimgbox"><img class="pimg" src="' + esc(s.pageImg) + '" alt="page" decoding="async">' + hs + '</div>';
+      html += '<div class="zoombar">' +
+        '<button class="zbtn" data-zoom="out" aria-label="تصغير">−</button>' +
+        '<button class="zbtn" data-zoom="in" aria-label="تكبير">+</button>' +
+        '<button class="zbtn" data-zoom="fit" aria-label="ملء العرض">⤢</button>' +
+        '</div>';
     } else {
-      html += '<div class="blocks">' + renderBlocks(s) + '</div>';
+      html += '<div class="empty">مفيش صورة للصفحة دي.</div>';
     }
-    if (s.ar) {
-      html += '<div class="arlabel">💬 شرح مبسط — إضافة من عندنا (مش من الكتاب)</div>';
-      html += '<div class="arexplain' + (hidden ? ' covered' : '') + '">' + esc(s.ar) + '</div>';
-    }
+    html += '</div>';
+    html += '<div class="pagebar"><span>صفحة ' + (s.page || '—') + '</span>' +
+      '<span class="meta">' + (S.sec + 1) + ' / ' + pageSecs.length + ' جزئية في الصفحة</span></div>';
+    html += '<div class="secchips">' + pageSecs.map(function (x, i) {
+      var sidc = x.id || secKey(b.id, c.id, i);
+      return '<button class="secchip' + (i === S.sec ? ' on' : '') + (S.done[sidc] ? ' done' : '') + '" data-sec="' + i + '">' +
+        esc((x.title || ('جزئية ' + (i + 1))).slice(0, 42)) + '</button>';
+    }).join('') + '</div>';
+    html += '<button class="btn primary openbox" id="openBox">🛠 أدوات الجزئية — «' +
+      esc((s.title || '').slice(0, 38)) + '»</button>';
     html += '<div class="credits">' +
       '<img src="icons/hesham.jpg" alt="Dr. Hesham Esmat">' +
       '<div><b>Dr. Hesham Esmat · Zatoona — Module 311</b>' +
       '<span>المحتوى منقول من كتاب د. هشام عصمت، والحقوق محفوظة له. الموقع أداة مذاكرة شخصية وليس بديلًا عن الكتاب.</span></div>' +
       '</div>';
+    html += '</div>';
     $('#paneContent').innerHTML = html;
     $$('#paneContent [data-hot]').forEach(function (el) {
       el.addEventListener('click', function () {
@@ -228,14 +233,31 @@
         if (bx) showHot(s);
       });
     });
+    $$('#paneContent [data-sec]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        S.sec = +el.dataset.sec; save(); renderSection(); openSheet();
+      });
+    });
+    var ob = $('#openBox');
+    if (ob) ob.addEventListener('click', openSheet);
+    var zl = 1;
+    $$('#paneContent [data-zoom]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var box = $('#pimgbox');
+        if (!box) return;
+        var mode = el.dataset.zoom;
+        if (mode === 'in') zl = Math.min(4, zl + 0.35);
+        else if (mode === 'out') zl = Math.max(1, zl - 0.35);
+        else zl = 1;
+        box.style.width = (zl * 100) + '%';
+      });
+    });
 
     /* box pane */
     var box = renderBox(b, c, s, key);
-    $('#paneBox').innerHTML = box;
     $('#sheetBody').innerHTML = box;
     $('#sheetTitle').textContent = s.title || 'الصندوق';
     $('#sheetTitle').setAttribute('dir','auto');
-    wireBox($('#paneBox'), b, c, s, key);
     wireBox($('#sheetBody'), b, c, s, key);
     renderProgress();
   }
@@ -744,7 +766,7 @@
     $('#backChaps').addEventListener('click', closeChapter);
     $('#prevSec').addEventListener('click', function () { step(-1); });
     $('#nextSec').addEventListener('click', function () { step(1); });
-    $('#mContent').addEventListener('click', function () { closeSheet(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    var mcEl = $('#mContent'); if (mcEl) mcEl.addEventListener('click', function () { closeSheet(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     $('#mBox').addEventListener('click', openSheet);
     $('#sheetClose').addEventListener('click', closeSheet);
     $('#sheetWrap').addEventListener('click', function (e) { if (e.target.id === 'sheetWrap') closeSheet(); });
@@ -765,6 +787,19 @@
       if (S.tab !== 'written' || $('#chapterView').hidden) return;
       if (e.key === 'ArrowLeft') step(1);
       if (e.key === 'ArrowRight') step(-1);
+    });
+    window.addEventListener('hashchange', function () {
+      readHash();
+      renderBooks(); renderChapters();
+      if (S.tab === 'practical') { switchTab('practical'); return; }
+      if (S.chap && currentChap()) {
+        document.getElementById('chapterList').hidden = true;
+        document.getElementById('chapterView').hidden = false;
+        renderSection();
+      } else {
+        document.getElementById('chapterView').hidden = true;
+        document.getElementById('chapterList').hidden = false;
+      }
     });
     document.addEventListener('visibilitychange', function () { if (document.hidden) stopSpeak(); });
 
