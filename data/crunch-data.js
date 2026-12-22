@@ -2032,782 +2032,934 @@ window.CRUNCH = {
      "title": "Sheet 2 — CH 8–13",
      "sections": [
       {
-       "title": "▪ Antibodies bind to soluble antigens → immune complexes",
-       "page": 2,
-       "pageImg": "pages/c813/p2.webp",
-       "points": [
-        "Normally, complexes are cleared by RES (macrophages)",
-        "Small soluble immune complexes may form (If there is Ag excess)"
-       ],
-       "blocks": [
+       "hotspots": [
         {
-         "t": "h",
-         "x": "▪ Antibodies bind to soluble antigens → immune complexes"
+         "x": 5.833,
+         "y": 15.198,
+         "w": 21.985,
+         "h": 1.713
         },
         {
-         "t": "li",
-         "x": "Normally, complexes are cleared by RES (macrophages)"
+         "x": 5.833,
+         "y": 16.683,
+         "w": 21.241,
+         "h": 1.654
         },
         {
-         "t": "li",
-         "x": "Small soluble immune complexes may form (If there is Ag excess)"
+         "x": 5.833,
+         "y": 19.766,
+         "w": 25.438,
+         "h": 1.635
         }
        ],
-       "written": "Normally, complexes are cleared by RES (macrophages)\nSmall soluble immune complexes may form (If there is Ag excess)"
-      },
-      {
-       "title": "B. Mechanism:",
+       "id": "c813s2-t3-about",
+       "title": "Type III hypersensitivity — immune complexes (about)",
        "page": 2,
        "pageImg": "pages/c813/p2.webp",
        "points": [
-        "Soluble immune complex formation: Formed of antigen and IgG or IgM",
-        "Deposition: These complexes deposit on vascular basement membrane",
-        "8 Complement activation:",
-        ". Release of C3a & C5a (Anaphylatoxins):",
-        "e ++ Histamine"
+        "Antibodies bind to soluble antigens → immune complexes.",
+        "Normally, complexes are cleared by RES (macrophages).",
+        "Small soluble immune complexes may form (if there is Ag excess).",
+        "→ Escape phagocytosis → Deposited in tissues (joints & kidneys) → Tissue damage."
        ],
+       "src": [
+        "Antibodies bind to soluble antigens → immune complexes.",
+        "Normally, complexes are cleared by RES (macrophages).",
+        "Small soluble immune complexes may form (if there is Ag excess).",
+        "→ Escape phagocytosis → Deposited in tissues (joints & kidneys) → Tissue damage."
+       ],
+       "ar": "في النوع الثالث المشكلة مش في الجسم المضاد نفسه ولا في الخلية، المشكلة في «المعقّد» اللي بيتكوّن لما الجسم المضاد يرتبط بأنتيجين سايب (مش على سطح خلية). الطبيعي إن جهاز البلاعم (RES) بيشيل المعقّدات دي، لكن لو الأنتيجين زايد بيتكوّن معقّد صغير سايب، والمعقّد الصغير بيفلت من البلعمة ويروح يترسّب في الأوعية الدموية بتاعة المفاصل والكلى، وهناك بيعمل تلف في الأنسجة.",
+       "mn": "«معقّد صغير + أنتيجين زايد = بيروح للكلى والمفاصل» — الكبير بيتاكل، الصغير بيرسّب",
        "blocks": [
         {
          "t": "h",
-         "x": "B. Mechanism:"
+         "x": "Type III hypersensitivity — immune complexes (about)"
         },
         {
          "t": "li",
-         "x": "Soluble immune complex formation: Formed of antigen and IgG or IgM"
+         "x": "Antibodies bind to soluble antigens → immune complexes."
         },
         {
          "t": "li",
-         "x": "Deposition: These complexes deposit on vascular basement membrane"
+         "x": "Normally, complexes are cleared by RES (macrophages)."
         },
         {
          "t": "li",
-         "x": "8 Complement activation:"
+         "x": "Small soluble immune complexes may form (if there is Ag excess)."
         },
         {
          "t": "li",
-         "x": ". Release of C3a & C5a (Anaphylatoxins):"
-        },
-        {
-         "t": "li",
-         "x": "e ++ Histamine"
+         "x": "→ Escape phagocytosis → Deposited in tissues (joints & kidneys) → Tissue damage."
         }
        ],
-       "written": "Soluble immune complex formation: Formed of antigen and IgG or IgM\nDeposition: These complexes deposit on vascular basement membrane\n8 Complement activation:\n. Release of C3a & C5a (Anaphylatoxins):\ne ++ Histamine"
+       "q": "علّل: ترسّب المعقّدات المناعية في الأنسجة في فرط الحساسية من النوع الثالث.",
+       "ans": "Antibodies bind to soluble antigens forming immune complexes. Normally complexes are cleared by RES (macrophages), but small soluble immune complexes may form if there is Ag excess; they escape phagocytosis, get deposited in tissues (joints & kidneys) and cause tissue damage.",
+       "written": "Antibodies bind to soluble antigens forming immune complexes. Normally complexes are cleared by RES (macrophages), but small soluble immune complexes may form if there is Ag excess; they escape phagocytosis, get deposited in tissues (joints & kidneys) and cause tissue damage.",
+       "hy": false
       },
       {
-       "title": "C. Examples:",
-       "page": 2,
-       "pageImg": "pages/c813/p2.webp",
-       "points": [
-        "0 Serum Sickness:",
-        "Systemic reaction caused by immune complexes",
-        "Formed after injection of:",
-        "Large amount of foreign serum",
-        "(Horse anti-tetanic or anti-diphtheritic serum)",
-        "° Drugs (Penicillin)",
-        ". Manifestations:",
-        "e Fever, urticaria, arthralgia, lymphadenopathy & splenomegaly.",
-        "© Arthus reaction:",
-        "Local immune complex disease due to repeated S.C. injection of a low"
-       ],
-       "blocks": [
+       "hotspots": [
         {
-         "t": "h",
-         "x": "C. Examples:"
+         "x": 5.833,
+         "y": 24.256,
+         "w": 26.989,
+         "h": 1.517
         },
         {
-         "t": "li",
-         "x": "0 Serum Sickness:"
+         "x": 5.833,
+         "y": 25.741,
+         "w": 27.113,
+         "h": 1.517
         },
         {
-         "t": "li",
-         "x": "Systemic reaction caused by immune complexes"
+         "x": 5.833,
+         "y": 27.226,
+         "w": 10.086,
+         "h": 1.517
         },
         {
-         "t": "li",
-         "x": "Formed after injection of:"
-        },
-        {
-         "t": "li",
-         "x": "Large amount of foreign serum"
-        },
-        {
-         "t": "li",
-         "x": "(Horse anti-tetanic or anti-diphtheritic serum)"
-        },
-        {
-         "t": "li",
-         "x": "° Drugs (Penicillin)"
-        },
-        {
-         "t": "li",
-         "x": ". Manifestations:"
-        },
-        {
-         "t": "li",
-         "x": "e Fever, urticaria, arthralgia, lymphadenopathy & splenomegaly."
-        },
-        {
-         "t": "li",
-         "x": "© Arthus reaction:"
-        },
-        {
-         "t": "li",
-         "x": "Local immune complex disease due to repeated S.C. injection of a low"
-        },
-        {
-         "t": "li",
-         "x": "dose of foreign antigen as insulin & rabies vaccine"
-        },
-        {
-         "t": "li",
-         "x": "8 Post-streptococcal glomerulonephritis"
-        },
-        {
-         "t": "li",
-         "x": "Autoimmune diseases: Systemic lupus erythematosus (SLE)"
+         "x": 5.833,
+         "y": 31.637,
+         "w": 23.709,
+         "h": 1.713
         }
        ],
-       "written": "0 Serum Sickness:\nSystemic reaction caused by immune complexes\nFormed after injection of:\nLarge amount of foreign serum\n(Horse anti-tetanic or anti-diphtheritic serum)\n° Drugs (Penicillin)\n. Manifestations:\ne Fever, urticaria, arthralgia, lymphadenopathy & splenomegaly.\n© Arthus reaction:\nLocal immune complex disease due to repeated S.C. injection of a low\ndose of foreign antigen as insulin & rabies vaccine\n8 Post-streptococcal glomerulonephritis\nAutoimmune diseases: Systemic lupus erythematosus (SLE)"
-      },
-      {
-       "title": "▪ Main cell involved → Activated T lymphocyte (Mainly TH1)",
+       "id": "c813s2-t3-mech",
+       "title": "Type III — mechanism: deposition & complement",
        "page": 2,
        "pageImg": "pages/c813/p2.webp",
        "points": [
-        "Antibodies & histamine play no role in this type."
+        "Soluble immune complex formation: formed of antigen and IgG or IgM.",
+        "Deposition: these complexes deposit on vascular basement membrane.",
+        "Complement activation → release of C3a & C5a (anaphylatoxins) → histamine.",
+        "C5a recruits neutrophils → release lysosomal enzymes → damage basement membrane."
        ],
+       "src": [
+        "Soluble immune complex formation: formed of antigen and IgG or IgM.",
+        "Deposition: these complexes deposit on vascular basement membrane.",
+        "Complement activation → release of C3a & C5a (anaphylatoxins) → histamine.",
+        "C5a recruits neutrophils → release lysosomal enzymes → damage basement membrane."
+       ],
+       "ar": "الميكانيزم أربع خطوات: (1) تكوين المعقّد من الأنتيجين مع IgG أو IgM، (2) ترسّبه على الغشاء القاعدي للأوعية، (3) تنشيط المكمّل فيطلع C3a وC5a (أنافيلاتوكسين) اللي بيحرّر الهيستامين، (4) C5a بيجذب النيتروفيلز اللي بتفرز إنزيماتها الليسوسومية فتكسر الغشاء القاعدي. يعني التلف مش من المعقّد لوحده، لكن من المكمّل والنيتروفيل.",
+       "mn": "«تكوين ← ترسّب ← مكمّل (C3a/C5a) ← نيتروفيل» — أربع خطوات بالترتيب",
        "blocks": [
         {
          "t": "h",
-         "x": "▪ Main cell involved → Activated T lymphocyte (Mainly TH1)"
+         "x": "Type III — mechanism: deposition & complement"
+        },
+        {
+         "t": "li",
+         "x": "Soluble immune complex formation: formed of antigen and IgG or IgM."
+        },
+        {
+         "t": "li",
+         "x": "Deposition: these complexes deposit on vascular basement membrane."
+        },
+        {
+         "t": "li",
+         "x": "Complement activation → release of C3a & C5a (anaphylatoxins) → histamine."
+        },
+        {
+         "t": "li",
+         "x": "C5a recruits neutrophils → release lysosomal enzymes → damage basement membrane."
+        }
+       ],
+       "q": "اذكر ميكانيزم تلف الأنسجة في فرط الحساسية من النوع الثالث.",
+       "ans": "Soluble immune complex formation (antigen with IgG or IgM) → deposition on vascular basement membrane → complement activation with release of C3a & C5a (anaphylatoxins) and histamine → C5a recruits neutrophils which release lysosomal enzymes that damage the basement membrane.",
+       "written": "Soluble immune complex formation (antigen with IgG or IgM) → deposition on vascular basement membrane → complement activation with release of C3a & C5a (anaphylatoxins) and histamine → C5a recruits neutrophils which release lysosomal enzymes that damage the basement membrane.",
+       "hy": false
+      },
+      {
+       "hotspots": [
+        {
+         "x": 5.833,
+         "y": 48.084,
+         "w": 7.391,
+         "h": 1.517
+        },
+        {
+         "x": 5.833,
+         "y": 54.023,
+         "w": 20.022,
+         "h": 1.517
+        },
+        {
+         "x": 5.833,
+         "y": 58.399,
+         "w": 25.653,
+         "h": 1.654
+        }
+       ],
+       "id": "c813s2-serum-sickness",
+       "title": "Serum sickness — systemic immune complex disease",
+       "page": 2,
+       "pageImg": "pages/c813/p2.webp",
+       "points": [
+        "Serum sickness: systemic reaction caused by immune complexes, formed after injection of a large amount of foreign serum (horse anti-tetanic or anti-diphtheritic serum) or drugs (penicillin).",
+        "Manifestations: fever, urticaria, arthralgia, lymphadenopathy & splenomegaly."
+       ],
+       "src": [
+        "Serum sickness: systemic reaction caused by immune complexes, formed after injection of a large amount of foreign serum (horse anti-tetanic or anti-diphtheritic serum) or drugs (penicillin).",
+        "Manifestations: fever, urticaria, arthralgia, lymphadenopathy & splenomegaly."
+       ],
+       "ar": "داء المصل هو نموذج النوع الثالث الجهازي: بيتكوّن بعد حقن كمية كبيرة من سيرم غريب (زي سيرم التيتانوس أو الدفتيريا من الحصان) أو أدوية زي البنسلين. الأعراض: حرارة، أرتيكاريا (طفح)، وجع مفاصل، تضخم غدد ليمفاوية وتضخم طحال — كلها نتيجة المعقّدات اللي بترسّب.",
+       "mn": "«سيرم حصان + بنسلين = سخونية وطفح ووجع مفاصل وطحال كبير»",
+       "blocks": [
+        {
+         "t": "h",
+         "x": "Serum sickness — systemic immune complex disease"
+        },
+        {
+         "t": "li",
+         "x": "Serum sickness: systemic reaction caused by immune complexes, formed after injection of a large amount of foreign serum (horse anti-tetanic or anti-diphtheritic serum) or drugs (penicillin)."
+        },
+        {
+         "t": "li",
+         "x": "Manifestations: fever, urticaria, arthralgia, lymphadenopathy & splenomegaly."
+        }
+       ],
+       "q": "اذكر أسباب ومظاهر داء المصل (serum sickness).",
+       "ans": "Systemic reaction caused by immune complexes, formed after injection of a large amount of foreign serum (horse anti-tetanic or anti-diphtheritic serum) or drugs (penicillin). Manifestations: fever, urticaria, arthralgia, lymphadenopathy & splenomegaly.",
+       "written": "Systemic reaction caused by immune complexes, formed after injection of a large amount of foreign serum (horse anti-tetanic or anti-diphtheritic serum) or drugs (penicillin). Manifestations: fever, urticaria, arthralgia, lymphadenopathy & splenomegaly.",
+       "hy": false
+      },
+      {
+       "hotspots": [
+        {
+         "x": 5.833,
+         "y": 59.962,
+         "w": 6.973,
+         "h": 1.517
+        },
+        {
+         "x": 5.833,
+         "y": 64.416,
+         "w": 15.395,
+         "h": 1.517
+        },
+        {
+         "x": 5.833,
+         "y": 65.901,
+         "w": 23.131,
+         "h": 1.517
+        }
+       ],
+       "id": "c813s2-arthus-gn-sle",
+       "title": "Arthus reaction, post-streptococcal GN & SLE",
+       "page": 2,
+       "pageImg": "pages/c813/p2.webp",
+       "points": [
+        "Arthus reaction: local immune complex disease due to repeated S.C. injection of a low dose of foreign antigen as insulin & rabies vaccine.",
+        "Post-streptococcal glomerulonephritis.",
+        "Autoimmune diseases: systemic lupus erythematosus (SLE)."
+       ],
+       "src": [
+        "Arthus reaction: local immune complex disease due to repeated S.C. injection of a low dose of foreign antigen as insulin & rabies vaccine.",
+        "Post-streptococcal glomerulonephritis.",
+        "Autoimmune diseases: systemic lupus erythematosus (SLE)."
+       ],
+       "ar": "أمثلة النوع الثالث بتتقسم: (1) تفاعل أرتوس: مرض معقّدات موضعي، بيحصل من حقن تحت الجلد متكرر بجرعة صغيرة من أنتيجين غريب زي الأنسولين أو لقاح السعار — الترسّب موضعي في مكان الحقن. (2) التهاب كبيبات الكلى بعد المكور السُبحي. (3) أمراض المناعة الذاتية زي الذئبة الحمراء (SLE) اللي فيها معقّدات ضد DNA وخلافه.",
+       "mn": "«أرتوس موضعي (أنسولين/سعار) — الكُلى بعد المكور — SLE جهازي»",
+       "blocks": [
+        {
+         "t": "h",
+         "x": "Arthus reaction, post-streptococcal GN & SLE"
+        },
+        {
+         "t": "li",
+         "x": "Arthus reaction: local immune complex disease due to repeated S.C. injection of a low dose of foreign antigen as insulin & rabies vaccine."
+        },
+        {
+         "t": "li",
+         "x": "Post-streptococcal glomerulonephritis."
+        },
+        {
+         "t": "li",
+         "x": "Autoimmune diseases: systemic lupus erythematosus (SLE)."
+        }
+       ],
+       "q": "عدّد أمثلة فرط الحساسية من النوع الثالث.",
+       "ans": "Serum sickness (systemic), Arthus reaction (local immune complex disease due to repeated S.C. injection of a low dose of foreign antigen as insulin & rabies vaccine), post-streptococcal glomerulonephritis and autoimmune diseases as systemic lupus erythematosus (SLE).",
+       "written": "Serum sickness (systemic), Arthus reaction (local immune complex disease due to repeated S.C. injection of a low dose of foreign antigen as insulin & rabies vaccine), post-streptococcal glomerulonephritis and autoimmune diseases as systemic lupus erythematosus (SLE).",
+       "hy": false
+      },
+      {
+       "hotspots": [
+        {
+         "x": 5.721,
+         "y": 72.746,
+         "w": 25.647,
+         "h": 1.707
+        },
+        {
+         "x": 5.721,
+         "y": 74.267,
+         "w": 22.153,
+         "h": 1.707
+        },
+        {
+         "x": 5.721,
+         "y": 77.272,
+         "w": 26.427,
+         "h": 1.707
+        },
+        {
+         "x": 5.721,
+         "y": 75.751,
+         "w": 18.405,
+         "h": 1.654
+        }
+       ],
+       "id": "c813s2-t4-about",
+       "title": "Type IV hypersensitivity — cell mediated (about)",
+       "page": 2,
+       "pageImg": "pages/c813/p2.webp",
+       "points": [
+        "Exaggerated cell mediated immune response → damages host cells.",
+        "Main cell involved → activated T lymphocyte (mainly TH1).",
+        "Antibodies & histamine play no role in this type.",
+        "Response is delayed → starts hours or days after contact with antigen."
+       ],
+       "src": [
+        "Exaggerated cell mediated immune response → damages host cells.",
+        "Main cell involved → activated T lymphocyte (mainly TH1).",
+        "Antibodies & histamine play no role in this type.",
+        "Response is delayed → starts hours or days after contact with antigen."
+       ],
+       "ar": "النوع الرابع خلاوي بحت: استجابة خلوية مبالغ فيها بتضر خلايا الجسم نفسه، والخليّة الأساسية فيه هي الخلية التائية المنشّطة (خصوصًا Th1). مفيش دور للأجسام المضادة ولا للهيستامين — وده الفرق الجوهري عن الأنواع الثلاثة الأولى. وسمّوه «متأخر» لأن الاستجابة بتبدأ بعد ساعات أو أيام من التعرّض للأنتيجين، مش في دقايق.",
+       "mn": "«رابع = خلية Th1، بدون أجسام مضادة، ومتأخر أيام»",
+       "blocks": [
+        {
+         "t": "h",
+         "x": "Type IV hypersensitivity — cell mediated (about)"
+        },
+        {
+         "t": "li",
+         "x": "Exaggerated cell mediated immune response → damages host cells."
+        },
+        {
+         "t": "li",
+         "x": "Main cell involved → activated T lymphocyte (mainly TH1)."
         },
         {
          "t": "li",
          "x": "Antibodies & histamine play no role in this type."
+        },
+        {
+         "t": "li",
+         "x": "Response is delayed → starts hours or days after contact with antigen."
         }
        ],
-       "written": "Antibodies & histamine play no role in this type."
+       "q": "اذكر خصائص فرط الحساسية من النوع الرابع.",
+       "ans": "Exaggerated cell mediated immune response damaging host cells; main cell involved is activated T lymphocyte (mainly TH1); antibodies and histamine play no role; the response is delayed, starting hours or days after contact with antigen.",
+       "written": "Exaggerated cell mediated immune response damaging host cells; main cell involved is activated T lymphocyte (mainly TH1); antibodies and histamine play no role; the response is delayed, starting hours or days after contact with antigen.",
+       "hy": false
       },
       {
-       "title": "B. Examples:",
+       "hotspots": [
+        {
+         "x": 5.721,
+         "y": 80.32,
+         "w": 8.229,
+         "h": 1.517
+        },
+        {
+         "x": 5.721,
+         "y": 81.805,
+         "w": 8.35,
+         "h": 1.517
+        },
+        {
+         "x": 5.721,
+         "y": 86.259,
+         "w": 8.899,
+         "h": 1.517
+        },
+        {
+         "x": 5.721,
+         "y": 89.228,
+         "w": 6.311,
+         "h": 1.517
+        }
+       ],
+       "id": "c813s2-t4-examples",
+       "title": "Type IV — examples",
        "page": 2,
        "pageImg": "pages/c813/p2.webp",
        "points": [
-        "0 Tuberculin skin test",
-        "© Contact dermatitis:",
-        "Due to sensitization with chemicals, plant materials, topically applied",
-        "drugs or cosmetics.",
-        "8 Granuloma formation",
-        "© Autoimmune diseases",
-        "© Graft rejection"
+        "Tuberculin skin test.",
+        "Contact dermatitis: due to sensitization with chemicals, plant materials, topically applied drugs or cosmetics.",
+        "Granuloma formation.",
+        "Autoimmune diseases.",
+        "Graft rejection."
        ],
+       "src": [
+        "Tuberculin skin test.",
+        "Contact dermatitis: due to sensitization with chemicals, plant materials, topically applied drugs or cosmetics.",
+        "Granuloma formation.",
+        "Autoimmune diseases.",
+        "Graft rejection."
+       ],
+       "ar": "أمثلة النوع الرابع خمسة: اختبار التوبركولين الجلدي، والتهاب الجلد التلامسي (بيحصل من تحسّس لمواد كيماوية أو نباتات أو أدوية موضعية أو مستحضرات تجميل)، وتكوين الجرانيولوما، وأمراض المناعة الذاتية، ورفض الطُعم. لاحظ إن التهاب الجلد التلامسي هنا خلاوي مش هيستاميني.",
+       "mn": "«توبركولين — تلامسي — جرانيولوما — مناعة ذاتية — رفض طُعم»",
        "blocks": [
         {
          "t": "h",
-         "x": "B. Examples:"
+         "x": "Type IV — examples"
         },
         {
          "t": "li",
-         "x": "0 Tuberculin skin test"
+         "x": "Tuberculin skin test."
         },
         {
          "t": "li",
-         "x": "© Contact dermatitis:"
+         "x": "Contact dermatitis: due to sensitization with chemicals, plant materials, topically applied drugs or cosmetics."
         },
         {
          "t": "li",
-         "x": "Due to sensitization with chemicals, plant materials, topically applied"
+         "x": "Granuloma formation."
         },
         {
          "t": "li",
-         "x": "drugs or cosmetics."
+         "x": "Autoimmune diseases."
         },
         {
          "t": "li",
-         "x": "8 Granuloma formation"
-        },
-        {
-         "t": "li",
-         "x": "© Autoimmune diseases"
-        },
-        {
-         "t": "li",
-         "x": "© Graft rejection"
+         "x": "Graft rejection."
         }
        ],
-       "written": "0 Tuberculin skin test\n© Contact dermatitis:\nDue to sensitization with chemicals, plant materials, topically applied\ndrugs or cosmetics.\n8 Granuloma formation\n© Autoimmune diseases\n© Graft rejection"
+       "q": "اذكر أمثلة فرط الحساسية من النوع الرابع.",
+       "ans": "Tuberculin skin test, contact dermatitis (due to sensitization with chemicals, plant materials, topically applied drugs or cosmetics), granuloma formation, autoimmune diseases and graft rejection.",
+       "written": "Tuberculin skin test, contact dermatitis (due to sensitization with chemicals, plant materials, topically applied drugs or cosmetics), granuloma formation, autoimmune diseases and graft rejection.",
+       "hy": false
       },
       {
-       "title": "lmmuno-surveillance",
+       "hotspots": [
+        {
+         "x": 36.137,
+         "y": 15.69,
+         "w": 25.624,
+         "h": 1.654
+        },
+        {
+         "x": 36.832,
+         "y": 21.799,
+         "w": 21.49,
+         "h": 1.517
+        },
+        {
+         "x": 36.832,
+         "y": 23.319,
+         "w": 26.339,
+         "h": 1.517
+        }
+       ],
+       "id": "c813s2-immunosurv",
+       "title": "Immuno-surveillance & evidence",
        "page": 2,
        "pageImg": "pages/c813/p2.webp",
        "points": [
-        "Ability of immune system to prevent development of tumours by early",
-        "recognition & destruction of tumour cells."
+        "Immuno-surveillance: ability of immune system to prevent development of tumours by early recognition & destruction of tumour cells.",
+        "Evidence of immune response to tumours: immunosuppressed patients develop tumours frequently; very young & very old people have an increased incidence of tumours; Abs & T lymphocytes against tumour Ags are detected in patients with tumours; experimental animals specifically immunized against various tumours."
        ],
+       "src": [
+        "Immuno-surveillance: ability of immune system to prevent development of tumours by early recognition & destruction of tumour cells.",
+        "Evidence of immune response to tumours: immunosuppressed patients develop tumours frequently; very young & very old people have an increased incidence of tumours; Abs & T lymphocytes against tumour Ags are detected in patients with tumours; experimental animals specifically immunized against various tumours."
+       ],
+       "ar": "الرقابة المناعية هي قدرة جهاز المناعة إنه يمنع تكوّن الأورام عن طريق التعرّف المبكر على الخلايا الورمية وتدميرها. والدليل على إن المناعة فعلًا بتشتغل ضد الأورام أربع حاجات: مرضى نقص المناعة بيجيلهم أورام أكتر، والصغير جدًا والكبير جدًا نسبة الأورام عندهم أعلى، وبيتلقى أجسام مضادة وخلايا T ضد أنتيجينات الورم في دم المرضى، وحيوانات التجارب المحصّنة ضد أورام معينة بتقاومها.",
+       "mn": "«نقص مناعة + صغير/كبير + أجسام مضادة وخلايا T + حيوانات محصّنة = دليل»",
        "blocks": [
         {
          "t": "h",
-         "x": "lmmuno-surveillance"
+         "x": "Immuno-surveillance & evidence"
         },
         {
          "t": "li",
-         "x": "Ability of immune system to prevent development of tumours by early"
+         "x": "Immuno-surveillance: ability of immune system to prevent development of tumours by early recognition & destruction of tumour cells."
         },
         {
          "t": "li",
-         "x": "recognition & destruction of tumour cells."
+         "x": "Evidence of immune response to tumours: immunosuppressed patients develop tumours frequently; very young & very old people have an increased incidence of tumours; Abs & T lymphocytes against tumour Ags are detected in patients with tumours; experimental animals specifically immunized against various tumours."
         }
        ],
-       "written": "Ability of immune system to prevent development of tumours by early\nrecognition & destruction of tumour cells."
+       "q": "عرّف الرقابة المناعية واذكر الأدلة على وجود استجابة مناعية ضد الأورام.",
+       "ans": "Immuno-surveillance is the ability of the immune system to prevent development of tumours by early recognition & destruction of tumour cells. Evidence: immunosuppressed patients develop tumours frequently; very young & very old people have an increased incidence of tumours; Abs & T lymphocytes against tumour Ags are detected in patients with tumours; experimental animals specifically immunized against various tumours.",
+       "written": "Immuno-surveillance is the ability of the immune system to prevent development of tumours by early recognition & destruction of tumour cells. Evidence: immunosuppressed patients develop tumours frequently; very young & very old people have an increased incidence of tumours; Abs & T lymphocytes against tumour Ags are detected in patients with tumours; experimental animals specifically immunized against various tumours.",
+       "hy": false
       },
       {
-       "title": "Evidence of Immune Response to Tumours",
+       "hotspots": [
+        {
+         "x": 36.832,
+         "y": 31.52,
+         "w": 12.207,
+         "h": 1.724
+        },
+        {
+         "x": 36.832,
+         "y": 39.28,
+         "w": 13.393,
+         "h": 1.724
+        },
+        {
+         "x": 38.023,
+         "y": 49.646,
+         "w": 17.585,
+         "h": 1.654
+        }
+       ],
+       "id": "c813s2-tsa-taa",
+       "title": "Tumour antigens — TSA vs TAA",
        "page": 2,
        "pageImg": "pages/c813/p2.webp",
        "points": [
-        "Immunosuppressed patients develop tumours frequently",
-        "Very young & very old people have an increased incidence of tumours",
-        "Abs & T lymphocytes # tumour Ags detected in patients with tumours"
+        "Tumour-specific antigens (TSAs): present only on tumour cells (not found on normal cells); found in tumours caused by oncogenic viruses (HPV, HBV) and tumours due to genetic mutations from carcinogens.",
+        "Tumour-associated antigens (TAAs): present on both normal & tumour cells but abnormally expressed in tumours; types include over-expressed normal proteins (HER-2, found on normal cells in very low amounts but over-expressed on some breast tumours) and oncofetal antigens (normally present in embryos → re-expressed in adult tumours, e.g. α-foetoprotein & carcinoembryonic antigen)."
        ],
+       "src": [
+        "Tumour-specific antigens (TSAs): present only on tumour cells (not found on normal cells); found in tumours caused by oncogenic viruses (HPV, HBV) and tumours due to genetic mutations from carcinogens.",
+        "Tumour-associated antigens (TAAs): present on both normal & tumour cells but abnormally expressed in tumours; types include over-expressed normal proteins (HER-2, found on normal cells in very low amounts but over-expressed on some breast tumours) and oncofetal antigens (normally present in embryos → re-expressed in adult tumours, e.g. α-foetoprotein & carcinoembryonic antigen)."
+       ],
+       "ar": "أنتيجينات الورم نوعين: (1) خاصة بالورم TSAs — موجودة على خلايا الورم بس، ومش موجودة على الخلايا الطبيعية، وبتشوفها في أورام الفيروسات الورمية (HPV وHBV) وفي الأورام الناتجة عن طفرات من مواد مسرطنة. (2) مرافقة للورم TAAs — موجودة على الطبيعي والورمي بس بتتعبّر بشكل غير طبيعي في الورم، زي بروتينات طبيعية مفرطة التعبير (HER-2 في بعض أورام الثدي) أو أنتيجينات جنينية بتظهر تاني في أورام الكبار (AFP وCEA).",
+       "mn": "«TSA = على الورم بس (فيروسات وطفرات) — TAA = على الاتنين بس مفرطة (HER-2 وAFP/CEA)»",
        "blocks": [
         {
          "t": "h",
-         "x": "Evidence of Immune Response to Tumours"
+         "x": "Tumour antigens — TSA vs TAA"
         },
         {
          "t": "li",
-         "x": "Immunosuppressed patients develop tumours frequently"
+         "x": "Tumour-specific antigens (TSAs): present only on tumour cells (not found on normal cells); found in tumours caused by oncogenic viruses (HPV, HBV) and tumours due to genetic mutations from carcinogens."
         },
         {
          "t": "li",
-         "x": "Very young & very old people have an increased incidence of tumours"
-        },
-        {
-         "t": "li",
-         "x": "Abs & T lymphocytes # tumour Ags detected in patients with tumours"
+         "x": "Tumour-associated antigens (TAAs): present on both normal & tumour cells but abnormally expressed in tumours; types include over-expressed normal proteins (HER-2, found on normal cells in very low amounts but over-expressed on some breast tumours) and oncofetal antigens (normally present in embryos → re-expressed in adult tumours, e.g. α-foetoprotein & carcinoembryonic antigen)."
         }
        ],
-       "written": "Immunosuppressed patients develop tumours frequently\nVery young & very old people have an increased incidence of tumours\nAbs & T lymphocytes # tumour Ags detected in patients with tumours"
+       "q": "قارن بين TSA وTAA مع أمثلة.",
+       "ans": "TSAs are present only on tumour cells (not found on normal cells) and are found in tumours caused by oncogenic viruses (HPV, HBV) and tumours due to genetic mutations from carcinogens. TAAs are present on both normal & tumour cells but abnormally expressed in tumours; types include over-expressed normal proteins (HER-2, low on normal cells but over-expressed on some breast tumours) and oncofetal antigens (α-foetoprotein & carcinoembryonic antigen) normally present in embryos and re-expressed in adult tumours.",
+       "written": "TSAs are present only on tumour cells (not found on normal cells) and are found in tumours caused by oncogenic viruses (HPV, HBV) and tumours due to genetic mutations from carcinogens. TAAs are present on both normal & tumour cells but abnormally expressed in tumours; types include over-expressed normal proteins (HER-2, low on normal cells but over-expressed on some breast tumours) and oncofetal antigens (α-foetoprotein & carcinoembryonic antigen) normally present in embryos and re-expressed in adult tumours.",
+       "hy": false
       },
       {
-       "title": "1. Tumour-specific antigens (TSAs)",
+       "hotspots": [
+        {
+         "x": 38.023,
+         "y": 58.95,
+         "w": 10.708,
+         "h": 1.654
+        },
+        {
+         "x": 38.023,
+         "y": 64.889,
+         "w": 4.097,
+         "h": 1.654
+        },
+        {
+         "x": 38.023,
+         "y": 70.828,
+         "w": 7.957,
+         "h": 1.654
+        },
+        {
+         "x": 38.023,
+         "y": 76.767,
+         "w": 10.587,
+         "h": 1.654
+        }
+       ],
+       "id": "c813s2-tumour-effector",
+       "title": "Effector mechanisms against tumours",
        "page": 2,
        "pageImg": "pages/c813/p2.webp",
        "points": [
-        ". Present only on tumour cells (Not found on normal cells)",
-        "Found in:",
-        "e Tumours caused by oncogenic viruses (HPV, HBV)",
-        "e Tumours due to genetic mutations from carcinogens"
+        "Innate immunity — macrophages/monocytes: present tumour antigens, secrete cytokines (TNF) with direct tumour toxicity, can directly kill tumour cells. NK cells: recognize and kill tumour cells directly, act via ADCC.",
+        "Acquired immunity — humoral: tumour-specific antibodies eliminate tumour cells by complement activation and ADCC (NK cells). T cell-mediated: produce cytokines that enhance anti-tumour responses — IL-2 activates T cells, B cells, NK cells; IFN-γ activates macrophages and NK cells; TNF contributes to tumour cell killing."
        ],
+       "src": [
+        "Innate immunity — macrophages/monocytes: present tumour antigens, secrete cytokines (TNF) with direct tumour toxicity, can directly kill tumour cells. NK cells: recognize and kill tumour cells directly, act via ADCC.",
+        "Acquired immunity — humoral: tumour-specific antibodies eliminate tumour cells by complement activation and ADCC (NK cells). T cell-mediated: produce cytokines that enhance anti-tumour responses — IL-2 activates T cells, B cells, NK cells; IFN-γ activates macrophages and NK cells; TNF contributes to tumour cell killing."
+       ],
+       "ar": "المناعة الطبيعية بتشتغل بالماكروفاج (بيعرض أنتيجينات الورم، بيفرز TNF سام للورم، وبيموت الخلايا الورمية مباشرة) وبالـ NK (بتقتل الورم مباشرة وبتشتغل بالـ ADCC). والمناعة المكتسبة بتشتغل بالأجسام المضادة النوعية (تنشيط المكمّل + ADCC) وبخلايا T اللي بتفرز سيتوكينات مساعدة: IL-2 ينشّط T وB وNK، وIFN-γ ينشّط الماكروفاج وNK، وTNF بيساهم في قتل خلايا الورم.",
+       "mn": "«فطري: ماكروفاج + NK — مكتسب: أجسام مضادة + خلايا T (IL-2 / IFN-γ / TNF)»",
        "blocks": [
         {
          "t": "h",
-         "x": "1. Tumour-specific antigens (TSAs)"
+         "x": "Effector mechanisms against tumours"
         },
         {
          "t": "li",
-         "x": ". Present only on tumour cells (Not found on normal cells)"
+         "x": "Innate immunity — macrophages/monocytes: present tumour antigens, secrete cytokines (TNF) with direct tumour toxicity, can directly kill tumour cells. NK cells: recognize and kill tumour cells directly, act via ADCC."
         },
         {
          "t": "li",
-         "x": "Found in:"
-        },
-        {
-         "t": "li",
-         "x": "e Tumours caused by oncogenic viruses (HPV, HBV)"
-        },
-        {
-         "t": "li",
-         "x": "e Tumours due to genetic mutations from carcinogens"
+         "x": "Acquired immunity — humoral: tumour-specific antibodies eliminate tumour cells by complement activation and ADCC (NK cells). T cell-mediated: produce cytokines that enhance anti-tumour responses — IL-2 activates T cells, B cells, NK cells; IFN-γ activates macrophages and NK cells; TNF contributes to tumour cell killing."
         }
        ],
-       "written": ". Present only on tumour cells (Not found on normal cells)\nFound in:\ne Tumours caused by oncogenic viruses (HPV, HBV)\ne Tumours due to genetic mutations from carcinogens"
+       "q": "اذكر آليات المناعة الفطرية والمكتسبة ضد الأورام.",
+       "ans": "Innate: macrophages/monocytes present tumour antigens, secrete cytokines (TNF) with direct tumour toxicity and can directly kill tumour cells; NK cells recognize and kill tumour cells directly and act via ADCC. Acquired: tumour-specific antibodies eliminate tumour cells by complement activation and ADCC; T cells produce cytokines that enhance anti-tumour responses — IL-2 activates T, B and NK cells, IFN-γ activates macrophages and NK cells, TNF contributes to tumour cell killing.",
+       "written": "Innate: macrophages/monocytes present tumour antigens, secrete cytokines (TNF) with direct tumour toxicity and can directly kill tumour cells; NK cells recognize and kill tumour cells directly and act via ADCC. Acquired: tumour-specific antibodies eliminate tumour cells by complement activation and ADCC; T cells produce cytokines that enhance anti-tumour responses — IL-2 activates T, B and NK cells, IFN-γ activates macrophages and NK cells, TNF contributes to tumour cell killing.",
+       "hy": false
       },
       {
-       "title": "2. Tumour-associated antigens (TAAs)",
+       "hotspots": [
+        {
+         "x": 69.134,
+         "y": 13.608,
+         "w": 14.498,
+         "h": 1.852
+        },
+        {
+         "x": 69.134,
+         "y": 16.697,
+         "w": 26.316,
+         "h": 1.852
+        },
+        {
+         "x": 69.134,
+         "y": 27.557,
+         "w": 18.604,
+         "h": 1.8
+        }
+       ],
+       "id": "c813s2-evasion",
+       "title": "Tumour evasion of the immune response",
        "page": 2,
        "pageImg": "pages/c813/p2.webp",
        "points": [
-        "Present on both normal & tumour cells but abnormally expressed in",
-        "tumours",
-        "Types include:",
-        "7 e Over-expressed normal proteins (HER-2",
-        "found on normal cells in very low amounts",
-        "but over-expressed on some breast tumours)",
-        "e Oncofetal antigens: Normally present in"
+        "Causes of tumour evasion: host may be immunocompromised; tumours may be localized at sites inaccessible to the immune system as CNS; virally induced tumours express reduced levels of MHC I molecules; viruses block expression of co-stimulatory molecules (B7) by APCs.",
+        "Factors related to tumour antigens: absence of strongly immunogenic tumour antigens; failure of tumour antigen processing or presentation with MHC; very low antigen levels insufficient to trigger immunity; shedding of tumour Ags blocking Abs & T cells reaction with cells; masking of tumour antigens by a fibrin coat."
        ],
+       "src": [
+        "Causes of tumour evasion: host may be immunocompromised; tumours may be localized at sites inaccessible to the immune system as CNS; virally induced tumours express reduced levels of MHC I molecules; viruses block expression of co-stimulatory molecules (B7) by APCs.",
+        "Factors related to tumour antigens: absence of strongly immunogenic tumour antigens; failure of tumour antigen processing or presentation with MHC; very low antigen levels insufficient to trigger immunity; shedding of tumour Ags blocking Abs & T cells reaction with cells; masking of tumour antigens by a fibrin coat."
+       ],
+       "ar": "الورم بيهرب من المناعة بأسباب ترجع للعائل أو للأنتيجين. أسباب العائل: نقص المناعة، أو إن الورم في مكان المناعة ما توصلوش زي الجهاز العصبي المركزي، أو أورام فيروسية بتقلل تعبير MHC I، أو الفيروس بيمنع تعبير جزيئات التشارك (B7) على الخلايا العارضة. أسباب متعلقة بالأنتيجين: مفيش أنتيجين قوي كفاية، أو خلل في معالجته وعرضه على MHC، أو مستواه واطي جدًا، أو بيتساقط من سطح الخلية فيشتّت الأجسام المضادة وخلايا T، أو بيتغطى بغلاف فيبرين.",
+       "mn": "«العائل ضعيف أو الورم مخبّي: نقص مناعة / CNS / MHC↓ / B7↓ — والأنتيجين: غايب أو ضعيف أو متغطي بفبرين»",
        "blocks": [
         {
          "t": "h",
-         "x": "2. Tumour-associated antigens (TAAs)"
+         "x": "Tumour evasion of the immune response"
         },
         {
          "t": "li",
-         "x": "Present on both normal & tumour cells but abnormally expressed in"
+         "x": "Causes of tumour evasion: host may be immunocompromised; tumours may be localized at sites inaccessible to the immune system as CNS; virally induced tumours express reduced levels of MHC I molecules; viruses block expression of co-stimulatory molecules (B7) by APCs."
         },
         {
          "t": "li",
-         "x": "tumours"
-        },
-        {
-         "t": "li",
-         "x": "Types include:"
-        },
-        {
-         "t": "li",
-         "x": "7 e Over-expressed normal proteins (HER-2"
-        },
-        {
-         "t": "li",
-         "x": "found on normal cells in very low amounts"
-        },
-        {
-         "t": "li",
-         "x": "but over-expressed on some breast tumours)"
-        },
-        {
-         "t": "li",
-         "x": "e Oncofetal antigens: Normally present in"
+         "x": "Factors related to tumour antigens: absence of strongly immunogenic tumour antigens; failure of tumour antigen processing or presentation with MHC; very low antigen levels insufficient to trigger immunity; shedding of tumour Ags blocking Abs & T cells reaction with cells; masking of tumour antigens by a fibrin coat."
         }
        ],
-       "written": "Present on both normal & tumour cells but abnormally expressed in\ntumours\nTypes include:\n7 e Over-expressed normal proteins (HER-2\nfound on normal cells in very low amounts\nbut over-expressed on some breast tumours)\ne Oncofetal antigens: Normally present in"
+       "q": "اذكر أسباب هروب الورم من الاستجابة المناعية.",
+       "ans": "Host may be immunocompromised; tumours may be localized at sites inaccessible to the immune system as CNS; virally induced tumours express reduced levels of MHC I molecules; viruses block expression of co-stimulatory molecules (B7) by APCs. Antigen-related: absence of strongly immunogenic tumour antigens; failure of tumour antigen processing or presentation with MHC; very low antigen levels; shedding of tumour Ags blocking Abs & T cells; masking of tumour antigens by a fibrin coat.",
+       "written": "Host may be immunocompromised; tumours may be localized at sites inaccessible to the immune system as CNS; virally induced tumours express reduced levels of MHC I molecules; viruses block expression of co-stimulatory molecules (B7) by APCs. Antigen-related: absence of strongly immunogenic tumour antigens; failure of tumour antigen processing or presentation with MHC; very low antigen levels; shedding of tumour Ags blocking Abs & T cells; masking of tumour antigens by a fibrin coat.",
+       "hy": false
       },
       {
-       "title": "1. Innate immunity",
+       "hotspots": [
+        {
+         "x": 69.183,
+         "y": 31.946,
+         "w": 16.648,
+         "h": 1.724
+        },
+        {
+         "x": 69.183,
+         "y": 36.596,
+         "w": 15.342,
+         "h": 1.668
+        },
+        {
+         "x": 69.183,
+         "y": 44.525,
+         "w": 26.2,
+         "h": 1.713
+        },
+        {
+         "x": 69.183,
+         "y": 46.069,
+         "w": 18.251,
+         "h": 1.713
+        }
+       ],
+       "id": "c813s2-immunotherapy",
+       "title": "Tumour immunotherapy — mAbs & vaccines",
        "page": 2,
        "pageImg": "pages/c813/p2.webp",
        "points": [
-        ". Macrophages/monocytes:",
-        "Present tumour antigens",
-        "e Secrete cytokines (TN F) with direct tumour toxicity",
-        "e Can directly kill tumour cells",
-        "NK cells:",
-        "e Recognize and kill tumour cells directly",
-        "Act via ADCC"
+        "Monoclonal antibodies (mAbs) against tumour Ags: used alone (naked) or coupled (conjugated) to radioisotopes or cytotoxic drugs → magic bullet therapy.",
+        "Anti-tumour vaccines: active immunization against oncogenic viruses → prevent virus-associated cancers. Examples: hepatitis B vaccination → reduces risk of hepatocellular carcinoma; HPV vaccination → prevents cervical cancer."
        ],
+       "src": [
+        "Monoclonal antibodies (mAbs) against tumour Ags: used alone (naked) or coupled (conjugated) to radioisotopes or cytotoxic drugs → magic bullet therapy.",
+        "Anti-tumour vaccines: active immunization against oncogenic viruses → prevent virus-associated cancers. Examples: hepatitis B vaccination → reduces risk of hepatocellular carcinoma; HPV vaccination → prevents cervical cancer."
+       ],
+       "ar": "العلاج المناعي للورم طريقين: (1) أجسام مضادة وحيدة النسيلة ضد أنتيجينات الورم، وتستخدم إما عارية (naked) أو مقترنة بنظائر مشعة أو أدوية سامة للخلايا — وده اللي بنسميه «الرصاصة السحرية» لأنها بتوصل السم للورم مباشرة. (2) تطعيمات ضد الفيروسات الورمية: تطعيم التهاب الكبد B بيقلل خطر سرطان الكبد، وتطعيم HPV بيمنع سرطان عنق الرحم.",
+       "mn": "«naked أو محمّل (رصاصة سحرية) — وتطعيم HepB للكبد وHPV لعنق الرحم»",
        "blocks": [
         {
          "t": "h",
-         "x": "1. Innate immunity"
+         "x": "Tumour immunotherapy — mAbs & vaccines"
         },
         {
          "t": "li",
-         "x": ". Macrophages/monocytes:"
+         "x": "Monoclonal antibodies (mAbs) against tumour Ags: used alone (naked) or coupled (conjugated) to radioisotopes or cytotoxic drugs → magic bullet therapy."
         },
         {
          "t": "li",
-         "x": "Present tumour antigens"
-        },
-        {
-         "t": "li",
-         "x": "e Secrete cytokines (TN F) with direct tumour toxicity"
-        },
-        {
-         "t": "li",
-         "x": "e Can directly kill tumour cells"
-        },
-        {
-         "t": "li",
-         "x": "NK cells:"
-        },
-        {
-         "t": "li",
-         "x": "e Recognize and kill tumour cells directly"
-        },
-        {
-         "t": "li",
-         "x": "Act via ADCC"
+         "x": "Anti-tumour vaccines: active immunization against oncogenic viruses → prevent virus-associated cancers. Examples: hepatitis B vaccination → reduces risk of hepatocellular carcinoma; HPV vaccination → prevents cervical cancer."
         }
        ],
-       "written": ". Macrophages/monocytes:\nPresent tumour antigens\ne Secrete cytokines (TN F) with direct tumour toxicity\ne Can directly kill tumour cells\nNK cells:\ne Recognize and kill tumour cells directly\nAct via ADCC"
+       "q": "اذكر طرق العلاج المناعي للأورام.",
+       "ans": "Monoclonal antibodies (mAbs) against tumour Ags, used alone (naked) or coupled (conjugated) to radioisotopes or cytotoxic drugs (magic bullet therapy); and anti-tumour vaccines — active immunization against oncogenic viruses to prevent virus-associated cancers, e.g. hepatitis B vaccination reduces the risk of hepatocellular carcinoma and HPV vaccination prevents cervical cancer.",
+       "written": "Monoclonal antibodies (mAbs) against tumour Ags, used alone (naked) or coupled (conjugated) to radioisotopes or cytotoxic drugs (magic bullet therapy); and anti-tumour vaccines — active immunization against oncogenic viruses to prevent virus-associated cancers, e.g. hepatitis B vaccination reduces the risk of hepatocellular carcinoma and HPV vaccination prevents cervical cancer.",
+       "hy": false
       },
       {
-       "title": "2. Acquired immunity",
+       "hotspots": [
+        {
+         "x": 70.324,
+         "y": 55.186,
+         "w": 23.703,
+         "h": 1.654
+        },
+        {
+         "x": 70.324,
+         "y": 59.56,
+         "w": 6.712,
+         "h": 1.654
+        },
+        {
+         "x": 70.324,
+         "y": 63.851,
+         "w": 26.463,
+         "h": 1.713
+        }
+       ],
+       "id": "c813s2-mhc-about",
+       "title": "MHC — genes, classes & HLA",
        "page": 2,
        "pageImg": "pages/c813/p2.webp",
        "points": [
-        ". Humoral immunity:",
-        "° Tumour-specific antibodies eliminate tumour cells by:",
-        "Complement activation",
-        "ADCC (NK cells)",
-        "oT cell-mediated immunity:",
-        "e Produce cytokines that enhance anti-tumour responses:",
-        "IL-2: activates T cells, B cells, NK cells",
-        "IFN®y: activates macrophages and NK cells",
-        "ENF: contributes to tumour cell killing",
-        "IMMONITY"
+        "MHC is a group of genes located on the short arm of chromosome 6.",
+        "Class I & II MHC genes encode cell surface MHC → involved in immune recognition & transplantation.",
+        "Class III genes code for a number of complement components and play no role in transplantation.",
+        "MHC molecules are called HLA as they were first identified on leukocytes."
        ],
+       "src": [
+        "MHC is a group of genes located on the short arm of chromosome 6.",
+        "Class I & II MHC genes encode cell surface MHC → involved in immune recognition & transplantation.",
+        "Class III genes code for a number of complement components and play no role in transplantation.",
+        "MHC molecules are called HLA as they were first identified on leukocytes."
+       ],
+       "ar": "مجمع التلاؤم النسيجي MHC مجموعة جينات على الذراع القصير للكروموسوم 6. جينات الكلاس I وII هي اللي بتكوّد جزيئات MHC على سطح الخلية، وهي المسؤولة عن التعرّف المناعي والزرع. أما الكلاس III فبتكوّد مكوّنات المكمّل وبيلعب دور صفر في الزرع — نقطة امتحان كلاسيكية. وجزيئات MHC بنسميها HLA لأنها أول ما اتعرّفت كانت على كرات الدم البيضاء.",
+       "mn": "«كروموسوم 6 — I وII للزرع — III للمكمّل ومش للزرع — HLA = على الليوكوسايت»",
        "blocks": [
         {
          "t": "h",
-         "x": "2. Acquired immunity"
+         "x": "MHC — genes, classes & HLA"
         },
         {
          "t": "li",
-         "x": ". Humoral immunity:"
+         "x": "MHC is a group of genes located on the short arm of chromosome 6."
         },
         {
          "t": "li",
-         "x": "° Tumour-specific antibodies eliminate tumour cells by:"
+         "x": "Class I & II MHC genes encode cell surface MHC → involved in immune recognition & transplantation."
         },
         {
          "t": "li",
-         "x": "Complement activation"
+         "x": "Class III genes code for a number of complement components and play no role in transplantation."
         },
         {
          "t": "li",
-         "x": "ADCC (NK cells)"
-        },
-        {
-         "t": "li",
-         "x": "oT cell-mediated immunity:"
-        },
-        {
-         "t": "li",
-         "x": "e Produce cytokines that enhance anti-tumour responses:"
-        },
-        {
-         "t": "li",
-         "x": "IL-2: activates T cells, B cells, NK cells"
-        },
-        {
-         "t": "li",
-         "x": "IFN®y: activates macrophages and NK cells"
-        },
-        {
-         "t": "li",
-         "x": "ENF: contributes to tumour cell killing"
-        },
-        {
-         "t": "li",
-         "x": "IMMONITY"
+         "x": "MHC molecules are called HLA as they were first identified on leukocytes."
         }
        ],
-       "written": ". Humoral immunity:\n° Tumour-specific antibodies eliminate tumour cells by:\nComplement activation\nADCC (NK cells)\noT cell-mediated immunity:\ne Produce cytokines that enhance anti-tumour responses:\nIL-2: activates T cells, B cells, NK cells\nIFN®y: activates macrophages and NK cells\nENF: contributes to tumour cell killing\nIMMONITY"
+       "q": "اذكر موقع جينات MHC ودور كل كلاس، ولماذا سمّيت HLA.",
+       "ans": "MHC is a group of genes on the short arm of chromosome 6. Class I & II genes encode cell surface MHC involved in immune recognition & transplantation; class III genes code for a number of complement components and play no role in transplantation. MHC molecules are called HLA because they were first identified on leukocytes.",
+       "written": "MHC is a group of genes on the short arm of chromosome 6. Class I & II genes encode cell surface MHC involved in immune recognition & transplantation; class III genes code for a number of complement components and play no role in transplantation. MHC molecules are called HLA because they were first identified on leukocytes.",
+       "hy": false
       },
       {
-       "title": "4Viruses block expression of co-stimulatory molecules (B7) by APCs",
+       "hotspots": [
+        {
+         "x": 70.324,
+         "y": 66.821,
+         "w": 21.34,
+         "h": 1.654
+        },
+        {
+         "x": 70.324,
+         "y": 68.306,
+         "w": 27.202,
+         "h": 1.654
+        },
+        {
+         "x": 70.324,
+         "y": 69.79,
+         "w": 26.552,
+         "h": 1.654
+        }
+       ],
+       "id": "c813s2-mhc-significance",
+       "title": "Significance of MHC molecules",
        "page": 2,
        "pageImg": "pages/c813/p2.webp",
        "points": [
-        "Factors related to tumour antigens:"
+        "MHC I & II molecules present peptides to naive Tc & Th cells.",
+        "Graft rejection is a result of mis-matching of donor & recipient MHC molecules.",
+        "Certain MHC (HLA) alleles are associated with increased susceptibility to autoimmune diseases."
        ],
+       "src": [
+        "MHC I & II molecules present peptides to naive Tc & Th cells.",
+        "Graft rejection is a result of mis-matching of donor & recipient MHC molecules.",
+        "Certain MHC (HLA) alleles are associated with increased susceptibility to autoimmune diseases."
+       ],
+       "ar": "أهمية جزيئات MHC ثلاث: إنها بتعرض الببتيدات للخلايا التائية الساذجة (Tc وTh) — يعني من غيرها مفيش تعرّف مناعي؛ وإن رفض الطُعم ناتج عن عدم تطابق MHC بين المتبرع والمستقبل؛ وإن أليل HLA معينة مرتبطة بزيادة القابلية لأمراض المناعة الذاتية.",
+       "mn": "«عرض للخلايا التائية — رفض الطُعم — قابلية للمناعة الذاتية»",
        "blocks": [
         {
          "t": "h",
-         "x": "4Viruses block expression of co-stimulatory molecules (B7) by APCs"
+         "x": "Significance of MHC molecules"
         },
         {
          "t": "li",
-         "x": "Factors related to tumour antigens:"
+         "x": "MHC I & II molecules present peptides to naive Tc & Th cells."
+        },
+        {
+         "t": "li",
+         "x": "Graft rejection is a result of mis-matching of donor & recipient MHC molecules."
+        },
+        {
+         "t": "li",
+         "x": "Certain MHC (HLA) alleles are associated with increased susceptibility to autoimmune diseases."
         }
        ],
-       "written": "Factors related to tumour antigens:"
+       "q": "اذكر أهمية جزيئات MHC.",
+       "ans": "MHC I & II molecules present peptides to naive Tc & Th cells; graft rejection results from mis-matching of donor & recipient MHC molecules; certain MHC (HLA) alleles are associated with increased susceptibility to autoimmune diseases.",
+       "written": "MHC I & II molecules present peptides to naive Tc & Th cells; graft rejection results from mis-matching of donor & recipient MHC molecules; certain MHC (HLA) alleles are associated with increased susceptibility to autoimmune diseases.",
+       "hy": false
       },
       {
-       "title": "1. Monoclonal antibodies (mAbs) # tumour Ags",
+       "hotspots": [
+        {
+         "x": 71.303,
+         "y": 76.967,
+         "w": 3.049,
+         "h": 1.417
+        },
+        {
+         "x": 74.984,
+         "y": 78.711,
+         "w": 12.401,
+         "h": 1.203
+        },
+        {
+         "x": 71.424,
+         "y": 82.463,
+         "w": 2.806,
+         "h": 1.417
+        },
+        {
+         "x": 71.258,
+         "y": 85.695,
+         "w": 3.138,
+         "h": 1.417
+        }
+       ],
+       "id": "c813s2-grafts",
+       "title": "Types of grafts",
        "page": 2,
        "pageImg": "pages/c813/p2.webp",
        "points": [
-        "Used alone (Naked)",
-        "Coupled (Conjugated) to radioisotopes or"
+        "Autografts: from one site to another within the same individual.",
+        "Isografts: between genetically identical individuals (identical twins) — not rejected.",
+        "Allografts: between genetically different individuals of the same species — most common in clinical practice; may be rejected due to MHC differences.",
+        "Xenografts: between different species — have the greatest genetic mismatch; rapidly rejected."
        ],
+       "src": [
+        "Autografts: from one site to another within the same individual.",
+        "Isografts: between genetically identical individuals (identical twins) — not rejected.",
+        "Allografts: between genetically different individuals of the same species — most common in clinical practice; may be rejected due to MHC differences.",
+        "Xenografts: between different species — have the greatest genetic mismatch; rapidly rejected."
+       ],
+       "ar": "أنواع الطُعم أربعة: (1) Autograft — من مكان لمكان في نفس الشخص، (2) Isograft — بين أفراد متطابقة وراثيًا زي التوائم المتماثلة، ومش بيترفض، (3) Allograft — بين أفراد مختلفين وراثيًا من نفس النوع، وهو الأكثر شيوعًا في الممارسة السريرية، وممكن يترفض لاختلاف MHC، (4) Xenograft — بين أنواع مختلفة، وأكبر عدم تلاؤم وراثي، وبيترفض بسرعة.",
+       "mn": "«نفسي — توأم — نفس النوع (الأشهر) — نوع تاني (أسرع رفض)»",
        "blocks": [
         {
          "t": "h",
-         "x": "1. Monoclonal antibodies (mAbs) # tumour Ags"
+         "x": "Types of grafts"
         },
         {
          "t": "li",
-         "x": "Used alone (Naked)"
+         "x": "Autografts: from one site to another within the same individual."
         },
         {
          "t": "li",
-         "x": "Coupled (Conjugated) to radioisotopes or"
+         "x": "Isografts: between genetically identical individuals (identical twins) — not rejected."
+        },
+        {
+         "t": "li",
+         "x": "Allografts: between genetically different individuals of the same species — most common in clinical practice; may be rejected due to MHC differences."
+        },
+        {
+         "t": "li",
+         "x": "Xenografts: between different species — have the greatest genetic mismatch; rapidly rejected."
         }
        ],
-       "written": "Used alone (Naked)\nCoupled (Conjugated) to radioisotopes or"
+       "q": "قارن بين أنواع الطُعوم الأربعة من حيث المصدر والرفض.",
+       "ans": "Autograft: from one site to another within the same individual. Isograft: between genetically identical individuals (identical twins), not rejected. Allograft: between genetically different individuals of the same species, most common in clinical practice, may be rejected due to MHC differences. Xenograft: between different species, greatest genetic mismatch, rapidly rejected.",
+       "written": "Autograft: from one site to another within the same individual. Isograft: between genetically identical individuals (identical twins), not rejected. Allograft: between genetically different individuals of the same species, most common in clinical practice, may be rejected due to MHC differences. Xenograft: between different species, greatest genetic mismatch, rapidly rejected.",
+       "hy": false
       },
       {
-       "title": "▪ Active immunization # oncogenic viruses → Prevent virus associated cancers",
+       "hotspots": [
+        {
+         "x": 70.324,
+         "y": 89.573,
+         "w": 14.516,
+         "h": 1.654
+        },
+        {
+         "x": 69.183,
+         "y": 51.401,
+         "w": 18.821,
+         "h": 1.905
+        },
+        {
+         "x": 70.324,
+         "y": 92.543,
+         "w": 25.23,
+         "h": 1.654
+        }
+       ],
+       "id": "c813s2-rejection-ags",
+       "title": "Antigens responsible for immune rejection",
        "page": 2,
        "pageImg": "pages/c813/p2.webp",
        "points": [
-        "Examples:"
+        "Antigens responsible for immune rejection: blood group antigens of the ABO system; major histocompatibility complex (MHC) antigens; minor histocompatibility complex Ags (rejection responses < MHC Ags)."
        ],
+       "src": [
+        "Antigens responsible for immune rejection: blood group antigens of the ABO system; major histocompatibility complex (MHC) antigens; minor histocompatibility complex Ags (rejection responses < MHC Ags)."
+       ],
+       "ar": "الأنتيجينات المسؤولة عن رفض الطُعم ثلاثة: أنتيجينات فصائل الدم ABO، وأنتيجينات MHC (وهي الأقوى)، وأنتيجينات التوافق النسيجي الصغرى (minor) — والاستجابة ليها أقل من MHC. وأيضًا لازم تفتكر إن الرفض ممكن يكون سريع جدًا في الـ xenograft لأن عدم التلاؤم أكبر ما يمكن.",
+       "mn": "«ABO + MHC (الأقوى) + minor (أضعف)»",
        "blocks": [
         {
          "t": "h",
-         "x": "▪ Active immunization # oncogenic viruses → Prevent virus associated cancers"
+         "x": "Antigens responsible for immune rejection"
         },
         {
          "t": "li",
-         "x": "Examples:"
+         "x": "Antigens responsible for immune rejection: blood group antigens of the ABO system; major histocompatibility complex (MHC) antigens; minor histocompatibility complex Ags (rejection responses < MHC Ags)."
         }
        ],
-       "written": "Examples:"
-      },
-      {
-       "title": "A. About:",
-       "page": 2,
-       "pageImg": "pages/c813/p2.webp",
-       "points": [
-        "MHC is a group of genes located on the short arm of chromosome 6",
-        "Class | & II MHC genes:"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "A. About:"
-        },
-        {
-         "t": "li",
-         "x": "MHC is a group of genes located on the short arm of chromosome 6"
-        },
-        {
-         "t": "li",
-         "x": "Class | & II MHC genes:"
-        }
-       ],
-       "written": "MHC is a group of genes located on the short arm of chromosome 6\nClass | & II MHC genes:"
-      },
-      {
-       "title": "● Encode cell surface MHC → involved in imm. recognition & transplantation",
-       "page": 2,
-       "pageImg": "pages/c813/p2.webp",
-       "points": [
-        "Class III genes:",
-        "e Code for a number of complement components",
-        "Play no role in transplantation"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "● Encode cell surface MHC → involved in imm. recognition & transplantation"
-        },
-        {
-         "t": "li",
-         "x": "Class III genes:"
-        },
-        {
-         "t": "li",
-         "x": "e Code for a number of complement components"
-        },
-        {
-         "t": "li",
-         "x": "Play no role in transplantation"
-        }
-       ],
-       "written": "Class III genes:\ne Code for a number of complement components\nPlay no role in transplantation"
-      },
-      {
-       "title": "B. Significance of MHC molecules:",
-       "page": 2,
-       "pageImg": "pages/c813/p2.webp",
-       "points": [
-        "M HC | & Il molecules present peptides to naive Tc & Th cells",
-        "Graft rejection is a result of mis-matching of donor & recipient MHC molecules",
-        ". Certain MHC (HLA) alleles associated with ++ susceptibility to autoimm. dis"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "B. Significance of MHC molecules:"
-        },
-        {
-         "t": "li",
-         "x": "M HC | & Il molecules present peptides to naive Tc & Th cells"
-        },
-        {
-         "t": "li",
-         "x": "Graft rejection is a result of mis-matching of donor & recipient MHC molecules"
-        },
-        {
-         "t": "li",
-         "x": ". Certain MHC (HLA) alleles associated with ++ susceptibility to autoimm. dis"
-        }
-       ],
-       "written": "M HC | & Il molecules present peptides to naive Tc & Th cells\nGraft rejection is a result of mis-matching of donor & recipient MHC molecules\n. Certain MHC (HLA) alleles associated with ++ susceptibility to autoimm. dis"
-      },
-      {
-       "title": "A. Types of Grafts:",
-       "page": 2,
-       "pageImg": "pages/c813/p2.webp",
-       "points": [
-        "From 1 site to another within same individual"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "A. Types of Grafts:"
-        },
-        {
-         "t": "li",
-         "x": "From 1 site to another within same individual"
-        }
-       ],
-       "written": "From 1 site to another within same individual"
-      },
-      {
-       "title": "Autografts",
-       "page": 2,
-       "pageImg": "pages/c813/p2.webp",
-       "points": [
-        "Between genetically identical individuals"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Autografts"
-        },
-        {
-         "t": "li",
-         "x": "Between genetically identical individuals"
-        }
-       ],
-       "written": "Between genetically identical individuals"
-      },
-      {
-       "title": "lsografts",
-       "page": 2,
-       "pageImg": "pages/c813/p2.webp",
-       "points": [
-        "Between genetically different individuals of"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "lsografts"
-        },
-        {
-         "t": "li",
-         "x": "Between genetically different individuals of"
-        }
-       ],
-       "written": "Between genetically different individuals of"
-      },
-      {
-       "title": "Allografts",
-       "page": 2,
-       "pageImg": "pages/c813/p2.webp",
-       "points": [
-        "the same species",
-        "+» Most common in clinical practice",
-        "Between different species"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Allografts"
-        },
-        {
-         "t": "li",
-         "x": "the same species"
-        },
-        {
-         "t": "li",
-         "x": "+» Most common in clinical practice"
-        },
-        {
-         "t": "li",
-         "x": "Between different species"
-        }
-       ],
-       "written": "the same species\n+» Most common in clinical practice\nBetween different species"
-      },
-      {
-       "title": "Xenografts",
-       "page": 2,
-       "pageImg": "pages/c813/p2.webp",
-       "points": [
-        "Have the greatest genetic mismatch"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Xenografts"
-        },
-        {
-         "t": "li",
-         "x": "Have the greatest genetic mismatch"
-        }
-       ],
-       "written": "Have the greatest genetic mismatch"
-      },
-      {
-       "title": "B. Ags Responsible for Immune Rejection:",
-       "page": 2,
-       "pageImg": "pages/c813/p2.webp",
-       "points": [
-        ". Blood group antigens of the ABO system",
-        "Major histocompatibility complex (M HC) antigens",
-        ". Minor histocompatibility complex Ags (Rejection responses < MHC Ags)",
-        "(Identical twins)"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "B. Ags Responsible for Immune Rejection:"
-        },
-        {
-         "t": "li",
-         "x": ". Blood group antigens of the ABO system"
-        },
-        {
-         "t": "li",
-         "x": "Major histocompatibility complex (M HC) antigens"
-        },
-        {
-         "t": "li",
-         "x": ". Minor histocompatibility complex Ags (Rejection responses < MHC Ags)"
-        },
-        {
-         "t": "li",
-         "x": "(Identical twins)"
-        }
-       ],
-       "written": ". Blood group antigens of the ABO system\nMajor histocompatibility complex (M HC) antigens\n. Minor histocompatibility complex Ags (Rejection responses < MHC Ags)\n(Identical twins)"
-      },
-      {
-       "title": "8 : 13",
-       "page": 2,
-       "pageImg": "pages/c813/p2.webp",
-       "points": [
-        "Not rejected",
-        "Not rejected",
-        "May be rejected due",
-        "to MHC differences",
-        "Rapidly rejected"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "8 : 13"
-        },
-        {
-         "t": "li",
-         "x": "Not rejected"
-        },
-        {
-         "t": "li",
-         "x": "Not rejected"
-        },
-        {
-         "t": "li",
-         "x": "May be rejected due"
-        },
-        {
-         "t": "li",
-         "x": "to MHC differences"
-        },
-        {
-         "t": "li",
-         "x": "Rapidly rejected"
-        }
-       ],
-       "written": "Not rejected\nNot rejected\nMay be rejected due\nto MHC differences\nRapidly rejected"
+       "q": "اذكر الأنتيجينات المسؤولة عن رفض الطُعم.",
+       "ans": "Blood group antigens of the ABO system; major histocompatibility complex (MHC) antigens; minor histocompatibility complex Ags (rejection responses less than MHC Ags).",
+       "written": "Blood group antigens of the ABO system; major histocompatibility complex (MHC) antigens; minor histocompatibility complex Ags (rejection responses less than MHC Ags).",
+       "hy": false
       }
      ]
     },
