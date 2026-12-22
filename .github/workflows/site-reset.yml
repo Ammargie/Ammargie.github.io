@@ -18,20 +18,21 @@ jobs:
       - name: Apply staged site
         run: |
           set -euo pipefail
-          test -f site-reset-payload.b64
+          PAYLOAD=$(ls site-reset-payload*.b64 2>/dev/null | head -1)
+          test -n "$PAYLOAD"
           shopt -s dotglob
           for f in *; do
             case "$f" in
-              .git|.github|site-reset-payload.b64) ;;
+              .git|.github|site-reset-payload*) ;;
               *) rm -rf "$f" ;;
             esac
           done
-          base64 -d site-reset-payload.b64 | tar xzf - -C .
-          rm -f site-reset-payload.b64
+          base64 -d "$PAYLOAD" | tar xzf - -C .
+          rm -f "$PAYLOAD"
           git config user.name "maro-site"
           git config user.email "actions@users.noreply.github.com"
           git add -A
-          git commit -m "Exam Crunch rebuild: micro / immunology / practical shell; pharmacology + pathology data removed"
+          git commit -m "Exam Crunch: immunity content (CH 1-7, CH 8-13, practical)"
           git push origin HEAD:main
       - name: Rebuild Pages
         env:
