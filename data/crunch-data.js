@@ -7,7 +7,7 @@ window.CRUNCH = {
    "chapters": [
     {
      "id": "c17-sheet1",
-     "title": "شيت 1 — CH 1–7 · د. هشام عصمت",
+     "title": "Sheet 1 — CH 1–7",
      "sections": [
       {
        "hotspots": [
@@ -787,384 +787,475 @@ window.CRUNCH = {
     },
     {
      "id": "c17-sheet2",
-     "title": "شيت 2 — CH 1–7 · د. هشام عصمت",
+     "title": "Sheet 2 — CH 1–7",
      "sections": [
       {
-       "title": ". Thev include:",
+       "hotspots": [
+        {
+         "x": 4.485,
+         "y": 11.039,
+         "w": 15.912,
+         "h": 1.905
+        },
+        {
+         "x": 4.888,
+         "y": 13.238,
+         "w": 17.087,
+         "h": 1.698
+        }
+       ],
+       "id": "c17s2-apc",
+       "title": "Professional Antigen Presenting Cells",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
-        "Dendritic cells (The most important APCs)",
-        "Macrophages (Important link between innate & acquired immunity)",
-        "B cells (in addition to their action in humoral immunity)"
+        "Only cells capable of activating naive T cells. They include:",
+        "Dendritic cells (the most important APCs).",
+        "Macrophages (important link between innate & acquired immunity).",
+        "B cells (in addition to their action in humoral immunity)."
        ],
+       "src": [
+        "Only cells capable of activating naive T cells. They include:",
+        "Dendritic cells (the most important APCs).",
+        "Macrophages (important link between innate & acquired immunity).",
+        "B cells (in addition to their action in humoral immunity)."
+       ],
+       "ar": "الخلايا اللي تقدر تنشّط خلية T ساذجة (naive) مش أي خلية — لازم تكون APC محترف. أهمهم الخلايا الشجيرية (dendritic) لأنها الأقوى في التنشيط، وبعدها الماكروفاج اللي بيعمل الجسر بين المناعة الطبيعية والمكتسبة، وأخيرًا خلايا B اللي بتعرض أنتيجن بالإضافة لشغلها في المناعة الخلطية.",
+       "mn": "«D-M-B» = Dendritic (الأهم) → Macrophage (الجسر) → B cell",
        "blocks": [
         {
          "t": "h",
-         "x": ". Thev include:"
+         "x": "Professional Antigen Presenting Cells"
         },
         {
          "t": "li",
-         "x": "Dendritic cells (The most important APCs)"
+         "x": "Only cells capable of activating naive T cells. They include:"
         },
         {
          "t": "li",
-         "x": "Macrophages (Important link between innate & acquired immunity)"
+         "x": "Dendritic cells (the most important APCs)."
         },
         {
          "t": "li",
-         "x": "B cells (in addition to their action in humoral immunity)"
+         "x": "Macrophages (important link between innate & acquired immunity)."
+        },
+        {
+         "t": "li",
+         "x": "B cells (in addition to their action in humoral immunity)."
         }
        ],
-       "written": "Dendritic cells (The most important APCs)\nMacrophages (Important link between innate & acquired immunity)\nB cells (in addition to their action in humoral immunity)"
+       "q": "اذكر الخلايا العارضة للأنتيجن المحترفة، ومين أهمها وليه؟",
+       "ans": "Only cells capable of activating naive T cells: dendritic cells (the most important APCs), macrophages (important link between innate & acquired immunity) and B cells (in addition to their action in humoral immunity).",
+       "written": "Only cells capable of activating naive T cells: dendritic cells (the most important APCs), macrophages (important link between innate & acquired immunity) and B cells (in addition to their action in humoral immunity).",
+       "hy": false
       },
       {
-       "title": ". 2 classes of MHC molecules are important in T cell activation:",
+       "hotspots": [
+        {
+         "x": 4.485,
+         "y": 21.699,
+         "w": 21.251,
+         "h": 1.905
+        },
+        {
+         "x": 4.888,
+         "y": 25.442,
+         "w": 22.812,
+         "h": 1.698
+        }
+       ],
+       "id": "c17s2-mhc",
+       "title": "MHC Molecules (Major Histocompatibility Complex)",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
-        "MHC | molecules",
-        "e Present on surface of body cells (including professional APCs)",
-        "MHC II molecules",
-        "e Present only on the surface of professional APCs"
+        "Two classes of MHC molecules are important in T cell activation:",
+        "MHC I molecules: present on surface of body cells (including professional APCs).",
+        "MHC II molecules: present only on the surface of professional APCs."
        ],
+       "src": [
+        "Two classes of MHC molecules are important in T cell activation:",
+        "MHC I molecules: present on surface of body cells (including professional APCs).",
+        "MHC II molecules: present only on the surface of professional APCs."
+       ],
+       "ar": "فيه نوعين مهمين في تنشيط خلايا T: الـ MHC I موجود على سطح كل خلايا الجسم (ومنه الـ APC المحترف)، والـ MHC II موجود بس على سطح الخلايا العارضة المحترفة. القاعدة: I لكل الخلايا، وII للـ APC بس.",
+       "mn": "«واحد للكل، واتنين للمحترفين» (MHC I = كل الخلايا، MHC II = APCs)",
        "blocks": [
         {
          "t": "h",
-         "x": ". 2 classes of MHC molecules are important in T cell activation:"
+         "x": "MHC Molecules (Major Histocompatibility Complex)"
         },
         {
          "t": "li",
-         "x": "MHC | molecules"
+         "x": "Two classes of MHC molecules are important in T cell activation:"
         },
         {
          "t": "li",
-         "x": "e Present on surface of body cells (including professional APCs)"
+         "x": "MHC I molecules: present on surface of body cells (including professional APCs)."
         },
         {
          "t": "li",
-         "x": "MHC II molecules"
-        },
-        {
-         "t": "li",
-         "x": "e Present only on the surface of professional APCs"
+         "x": "MHC II molecules: present only on the surface of professional APCs."
         }
        ],
-       "written": "MHC | molecules\ne Present on surface of body cells (including professional APCs)\nMHC II molecules\ne Present only on the surface of professional APCs"
+       "q": "إيه الفرق بين MHC I و MHC II في مكان الوجود؟",
+       "ans": "MHC I molecules are present on the surface of body cells (including professional APCs); MHC II molecules are present only on the surface of professional APCs.",
+       "written": "MHC I molecules are present on the surface of body cells (including professional APCs); MHC II molecules are present only on the surface of professional APCs.",
+       "hy": false
       },
       {
-       "title": "Vesicular Ag",
+       "hotspots": [
+        {
+         "x": 4.485,
+         "y": 33.91,
+         "w": 13.004,
+         "h": 1.905
+        },
+        {
+         "x": 12.963,
+         "y": 36.948,
+         "w": 3.127,
+         "h": 1.256
+        },
+        {
+         "x": 24.105,
+         "y": 36.948,
+         "w": 3.127,
+         "h": 1.256
+        }
+       ],
+       "id": "c17s2-presentation",
+       "title": "Antigen Presentation to T Cells — cytosolic vs vesicular",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
-        ": All viruses",
-        "Intracellular bacteria",
-        "some bacteria (I.C bacteria)",
-        "Extracellular bacteria , their products &",
-        "Example",
-        "extracellular viral components",
-        "Cytoplasm",
-        ": Vesicles",
-        "Degraded in",
-        "Cytosolic (endogenous) Ag"
+        "Cytosolic Ag: all viruses, intracellular bacteria, some bacteria (I.C. bacteria). Degraded in cytoplasm → called cytosolic (endogenous) Ag → peptide binds to MHC I molecules → presented to CD8 (cytotoxic) T cells.",
+        "Vesicular Ag: extracellular bacteria, their products & extracellular viral components. Degraded in vesicles → called vesicular (exogenous) Ag → peptide binds to MHC II molecules → presented to CD4 (helper) T cells."
        ],
+       "src": [
+        "Cytosolic Ag: all viruses, intracellular bacteria, some bacteria (I.C. bacteria). Degraded in cytoplasm → called cytosolic (endogenous) Ag → peptide binds to MHC I molecules → presented to CD8 (cytotoxic) T cells.",
+        "Vesicular Ag: extracellular bacteria, their products & extracellular viral components. Degraded in vesicles → called vesicular (exogenous) Ag → peptide binds to MHC II molecules → presented to CD4 (helper) T cells."
+       ],
+       "ar": "القسمة بتبدأ من مصدر الأنتيجن: لو جوه السيتوبلازم (فيروسات وبكتيريا داخل خلوية) بيتكسّر في السيتوبلازم، وده اسمه أنتيجن داخلي (endogenous)، وبيتربط بـ MHC I وبيتعرض لخلايا CD8 القاتلة. لو الأنتيجن جاي من برّه (بكتيريا خارج خلوية أو أجزاء فيروس خارج الخلية) بيتكسّر في حويصلات (vesicles)، وده اسمه خارجي (exogenous)، وبيتربط بـ MHC II وبيتعرض لخلايا CD4 المساعدة.",
+       "mn": "«جوه = I و CD8، برّه = II و CD4»",
        "blocks": [
         {
          "t": "h",
-         "x": "Vesicular Ag"
+         "x": "Antigen Presentation to T Cells — cytosolic vs vesicular"
         },
         {
          "t": "li",
-         "x": ": All viruses"
+         "x": "Cytosolic Ag: all viruses, intracellular bacteria, some bacteria (I.C. bacteria). Degraded in cytoplasm → called cytosolic (endogenous) Ag → peptide binds to MHC I molecules → presented to CD8 (cytotoxic) T cells."
         },
         {
          "t": "li",
-         "x": "Intracellular bacteria"
-        },
-        {
-         "t": "li",
-         "x": "some bacteria (I.C bacteria)"
-        },
-        {
-         "t": "li",
-         "x": "Extracellular bacteria , their products &"
-        },
-        {
-         "t": "li",
-         "x": "Example"
-        },
-        {
-         "t": "li",
-         "x": "extracellular viral components"
-        },
-        {
-         "t": "li",
-         "x": "Cytoplasm"
-        },
-        {
-         "t": "li",
-         "x": ": Vesicles"
-        },
-        {
-         "t": "li",
-         "x": "Degraded in"
-        },
-        {
-         "t": "li",
-         "x": "Cytosolic (endogenous) Ag"
-        },
-        {
-         "t": "li",
-         "x": "Vesicular (exogenous) Ag"
-        },
-        {
-         "t": "li",
-         "x": "Ag is called"
-        },
-        {
-         "t": "li",
-         "x": "MHC I molecules"
-        },
-        {
-         "t": "li",
-         "x": "MHC II molecules"
-        },
-        {
-         "t": "li",
-         "x": "Peptide bind to"
-        },
-        {
-         "t": "li",
-         "x": "CD, (cytotoxic) T cells"
-        },
-        {
-         "t": "li",
-         "x": "CD, (helper) T cells."
-        },
-        {
-         "t": "li",
-         "x": "Preseneted to"
+         "x": "Vesicular Ag: extracellular bacteria, their products & extracellular viral components. Degraded in vesicles → called vesicular (exogenous) Ag → peptide binds to MHC II molecules → presented to CD4 (helper) T cells."
         }
        ],
-       "written": ": All viruses\nIntracellular bacteria\nsome bacteria (I.C bacteria)\nExtracellular bacteria , their products &\nExample\nextracellular viral components\nCytoplasm\n: Vesicles\nDegraded in\nCytosolic (endogenous) Ag\nVesicular (exogenous) Ag\nAg is called\nMHC I molecules\nMHC II molecules\nPeptide bind to\nCD, (cytotoxic) T cells\nCD, (helper) T cells.\nPreseneted to"
+       "q": "قارن بين تقديم الأنتيجن السيتوبلازمي والحويصلي من حيث التكسير والـ MHC والخلايا.",
+       "ans": "Cytosolic (endogenous) Ag (viruses, intracellular bacteria): degraded in cytoplasm, binds MHC I, presented to CD8 cytotoxic T cells. Vesicular (exogenous) Ag (extracellular bacteria and their products, extracellular viral components): degraded in vesicles, binds MHC II, presented to CD4 helper T cells.",
+       "written": "Cytosolic (endogenous) Ag (viruses, intracellular bacteria): degraded in cytoplasm, binds MHC I, presented to CD8 cytotoxic T cells. Vesicular (exogenous) Ag (extracellular bacteria and their products, extracellular viral components): degraded in vesicles, binds MHC II, presented to CD4 helper T cells.",
+       "hy": false
       },
       {
-       "title": "The T cell then undergoes:",
+       "hotspots": [
+        {
+         "x": 4.485,
+         "y": 49.567,
+         "w": 20.532,
+         "h": 1.905
+        }
+       ],
+       "id": "c17s2-tactivation",
+       "title": "Sequence of Events in Activation of Naive T Cells",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
-        "Activation (becomes lymphoblast)",
-        "Proliferation (multiplies rapidly)",
-        "Differentiation into effector T cells"
+        "A cytosolic peptide is presented on MHC-I → recognized by CD8 T cell. A vesicular peptide is presented on MHC-II → recognized by CD4 T cell.",
+        "This interaction provides 1st activation signal through TCR binding.",
+        "2nd co-stimulatory signal is delivered when CD28 on T cells binds to B7 on APCs.",
+        "The T cell then undergoes: activation (becomes lymphoblast), proliferation (multiplies rapidly), differentiation into effector T cells.",
+        "Proliferation & differentiation are driven by IL-2 secreted by the activated T cell itself.",
+        "This process is called primary immune response & results in formation of effector & long-lived memory T cells.",
+        "On re-exposure to the same pathogen → memory T cells rapidly differentiate into effector cells → faster & more effective protection (2ry immune response)."
        ],
+       "src": [
+        "A cytosolic peptide is presented on MHC-I → recognized by CD8 T cell. A vesicular peptide is presented on MHC-II → recognized by CD4 T cell.",
+        "This interaction provides 1st activation signal through TCR binding.",
+        "2nd co-stimulatory signal is delivered when CD28 on T cells binds to B7 on APCs.",
+        "The T cell then undergoes: activation (becomes lymphoblast), proliferation (multiplies rapidly), differentiation into effector T cells.",
+        "Proliferation & differentiation are driven by IL-2 secreted by the activated T cell itself.",
+        "This process is called primary immune response & results in formation of effector & long-lived memory T cells.",
+        "On re-exposure to the same pathogen → memory T cells rapidly differentiate into effector cells → faster & more effective protection (2ry immune response)."
+       ],
+       "ar": "التنشيط محتاج إشارتين: الأولى من ارتباط الـ TCR بالأنتيجن المعروض على MHC، والتانية مساعدة (co-stimulatory) من ارتباط CD28 بـ B7 على الـ APC. بعدها الخلية بتتنشّط (lymphoblast) وتتكاثر وتتفرّق لخلايا effector، وده بيحصل بفعل IL-2 اللي الخلية بتفرزه لنفسها. دي الاستجابة الأولية، وبتخلّف خلايا effector وخلايا ذاكرة طويلة العمر. لما نفس الميكروب يرجع، خلايا الذاكرة بتتفرّق بسرعة → حماية أسرع وأقوى (الاستجابة التانية).",
+       "mn": "«إشارتين قبل ما تشتغل: TCR + CD28/B7» — وبعدها IL-2 = بنزين التكاثر",
        "blocks": [
         {
          "t": "h",
-         "x": "The T cell then undergoes:"
+         "x": "Sequence of Events in Activation of Naive T Cells"
         },
         {
          "t": "li",
-         "x": "Activation (becomes lymphoblast)"
+         "x": "A cytosolic peptide is presented on MHC-I → recognized by CD8 T cell. A vesicular peptide is presented on MHC-II → recognized by CD4 T cell."
         },
         {
          "t": "li",
-         "x": "Proliferation (multiplies rapidly)"
+         "x": "This interaction provides 1st activation signal through TCR binding."
         },
         {
          "t": "li",
-         "x": "Differentiation into effector T cells"
+         "x": "2nd co-stimulatory signal is delivered when CD28 on T cells binds to B7 on APCs."
+        },
+        {
+         "t": "li",
+         "x": "The T cell then undergoes: activation (becomes lymphoblast), proliferation (multiplies rapidly), differentiation into effector T cells."
+        },
+        {
+         "t": "li",
+         "x": "Proliferation & differentiation are driven by IL-2 secreted by the activated T cell itself."
+        },
+        {
+         "t": "li",
+         "x": "This process is called primary immune response & results in formation of effector & long-lived memory T cells."
+        },
+        {
+         "t": "li",
+         "x": "On re-exposure to the same pathogen → memory T cells rapidly differentiate into effector cells → faster & more effective protection (2ry immune response)."
         }
        ],
-       "written": "Activation (becomes lymphoblast)\nProliferation (multiplies rapidly)\nDifferentiation into effector T cells"
+       "q": "اذكر خطوات تنشيط خلية T الساذجة، وإيه الإشارة التانية المطلوبة؟",
+       "ans": "1st signal through TCR binding to peptide on MHC; 2nd co-stimulatory signal when CD28 on T cells binds B7 on APCs. Then activation (lymphoblast), proliferation and differentiation into effector T cells, driven by IL-2 secreted by the activated T cell itself — the primary immune response, forming effector and long-lived memory T cells. On re-exposure memory T cells rapidly differentiate into effector cells (faster, more effective secondary response).",
+       "written": "1st signal through TCR binding to peptide on MHC; 2nd co-stimulatory signal when CD28 on T cells binds B7 on APCs. Then activation (lymphoblast), proliferation and differentiation into effector T cells, driven by IL-2 secreted by the activated T cell itself — the primary immune response, forming effector and long-lived memory T cells. On re-exposure memory T cells rapidly differentiate into effector cells (faster, more effective secondary response).",
+       "hy": false
       },
       {
-       "title": "This process is called primary immune response & results in formation of",
+       "hotspots": [
+        {
+         "x": 4.485,
+         "y": 82.984,
+         "w": 20.235,
+         "h": 1.905
+        },
+        {
+         "x": 16.174,
+         "y": 87.238,
+         "w": 2.868,
+         "h": 1.54
+        },
+        {
+         "x": 25.269,
+         "y": 87.238,
+         "w": 3.012,
+         "h": 1.54
+        }
+       ],
+       "id": "c17s2-th1th2",
+       "title": "Function of effector CD4 T cells — Th1 vs Th2",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
-        "effector & long-lived memory T cells."
+        "Their main function is cytokine secretion.",
+        "Th-1 cells: cytokines produced IFN-γ, IL-2, TNF → activate macrophages → promote cell-mediated immunity.",
+        "Th-2 cells: cytokines produced IL-4, IL-5, IL-6 → activate B cells → promote humoral immunity."
        ],
+       "src": [
+        "Their main function is cytokine secretion.",
+        "Th-1 cells: cytokines produced IFN-γ, IL-2, TNF → activate macrophages → promote cell-mediated immunity.",
+        "Th-2 cells: cytokines produced IL-4, IL-5, IL-6 → activate B cells → promote humoral immunity."
+       ],
+       "ar": "شغل خلايا CD4 المساعدة الأساسي إفراز السيتوكينات. Th-1 بتفرز IFN-γ وIL-2 وTNF وبتنشّط الماكروفاج → مناعة خلوية. Th-2 بتفرز IL-4 وIL-5 وIL-6 وبتنشّط خلايا B → مناعة خلطية (أجسام مضادة).",
+       "mn": "«Th1 = ماكروفاج = IFN، Th2 = B = IL-4/5/6»",
        "blocks": [
         {
          "t": "h",
-         "x": "This process is called primary immune response & results in formation of"
+         "x": "Function of effector CD4 T cells — Th1 vs Th2"
         },
         {
          "t": "li",
-         "x": "effector & long-lived memory T cells."
+         "x": "Their main function is cytokine secretion."
+        },
+        {
+         "t": "li",
+         "x": "Th-1 cells: cytokines produced IFN-γ, IL-2, TNF → activate macrophages → promote cell-mediated immunity."
+        },
+        {
+         "t": "li",
+         "x": "Th-2 cells: cytokines produced IL-4, IL-5, IL-6 → activate B cells → promote humoral immunity."
         }
        ],
-       "written": "effector & long-lived memory T cells."
+       "q": "قارن بين Th1 و Th2 في السيتوكينات والخلايا اللي بتنشّطها ونوع المناعة.",
+       "ans": "Th-1: IFN-γ, IL-2, TNF → activate macrophages → cell-mediated immunity. Th-2: IL-4, IL-5, IL-6 → activate B cells → humoral immunity.",
+       "written": "Th-1: IFN-γ, IL-2, TNF → activate macrophages → cell-mediated immunity. Th-2: IL-4, IL-5, IL-6 → activate B cells → humoral immunity.",
+       "hy": false
       },
       {
-       "title": "Th-2 cells",
+       "hotspots": [
+        {
+         "x": 35.063,
+         "y": 11.289,
+         "w": 21.335,
+         "h": 1.564
+        }
+       ],
+       "id": "c17s2-macrophage",
+       "title": "Mechanism of activation of macrophages by Th1 cells",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
-        "IFN-y — =IL-2 » TNF | » IL-4 «IL-5 « IL-6",
-        "Cytokines produced",
-        "Macrophages",
-        "Bcells",
-        "Activate",
-        "Cell-mediated immunity",
-        "Humoral immunity",
-        "Promote",
-        "IMMONITY"
+        "CD40-CD40L interaction & Th1 cell secrete IFN-γ → activates macrophage by:",
+        "Promoting phagosome-lysosome fusion.",
+        "Inducing production of bactericidals as nitric oxide (NO) → enhanced killing of I.C. bacteria."
        ],
+       "src": [
+        "CD40-CD40L interaction & Th1 cell secrete IFN-γ → activates macrophage by:",
+        "Promoting phagosome-lysosome fusion.",
+        "Inducing production of bactericidals as nitric oxide (NO) → enhanced killing of I.C. bacteria."
+       ],
+       "ar": "تنشيط الماكروفاج بيحصل باتنين مع بعض: تفاعل CD40 مع CD40L، وإفراز Th1 للـ IFN-γ. النتيجة: زيادة التحام الفاجوسوم بالليسوسوم (فالميكروب يتعرض للإنزيمات)، وزيادة إنتاج مواد قاتلة للبكتيريا زي أكسيد النيتريك (NO) — فبيتحسّن قتل البكتيريا داخل الخلوية.",
+       "mn": "«CD40L + IFN-γ → التحام + NO»",
        "blocks": [
         {
          "t": "h",
-         "x": "Th-2 cells"
+         "x": "Mechanism of activation of macrophages by Th1 cells"
         },
         {
          "t": "li",
-         "x": "IFN-y — =IL-2 » TNF | » IL-4 «IL-5 « IL-6"
+         "x": "CD40-CD40L interaction & Th1 cell secrete IFN-γ → activates macrophage by:"
         },
         {
          "t": "li",
-         "x": "Cytokines produced"
+         "x": "Promoting phagosome-lysosome fusion."
         },
         {
          "t": "li",
-         "x": "Macrophages"
-        },
-        {
-         "t": "li",
-         "x": "Bcells"
-        },
-        {
-         "t": "li",
-         "x": "Activate"
-        },
-        {
-         "t": "li",
-         "x": "Cell-mediated immunity"
-        },
-        {
-         "t": "li",
-         "x": "Humoral immunity"
-        },
-        {
-         "t": "li",
-         "x": "Promote"
-        },
-        {
-         "t": "li",
-         "x": "IMMONITY"
+         "x": "Inducing production of bactericidals as nitric oxide (NO) → enhanced killing of I.C. bacteria."
         }
        ],
-       "written": "IFN-y — =IL-2 » TNF | » IL-4 «IL-5 « IL-6\nCytokines produced\nMacrophages\nBcells\nActivate\nCell-mediated immunity\nHumoral immunity\nPromote\nIMMONITY"
+       "q": "إزاي Th1 بتنشّط الماكروفاج وإيه النتيجة؟",
+       "ans": "CD40-CD40L interaction & Th1 cell secretion of IFN-γ activate the macrophage by promoting phagosome-lysosome fusion and inducing production of bactericidals as nitric oxide (NO) → enhanced killing of intracellular bacteria.",
+       "written": "CD40-CD40L interaction & Th1 cell secretion of IFN-γ activate the macrophage by promoting phagosome-lysosome fusion and inducing production of bactericidals as nitric oxide (NO) → enhanced killing of intracellular bacteria.",
+       "hy": false
       },
       {
-       "title": "CD40-CD40OL interaction & Th1 cell secrete IFN-v — Activates macrophage by:",
+       "hotspots": [
+        {
+         "x": 36.786,
+         "y": 22.175,
+         "w": 21.386,
+         "h": 1.905
+        },
+        {
+         "x": 36.175,
+         "y": 29.694,
+         "w": 12.097,
+         "h": 1.549
+        },
+        {
+         "x": 36.175,
+         "y": 33.792,
+         "w": 8.619,
+         "h": 1.549
+        }
+       ],
+       "id": "c17s2-tc",
+       "title": "Effector CD8 T cells (Cytotoxic) — killing mechanism",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
-        "Promoting phagosome-lysosome fusion"
+        "Eliminate abnormal cells, as virus-infected cells or tumour cells.",
+        "Tc cells kill target cells by induction of apoptosis through:",
+        "Perforin-granzyme pathway: perforin makes pores in cytoplasmic membrane of target cell; granzymes enter and activate the death pathway.",
+        "Fas-FasL pathway: Fas ligand (on Tc cells) binds to Fas receptors on target cells → activating signaling pathways → programmed cell death (apoptosis)."
        ],
+       "src": [
+        "Eliminate abnormal cells, as virus-infected cells or tumour cells.",
+        "Tc cells kill target cells by induction of apoptosis through:",
+        "Perforin-granzyme pathway: perforin makes pores in cytoplasmic membrane of target cell; granzymes enter and activate the death pathway.",
+        "Fas-FasL pathway: Fas ligand (on Tc cells) binds to Fas receptors on target cells → activating signaling pathways → programmed cell death (apoptosis)."
+       ],
+       "ar": "خلايا CD8 القاتلة بتشيل الخلايا الشاذة (المصابة بفيروس أو الورم) وبتموّتها بالـ apoptosis بطريقتين: الأولى الـ perforin بيعمل ثقوب في غشاء الخلية الهدف والـ granzyme بيدخل ينشّط مسار الموت؛ والتانية ارتباط FasL اللي على الخلية القاتلة بمستقبل Fas على الخلية الهدف → إشارات → موت مبرمج.",
+       "mn": "«ثقب + إنزيم» (Perforin/Granzyme) أو «مفتاح + قفل» (FasL/Fas)",
        "blocks": [
         {
          "t": "h",
-         "x": "CD40-CD40OL interaction & Th1 cell secrete IFN-v — Activates macrophage by:"
+         "x": "Effector CD8 T cells (Cytotoxic) — killing mechanism"
         },
         {
          "t": "li",
-         "x": "Promoting phagosome-lysosome fusion"
+         "x": "Eliminate abnormal cells, as virus-infected cells or tumour cells."
+        },
+        {
+         "t": "li",
+         "x": "Tc cells kill target cells by induction of apoptosis through:"
+        },
+        {
+         "t": "li",
+         "x": "Perforin-granzyme pathway: perforin makes pores in cytoplasmic membrane of target cell; granzymes enter and activate the death pathway."
+        },
+        {
+         "t": "li",
+         "x": "Fas-FasL pathway: Fas ligand (on Tc cells) binds to Fas receptors on target cells → activating signaling pathways → programmed cell death (apoptosis)."
         }
        ],
-       "written": "Promoting phagosome-lysosome fusion"
+       "q": "اذكر طريقتين لقتل خلايا Tc للخلايا الهدف.",
+       "ans": "By induction of apoptosis through: (1) perforin-granzyme pathway — perforin forms pores in the cytoplasmic membrane of the target cell and granzymes enter; (2) Fas-FasL pathway — Fas ligand on Tc cells binds Fas receptors on target cells → activating signaling pathways → apoptosis.",
+       "written": "By induction of apoptosis through: (1) perforin-granzyme pathway — perforin forms pores in the cytoplasmic membrane of the target cell and granzymes enter; (2) Fas-FasL pathway — Fas ligand on Tc cells binds Fas receptors on target cells → activating signaling pathways → apoptosis.",
+       "hy": false
       },
       {
-       "title": "Inducing production of bactericidals as nitric oxide (NO) — Enhanced killing",
+       "hotspots": [
+        {
+         "x": 36.786,
+         "y": 38.653,
+         "w": 7.852,
+         "h": 1.905
+        },
+        {
+         "x": 37.189,
+         "y": 43.648,
+         "w": 9.325,
+         "h": 1.549
+        },
+        {
+         "x": 37.189,
+         "y": 49.112,
+         "w": 14.509,
+         "h": 1.549
+        }
+       ],
+       "id": "c17s2-nk",
+       "title": "Natural Killer cells vs cytotoxic T cells",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
-        "of I.C. bacteria"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Inducing production of bactericidals as nitric oxide (NO) — Enhanced killing"
-        },
-        {
-         "t": "li",
-         "x": "of I.C. bacteria"
-        }
-       ],
-       "written": "of I.C. bacteria"
-      },
-      {
-       "title": "Mechanism of killing of target cells by Tc cells:",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "TC cells kill target cells by induction of apoptosis through:",
-        "° Perforin-granzyme pathway:"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Mechanism of killing of target cells by Tc cells:"
-        },
-        {
-         "t": "li",
-         "x": "TC cells kill target cells by induction of apoptosis through:"
-        },
-        {
-         "t": "li",
-         "x": "° Perforin-granzyme pathway:"
-        }
-       ],
-       "written": "TC cells kill target cells by induction of apoptosis through:\n° Perforin-granzyme pathway:"
-      },
-      {
-       "title": "CORE ESOnISee cr atenl nen maet ony Neate iat oniencalliiandin",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "° Fas-FasL pathway:",
-        "Fas ligand (on Tc cells) binds to Fas receptors on target cells"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "CORE ESOnISee cr atenl nen maet ony Neate iat oniencalliiandin"
-        },
-        {
-         "t": "li",
-         "x": "° Fas-FasL pathway:"
-        },
-        {
-         "t": "li",
-         "x": "Fas ligand (on Tc cells) binds to Fas receptors on target cells"
-        }
-       ],
-       "written": "° Fas-FasL pathway:\nFas ligand (on Tc cells) binds to Fas receptors on target cells"
-      },
-      {
-       "title": "Kill target cells using mechanisms similar to cytotoxic T cells",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        ". However, they differ in the following:",
-        "e No MHC restriction:",
+        "Kill target cells using mechanisms similar to cytotoxic T cells. However, they differ in the following:",
+        "No MHC restriction.",
         "Act early in infection before adaptive immune response develops.",
-        "° Non-specific recognition:",
-        "Of abnormal cells.",
-        "e Antibody-dependent killing(ADCC)"
+        "Non-specific recognition of abnormal cells.",
+        "Antibody-dependent killing (ADCC)."
        ],
+       "src": [
+        "Kill target cells using mechanisms similar to cytotoxic T cells. However, they differ in the following:",
+        "No MHC restriction.",
+        "Act early in infection before adaptive immune response develops.",
+        "Non-specific recognition of abnormal cells.",
+        "Antibody-dependent killing (ADCC)."
+       ],
+       "ar": "الـ NK بتقتل بنفس أسلوب خلايا Tc القاتلة، بس فيه فروق مهمة: مش بتحتاج MHC (مفيش MHC restriction)، وبتشتغل بدري في العدوى قبل ما المناعة المكتسبة تتكوّن، وبتتعرف على الخلايا الشاذة بشكل غير متخصص، وكمان بتقدر تقتل بالاعتماد على الأجسام المضادة (ADCC).",
+       "mn": "«من غير MHC، بدري، غير متخصص، وADCC»",
        "blocks": [
         {
          "t": "h",
-         "x": "Kill target cells using mechanisms similar to cytotoxic T cells"
+         "x": "Natural Killer cells vs cytotoxic T cells"
         },
         {
          "t": "li",
-         "x": ". However, they differ in the following:"
+         "x": "Kill target cells using mechanisms similar to cytotoxic T cells. However, they differ in the following:"
         },
         {
          "t": "li",
-         "x": "e No MHC restriction:"
+         "x": "No MHC restriction."
         },
         {
          "t": "li",
@@ -1172,474 +1263,23 @@ window.CRUNCH = {
         },
         {
          "t": "li",
-         "x": "° Non-specific recognition:"
+         "x": "Non-specific recognition of abnormal cells."
         },
         {
          "t": "li",
-         "x": "Of abnormal cells."
-        },
-        {
-         "t": "li",
-         "x": "e Antibody-dependent killing(ADCC)"
+         "x": "Antibody-dependent killing (ADCC)."
         }
        ],
-       "written": ". However, they differ in the following:\ne No MHC restriction:\nAct early in infection before adaptive immune response develops.\n° Non-specific recognition:\nOf abnormal cells.\ne Antibody-dependent killing(ADCC)"
-      },
-      {
-       "title": "Ordinary Antigen",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "Yes",
-        "Processing inside APCs",
-        "Presentation by MHC",
-        "Yes",
-        "Molecules",
-        "Peptide-binding cleft",
-        "Site of binding to MHC",
-        "Very specific",
-        "Specificity of TCR to it",
-        "Stimulated"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Ordinary Antigen"
-        },
-        {
-         "t": "li",
-         "x": "Yes"
-        },
-        {
-         "t": "li",
-         "x": "Processing inside APCs"
-        },
-        {
-         "t": "li",
-         "x": "Presentation by MHC"
-        },
-        {
-         "t": "li",
-         "x": "Yes"
-        },
-        {
-         "t": "li",
-         "x": "Molecules"
-        },
-        {
-         "t": "li",
-         "x": "Peptide-binding cleft"
-        },
-        {
-         "t": "li",
-         "x": "Site of binding to MHC"
-        },
-        {
-         "t": "li",
-         "x": "Very specific"
-        },
-        {
-         "t": "li",
-         "x": "Specificity of TCR to it"
-        },
-        {
-         "t": "li",
-         "x": "Stimulated"
-        },
-        {
-         "t": "li",
-         "x": "Acquired immune Response"
-        },
-        {
-         "t": "li",
-         "x": "Yes"
-        },
-        {
-         "t": "li",
-         "x": "Development of memory"
-        },
-        {
-         "t": "li",
-         "x": "Usually beneficial to host"
-        },
-        {
-         "t": "li",
-         "x": "Result of T cell Stimulation"
-        }
-       ],
-       "written": "Yes\nProcessing inside APCs\nPresentation by MHC\nYes\nMolecules\nPeptide-binding cleft\nSite of binding to MHC\nVery specific\nSpecificity of TCR to it\nStimulated\nAcquired immune Response\nYes\nDevelopment of memory\nUsually beneficial to host\nResult of T cell Stimulation"
-      },
-      {
-       "title": "Function of humoral immune response",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "Achieved by antibodies or immunoglobulins «lgs»:",
-        "Destruction of E.C. pathogens",
-        "Prevention of spread of I.C. pathogens as they move from cell to cell"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Function of humoral immune response"
-        },
-        {
-         "t": "li",
-         "x": "Achieved by antibodies or immunoglobulins «lgs»:"
-        },
-        {
-         "t": "li",
-         "x": "Destruction of E.C. pathogens"
-        },
-        {
-         "t": "li",
-         "x": "Prevention of spread of I.C. pathogens as they move from cell to cell"
-        }
-       ],
-       "written": "Achieved by antibodies or immunoglobulins «lgs»:\nDestruction of E.C. pathogens\nPrevention of spread of I.C. pathogens as they move from cell to cell"
-      },
-      {
-       "title": "Certain receptors expressed on surface of B cells",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "Bcell receptor (BCR):"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Certain receptors expressed on surface of B cells"
-        },
-        {
-         "t": "li",
-         "x": "Bcell receptor (BCR):"
-        }
-       ],
-       "written": "Bcell receptor (BCR):"
-      },
-      {
-       "title": "e Immature Bcells express only lam on their surface — Whereas mature B",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "cells bear both IgM & IgD",
-        "CD40: Essential for interaction between B & T cells",
-        "MHC-II: Essential for antigen presentation to T helper cells",
-        "Outside peptide-binding cleft",
-        "Not very specific",
-        "Large number of Th cells are activated",
-        "releasing huge amounts of cytokines,",
-        "causing systemic toxicity",
-        "Usually harmful to host"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "e Immature Bcells express only lam on their surface — Whereas mature B"
-        },
-        {
-         "t": "li",
-         "x": "cells bear both IgM & IgD"
-        },
-        {
-         "t": "li",
-         "x": "CD40: Essential for interaction between B & T cells"
-        },
-        {
-         "t": "li",
-         "x": "MHC-II: Essential for antigen presentation to T helper cells"
-        },
-        {
-         "t": "li",
-         "x": "Outside peptide-binding cleft"
-        },
-        {
-         "t": "li",
-         "x": "Not very specific"
-        },
-        {
-         "t": "li",
-         "x": "Large number of Th cells are activated"
-        },
-        {
-         "t": "li",
-         "x": "releasing huge amounts of cytokines,"
-        },
-        {
-         "t": "li",
-         "x": "causing systemic toxicity"
-        },
-        {
-         "t": "li",
-         "x": "Usually harmful to host"
-        }
-       ],
-       "written": "cells bear both IgM & IgD\nCD40: Essential for interaction between B & T cells\nMHC-II: Essential for antigen presentation to T helper cells\nOutside peptide-binding cleft\nNot very specific\nLarge number of Th cells are activated\nreleasing huge amounts of cytokines,\ncausing systemic toxicity\nUsually harmful to host"
-      },
-      {
-       "title": "Super Antigen",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "Suppressed"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Super Antigen"
-        },
-        {
-         "t": "li",
-         "x": "Suppressed"
-        }
-       ],
-       "written": "Suppressed"
-      },
-      {
-       "title": "A. T cell dependent activation:",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "| Initial activation (Signal 1):",
-        "Mature naive B cell enters lymph node or other 2 lymphoid organ."
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "A. T cell dependent activation:"
-        },
-        {
-         "t": "li",
-         "x": "| Initial activation (Signal 1):"
-        },
-        {
-         "t": "li",
-         "x": "Mature naive B cell enters lymph node or other 2 lymphoid organ."
-        }
-       ],
-       "written": "| Initial activation (Signal 1):\nMature naive B cell enters lymph node or other 2 lymphoid organ."
-      },
-      {
-       "title": ". It binds to its target Aq via the BCR — The first activation signal.",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "T cell-dependent full activation (signal 2):"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": ". It binds to its target Aq via the BCR — The first activation signal."
-        },
-        {
-         "t": "li",
-         "x": "T cell-dependent full activation (signal 2):"
-        }
-       ],
-       "written": "T cell-dependent full activation (signal 2):"
-      },
-      {
-       "title": "O IL-4, IL-5 and IL-6 a are B cell stimulatory cytokines.",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "B cell is stimulated:",
-        "Stimulated B cells become lymphoblasts (Activation), then undergo:",
-        "Clonal expansion (Proliferation)"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "O IL-4, IL-5 and IL-6 a are B cell stimulatory cytokines."
-        },
-        {
-         "t": "li",
-         "x": "B cell is stimulated:"
-        },
-        {
-         "t": "li",
-         "x": "Stimulated B cells become lymphoblasts (Activation), then undergo:"
-        },
-        {
-         "t": "li",
-         "x": "Clonal expansion (Proliferation)"
-        }
-       ],
-       "written": "B cell is stimulated:\nStimulated B cells become lymphoblasts (Activation), then undergo:\nClonal expansion (Proliferation)"
-      },
-      {
-       "title": ". Differentiation into plasma cells —> Secrete antibodies",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "IgM is first secreted then B cell can switch to production of another",
-        "isotype of the same specificity."
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": ". Differentiation into plasma cells —> Secrete antibodies"
-        },
-        {
-         "t": "li",
-         "x": "IgM is first secreted then B cell can switch to production of another"
-        },
-        {
-         "t": "li",
-         "x": "isotype of the same specificity."
-        }
-       ],
-       "written": "IgM is first secreted then B cell can switch to production of another\nisotype of the same specificity."
-      },
-      {
-       "title": "a Some cells become memory Bells — long-term immunity.",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "%) Note !!",
-        "Tcell- dependent pathway is the basis of 1\" immune response & is required for most",
-        "antigens (Thymus-dependent antigens)."
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "a Some cells become memory Bells — long-term immunity."
-        },
-        {
-         "t": "li",
-         "x": "%) Note !!"
-        },
-        {
-         "t": "li",
-         "x": "Tcell- dependent pathway is the basis of 1\" immune response & is required for most"
-        },
-        {
-         "t": "li",
-         "x": "antigens (Thymus-dependent antigens)."
-        }
-       ],
-       "written": "%) Note !!\nTcell- dependent pathway is the basis of 1\" immune response & is required for most\nantigens (Thymus-dependent antigens)."
-      },
-      {
-       "title": "Outcome:",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "IgM production only",
-        "No class switching",
-        "No memory cell formation"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Outcome:"
-        },
-        {
-         "t": "li",
-         "x": "IgM production only"
-        },
-        {
-         "t": "li",
-         "x": "No class switching"
-        },
-        {
-         "t": "li",
-         "x": "No memory cell formation"
-        }
-       ],
-       "written": "IgM production only\nNo class switching\nNo memory cell formation"
-      },
-      {
-       "title": "7 Consists of 4 polypeptide chains linked by disulphide (S-S) bonds:",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "e 2 identical light (L) chain",
-        "e 2 identical heavy (H) chains"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "7 Consists of 4 polypeptide chains linked by disulphide (S-S) bonds:"
-        },
-        {
-         "t": "li",
-         "x": "e 2 identical light (L) chain"
-        },
-        {
-         "t": "li",
-         "x": "e 2 identical heavy (H) chains"
-        }
-       ],
-       "written": "e 2 identical light (L) chain\ne 2 identical heavy (H) chains"
-      },
-      {
-       "title": "There are 5 main types:",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "e Gamma (y), alpha (a), mu (1), delta (5) & epsilon (€)",
-        "¢ Corresponding to 5 isotypes of immunoglobulins, IgG, IgA, IgM, IgD & IgE"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "There are 5 main types:"
-        },
-        {
-         "t": "li",
-         "x": "e Gamma (y), alpha (a), mu (1), delta (5) & epsilon (€)"
-        },
-        {
-         "t": "li",
-         "x": "¢ Corresponding to 5 isotypes of immunoglobulins, IgG, IgA, IgM, IgD & IgE"
-        }
-       ],
-       "written": "e Gamma (y), alpha (a), mu (1), delta (5) & epsilon (€)\n¢ Corresponding to 5 isotypes of immunoglobulins, IgG, IgA, IgM, IgD & IgE"
-      },
-      {
-       "title": "Light chain consists of:",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "e 1 variable (VL) & 1 constant domain (CL)"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Light chain consists of:"
-        },
-        {
-         "t": "li",
-         "x": "e 1 variable (VL) & 1 constant domain (CL)"
-        }
-       ],
-       "written": "e 1 variable (VL) & 1 constant domain (CL)"
-      },
-      {
-       "title": "Heavy chain consists of:",
-       "page": 2,
-       "pageImg": "pages/c17/p2.webp",
-       "points": [
-        "¢ 1 variable (VH) & 3 or 4 constant domains (CH1, CH2, CH3, CH4)."
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Heavy chain consists of:"
-        },
-        {
-         "t": "li",
-         "x": "¢ 1 variable (VH) & 3 or 4 constant domains (CH1, CH2, CH3, CH4)."
-        }
-       ],
-       "written": "¢ 1 variable (VH) & 3 or 4 constant domains (CH1, CH2, CH3, CH4)."
+       "q": "إيه الفروق بين NK وخلايا Tc القاتلة؟",
+       "ans": "NK cells kill by mechanisms similar to cytotoxic T cells but differ: no MHC restriction; act early in infection before the adaptive immune response develops; non-specific recognition of abnormal cells; antibody-dependent killing (ADCC).",
+       "written": "NK cells kill by mechanisms similar to cytotoxic T cells but differ: no MHC restriction; act early in infection before the adaptive immune response develops; non-specific recognition of abnormal cells; antibody-dependent killing (ADCC).",
+       "hy": false
       }
      ]
     },
     {
      "id": "c17-sheet3",
-     "title": "شيت 3 — CH 1–7 · د. هشام عصمت",
+     "title": "Sheet 3 — CH 1–7",
      "sections": [
       {
        "title": "7 The variable domains:",
@@ -2610,7 +2250,7 @@ window.CRUNCH = {
    "chapters": [
     {
      "id": "c813-sheet1",
-     "title": "شيت 1 — CH 8–13 · د. هشام عصمت",
+     "title": "Sheet 1 — CH 8–13",
      "sections": [
       {
        "title": "Th2 cells",
@@ -3920,7 +3560,7 @@ window.CRUNCH = {
     },
     {
      "id": "c813-sheet2",
-     "title": "شيت 2 — CH 8–13 · د. هشام عصمت",
+     "title": "Sheet 2 — CH 8–13",
      "sections": [
       {
        "title": "▪ Antibodies bind to soluble antigens → immune complexes",
@@ -4704,7 +4344,7 @@ window.CRUNCH = {
     },
     {
      "id": "c813-sheet3",
-     "title": "شيت 3 — CH 8–13 · د. هشام عصمت",
+     "title": "Sheet 3 — CH 8–13",
      "sections": [
       {
        "title": "Acute Rejection",
