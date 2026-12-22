@@ -16,7 +16,7 @@
   var S = {
     theme: 'dark', tab: 'written',
     book: null, chap: null, sec: 0,
-    done: {}, quiz: {}, open: {}, known: {}, cat: 'all'
+    done: {}, quiz: {}, open: {}, known: {}, mn: {}, cat: 'all'
   };
   try {
     var raw = localStorage.getItem(KEY);
@@ -193,11 +193,20 @@
     /* content pane */
     var html = '';
     if (s.pageImg) {
-      html += '<img class="pimg" src="' + esc(s.pageImg) + '" alt="' + esc(s.title || 'page') + '" loading="lazy" decoding="async">';
+      html += '<a class=pzoom href="' + esc(s.pageImg) + '" target=_blank rel=noopener><img class=pimg src="' + esc(s.pageImg) + '" alt="' + esc(s.title || 'page') + '" loading=lazy decoding=async><span class=pzoomhint>اضغط تفتح الصورة بحجمها الكامل</span></a>';
     }
     html += '<div class="sec-eyebrow">' + esc(b.title || '') + '</div>';
     html += '<h2 class="sec-title" dir="auto">' + esc(s.title || ('جزئية ' + (S.sec + 1))) + '</h2>';
-    html += '<div class="blocks">' + renderBlocks(s) + '</div>';
+    if (s.src && s.src.length) {
+      html += '<div class="srclabel">📖 من الكتاب — المصدر</div>';
+      html += '<div class="blocks">' + s.src.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>';
+    } else {
+      html += '<div class="blocks">' + renderBlocks(s) + '</div>';
+    }
+    if (s.ar) {
+      html += '<div class="arlabel">💬 شرح مبسط — إضافة من عندنا (مش من الكتاب)</div>';
+      html += '<div class="arexplain">' + esc(s.ar) + '</div>';
+    }
     $('#paneContent').innerHTML = html;
 
     /* box pane */
@@ -233,7 +242,12 @@
   function renderBox(b, c, s, key) {
     var done = !!S.done[key];
     var picked = S.quiz[key];
+    var sid = s.id || key;
     var h = '<h3>صندوق المذاكرة</h3>';
+    var mnVal = (S.mn && S.mn[sid] != null) ? S.mn[sid] : (s.mn || '');
+    h += '<div class="mnbox"><label>البصمجة / الكلمة المفتاحية</label>' +
+      '<input class="search mninput" data-mn="' + esc(sid) + '" value="' + esc(mnVal) + '" placeholder="اكتب بصمجتك هنا…">' +
+      (s.mn ? '<span class="mnhint">مقترحة من عندنا — عدّلها زي ما تحب</span>' : '') + '</div>';
 
     if (s.points && s.points.length) {
       h += '<ul class="points">' + s.points.map(function (p) { return '<li dir="auto">' + esc(p) + '</li>'; }).join('') + '</ul>';
@@ -242,6 +256,11 @@
       (done ? '✓ خلصتها — عيد السؤال' : 'أنهيت هذه الجزئية') + '</button>';
 
     if (done) {
+      if (s.q) {
+        h += '<div class="quiz"><div class="qtext" dir="auto">' + esc(s.q) + '</div>';
+        h += '<div class="model"><h4>الإجابة النموذجية (نص الكتاب)</h4><div class="ans">' + esc(s.ans || '') + '</div></div>';
+        h += '</div>';
+      }
       if (s.mcq) {
         h += '<div class="quiz"><div class="qtext">' + esc(s.mcq.q) + '</div><div class="opts">' +
           (s.mcq.opts || []).map(function (o, i) {
@@ -260,7 +279,7 @@
         }
         h += '</div>';
       }
-      if (s.written) {
+      if (s.written && !s.q) {
         h += '<div class="model"><h4>الإجابة النموذجية (ريتن)</h4><div class="ans">' + esc(s.written) + '</div></div>';
       }
       h += '<div class="audiobar">' +
@@ -283,6 +302,12 @@
       el.addEventListener('click', function () {
         if (S.quiz[key] != null) return;
         S.quiz[key] = +el.dataset.i; save(); renderSection();
+      });
+    });
+    $$('[data-mn]', root).forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        if (!S.mn) S.mn = {};
+        S.mn[inp.dataset.mn] = inp.value; save();
       });
     });
     var nxt = $('[data-act=next]', root);
@@ -340,10 +365,10 @@
     var tr = $('[data-tr]', root);
     if (!tr) return;
     tr.hidden = false;
-    var model = (s.written || (s.mcq && s.mcq.opts && s.mcq.opts[s.mcq.ans]) || '');
-    var qtext = s.mcq ? (s.mcq.q + '. ' + (s.mcq.opts || []).map(function (o, i) {
+    var model = (s.ans || s.written || (s.mcq && s.mcq.opts && s.mcq.opts[s.mcq.ans]) || '');
+    var qtext = s.q ? s.q : (s.mcq ? (s.mcq.q + '. ' + (s.mcq.opts || []).map(function (o, i) {
       return 'ABCD'[i] + ': ' + o;
-    }).join('. ')) : (s.title || '');
+    }).join('. ')) : (s.title || ''));
 
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {

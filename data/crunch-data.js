@@ -10,257 +10,144 @@ window.CRUNCH = {
      "title": "Sheet 1 — CH 1–7",
      "sections": [
       {
-       "title": "2. Acquired (Adaptive) Immunity",
+       "id": "c17s1-innate-vs-acquired",
+       "title": "Innate vs Acquired (Adaptive) Immunity",
        "page": 1,
        "pageImg": "pages/c17/p1.webp",
        "points": [
-        "Since birth",
-        "After infection",
-        "Immediately at beginning of infection",
-        "Delayed",
-        "Non-specific: In all individuals, against all",
-        "Specific: in a given person, against a particular",
-        "M.O. without previous exposure",
-        "pathogen",
-        "Less efficient",
-        "More efficient"
+        "Innate: since birth — immediately at the beginning of infection — non-specific (in all individuals, against all M.O. without previous exposure) — less efficient — does not increase with repeated exposure (absent memory).",
+        "Acquired: after infection — delayed — specific (in a given person, against a particular pathogen) — more efficient — improves with each exposure (memory cells) — lifelong protection against the same pathogen.",
+        "Innate depends on: granulocytes (neutrophils, eosinophils & basophils), monocytes/macrophages, natural killer (NK) cells.",
+        "Acquired depends on: T lymphocytes and B lymphocytes."
        ],
+       "src": [
+        "Innate: since birth — immediately at the beginning of infection — non-specific (in all individuals, against all M.O. without previous exposure) — less efficient — does not increase with repeated exposure (absent memory).",
+        "Acquired: after infection — delayed — specific (in a given person, against a particular pathogen) — more efficient — improves with each exposure (memory cells) — lifelong protection against the same pathogen.",
+        "Innate depends on: granulocytes (neutrophils, eosinophils & basophils), monocytes/macrophages, natural killer (NK) cells.",
+        "Acquired depends on: T lymphocytes and B lymphocytes."
+       ],
+       "ar": "المناعة الطبيعية موجودة معاك من أول يوم ومش محتاجة تعرّض سابق: بترد بسرعة، بس مش بتفرّق بين ميكروب وميكروب، ومبتقواش لو اتعرّضت لنفس الميكروب تاني (مفيش ذاكرة). المناعة المكتسبة بتيجي بعد العدوى أو التطعيم، بتتأخر شوية، لكنها متخصصة في ميكروب واحد، وبتقوى مع كل تعرّض، وبتفضل في الذاكرة سنين. الخلايا كمان مختلفة: الطبيعية شغالة بالجرانيولوسيت والماكروفاج والـ NK، والمكتسبة شغالة بالـ T و B.",
+       "mn": "«طبيعي = سريع وعامي ونسّاي» — «مكتسب = بطيء ومخصص وذاكرة»",
        "blocks": [
         {
          "t": "h",
-         "x": "2. Acquired (Adaptive) Immunity"
+         "x": "Innate vs Acquired (Adaptive) Immunity"
         },
         {
          "t": "li",
-         "x": "Since birth"
+         "x": "Innate: since birth — immediately at the beginning of infection — non-specific (in all individuals, against all M.O. without previous exposure) — less efficient — does not increase with repeated exposure (absent memory)."
         },
         {
          "t": "li",
-         "x": "After infection"
+         "x": "Acquired: after infection — delayed — specific (in a given person, against a particular pathogen) — more efficient — improves with each exposure (memory cells) — lifelong protection against the same pathogen."
         },
         {
          "t": "li",
-         "x": "Immediately at beginning of infection"
+         "x": "Innate depends on: granulocytes (neutrophils, eosinophils & basophils), monocytes/macrophages, natural killer (NK) cells."
         },
         {
          "t": "li",
-         "x": "Delayed"
-        },
-        {
-         "t": "li",
-         "x": "Non-specific: In all individuals, against all"
-        },
-        {
-         "t": "li",
-         "x": "Specific: in a given person, against a particular"
-        },
-        {
-         "t": "li",
-         "x": "M.O. without previous exposure"
-        },
-        {
-         "t": "li",
-         "x": "pathogen"
-        },
-        {
-         "t": "li",
-         "x": "Less efficient"
-        },
-        {
-         "t": "li",
-         "x": "More efficient"
-        },
-        {
-         "t": "li",
-         "x": "Doesn't increase with repeated exposure"
-        },
-        {
-         "t": "li",
-         "x": "Improves with each exposure — Memory cells"
-        },
-        {
-         "t": "li",
-         "x": "(Absent memory)"
-        },
-        {
-         "t": "li",
-         "x": "— Lifelong protection # same pathogen"
-        },
-        {
-         "t": "li",
-         "x": "Depends on:"
-        },
-        {
-         "t": "li",
-         "x": "Depends on:"
-        },
-        {
-         "t": "li",
-         "x": "Granulocytes (Neutrophils, eosinophils & basophils)"
-        },
-        {
-         "t": "li",
-         "x": "T lymphocytes"
-        },
-        {
-         "t": "li",
-         "x": "Monocytes / Macrophages"
-        },
-        {
-         "t": "li",
-         "x": "B lymphocytes"
-        },
-        {
-         "t": "li",
-         "x": "Natural killer (NK) cells"
+         "x": "Acquired depends on: T lymphocytes and B lymphocytes."
         }
        ],
-       "written": "Since birth\nAfter infection\nImmediately at beginning of infection\nDelayed\nNon-specific: In all individuals, against all\nSpecific: in a given person, against a particular\nM.O. without previous exposure\npathogen\nLess efficient\nMore efficient\nDoesn't increase with repeated exposure\nImproves with each exposure — Memory cells\n(Absent memory)\n— Lifelong protection # same pathogen\nDepends on:\nDepends on:\nGranulocytes (Neutrophils, eosinophils & basophils)\nT lymphocytes\nMonocytes / Macrophages\nB lymphocytes\nNatural killer (NK) cells"
+       "q": "اذكر أربع فروق بين المناعة الطبيعية والمكتسبة، والخلايا المسؤولة عن كل واحدة.",
+       "ans": "Innate: since birth, immediate, non-specific, less efficient, no memory — granulocytes, monocytes/macrophages, NK cells. Acquired: after infection, delayed, specific, more efficient, improves with each exposure (memory cells), lifelong protection — T and B lymphocytes.",
+       "written": "Innate: since birth, immediate, non-specific, less efficient, no memory — granulocytes, monocytes/macrophages, NK cells. Acquired: after infection, delayed, specific, more efficient, improves with each exposure (memory cells), lifelong protection — T and B lymphocytes.",
+       "hy": false
       },
       {
-       "title": "B lymphocytes",
+       "id": "c17s1-t-vs-b",
+       "title": "T lymphocytes vs B lymphocytes",
        "page": 1,
        "pageImg": "pages/c17/p1.webp",
        "points": [
-        "Both are produced in bone marrow",
-        "Production",
-        "In thymus",
-        "In bone marrow",
-        "Maturarion",
-        "75% of PBLs (Ratio of Th/Te cells is 2:1)",
-        "10% of PBLs",
-        "Count"
+        "Both are produced in bone marrow.",
+        "Maturation: T lymphocytes in thymus — B lymphocytes in bone marrow.",
+        "Count: T lymphocytes 75% of PBLs (ratio of Th/Tc cells is 2:1) — B lymphocytes 10% of PBLs."
        ],
+       "src": [
+        "Both are produced in bone marrow.",
+        "Maturation: T lymphocytes in thymus — B lymphocytes in bone marrow.",
+        "Count: T lymphocytes 75% of PBLs (ratio of Th/Tc cells is 2:1) — B lymphocytes 10% of PBLs."
+       ],
+       "ar": "الاتنين بيتولدوا في نُخاع العظم، وبيفترقوا في مكان النضوج: الـ T بتنضج في الغدة التيموسية والـ B تفضل في النخاع. الـ T هي الأغلبية في الدم (٧٥٪ من الخلايا الليمفاوية، وبنسبة ٢:١ لصالح الـ Helper عن الـ Cytotoxic)، والـ B حوالي ١٠٪ بس.",
+       "mn": "T = Thymus، B = Bone marrow — «T تيموس، B بي marrow»",
        "blocks": [
         {
          "t": "h",
-         "x": "B lymphocytes"
+         "x": "T lymphocytes vs B lymphocytes"
         },
         {
          "t": "li",
-         "x": "Both are produced in bone marrow"
+         "x": "Both are produced in bone marrow."
         },
         {
          "t": "li",
-         "x": "Production"
+         "x": "Maturation: T lymphocytes in thymus — B lymphocytes in bone marrow."
         },
         {
          "t": "li",
-         "x": "In thymus"
-        },
-        {
-         "t": "li",
-         "x": "In bone marrow"
-        },
-        {
-         "t": "li",
-         "x": "Maturarion"
-        },
-        {
-         "t": "li",
-         "x": "75% of PBLs (Ratio of Th/Te cells is 2:1)"
-        },
-        {
-         "t": "li",
-         "x": "10% of PBLs"
-        },
-        {
-         "t": "li",
-         "x": "Count"
+         "x": "Count: T lymphocytes 75% of PBLs (ratio of Th/Tc cells is 2:1) — B lymphocytes 10% of PBLs."
         }
        ],
-       "written": "Both are produced in bone marrow\nProduction\nIn thymus\nIn bone marrow\nMaturarion\n75% of PBLs (Ratio of Th/Te cells is 2:1)\n10% of PBLs\nCount"
+       "q": "فين بتنضج كل من الـ T والـ B، وإيه نسبة كل واحدة في الدم؟",
+       "ans": "Both produced in bone marrow. T lymphocytes mature in thymus (75% of PBLs, Th/Tc ratio 2:1). B lymphocytes mature in bone marrow (10% of PBLs).",
+       "written": "Both produced in bone marrow. T lymphocytes mature in thymus (75% of PBLs, Th/Tc ratio 2:1). B lymphocytes mature in bone marrow (10% of PBLs).",
+       "hy": false
       },
       {
-       "title": "Organs Included",
+       "id": "c17s1-lymphoid-organs",
+       "title": "The Lymphoid Organs",
        "page": 1,
        "pageImg": "pages/c17/p1.webp",
        "points": [
-        "Site of lymphocyte",
-        "Bone marrow: B-cell maturation",
-        "Primary (Central)",
-        "Thymus: T-cell maturation",
-        "matu ration",
-        "Lymphoid Organs",
-        "Site where lymphocytes",
-        "Spleen",
-        "Secondary (Peripheral)",
-        ". Lymph nodes"
+        "Primary (Central) Lymphoid Organs — main function: site of lymphocyte maturation — organs: bone marrow (B-cell maturation), thymus (T-cell maturation).",
+        "Secondary (Peripheral) Lymphoid Organs — main function: site where lymphocytes meet Ag & become activated — organs: spleen, lymph nodes, mucosa-associated lymphoid tissue (MALT)."
        ],
+       "src": [
+        "Primary (Central) Lymphoid Organs — main function: site of lymphocyte maturation — organs: bone marrow (B-cell maturation), thymus (T-cell maturation).",
+        "Secondary (Peripheral) Lymphoid Organs — main function: site where lymphocytes meet Ag & become activated — organs: spleen, lymph nodes, mucosa-associated lymphoid tissue (MALT)."
+       ],
+       "ar": "الأعضاء الليمفاوية نوعين: مركزية (Primary) وظيفتها إن الخلايا تنضج — نخاع العظم للـ B والتيموس للـ T. ومحيطية (Secondary) وظيفتها إن الخلية الناضجة تقابل الأنتيجن وتتنشّط — الطحال، العقد الليمفاوية، وأنسجة MALT اللي في الأغشية المخاطية.",
+       "mn": "«المركزية بتخرّج الجيش، والمحيطية بتعرّفه العدو»",
        "blocks": [
         {
          "t": "h",
-         "x": "Organs Included"
+         "x": "The Lymphoid Organs"
         },
         {
          "t": "li",
-         "x": "Site of lymphocyte"
+         "x": "Primary (Central) Lymphoid Organs — main function: site of lymphocyte maturation — organs: bone marrow (B-cell maturation), thymus (T-cell maturation)."
         },
         {
          "t": "li",
-         "x": "Bone marrow: B-cell maturation"
-        },
-        {
-         "t": "li",
-         "x": "Primary (Central)"
-        },
-        {
-         "t": "li",
-         "x": "Thymus: T-cell maturation"
-        },
-        {
-         "t": "li",
-         "x": "matu ration"
-        },
-        {
-         "t": "li",
-         "x": "Lymphoid Organs"
-        },
-        {
-         "t": "li",
-         "x": "Site where lymphocytes"
-        },
-        {
-         "t": "li",
-         "x": "Spleen"
-        },
-        {
-         "t": "li",
-         "x": "Secondary (Peripheral)"
-        },
-        {
-         "t": "li",
-         "x": ". Lymph nodes"
-        },
-        {
-         "t": "li",
-         "x": "Ag & become activated"
-        },
-        {
-         "t": "li",
-         "x": "Lymphoid Organs"
-        },
-        {
-         "t": "li",
-         "x": "Mucosa-associated lymphoid tissue (MALT)"
+         "x": "Secondary (Peripheral) Lymphoid Organs — main function: site where lymphocytes meet Ag & become activated — organs: spleen, lymph nodes, mucosa-associated lymphoid tissue (MALT)."
         }
        ],
-       "written": "Site of lymphocyte\nBone marrow: B-cell maturation\nPrimary (Central)\nThymus: T-cell maturation\nmatu ration\nLymphoid Organs\nSite where lymphocytes\nSpleen\nSecondary (Peripheral)\n. Lymph nodes\nAg & become activated\nLymphoid Organs\nMucosa-associated lymphoid tissue (MALT)"
+       "q": "اذكر الأعضاء الليمفاوية المركزية والمحيطية ووظيفة كل نوع.",
+       "ans": "Primary (central): bone marrow (B-cell maturation) and thymus (T-cell maturation) — site of lymphocyte maturation. Secondary (peripheral): spleen, lymph nodes, MALT — site where lymphocytes meet Ag and become activated.",
+       "written": "Primary (central): bone marrow (B-cell maturation) and thymus (T-cell maturation) — site of lymphocyte maturation. Secondary (peripheral): spleen, lymph nodes, MALT — site where lymphocytes meet Ag and become activated.",
+       "hy": false
       },
       {
-       "title": "Clonal Selection Theory:",
+       "id": "c17s1-clonal-selection",
+       "title": "Clonal Selection Theory",
        "page": 1,
        "pageImg": "pages/c17/p1.webp",
        "points": [
         "Every naive lymphocyte carries receptors of single specificity.",
-        "Only lymphocytes recognizing a specific Ag are selected to",
-        "proliferate, forming clones of identical effector cells that",
-        "respond to the same antigen."
+        "Only lymphocytes recognizing a specific Ag are selected to proliferate, forming clones of identical effector cells that respond to the same antigen."
        ],
+       "src": [
+        "Every naive lymphocyte carries receptors of single specificity.",
+        "Only lymphocytes recognizing a specific Ag are selected to proliferate, forming clones of identical effector cells that respond to the same antigen."
+       ],
+       "ar": "كل خلية ليمفاوية ساذجة (naive) جاهزة بمستقبل واحد بس لآنيتيجن واحد. لما الأنتيجن يدخل، بيتختار بس اللي بيعرفه، والخلايا دي هي اللي بتتكاثر وتكوّن نسخ متطابقة منه بتشتغل على نفس الأنتيجن — فالتخصص بيبدأ من أول لحظة، والتكاثر بيحصل بعد الاختيار.",
+       "mn": "«واحد لِواحد: مستقبل واحد → أنتيجن واحد → نسخة واحدة»",
        "blocks": [
         {
          "t": "h",
-         "x": "Clonal Selection Theory:"
+         "x": "Clonal Selection Theory"
         },
         {
          "t": "li",
@@ -268,220 +155,175 @@ window.CRUNCH = {
         },
         {
          "t": "li",
-         "x": "Only lymphocytes recognizing a specific Ag are selected to"
-        },
-        {
-         "t": "li",
-         "x": "proliferate, forming clones of identical effector cells that"
-        },
-        {
-         "t": "li",
-         "x": "respond to the same antigen."
+         "x": "Only lymphocytes recognizing a specific Ag are selected to proliferate, forming clones of identical effector cells that respond to the same antigen."
         }
        ],
-       "written": "Every naive lymphocyte carries receptors of single specificity.\nOnly lymphocytes recognizing a specific Ag are selected to\nproliferate, forming clones of identical effector cells that\nrespond to the same antigen."
+       "q": "اشرح نظرية الاختيار الاستنساخي (Clonal Selection Theory).",
+       "ans": "Every naive lymphocyte carries receptors of single specificity; only lymphocytes recognizing a specific Ag are selected to proliferate, forming clones of identical effector cells that respond to the same antigen.",
+       "written": "Every naive lymphocyte carries receptors of single specificity; only lymphocytes recognizing a specific Ag are selected to proliferate, forming clones of identical effector cells that respond to the same antigen.",
+       "hy": false
       },
       {
-       "title": "▪@#1)5)(8\"7)2:,%67%12#('%,)#,%'(8'1)\"#%,)#A)7)1,\"8,3)::,5)(8\"\"8B2#)%5%+!!",
+       "id": "c17s1-nk",
+       "title": "Cellular defence factors — Natural Killer cells",
        "page": 1,
        "pageImg": "pages/c17/p1.webp",
        "points": [
-        "Lactic acid in sweat",
-        "Sebum & lysozyme in saliva, tears and mucus"
+        "Natural killer: large granular lymphocytes — 15% of peripheral blood lymphocytes.",
+        "Functions: non-specific killing of tumour cells & virus-infected cells; secrete cytokines as interferon-γ."
        ],
+       "src": [
+        "Natural killer: large granular lymphocytes — 15% of peripheral blood lymphocytes.",
+        "Functions: non-specific killing of tumour cells & virus-infected cells; secrete cytokines as interferon-γ."
+       ],
+       "ar": "الـ NK خلايا ليمفاوية كبيرة محببة، نسبتهم حوالي ١٥٪ من ليمفاويات الدم. بيقتلوا بطريقة غير متخصصة: خلايا الأورام والخلايا المصابة بالفيروسات (اللي الأجسام المضادة مش شايفاها). وكمان بيفرزوا سيتوكينات زي الإنترفيرون جاما.",
+       "mn": "NK = «الطوارئ اللي بتقتل من غير تحقيق» — Tumor + Virus",
        "blocks": [
         {
          "t": "h",
-         "x": "▪@#1)5)(8\"7)2:,%67%12#('%,)#,%'(8'1)\"#%,)#A)7)1,\"8,3)::,5)(8\"\"8B2#)%5%+!!"
+         "x": "Cellular defence factors — Natural Killer cells"
         },
         {
          "t": "li",
-         "x": "Lactic acid in sweat"
+         "x": "Natural killer: large granular lymphocytes — 15% of peripheral blood lymphocytes."
         },
         {
          "t": "li",
-         "x": "Sebum & lysozyme in saliva, tears and mucus"
+         "x": "Functions: non-specific killing of tumour cells & virus-infected cells; secrete cytokines as interferon-γ."
         }
        ],
-       "written": "Lactic acid in sweat\nSebum & lysozyme in saliva, tears and mucus"
+       "q": "إيه وظايف الـ NK cells ونسبتهم في الدم؟",
+       "ans": "Large granular lymphocytes, 15% of peripheral blood lymphocytes. Functions: non-specific killing of tumour cells & virus-infected cells; secrete cytokines as interferon-γ.",
+       "written": "Large granular lymphocytes, 15% of peripheral blood lymphocytes. Functions: non-specific killing of tumour cells & virus-infected cells; secrete cytokines as interferon-γ.",
+       "hy": false
       },
       {
-       "title": "3. Interferons:",
+       "id": "c17s1-eos-baso",
+       "title": "Cellular defence factors — Eosinophils, Basophils & mast cells",
        "page": 1,
        "pageImg": "pages/c17/p1.webp",
        "points": [
-        "Type | interferon (a & 6)",
-        "Secreted by virus infected cells",
-        "Part of innate immunity",
-        "Type Il interferon (y)",
-        "Secreted mainly by T-cells",
-        "Part of acquired immune response"
+        "Eosinophils: functions — kill helminths (too large to be phagocytosed) by releasing toxic contents; play important role in allergic reactions.",
+        "Basophils (in blood) & mast cells (in tissues): possess granules containing histamine; contributes to inflammation; important role in allergy."
        ],
+       "src": [
+        "Eosinophils: functions — kill helminths (too large to be phagocytosed) by releasing toxic contents; play important role in allergic reactions.",
+        "Basophils (in blood) & mast cells (in tissues): possess granules containing histamine; contributes to inflammation; important role in allergy."
+       ],
+       "ar": "الإيزينوفيلز متخصصة في الديدان (كبيرة على البلعمة، فبترش مواد سامة عليها) وليها دور في الحساسية. البازوفيلز في الدم والماست سيلز في الأنسجة شبه بعض: جرانيولات فيها هيستامين، وبتساهم في الالتهاب وليها الدور الأساسي في الحساسية الفورية.",
+       "mn": "Eosin = «ديدان وحساسية» — Baso/Mast = «هيستامين»",
        "blocks": [
         {
          "t": "h",
-         "x": "3. Interferons:"
+         "x": "Cellular defence factors — Eosinophils, Basophils & mast cells"
         },
         {
          "t": "li",
-         "x": "Type | interferon (a & 6)"
+         "x": "Eosinophils: functions — kill helminths (too large to be phagocytosed) by releasing toxic contents; play important role in allergic reactions."
         },
         {
          "t": "li",
-         "x": "Secreted by virus infected cells"
-        },
-        {
-         "t": "li",
-         "x": "Part of innate immunity"
-        },
-        {
-         "t": "li",
-         "x": "Type Il interferon (y)"
-        },
-        {
-         "t": "li",
-         "x": "Secreted mainly by T-cells"
-        },
-        {
-         "t": "li",
-         "x": "Part of acquired immune response"
+         "x": "Basophils (in blood) & mast cells (in tissues): possess granules containing histamine; contributes to inflammation; important role in allergy."
         }
        ],
-       "written": "Type | interferon (a & 6)\nSecreted by virus infected cells\nPart of innate immunity\nType Il interferon (y)\nSecreted mainly by T-cells\nPart of acquired immune response"
+       "q": "إيه وظيفة الإيزينوفيلز، وإيه المشترك بين البازوفيلز والماست سيلز؟",
+       "ans": "Eosinophils kill helminths (too large to be phagocytosed) by releasing toxic contents and play an important role in allergic reactions. Basophils (in blood) & mast cells (in tissues) possess granules containing histamine, contribute to inflammation and have an important role in allergy.",
+       "written": "Eosinophils kill helminths (too large to be phagocytosed) by releasing toxic contents and play an important role in allergic reactions. Basophils (in blood) & mast cells (in tissues) possess granules containing histamine, contribute to inflammation and have an important role in allergy.",
+       "hy": false
       },
       {
-       "title": "4. Acute phase proteins:!!!!!!!●!@#6&(!>(-)&#$8!)*1)!#$%(&18&!07(#$4!#$,;!",
+       "id": "c17s1-phagocytes",
+       "title": "Cellular defence factors — Phagocytes & steps of phagocytosis",
        "page": 1,
        "pageImg": "pages/c17/p1.webp",
        "points": [
-        "° Fibrinogen & C-reactive protein «CRP»",
-        ". Enhance host defense"
+        "Main phagocytic cells: neutrophils, dendritic cells, monocytes/macrophages.",
+        "Steps: migration (chemotaxis) — phagocytes attracted to site of infection by chemotactic signals; attachment — phagocyte receptors recognize non-specific molecules common to many pathogens (some M.Os may alter these molecules or cover themselves). Attachment occurs by: 1. antibody, 2. complement, 3. other molecules (e.g. CRP) — this process is called opsonization & substance helped phagocytosis is opsonins.",
+        "Engulfment: in vesicle → phagosome; lysosomes fuse with phagosome → phagolysosomes.",
+        "Killing: O2-dependent mechanism (reactive oxygen species, respiratory burst, like H2O2) and O2-independent mechanism (by lysosomal enzymes, lysozyme)."
        ],
+       "src": [
+        "Main phagocytic cells: neutrophils, dendritic cells, monocytes/macrophages.",
+        "Steps: migration (chemotaxis) — phagocytes attracted to site of infection by chemotactic signals; attachment — phagocyte receptors recognize non-specific molecules common to many pathogens (some M.Os may alter these molecules or cover themselves). Attachment occurs by: 1. antibody, 2. complement, 3. other molecules (e.g. CRP) — this process is called opsonization & substance helped phagocytosis is opsonins.",
+        "Engulfment: in vesicle → phagosome; lysosomes fuse with phagosome → phagolysosomes.",
+        "Killing: O2-dependent mechanism (reactive oxygen species, respiratory burst, like H2O2) and O2-independent mechanism (by lysosomal enzymes, lysozyme)."
+       ],
+       "ar": "البلعمة بتمشي بترتيب: الأول الخلية بتتحرك ناحية مكان العدوى بإشارات كيميائية (chemotaxis)، وبعدين بتلتصق بالميكروب — والالتصاق بيبقى أقوى بكتير لو الميكروب متغطي بأجسام مضادة أو كومبليمنت أو CRP، وده اللي اسمه opsonization والمواد دي اسمها opsonins. بعد كده بتبتلعه جوه فاكيول (phagosome) وتتحد مع الليسوسوم في phagolysosome، وأخيرًا القتل: مرة بأكسجين (respiratory burst وH2O2) ومرة من غير أكسجين بإنزيمات الليسوسوم زي الليزوزيم.",
+       "mn": "خطوات البلعمة: «M-A-E-K» = Migration → Attachment → Engulfment → Killing",
        "blocks": [
         {
          "t": "h",
-         "x": "4. Acute phase proteins:!!!!!!!●!@#6&(!>(-)&#$8!)*1)!#$%(&18&!07(#$4!#$,;!"
+         "x": "Cellular defence factors — Phagocytes & steps of phagocytosis"
         },
         {
          "t": "li",
-         "x": "° Fibrinogen & C-reactive protein «CRP»"
+         "x": "Main phagocytic cells: neutrophils, dendritic cells, monocytes/macrophages."
         },
         {
          "t": "li",
-         "x": ". Enhance host defense"
+         "x": "Steps: migration (chemotaxis) — phagocytes attracted to site of infection by chemotactic signals; attachment — phagocyte receptors recognize non-specific molecules common to many pathogens (some M.Os may alter these molecules or cover themselves). Attachment occurs by: 1. antibody, 2. complement, 3. other molecules (e.g. CRP) — this process is called opsonization & substance helped phagocytosis is opsonins."
+        },
+        {
+         "t": "li",
+         "x": "Engulfment: in vesicle → phagosome; lysosomes fuse with phagosome → phagolysosomes."
+        },
+        {
+         "t": "li",
+         "x": "Killing: O2-dependent mechanism (reactive oxygen species, respiratory burst, like H2O2) and O2-independent mechanism (by lysosomal enzymes, lysozyme)."
         }
        ],
-       "written": "° Fibrinogen & C-reactive protein «CRP»\n. Enhance host defense"
+       "q": "اذكر خطوات البلعمة، وإيه المقصود بالـ opsonization؟",
+       "ans": "Steps: migration (chemotaxis), attachment, engulfment (phagosome → phagolysosome) and killing (O2-dependent respiratory burst and O2-independent lysosomal enzymes). Opsonization: attachment helped by antibody, complement or other molecules (e.g. CRP); the helping substances are opsonins.",
+       "written": "Steps: migration (chemotaxis), attachment, engulfment (phagosome → phagolysosome) and killing (O2-dependent respiratory burst and O2-independent lysosomal enzymes). Opsonization: attachment helped by antibody, complement or other molecules (e.g. CRP); the helping substances are opsonins.",
+       "hy": false
       },
       {
-       "title": "9)B821)\"#,EFA'5\"12>)%G+!",
+       "id": "c17s1-inflammation",
+       "title": "Inflammation",
        "page": 1,
        "pageImg": "pages/c17/p1.webp",
        "points": [
-        "Phagocytes attracted to site of inf. by chemotactic signals"
+        "It is a protective response triggered by infection or tissue injury.",
+        "Events that occur during inflammation are: vasodilation, increased vascular permeability, migration of leucocytes from blood stream into inflamed tissues."
        ],
+       "src": [
+        "It is a protective response triggered by infection or tissue injury.",
+        "Events that occur during inflammation are: vasodilation, increased vascular permeability, migration of leucocytes from blood stream into inflamed tissues."
+       ],
+       "ar": "الالتهاب رد فعل دفاعي بيحصل مع العدوى أو إصابة النسيج. اللي بيحصل بالترتيب: توسّع في الأوعية (vasodilation) فبيزيد الدم، وبعدها نفاذية الأوعية بتزيد فالسوائل والخلايا تطلع للنسيج، وأخيرًا هجرة كرات الدم البيضاء من الدم للنسيج الملتهب.",
+       "mn": "«وسّع → سرّب → هاجر» (Vasodilation → Permeability → Migration)",
        "blocks": [
         {
          "t": "h",
-         "x": "9)B821)\"#,EFA'5\"12>)%G+!"
+         "x": "Inflammation"
         },
         {
          "t": "li",
-         "x": "Phagocytes attracted to site of inf. by chemotactic signals"
+         "x": "It is a protective response triggered by infection or tissue injury."
+        },
+        {
+         "t": "li",
+         "x": "Events that occur during inflammation are: vasodilation, increased vascular permeability, migration of leucocytes from blood stream into inflamed tissues."
         }
        ],
-       "written": "Phagocytes attracted to site of inf. by chemotactic signals"
+       "q": "إيه أحداث الالتهاب بالترتيب؟",
+       "ans": "A protective response triggered by infection or tissue injury. Events: vasodilation, increased vascular permeability, migration of leucocytes from blood stream into inflamed tissues.",
+       "written": "A protective response triggered by infection or tissue injury. Events: vasodilation, increased vascular permeability, migration of leucocytes from blood stream into inflamed tissues.",
+       "hy": false
       },
       {
-       "title": "!!!!!!!!!!!!!●!Q*14-%3)&8!(&%&>)-(8!→!R&%-4$#Y&!$-$W8>&%#,#%!/-2&%72&8!!",
-       "page": 1,
-       "pageImg": "pages/c17/p1.webp",
-       "points": [
-        "common to many pathogens",
-        "e Some M.Os may alter these molecules or cover themselves",
-        "Attachment occurs by:",
-        "1.Antibody 2. Complement 3. Other molecules (e.g. CRP)",
-        "e Process is called opsonization & substance helped",
-        "phagocytosis Is opsonins"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "!!!!!!!!!!!!!●!Q*14-%3)&8!(&%&>)-(8!→!R&%-4$#Y&!$-$W8>&%#,#%!/-2&%72&8!!"
-        },
-        {
-         "t": "li",
-         "x": "common to many pathogens"
-        },
-        {
-         "t": "li",
-         "x": "e Some M.Os may alter these molecules or cover themselves"
-        },
-        {
-         "t": "li",
-         "x": "Attachment occurs by:"
-        },
-        {
-         "t": "li",
-         "x": "1.Antibody 2. Complement 3. Other molecules (e.g. CRP)"
-        },
-        {
-         "t": "li",
-         "x": "e Process is called opsonization & substance helped"
-        },
-        {
-         "t": "li",
-         "x": "phagocytosis Is opsonins"
-        }
-       ],
-       "written": "common to many pathogens\ne Some M.Os may alter these molecules or cover themselves\nAttachment occurs by:\n1.Antibody 2. Complement 3. Other molecules (e.g. CRP)\ne Process is called opsonization & substance helped\nphagocytosis Is opsonins"
-      },
-      {
-       "title": "O)::)#B+!",
-       "page": 1,
-       "pageImg": "pages/c17/p1.webp",
-       "points": [
-        "° O, dependent mechanism:"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "O)::)#B+!"
-        },
-        {
-         "t": "li",
-         "x": "° O, dependent mechanism:"
-        }
-       ],
-       "written": "° O, dependent mechanism:"
-      },
-      {
-       "title": "!!!!!!!!!!!!!!!!!→!R&1%)#6&!-?34&$!8>&%#&8!CR&8>#(1)-(3!'7(8)D!2#J&![S<S",
-       "page": 1,
-       "pageImg": "pages/c17/p1.webp",
-       "points": [
-        "Oz independent mechanism:"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "!!!!!!!!!!!!!!!!!→!R&1%)#6&!-?34&$!8>&%#&8!CR&8>#(1)-(3!'7(8)D!2#J&![S<S"
-        },
-        {
-         "t": "li",
-         "x": "Oz independent mechanism:"
-        }
-       ],
-       "written": "Oz independent mechanism:"
-      },
-      {
+       "id": "c17s1-antigen",
        "title": "Antigen or Immunogen",
        "page": 1,
        "pageImg": "pages/c17/p1.webp",
        "points": [
-        "Substance that can stimulate immune system to produce an acquired immune",
-        "response & can react specifically with product of this response"
+        "Substance that can stimulate immune system to produce an acquired immune response & can react specifically with product of this response."
        ],
+       "src": [
+        "Substance that can stimulate immune system to produce an acquired immune response & can react specifically with product of this response."
+       ],
+       "ar": "الأنتيجن (أو الـ immunogen) أي مادة تقدر تنشّط الجهاز المناعي فيعمل استجابة مكتسبة، وكمان تقدر تتفاعل بشكل متخصص مع ناتج الاستجابة دي (الأجسام المضادة أو الخلايا). يعني شرطين: تحفيز + تفاعل متخصص.",
+       "mn": "«يحرّض ويرتبط» — تحفيز + تفاعل",
        "blocks": [
         {
          "t": "h",
@@ -489,244 +331,237 @@ window.CRUNCH = {
         },
         {
          "t": "li",
-         "x": "Substance that can stimulate immune system to produce an acquired immune"
-        },
-        {
-         "t": "li",
-         "x": "response & can react specifically with product of this response"
+         "x": "Substance that can stimulate immune system to produce an acquired immune response & can react specifically with product of this response."
         }
        ],
-       "written": "Substance that can stimulate immune system to produce an acquired immune\nresponse & can react specifically with product of this response"
+       "q": "عرّف الأنتيجن/الإيميونوجين.",
+       "ans": "A substance that can stimulate the immune system to produce an acquired immune response & can react specifically with the product of this response.",
+       "written": "A substance that can stimulate the immune system to produce an acquired immune response & can react specifically with the product of this response.",
+       "hy": false
       },
       {
-       "title": "2. Molecular Size",
+       "id": "c17s1-epitopes",
+       "title": "Antigenic Determinants or Epitopes & Hapten",
        "page": 1,
        "pageImg": "pages/c17/p1.webp",
        "points": [
-        "The larger the molecule, the stronger the antigenicity",
-        ". Exceptions:"
+        "Antigenic determinants: very small — determine specificity of antigen — one antigen may contain multiple epitopes — Ags sharing common epitopes → cross-reactive (heterophil) antigens.",
+        "Hapten: low molecular weight Ag → incapable of inducing immune response alone; when coupled with a carrier molecule (protein) → act as immunogen (e.g. drugs — penicillin)."
        ],
+       "src": [
+        "Antigenic determinants: very small — determine specificity of antigen — one antigen may contain multiple epitopes — Ags sharing common epitopes → cross-reactive (heterophil) antigens.",
+        "Hapten: low molecular weight Ag → incapable of inducing immune response alone; when coupled with a carrier molecule (protein) → act as immunogen (e.g. drugs — penicillin)."
+       ],
+       "ar": "الـ epitope هو الجزء الصغير اللي بيتعرف عليه بالظبط، وهو اللي بيحدد نوعية الأنتيجن. الأنتيجن الواحد ممكن يكون فيه أكتر من epitope، ولو أنتيجنين مختلفين فيهم epitope مشترك بيحصل تفاعل متصالب (cross-reactive / heterophil). الهابتين مادة صغيرة الوزن، لوحدها مش بتنشّط مناعة، بس لو ارتبطت ببروتين حامل بقت immunogen — زي أدوية كتير، وأشهرها البنسلين.",
+       "mn": "Hapten = «صغير لوحده ما بيعملش حاجة، بيكبر لما يلزق في حامل»",
        "blocks": [
         {
          "t": "h",
-         "x": "2. Molecular Size"
+         "x": "Antigenic Determinants or Epitopes & Hapten"
         },
         {
          "t": "li",
-         "x": "The larger the molecule, the stronger the antigenicity"
+         "x": "Antigenic determinants: very small — determine specificity of antigen — one antigen may contain multiple epitopes — Ags sharing common epitopes → cross-reactive (heterophil) antigens."
         },
         {
          "t": "li",
-         "x": ". Exceptions:"
+         "x": "Hapten: low molecular weight Ag → incapable of inducing immune response alone; when coupled with a carrier molecule (protein) → act as immunogen (e.g. drugs — penicillin)."
         }
        ],
-       "written": "The larger the molecule, the stronger the antigenicity\n. Exceptions:"
+       "q": "إيه الفرق بين الـ epitope والهابتين؟",
+       "ans": "Epitope: very small, determines specificity of antigen; one antigen may contain multiple epitopes; Ags sharing common epitopes are cross-reactive (heterophil) antigens. Hapten: low molecular weight Ag, incapable of inducing an immune response alone; when coupled with a carrier molecule (protein) it acts as an immunogen (e.g. penicillin).",
+       "written": "Epitope: very small, determines specificity of antigen; one antigen may contain multiple epitopes; Ags sharing common epitopes are cross-reactive (heterophil) antigens. Hapten: low molecular weight Ag, incapable of inducing an immune response alone; when coupled with a carrier molecule (protein) it acts as an immunogen (e.g. penicillin).",
+       "hy": false
       },
       {
-       "title": "3. Chemical Nature:",
+       "id": "c17s1-immunogenicity",
+       "title": "Factors Affecting Immunogenicity",
        "page": 1,
        "pageImg": "pages/c17/p1.webp",
        "points": [
-        "The more complex the molecule, the more immunogenic it is",
-        "The most potent immunogens are proteins"
+        "1. Foreignness. 2. Molecular Size — the larger the molecule, the stronger the antigenicity (exceptions: insulin is small molecule → immunogenic; carbon particles are large → non-immunogenic).",
+        "3. Chemical Nature — the more complex the molecule, the more immunogenic it is; the most potent immunogens are proteins. 4. Route of Administration — S.C. & I.M. routes are the best. 5. Dosage — there is optimum dose; very low/very high doses → unresponsiveness (tolerance).",
+        "6. Adjuvants — non-specific potentiators of immune response; adjuvant with an antigen enhances IR to that antigen (e.g. aluminium hydroxide → aid dendritic & tetanus toxoid)."
        ],
+       "src": [
+        "1. Foreignness. 2. Molecular Size — the larger the molecule, the stronger the antigenicity (exceptions: insulin is small molecule → immunogenic; carbon particles are large → non-immunogenic).",
+        "3. Chemical Nature — the more complex the molecule, the more immunogenic it is; the most potent immunogens are proteins. 4. Route of Administration — S.C. & I.M. routes are the best. 5. Dosage — there is optimum dose; very low/very high doses → unresponsiveness (tolerance).",
+        "6. Adjuvants — non-specific potentiators of immune response; adjuvant with an antigen enhances IR to that antigen (e.g. aluminium hydroxide → aid dendritic & tetanus toxoid)."
+       ],
+       "ar": "قوة الأنتيجن بتتوقف على: (١) إنه غريب عن الجسم، (٢) حجمه — الأكبر أقوى، بس فيه استثناءات (الأنسولين صغير ومؤثر، وجزيئات الكربون كبيرة ومش مؤثرة)، (٣) طبيعته الكيميائية — الأعقد أقوى، والبروتينات أقوى الأنواع، (٤) طريق إعطائه — تحت الجلد وفي العضل أحسن، (٥) الجرعة — فيه جرعة مثالية، والقليل جدًا والكتير جدًا بيعملوا تسامح (tolerance)، (٦) المواد المساعدة (adjuvants) زي هيدروكسيد الألومنيوم بترفع الاستجابة.",
+       "mn": "«F-M-C-R-D-A» = Foreignness, size, Chemistry, Route, Dose, Adjuvant",
        "blocks": [
         {
          "t": "h",
-         "x": "3. Chemical Nature:"
+         "x": "Factors Affecting Immunogenicity"
         },
         {
          "t": "li",
-         "x": "The more complex the molecule, the more immunogenic it is"
+         "x": "1. Foreignness. 2. Molecular Size — the larger the molecule, the stronger the antigenicity (exceptions: insulin is small molecule → immunogenic; carbon particles are large → non-immunogenic)."
         },
         {
          "t": "li",
-         "x": "The most potent immunogens are proteins"
+         "x": "3. Chemical Nature — the more complex the molecule, the more immunogenic it is; the most potent immunogens are proteins. 4. Route of Administration — S.C. & I.M. routes are the best. 5. Dosage — there is optimum dose; very low/very high doses → unresponsiveness (tolerance)."
+        },
+        {
+         "t": "li",
+         "x": "6. Adjuvants — non-specific potentiators of immune response; adjuvant with an antigen enhances IR to that antigen (e.g. aluminium hydroxide → aid dendritic & tetanus toxoid)."
         }
        ],
-       "written": "The more complex the molecule, the more immunogenic it is\nThe most potent immunogens are proteins"
+       "q": "اذكر العوامل اللي بتأثر على قدرة الأنتيجن إنه ينشّط المناعة.",
+       "ans": "Foreignness; molecular size (larger = stronger, with exceptions); chemical nature (more complex = more immunogenic, proteins most potent); route of administration (S.C. & I.M. best); dosage (optimum dose; very low or very high → tolerance); adjuvants (non-specific potentiators).",
+       "written": "Foreignness; molecular size (larger = stronger, with exceptions); chemical nature (more complex = more immunogenic, proteins most potent); route of administration (S.C. & I.M. best); dosage (optimum dose; very low or very high → tolerance); adjuvants (non-specific potentiators).",
+       "hy": false
       },
       {
-       "title": "4. Route of Administration:",
+       "id": "c17s1-barriers",
+       "title": "Innate immunity — Mechanical barriers & normal bacterial flora",
        "page": 1,
        "pageImg": "pages/c17/p1.webp",
        "points": [
-        "S.C. & I.M. routes are the best"
+        "Intact skin & mucous membranes — barriers to microbial entry.",
+        "Mucus & ciliary action trap & remove foreign particles. Protective reflexes (blinking, sneezing, coughing) expel foreign material. Body fluids (saliva, tears, urine) remove microbes. Antimicrobial substances in secretions inhibit or kill microorganisms: lactic acid in sweat; sebum & lysozyme in saliva, tears and mucus; gastric & vaginal acidity inhibit microbial growth.",
+        "Normal bacterial flora: compete with pathogens for nutrients; produce bacteriocins & acids → destroy pathogens."
        ],
+       "src": [
+        "Intact skin & mucous membranes — barriers to microbial entry.",
+        "Mucus & ciliary action trap & remove foreign particles. Protective reflexes (blinking, sneezing, coughing) expel foreign material. Body fluids (saliva, tears, urine) remove microbes. Antimicrobial substances in secretions inhibit or kill microorganisms: lactic acid in sweat; sebum & lysozyme in saliva, tears and mucus; gastric & vaginal acidity inhibit microbial growth.",
+        "Normal bacterial flora: compete with pathogens for nutrients; produce bacteriocins & acids → destroy pathogens."
+       ],
+       "ar": "أول خط دفاع ميكانيكي: الجلد والأغشية المخاطية سليمة، والمخاط مع حركة الأهداب بيشيلوا الأجسام الغريبة، والانعكاسات زي الرمش والعطس والكحة بتطردها. سوائل الجسم (اللعاب والدموع والبول) بتغسل الميكروبات، والإفرازات فيها مواد مضادة للميكروبات: حمض اللاكتيك في العرق، والزهم والليزوزيم في اللعاب والدموع والمخاط، وحمضية المعدة والمهبل. وفوق ده كله البكتيريا النافعة بتنافس الممرض على الغذاء وتفرز مواد بتقتله.",
+       "mn": "«جلد + مخاط + انعكاسات + إفرازات + فلورا نافعة»",
        "blocks": [
         {
          "t": "h",
-         "x": "4. Route of Administration:"
+         "x": "Innate immunity — Mechanical barriers & normal bacterial flora"
         },
         {
          "t": "li",
-         "x": "S.C. & I.M. routes are the best"
+         "x": "Intact skin & mucous membranes — barriers to microbial entry."
+        },
+        {
+         "t": "li",
+         "x": "Mucus & ciliary action trap & remove foreign particles. Protective reflexes (blinking, sneezing, coughing) expel foreign material. Body fluids (saliva, tears, urine) remove microbes. Antimicrobial substances in secretions inhibit or kill microorganisms: lactic acid in sweat; sebum & lysozyme in saliva, tears and mucus; gastric & vaginal acidity inhibit microbial growth."
+        },
+        {
+         "t": "li",
+         "x": "Normal bacterial flora: compete with pathogens for nutrients; produce bacteriocins & acids → destroy pathogens."
         }
        ],
-       "written": "S.C. & I.M. routes are the best"
+       "q": "اذكر دفاعات المناعة الطبيعية الميكانيكية والكيميائية والفلورا الطبيعية.",
+       "ans": "Intact skin & mucous membranes; mucus & ciliary action; protective reflexes (blinking, sneezing, coughing); body fluids (saliva, tears, urine); antimicrobial substances in secretions (lactic acid in sweat, sebum & lysozyme, gastric & vaginal acidity). Normal flora compete with pathogens for nutrients and produce bacteriocins & acids that destroy pathogens.",
+       "written": "Intact skin & mucous membranes; mucus & ciliary action; protective reflexes (blinking, sneezing, coughing); body fluids (saliva, tears, urine); antimicrobial substances in secretions (lactic acid in sweat, sebum & lysozyme, gastric & vaginal acidity). Normal flora compete with pathogens for nutrients and produce bacteriocins & acids that destroy pathogens.",
+       "hy": false
       },
       {
-       "title": "6. Adjuvants:",
+       "id": "c17s1-soluble",
+       "title": "Innate immunity — Soluble defence factors",
        "page": 1,
        "pageImg": "pages/c17/p1.webp",
        "points": [
-        "Non-specific potentiators of immune response",
-        ". Adjuvant with antigen enhances IR to that antigen"
+        "1. Lysozyme: destroys peptidoglycan (P.G.) of bacterial cell wall.",
+        "2. Complement.",
+        "3. Interferons: type I interferon (α & β) secreted by virus-infected cells, part of innate immunity; type II interferon (γ) secreted mainly by T-cells, part of acquired immune response.",
+        "4. Acute phase proteins: liver proteins that increase during infection — fibrinogen & C-reactive protein (CRP) — enhance host defence."
        ],
+       "src": [
+        "1. Lysozyme: destroys peptidoglycan (P.G.) of bacterial cell wall.",
+        "2. Complement.",
+        "3. Interferons: type I interferon (α & β) secreted by virus-infected cells, part of innate immunity; type II interferon (γ) secreted mainly by T-cells, part of acquired immune response.",
+        "4. Acute phase proteins: liver proteins that increase during infection — fibrinogen & C-reactive protein (CRP) — enhance host defence."
+       ],
+       "ar": "عوامل ذائبة في المناعة الطبيعية: الليزوزيم بيكسر جدار البكتيريا (الـ peptidoglycan)، والكومبليمنت، والإنترفيرون — النوع الأول (ألفا وبيتا) بتفرزه الخلايا المصابة بالفيروس وبيعتبر مناعة طبيعية، والنوع التاني (جاما) بتفرزه خلايا T وبيعتبر مناعة مكتسبة. وأخيرًا بروتينات الطور الحاد: بروتينات بيعملها الكبد وتزيد وقت العدوى زي الفيبرينوجين والـ CRP، ووظيفتها تقوية الدفاع.",
+       "mn": "Interferon: «ألفا/بيتا = فيروس وطبيعية، جاما = T ومكتسبة»",
        "blocks": [
         {
          "t": "h",
-         "x": "6. Adjuvants:"
+         "x": "Innate immunity — Soluble defence factors"
         },
         {
          "t": "li",
-         "x": "Non-specific potentiators of immune response"
+         "x": "1. Lysozyme: destroys peptidoglycan (P.G.) of bacterial cell wall."
         },
         {
          "t": "li",
-         "x": ". Adjuvant with antigen enhances IR to that antigen"
+         "x": "2. Complement."
+        },
+        {
+         "t": "li",
+         "x": "3. Interferons: type I interferon (α & β) secreted by virus-infected cells, part of innate immunity; type II interferon (γ) secreted mainly by T-cells, part of acquired immune response."
+        },
+        {
+         "t": "li",
+         "x": "4. Acute phase proteins: liver proteins that increase during infection — fibrinogen & C-reactive protein (CRP) — enhance host defence."
         }
        ],
-       "written": "Non-specific potentiators of immune response\n. Adjuvant with antigen enhances IR to that antigen"
+       "q": "اذكر العوامل الذائبة في المناعة الطبيعية، والفرق بين نوعي الإنترفيرون.",
+       "ans": "Lysozyme (destroys peptidoglycan of bacterial cell wall), complement, interferons and acute phase proteins. Type I (α & β) is secreted by virus-infected cells and is part of innate immunity; type II (γ) is secreted mainly by T-cells and is part of the acquired immune response.",
+       "written": "Lysozyme (destroys peptidoglycan of bacterial cell wall), complement, interferons and acute phase proteins. Type I (α & β) is secreted by virus-infected cells and is part of innate immunity; type II (γ) is secreted mainly by T-cells and is part of the acquired immune response.",
+       "hy": false
       },
       {
-       "title": "▪,L=-!>-23>&>)#0&!%*1#$8!→!α!H!β!%*1#$8!→ ?\"1A,(A2)#%,\"*,QFR,A2='+",
+       "id": "c17s1-tcell",
+       "title": "T cell-mediated immunity — functions & surface receptors",
        "page": 1,
        "pageImg": "pages/c17/p1.webp",
        "points": [
-        "Constant region"
+        "Functions of T cells: destruction of intracellular pathogens; helping other immune cells.",
+        "T cell surface receptors: 1. TCR — two polypeptide chains α & β chains, both chains have constant and variable regions; variable region determines antigen specificity.",
+        "2. CD3 molecule: present on all T cells; transmits activation signals from TCR into the cell.",
+        "3. CD28 molecule: present on all T cells; binds to B7 on APCs to provide costimulatory signal for T-cell activation.",
+        "4. CD40 ligand (CD40L): expressed on activated T helper cells; binds to CD40 on macrophages & B cells causing their activation.",
+        "5. CD4 or CD8 molecules: CD4 present on T helper cells (Th); CD8 present on cytotoxic T cells (Tc).",
+        "6. Fas ligand (FasL): present on activated cytotoxic T cells; binds to Fas molecule on target cells inducing apoptosis."
        ],
+       "src": [
+        "Functions of T cells: destruction of intracellular pathogens; helping other immune cells.",
+        "T cell surface receptors: 1. TCR — two polypeptide chains α & β chains, both chains have constant and variable regions; variable region determines antigen specificity.",
+        "2. CD3 molecule: present on all T cells; transmits activation signals from TCR into the cell.",
+        "3. CD28 molecule: present on all T cells; binds to B7 on APCs to provide costimulatory signal for T-cell activation.",
+        "4. CD40 ligand (CD40L): expressed on activated T helper cells; binds to CD40 on macrophages & B cells causing their activation.",
+        "5. CD4 or CD8 molecules: CD4 present on T helper cells (Th); CD8 present on cytotoxic T cells (Tc).",
+        "6. Fas ligand (FasL): present on activated cytotoxic T cells; binds to Fas molecule on target cells inducing apoptosis."
+       ],
+       "ar": "خلايا T ليها وظيفتين: تقتل الميكروبات اللي جوه الخلايا، وتساعد خلايا المناعة التانية. المستقبلات بتاعتها: الـ TCR هو اللي بيشوف الأنتيجن (سلسلتين ألفا وبيتا، والمنطقة المتغيرة هي اللي بتحدد التخصص)، والـ CD3 بيوصّل إشارة التنشيط من الـ TCR لجوه الخلية، والـ CD28 بيدّي إشارة مساعدة (costimulation) عن طريق الارتباط بـ B7، والـ CD40L على خلايا T المساعدة بينشّط الماكروفاج وخلايا B عن طريق CD40، والـ CD4 موجود على المساعدة والـ CD8 على القاتلة، وأخيرًا FasL على القاتلة بيحرّض موت الخلية المستهدفة (apoptosis).",
+       "mn": "«TCR يشوف، CD3 يوصّل، CD28 يساعد، CD40L ينشّط، CD4/8 يفرّق، FasL يقتل»",
        "blocks": [
         {
          "t": "h",
-         "x": "▪,L=-!>-23>&>)#0&!%*1#$8!→!α!H!β!%*1#$8!→ ?\"1A,(A2)#%,\"*,QFR,A2='+"
+         "x": "T cell-mediated immunity — functions & surface receptors"
         },
         {
          "t": "li",
-         "x": "Constant region"
+         "x": "Functions of T cells: destruction of intracellular pathogens; helping other immune cells."
+        },
+        {
+         "t": "li",
+         "x": "T cell surface receptors: 1. TCR — two polypeptide chains α & β chains, both chains have constant and variable regions; variable region determines antigen specificity."
+        },
+        {
+         "t": "li",
+         "x": "2. CD3 molecule: present on all T cells; transmits activation signals from TCR into the cell."
+        },
+        {
+         "t": "li",
+         "x": "3. CD28 molecule: present on all T cells; binds to B7 on APCs to provide costimulatory signal for T-cell activation."
+        },
+        {
+         "t": "li",
+         "x": "4. CD40 ligand (CD40L): expressed on activated T helper cells; binds to CD40 on macrophages & B cells causing their activation."
+        },
+        {
+         "t": "li",
+         "x": "5. CD4 or CD8 molecules: CD4 present on T helper cells (Th); CD8 present on cytotoxic T cells (Tc)."
+        },
+        {
+         "t": "li",
+         "x": "6. Fas ligand (FasL): present on activated cytotoxic T cells; binds to Fas molecule on target cells inducing apoptosis."
         }
        ],
-       "written": "Constant region"
-      },
-      {
-       "title": "2. CD3 Molecule",
-       "page": 1,
-       "pageImg": "pages/c17/p1.webp",
-       "points": [
-        "7 Present on all T cells",
-        "Transmits activation signals from TCR into the cell"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "2. CD3 Molecule"
-        },
-        {
-         "t": "li",
-         "x": "7 Present on all T cells"
-        },
-        {
-         "t": "li",
-         "x": "Transmits activation signals from TCR into the cell"
-        }
-       ],
-       "written": "7 Present on all T cells\nTransmits activation signals from TCR into the cell"
-      },
-      {
-       "title": "3. CD28 Molecule:",
-       "page": 1,
-       "pageImg": "pages/c17/p1.webp",
-       "points": [
-        "7 Present on all T cells",
-        "Binds to B7 on APCs to provide costimulatory signal for T-cell activation"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "3. CD28 Molecule:"
-        },
-        {
-         "t": "li",
-         "x": "7 Present on all T cells"
-        },
-        {
-         "t": "li",
-         "x": "Binds to B7 on APCs to provide costimulatory signal for T-cell activation"
-        }
-       ],
-       "written": "7 Present on all T cells\nBinds to B7 on APCs to provide costimulatory signal for T-cell activation"
-      },
-      {
-       "title": "4. CD40 Ligand (CD40L)",
-       "page": 1,
-       "pageImg": "pages/c17/p1.webp",
-       "points": [
-        ". Present on activated T helper cells",
-        "Binds to CD40 on macrophages & B cells causing their activation"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "4. CD40 Ligand (CD40L)"
-        },
-        {
-         "t": "li",
-         "x": ". Present on activated T helper cells"
-        },
-        {
-         "t": "li",
-         "x": "Binds to CD40 on macrophages & B cells causing their activation"
-        }
-       ],
-       "written": ". Present on activated T helper cells\nBinds to CD40 on macrophages & B cells causing their activation"
-      },
-      {
-       "title": "5. CD4 or CD8 Molecules:",
-       "page": 1,
-       "pageImg": "pages/c17/p1.webp",
-       "points": [
-        ". CD, present on helper T cells (Th)",
-        ". CD, present on cytotoxic T cells (Tc)"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "5. CD4 or CD8 Molecules:"
-        },
-        {
-         "t": "li",
-         "x": ". CD, present on helper T cells (Th)"
-        },
-        {
-         "t": "li",
-         "x": ". CD, present on cytotoxic T cells (Tc)"
-        }
-       ],
-       "written": ". CD, present on helper T cells (Th)\n. CD, present on cytotoxic T cells (Tc)"
-      },
-      {
-       "title": "6. Fas Ligand (FasL):",
-       "page": 1,
-       "pageImg": "pages/c17/p1.webp",
-       "points": [
-        ". Present on activated cytotoxic T cells",
-        "Binds to Fas molecule on target cells inducing apoptosis"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "6. Fas Ligand (FasL):"
-        },
-        {
-         "t": "li",
-         "x": ". Present on activated cytotoxic T cells"
-        },
-        {
-         "t": "li",
-         "x": "Binds to Fas molecule on target cells inducing apoptosis"
-        }
-       ],
-       "written": ". Present on activated cytotoxic T cells\nBinds to Fas molecule on target cells inducing apoptosis"
+       "q": "اذكر وظايف خلايا T ومستقبلاتها السطحية بإيجاز.",
+       "ans": "Functions: destruction of intracellular pathogens; helping other immune cells. Receptors: TCR (α & β chains; variable region determines antigen specificity), CD3 (on all T cells, transmits activation signals), CD28 (binds B7 on APCs → costimulation), CD40L (on activated Th, binds CD40 on macrophages & B cells), CD4 on Th / CD8 on Tc, FasL (on activated Tc, binds Fas → apoptosis).",
+       "written": "Functions: destruction of intracellular pathogens; helping other immune cells. Receptors: TCR (α & β chains; variable region determines antigen specificity), CD3 (on all T cells, transmits activation signals), CD28 (binds B7 on APCs → costimulation), CD40L (on activated Th, binds CD40 on macrophages & B cells), CD4 on Th / CD8 on Tc, FasL (on activated Tc, binds Fas → apoptosis).",
+       "hy": false
       }
      ]
     },
@@ -735,7 +570,7 @@ window.CRUNCH = {
      "title": "Sheet 2 — CH 1–7",
      "sections": [
       {
-       "title": "▪QA';,)#(:6/'+",
+       "title": ". Thev include:",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -746,7 +581,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪QA';,)#(:6/'+"
+         "x": ". Thev include:"
         },
         {
          "t": "li",
@@ -764,7 +599,7 @@ window.CRUNCH = {
        "written": "Dendritic cells (The most important APCs)\nMacrophages (Important link between innate & acquired immunity)\nB cells (in addition to their action in humoral immunity)"
       },
       {
-       "title": "▪J,(:2%%'%,\"*,9SF,5\":'(6:'%,28',)5&\"812#1,)#,Q,('::,2(1)=21)\"#+",
+       "title": ". 2 classes of MHC molecules are important in T cell activation:",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -776,7 +611,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪J,(:2%%'%,\"*,9SF,5\":'(6:'%,28',)5&\"812#1,)#,Q,('::,2(1)=21)\"#+"
+         "x": ". 2 classes of MHC molecules are important in T cell activation:"
         },
         {
          "t": "li",
@@ -894,7 +729,7 @@ window.CRUNCH = {
        "written": ": All viruses\nIntracellular bacteria\nsome bacteria (I.C bacteria)\nExtracellular bacteria , their products &\nExample\nextracellular viral components\nCytoplasm\n: Vesicles\nDegraded in\nCytosolic (endogenous) Ag\nVesicular (exogenous) Ag\nAg is called\nMHC I molecules\nMHC II molecules\nPeptide bind to\nCD, (cytotoxic) T cells\nCD, (helper) T cells.\nPreseneted to"
       },
       {
-       "title": "▪QA',Q,('::,1A'#,6#/'8B\"'%+",
+       "title": "The T cell then undergoes:",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -905,7 +740,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪QA',Q,('::,1A'#,6#/'8B\"'%+"
+         "x": "The T cell then undergoes:"
         },
         {
          "t": "li",
@@ -923,7 +758,7 @@ window.CRUNCH = {
        "written": "Activation (becomes lymphoblast)\nProliferation (multiplies rapidly)\nDifferentiation into effector T cells"
       },
       {
-       "title": "▪L*#8!>(-%&88!#8!%122&0!>(#/1(3!#//7$&!(&8>-$8&!H!(&872)8!#$!,-(/1)#-$!-,!!!!!",
+       "title": "This process is called primary immune response & results in formation of",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -932,7 +767,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪L*#8!>(-%&88!#8!%122&0!>(#/1(3!#//7$&!(&8>-$8&!H!(&872)8!#$!,-(/1)#-$!-,!!!!!"
+         "x": "This process is called primary immune response & results in formation of"
         },
         {
          "t": "li",
@@ -1001,7 +836,7 @@ window.CRUNCH = {
        "written": "IFN-y — =IL-2 » TNF | » IL-4 «IL-5 « IL-6\nCytokines produced\nMacrophages\nBcells\nActivate\nCell-mediated immunity\nHumoral immunity\nPromote\nIMMONITY"
       },
       {
-       "title": "▪Z5_VWZ5_V@!#$)&(1%)#-$!H!L*U!%&22!8&%(&)&!.aGWγ →!@(1)=21'%,52(8\"&A2B',7;+",
+       "title": "CD40-CD40OL interaction & Th1 cell secrete IFN-v — Activates macrophage by:",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -1010,7 +845,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪Z5_VWZ5_V@!#$)&(1%)#-$!H!L*U!%&22!8&%(&)&!.aGWγ →!@(1)=21'%,52(8\"&A2B',7;+"
+         "x": "CD40-CD40OL interaction & Th1 cell secrete IFN-v — Activates macrophage by:"
         },
         {
          "t": "li",
@@ -1020,7 +855,7 @@ window.CRUNCH = {
        "written": "Promoting phagosome-lysosome fusion"
       },
       {
-       "title": "!!!!!!!▪!.$07%#$4!>(-07%)#-$!-,!'1%)&(#%#0128!18!$#)(#%!-?#0&!CG<D!→!X$*1$%&0!J#22#$4!",
+       "title": "Inducing production of bactericidals as nitric oxide (NO) — Enhanced killing",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -1029,7 +864,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "!!!!!!!▪!.$07%#$4!>(-07%)#-$!-,!'1%)&(#%#0128!18!$#)(#%!-?#0&!CG<D!→!X$*1$%&0!J#22#$4!"
+         "x": "Inducing production of bactericidals as nitric oxide (NO) — Enhanced killing"
         },
         {
          "t": "li",
@@ -1063,7 +898,7 @@ window.CRUNCH = {
        "written": "TC cells kill target cells by induction of apoptosis through:\n° Perforin-granzyme pathway:"
       },
       {
-       "title": "!F(1$Y3/&8!&$)&(!→!+%)#61)&!.;Z;!&$Y;!→!5G+!0&4(101)#-$!H!%&22!0&1)*",
+       "title": "CORE ESOnISee cr atenl nen maet ony Neate iat oniencalliiandin",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -1073,7 +908,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "!F(1$Y3/&8!&$)&(!→!+%)#61)&!.;Z;!&$Y;!→!5G+!0&4(101)#-$!H!%&22!0&1)*"
+         "x": "CORE ESOnISee cr atenl nen maet ony Neate iat oniencalliiandin"
         },
         {
          "t": "li",
@@ -1087,7 +922,7 @@ window.CRUNCH = {
        "written": "° Fas-FasL pathway:\nFas ligand (on Tc cells) binds to Fas receptors on target cells"
       },
       {
-       "title": "▪K#22!)1(4&)!%&228!78#$4!/&%*1$#8/8!8#/#21(!)-!%3)-)-?#%!L!%&228",
+       "title": "Kill target cells using mechanisms similar to cytotoxic T cells",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -1101,7 +936,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪K#22!)1(4&)!%&228!78#$4!/&%*1$#8/8!8#/#21(!)-!%3)-)-?#%!L!%&228"
+         "x": "Kill target cells using mechanisms similar to cytotoxic T cells"
         },
         {
          "t": "li",
@@ -1263,7 +1098,7 @@ window.CRUNCH = {
        "written": "Bcell receptor (BCR):"
       },
       {
-       "title": "!!!!!!●!.//1)7(&!M!%&228!&?>(&88!-$23!24:!-$!)*&#(!87(,1%&!→!f*&(&18!/1)7(&!M!",
+       "title": "e Immature Bcells express only lam on their surface — Whereas mature B",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -1280,7 +1115,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "!!!!!!●!.//1)7(&!M!%&228!&?>(&88!-$23!24:!-$!)*&#(!87(,1%&!→!f*&(&18!/1)7(&!M!"
+         "x": "e Immature Bcells express only lam on their surface — Whereas mature B"
         },
         {
          "t": "li",
@@ -1365,7 +1200,7 @@ window.CRUNCH = {
        "written": "| Initial activation (Signal 1):\nMature naive B cell enters lymph node or other 2 lymphoid organ."
       },
       {
-       "title": "▪!.)!'#$08!)-!#)8!)1(4&)!+4!6#1!)*&!MZR!→!L*&!,#(8)!1%)#61)#-$!8#4$12;",
+       "title": ". It binds to its target Aq via the BCR — The first activation signal.",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -1374,7 +1209,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪!.)!'#$08!)-!#)8!)1(4&)!+4!6#1!)*&!MZR!→!L*&!,#(8)!1%)#61)#-$!8#4$12;"
+         "x": ". It binds to its target Aq via the BCR — The first activation signal."
         },
         {
          "t": "li",
@@ -1384,7 +1219,7 @@ window.CRUNCH = {
        "written": "T cell-dependent full activation (signal 2):"
       },
       {
-       "title": "●!.@W_9!.@WO!1$0!.@Wg!→!1(&!M!%&22!8)#/721)-(3!%3)-J#$&8;",
+       "title": "O IL-4, IL-5 and IL-6 a are B cell stimulatory cytokines.",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -1395,7 +1230,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "●!.@W_9!.@WO!1$0!.@Wg!→!1(&!M!%&22!8)#/721)-(3!%3)-J#$&8;"
+         "x": "O IL-4, IL-5 and IL-6 a are B cell stimulatory cytokines."
         },
         {
          "t": "li",
@@ -1413,7 +1248,7 @@ window.CRUNCH = {
        "written": "B cell is stimulated:\nStimulated B cells become lymphoblasts (Activation), then undergo:\nClonal expansion (Proliferation)"
       },
       {
-       "title": "●!5#A&(&$)#1)#-$!#$)-!>218/1!%&228!→!\"&%(&)&!1$)#'-0#&8",
+       "title": ". Differentiation into plasma cells —> Secrete antibodies",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -1423,7 +1258,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "●!5#A&(&$)#1)#-$!#$)-!>218/1!%&228!→!\"&%(&)&!1$)#'-0#&8"
+         "x": ". Differentiation into plasma cells —> Secrete antibodies"
         },
         {
          "t": "li",
@@ -1437,7 +1272,7 @@ window.CRUNCH = {
        "written": "IgM is first secreted then B cell can switch to production of another\nisotype of the same specificity."
       },
       {
-       "title": "▪!\"-/&!%&228!'&%-/&!/&/-(3!M!%&228!→!2-$4W)&(/!#//7$#)3;",
+       "title": "a Some cells become memory Bells — long-term immunity.",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -1448,7 +1283,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪!\"-/&!%&228!'&%-/&!/&/-(3!M!%&228!→!2-$4W)&(/!#//7$#)3;"
+         "x": "a Some cells become memory Bells — long-term immunity."
         },
         {
          "t": "li",
@@ -1466,7 +1301,7 @@ window.CRUNCH = {
        "written": "%) Note !!\nTcell- dependent pathway is the basis of 1\" immune response & is required for most\nantigens (Thymus-dependent antigens)."
       },
       {
-       "title": "▪P61(\"5'+",
+       "title": "Outcome:",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -1477,7 +1312,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪P61(\"5'+"
+         "x": "Outcome:"
         },
         {
          "t": "li",
@@ -1495,7 +1330,7 @@ window.CRUNCH = {
        "written": "IgM production only\nNo class switching\nNo memory cell formation"
       },
       {
-       "title": "▪F\"#%)%1%,\"*,W,&\":;&'&1)/',(A2)#%,:)#3'/,7;,/)%6:&A)/',E-$-G,7\"#/%+",
+       "title": "7 Consists of 4 polypeptide chains linked by disulphide (S-S) bonds:",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -1505,7 +1340,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪F\"#%)%1%,\"*,W,&\":;&'&1)/',(A2)#%,:)#3'/,7;,/)%6:&A)/',E-$-G,7\"#/%+"
+         "x": "7 Consists of 4 polypeptide chains linked by disulphide (S-S) bonds:"
         },
         {
          "t": "li",
@@ -1519,7 +1354,7 @@ window.CRUNCH = {
        "written": "e 2 identical light (L) chain\ne 2 identical heavy (H) chains"
       },
       {
-       "title": "▪QA'8',28',X,52)#,1;&'%+,",
+       "title": "There are 5 main types:",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -1529,7 +1364,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪QA'8',28',X,52)#,1;&'%+,"
+         "x": "There are 5 main types:"
         },
         {
          "t": "li",
@@ -1543,7 +1378,7 @@ window.CRUNCH = {
        "written": "e Gamma (y), alpha (a), mu (1), delta (5) & epsilon (€)\n¢ Corresponding to 5 isotypes of immunoglobulins, IgG, IgA, IgM, IgD & IgE"
       },
       {
-       "title": "▪N)BA1,(A2)#,(\"#%)%1%,\"*+,",
+       "title": "Light chain consists of:",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -1552,7 +1387,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪N)BA1,(A2)#,(\"#%)%1%,\"*+,"
+         "x": "Light chain consists of:"
         },
         {
          "t": "li",
@@ -1562,7 +1397,7 @@ window.CRUNCH = {
        "written": "e 1 variable (VL) & 1 constant domain (CL)"
       },
       {
-       "title": "▪S'2=;,(A2)#,(\"#%)%1%,\"*+,",
+       "title": "Heavy chain consists of:",
        "page": 2,
        "pageImg": "pages/c17/p2.webp",
        "points": [
@@ -1571,7 +1406,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪S'2=;,(A2)#,(\"#%)%1%,\"*+,"
+         "x": "Heavy chain consists of:"
         },
         {
          "t": "li",
@@ -1587,7 +1422,7 @@ window.CRUNCH = {
      "title": "Sheet 3 — CH 1–7",
      "sections": [
       {
-       "title": "▪QA',=28)27:',/\"52)#%+",
+       "title": "7 The variable domains:",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
@@ -1597,7 +1432,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪QA',=28)27:',/\"52)#%+"
+         "x": "7 The variable domains:"
         },
         {
          "t": "li",
@@ -1611,7 +1446,7 @@ window.CRUNCH = {
        "written": "¢ Responsible for Ag-binding & are called antigen-binding fragment (Fab).\n¢ Each Ab has 2 identical antigen-binding fragments"
       },
       {
-       "title": "▪QA',(\"#%12#1,/\"52)#,\"*,1A',A'2=;,(A2)#,→,(2::'/,D(,*82B5'#1+,",
+       "title": "The constant domain of the heavy chain —> called Ec fragment:",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
@@ -1621,7 +1456,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪QA',(\"#%12#1,/\"52)#,\"*,1A',A'2=;,(A2)#,→,(2::'/,D(,*82B5'#1+,"
+         "x": "The constant domain of the heavy chain —> called Ec fragment:"
         },
         {
          "t": "li",
@@ -1635,7 +1470,7 @@ window.CRUNCH = {
        "written": "¢ Various biologic functions as complement activation & binding to cell surface\nreceptors"
       },
       {
-       "title": "▪Z27/>#$4!→!@#/#)8!8>(&10!H!&$*1$%&8!(&/-612!'3!-)*&(!/&%*1$#8/8!",
+       "title": ". Clumpina > Limits soread & enhances removal by other mechanisms",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
@@ -1644,7 +1479,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪Z27/>#$4!→!@#/#)8!8>(&10!H!&$*1$%&8!(&/-612!'3!-)*&(!/&%*1$#8/8!"
+         "x": ". Clumpina > Limits soread & enhances removal by other mechanisms"
         },
         {
          "t": "li",
@@ -2100,7 +1935,7 @@ window.CRUNCH = {
        "written": "Ags — Stimulate B and/or T cells >"
       },
       {
-       "title": "▪ H&1)W21'#2&!>218/1!>)$8!,-7$0!#$!'2--0!H!)#887&!,27#08!CX?%&>)!7(#$&!H!Z\"aD",
+       "title": "Heat-labile plasma ptns found in blood & tissue fluids (Except urine & CSF)",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
@@ -2110,7 +1945,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪ H&1)W21'#2&!>218/1!>)$8!,-7$0!#$!'2--0!H!)#887&!,27#08!CX?%&>)!7(#$&!H!Z\"aD"
+         "x": "Heat-labile plasma ptns found in blood & tissue fluids (Except urine & CSF)"
         },
         {
          "t": "li",
@@ -2124,7 +1959,7 @@ window.CRUNCH = {
        "written": "Mechanism\nIR & immunological memory"
       },
       {
-       "title": "▪Q(-07%&0!#$!#$1%)#6&!,-(/",
+       "title": ". Produced in inactive form",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
@@ -2133,7 +1968,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪Q(-07%&0!#$!#$1%)#6&!,-(/"
+         "x": ". Produced in inactive form"
         },
         {
          "t": "li",
@@ -2143,7 +1978,7 @@ window.CRUNCH = {
        "written": "Slowly developed"
       },
       {
-       "title": "▪G1/&0!18!)*&3!jZ-/>2&/&$)k!1%)#-$!-,!1$)#'-0#&8!#$!0&8)(-3#$4!/#%(-'&8",
+       "title": ". Named as they “Complement” action of antibodies in destroying microbes",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
@@ -2153,7 +1988,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪G1/&0!18!)*&3!jZ-/>2&/&$)k!1%)#-$!-,!1$)#'-0#&8!#$!0&8)(-3#$4!/#%(-'&8"
+         "x": ". Named as they “Complement” action of antibodies in destroying microbes"
         },
         {
          "t": "li",
@@ -2167,7 +2002,7 @@ window.CRUNCH = {
        "written": "Features\n. Long-lasting"
       },
       {
-       "title": "▪+%)#61)&0!)*(-74*!%-/>2&/&$)!%18%10&!→!<$&!%-/>-$&$)!1%)#61)&8!)*&!",
+       "title": "Activated through complement cascade — One component activates the",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
@@ -2177,7 +2012,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪+%)#61)&0!)*(-74*!%-/>2&/&$)!%18%10&!→!<$&!%-/>-$&$)!1%)#61)&8!)*&!"
+         "x": "Activated through complement cascade — One component activates the"
         },
         {
          "t": "li",
@@ -2191,7 +2026,7 @@ window.CRUNCH = {
        "written": "Natural active immunity\nnext in sequence"
       },
       {
-       "title": "▪:1#$!%-/>-$&$)8!#$%270&!ZUWZl9!12-$4!=#)*!,1%)-(8!M9!59!>(->&(0#$!H!",
+       "title": ". Main components include C1-C9, along with factors B, D, properdin &",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
@@ -2203,7 +2038,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪:1#$!%-/>-$&$)8!#$%270&!ZUWZl9!12-$4!=#)*!,1%)-(8!M9!59!>(->&(0#$!H!"
+         "x": ". Main components include C1-C9, along with factors B, D, properdin &"
         },
         {
          "t": "li",
@@ -2282,7 +2117,7 @@ window.CRUNCH = {
        "written": "Killed organisms or parts/products of organism"
       },
       {
-       "title": "▪ Z1$B)!&$)&(!)*&!:[Z!%2188!.!>1)*=13!→!Z1$B)!#$07%&!%3)-)-?#%!L!%&228;",
+       "title": ". Can't enter the MHC class | pathway —> Can't induce cytotoxic T cells.",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
@@ -2294,7 +2129,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "▪ Z1$B)!&$)&(!)*&!:[Z!%2188!.!>1)*=13!→!Z1$B)!#$07%&!%3)-)-?#%!L!%&228;"
+         "x": ". Can't enter the MHC class | pathway —> Can't induce cytotoxic T cells."
         },
         {
          "t": "li",
@@ -2370,7 +2205,7 @@ window.CRUNCH = {
        "written": "(Specific)\n(Non-specific)\n(Non-specific)\nAdvantages:\nAntigen-antibody\nLectin binding to\nDeposition of C3b\nInitiation"
       },
       {
-       "title": "!!!!![16&!1%%&88!)-!:[ZW.!H!..!>1)*=138!→!↑↑!'-)*!%3)-)-?#%!H!*&2>&(!L!%&228",
+       "title": "o Have access to MHC-I & II pathways — tt both cytotoxic & helper T cells",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
@@ -2381,7 +2216,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "!!!!![16&!1%%&88!)-!:[ZW.!H!..!>1)*=138!→!↑↑!'-)*!%3)-)-?#%!H!*&2>&(!L!%&228"
+         "x": "o Have access to MHC-I & II pathways — tt both cytotoxic & helper T cells"
         },
         {
          "t": "li",
@@ -2399,7 +2234,7 @@ window.CRUNCH = {
        "written": "complex\npathogen surface\non microbial surface"
       },
       {
-       "title": "!!!!!<(41$#8/!(&>2#%1)#-$!→!\")#/721)&!#//7$&!838)&/!→!:#/#%8!$1)7(12!0#8&18&",
+       "title": "Organism replication —> Stimulate immune system — Mimics natural disease",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
@@ -2409,7 +2244,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "!!!!!<(41$#8/!(&>2#%1)#-$!→!\")#/721)&!#//7$&!838)&/!→!:#/#%8!$1)7(12!0#8&18&"
+         "x": "Organism replication —> Stimulate immune system — Mimics natural disease"
         },
         {
          "t": "li",
@@ -2447,7 +2282,7 @@ window.CRUNCH = {
        "written": "Disadvantages:\nCan't be used in pregnant women & immunocompromised hosts"
       },
       {
-       "title": "Z*&/-)1?#8!-,!>*14-%3)#%!%&228!)-!8#)&!-,!#$,21//1)#-$;",
+       "title": "Chenaisiac pheswarrocdistactectiniemmetiom,",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
@@ -2456,7 +2291,7 @@ window.CRUNCH = {
        "blocks": [
         {
          "t": "h",
-         "x": "Z*&/-)1?#8!-,!>*14-%3)#%!%&228!)-!8#)&!-,!#$,21//1)#-$;"
+         "x": "Chenaisiac pheswarrocdistactectiniemmetiom,"
         },
         {
          "t": "li",
@@ -5717,222 +5552,222 @@ window.CRUNCH = {
  "practical": {
   "title": "Practical — Immunity",
   "categories": [
-   "Practical"
+   "Antigen–Antibody"
   ],
   "cards": [
    {
     "id": "prac-2",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "1. Specificity:",
     "back": "' Unknown antigen can be identified using a known antibody » Unknown antibody can be identified using a known antigen",
     "hy": false
    },
    {
     "id": "prac-3",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "2. Physical State of Antigen:",
     "back": "Determines the Type of Reaction:\ne Soluble antigens react with their specific antibodies to produce precipitation.\ne Particulate antigens (e.g., bacterial cells) react with their specific antibodies to produce agglutination.\nExample:\n° Antibodies against pneumococcal capsule produce precipitation when reacting with the purified soluble capsular\nantigen (soluble antigen) but produce agglutination when reacting with encapsulated pneumococci (particulate antigen).",
     "hy": false
    },
    {
     "id": "prac-5",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Precipitation",
     "back": "Occurs when a soluble antigen reacts with its specific antibody\nApplications (Agar gel diffusion):\nSoluble antigen & antibody diffuse through agar and form\nvisible precipitates (line or ring) where they meet in optimal\nproportions.\n° Agar gel diffusion can be performed in two ways:\nDouble immunodiffusion\nElek's Test:\nElek's test is an example of double immunodiffusion\nused to demonstrate toxin production by\ncorynebacterium diphtheriae\noA positive test is indicated by the appearance of",
     "hy": false
    },
    {
     "id": "prac-7",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Agglutination",
     "back": "IMMONITY PRACTICAL",
     "hy": false
    },
    {
     "id": "prac-9",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Reactions Accompanied by Visible Phenomena",
     "back": "Passive agglutination converts a precipitation reaction into an\nagglutination reaction by coating a known soluble antigen or\nantibody onto latex particles.\nThis converts soluble reactant into a particulate form, allowing\nthe reaction to be detected as visible agglutination.\nApplications:\n. Passive agglutination can be used to detect either unknown\nantigens or unknown antibodies\n© Detection of Unknown Antigens\n© C-reactive protein (CRP)\n@ Human chorionic gonadotropin (HCG)\n(Pregnancy test)",
     "hy": false
    },
    {
     "id": "prac-11",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Passive Agglutination",
     "back": "the ASO antibody titer",
     "hy": false
    },
    {
     "id": "prac-13",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "1. Reactions Accompanied by Visible Phenomena:",
     "back": "The resulting antigen-antibody complexes can be seen either by the naked eye or under the microscope.\nExamples:\nPrecipitation\nCoombs' (Antiglobulin) Test",
     "hy": false
    },
    {
     "id": "prac-14",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "2. Serological Tests Using Labelled Reagents:",
     "back": ". Examples:\nImmunofluorescent Techniques",
     "hy": false
    },
    {
     "id": "prac-16",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Coombs’ (Antiglobulin) Test",
     "back": "Some ABS to RBC antigens bind to\nsurface of RBCs without causing visible\nagglutination.\nCoombs' (antiglobulin) test detects these\nnon-agglutinating antibodies by adding\nanti-human globulin (AHG), which\nbridges the antibodies attached to the\nRBCs, producing visible agglutination.\nCoombs' test is performed in two ways:",
     "hy": false
    },
    {
     "id": "prac-17",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Direct Coombs' Test",
     "back": "Detects:\ne Non-agglutinating Abs already attached to patient's RBCs\n. Applications:\n. Haemolytic disease of newborn (erythroblastosis fetalis)\n. Autoimmune haemolytic anaemia\nPrinciple:\n° The patient's RBCs are washed & mixed with anti-human\nglobulin (AHG).\n. If RBCs are coated with Abs, visible agglutination occurs",
     "hy": false
    },
    {
     "id": "prac-18",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Indirect Coombs' Test",
     "back": ". Detects:\ne Free (circulating) non-agglutinating antibodies in\npatient's serum.\n+ Applications:\n. Detection of anti-Rh antibodies in Rh-negative mothers\ne Pre-transfusion antibody screening\n. Principle:\n. Patient's serum is incubated with Group O Rh +ve RBCs\nIf anti-Rh antibodies are present, they bind to Rh+ve RBCs\ne After washing, anti-human globulin (AHG) is added.\ne Visible agglutination indicates presence of circulating Abs\nAgglutination",
     "hy": false
    },
    {
     "id": "prac-20",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Flocculation",
     "back": "Flocculation is an antigen-antibody reaction that occurs when\nthe antigen is present as a small insoluble particulate antigen,\nresulting in the formation of visible aggregates.\n. Applications:\n° The serological diagnosis of syphilis\nVenereal Disease Research Laboratory (VDRL) test\nAslide flocculation test\nThe antigen used is water-insoluble cardiolipin\naA positive reaction is indicated by the appearance of\nmicroscopic aggregates\nRapid Plasma Reagin (RPR) test\n. A modification of the VDRL test.",
     "hy": false
    },
    {
     "id": "prac-27",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "VDRL",
     "back": "RPR\nImmunofluorescence uses fluorescent-labelled antibodies to detect antigens or antibodies.\nA positive reaction is visualized as fluorescence using a fluorescence microscope.\n. Two techniques are used:\nDirect Immunofluorescence\nIndirect Immunofluorescence\nDirect Immunofiuorescence\nUsed to detect an unknown antigen using a specific fluorescent-labelled antibody\nIf the antigen is present, the labelled antibody binds directly to it and fluorescence is observed\n. Example: Detection of rabies virus antigen\nIndirect Immunofiuorescence\nUsed to detect unknown antibodies in the patient's serum using a known antigen.",
     "hy": false
    },
    {
     "id": "prac-29",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Immunofluorescent Techniques",
     "back": "Detects\nFluorescent-labelled reagent\nUnknown antigen\nSpecific antibody\nUnknown antibody\nAnti-human globulin\nDetection of toxin production by C. diptheriae\nQuantitation of serum immunoglobulins\nBlood grouping Serotyping Monospot test\nWidal test Brucella agglutination test showing zone phenomenon\nSerological diagnosis of syphilis\nserological diagnosis of syphilis",
     "hy": false
    },
    {
     "id": "prac-32",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Enzyme-Linked Immunosorbent Assay (ELISA)",
     "back": "ELISA is a highly sensitive and specific immunological technique used for the detection & quantitation of\nantigens or antibodies.\nln ELISA, an enzyme-labelled antibody (or enzyme-labelled anti-human globulin) is used to detect the\nantigen-antibody reaction.\n. Addition ofa colourless substrate produces a coloured product in the presence of the enzyme.\nThe intensity of the colour is proportional to the amount of antigen or antibody present in the sample\nELISA plate showing positive and\nnegative reactions.\nThe intensity of colour is proportional\nto the concentration of antigen or\nantibody in the sample.\nTwo common ELISA methods are used:",
     "hy": false
    },
    {
     "id": "prac-35",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Indirect Coombs' test",
     "back": "Detects\nNon-agglutinating antibodies attached to RBCs\nFree antibodies in serum\nSample\nPatient's RBCs\nPatient's serum\nHaemolytic disease of the newborn\nAnti-Rh antibody detection\nClinical Use\nAutoimmune haemolytic anaemia\nPre-transfusion antibody screening",
     "hy": false
    },
    {
     "id": "prac-38",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Latex Particle Coated With",
     "back": "CRP test\nCRP antigen\nAnti-CRP antibody\nPregnancy test\nhCG antigen\nAnti-HCG antibody\nASO test\nASO antibodies\nStreptolysin O antigen",
     "hy": false
    },
    {
     "id": "prac-40",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Western Blot (Immunoblot)",
     "back": "It is a highly specific immunological technique used to detect specific antibodies against individual proteins.\nItis commonly used to confirm human immunodeficiency virus (HIV) infection in patients who have a\npositive ELISA test.\n. Principle:\n° Viral proteins are immobilized on a membrane.\ne If anti-HIV antibodies are present in the patient's serum, they bind to their corresponding viral proteins.\ne An enzyme-labelled anti-human globulin is then added.\n° Following addition of the substrate, coloured bands appear, indicating the presence of antibodies\nagainst specific HIV proteins\n. Positive Result:\ne Appearance of coloured bands on the membrane\n. Example:",
     "hy": false
    },
    {
     "id": "prac-44",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Define Agglutination and state its primary requirement.",
     "back": "Agglutination is an antigen-antibody reaction detected by the clumping of the antigen.\nThe primary requirement is that the antigen must be cellular or particulate.",
     "hy": false
    },
    {
     "id": "prac-47",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Slide agglutination",
     "back": "Qualitative test\n. Used to detect the presence of an\nunknown cellular or particulate\nPurpose/\nuse\nantigen using known antibodies\n. e.g., Serotyping or Blood\ngrouping",
     "hy": false
    },
    {
     "id": "prac-49",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "diagnosing active infection.",
     "back": "The Tube Agglutination: is used to measure the level of antibodies to particulate anti-\ngens (serological diagnosis) by testing serial dilutions of the patient's serum.\n+The antibody titer: is the highest serum dilution (lowest concentration) showing a\npositive reaction (agglutination).\nRising Ab Titer is confirmed by testing two serum samples separated by a 7-10 day in-\nterval; a rising antibody titer of four folds or more indicates that the antibody response\nis increasing (active infection).",
     "hy": false
    },
    {
     "id": "prac-50",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Discuss the Zone Phenomenon in agglutination reactions.",
     "back": "The Zone Phenomenon describes the requirement for optimal proportions between\nthe antigen (Ag) and antibody (Ab) for an observable Ag-Ab reaction to occur.",
     "hy": false
    },
    {
     "id": "prac-53",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "soluble known antigen.",
     "back": "This is achieved by coating the soluble known reactant (either Ag or Ab) onto inert\nparticles, such as Latex particles or RBCs (Passive Hemagglutination). Once coated,\nthe known reactant becomes particulate (instead of soluble), and the reaction\nbecomes Agglutination.\nExamples using soluble known antigen coated on latex include the pregnancy test and\nthe CRP (C-reactive protein) test.",
     "hy": false
    },
    {
     "id": "prac-55",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "examples of non-agglutinating antibodies detected.",
     "back": "The Coomb's test is used to detect non-agglutinating antibodies (antibodies that only\nhave one functioning antigen binding site).\nIt uses anti-human globulin to detect these antibodies.\nThe Direct Coomb's Test detects non-agglutinating antibodies already attached\nto RBCs (e,g., in newborns with erythroblastosis fetalis), Patients with haemolytic\nanaemia\nThe Indirect Coomb's Test detects non-agglutinating antibodies in the serum (e.g., to\ndetect anti-Rh antibodies in an Rh-negative mother).",
     "hy": false
    },
    {
     "id": "prac-57",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "the visual detection method for RPR.",
     "back": "Both VDRL and RPR are Flocculation tests used for syphilis screening.\nFlocculation involves small insoluble particulate antigen reacting with antibody.\nThe VDRL test result is typically seen by microscope.\nThe RPR test, finely divided carbon particles are added to the reaction, which makes\nthe result visible to the naked eye.",
     "hy": false
    },
    {
     "id": "prac-58",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Tube agglutination",
     "back": "Quantitative test\n+ Used to measure the level of unknown\nantibodies (e.g., Widal test) in serum\nusing known cellular or particulate\nantigen, leading to the determination\nof the antibody titer.\nIMMONITY PRACTICAL",
     "hy": false
    },
    {
     "id": "prac-60",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "their principle and specific use.",
     "back": "Elek''s Test (Double Immunodiffusion):\n+ This test detects the toxigenicity of C. diphtheriae.\ne Itis a double diffusion precipitation test where soluble antigen reacts with antibody.\nSingle Radial Immunodiffusion (SRID):\n+ The principle is that soluble antigen reacts with antibody.\ne The interpretation is based on the diameter of the precipitation ring, which is\nproportional to the concentration of the antigen (Ag) in the sample.\nIt is used for the quantitation of immunoglobulins.",
     "hy": false
    },
    {
     "id": "prac-62",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "application and methodology of Direct IF.",
     "back": "The general principle of IF is that a Fluorescent substance (e.g., Fluorescein\nisothiocyanate) is attached to a known antibody.",
     "hy": false
    },
    {
     "id": "prac-63",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "• Seen by a fluorescence microscope using UV light, where fluorescence → positive",
     "back": "reaction.\nDirect IF detects an unknown antigen (Ag) (e.g., in tissue) by adding a labeled known\nantibody. It is used for the detection of unknown antigens, such as viruses,",
     "hy": false
    },
    {
     "id": "prac-64",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "Describe the steps, labeled reagent, and application of Indirect IF.",
     "back": "Indirect IF detects unknown antibodies (Ab) in serum, serving as an indirect diagnosis\nof disease.\nA known antigen is bound to a slide.\nThe serum (containing the unknown Ab) is added.\nA labeled anti-human globulin (anti-Ab) is added. The label used is a fluorescent\nsubstance, and the resulting\nFluorescence indicates the presence of the unknown antibody.",
     "hy": false
    },
    {
     "id": "prac-66",
-    "cat": "Practical",
+    "cat": "Antigen–Antibody",
     "front": "of the Indirect ELISA method.",
     "back": "ELISA (Enzyme-Linked Immunosorbent Assay) is a very sensitive and very specific\ntest used to detect Ag or Ab.\n+ The label used is an enzyme (e.g., alkaline phosphatase), which is conjugated to\nthe Ag or Ab. The enzyme acts on a colourless substrate to produce a colored\nproduct.\n. The color intensity (measured by spectrophotometer) is proportional to the\namount of Ag or Ab, making the test quantitative.\n¢ The overall goal of the Indirect ELISA method is the detection and quantitation of\nunknown antibodies in serum.",
     "hy": false
