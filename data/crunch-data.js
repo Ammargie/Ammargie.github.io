@@ -71,6 +71,14 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر أربع فروق بين المناعة الطبيعية والمكتسبة، والخلايا المسؤولة عن كل واحدة.",
+       "qEn": "Which statement correctly contrasts innate and acquired immunity?",
+       "opts": [
+        "Innate is specific and has memory; acquired is non-specific",
+        "Innate is present since birth, immediate and non-specific; acquired is delayed, specific and has memory",
+        "Both are specific, but acquired acts faster",
+        "Innate depends on T and B lymphocytes; acquired on granulocytes"
+       ],
+       "oi": 1,
        "ans": "Innate: since birth, immediate, non-specific, less efficient, no memory — granulocytes, monocytes/macrophages, NK cells. Acquired: after infection, delayed, specific, more efficient, improves with each exposure (memory cells), lifelong protection — T and B lymphocytes.",
        "written": "Innate: since birth, immediate, non-specific, less efficient, no memory — granulocytes, monocytes/macrophages, NK cells. Acquired: after infection, delayed, specific, more efficient, improves with each exposure (memory cells), lifelong protection — T and B lymphocytes.",
        "hy": false
@@ -125,6 +133,14 @@ window.CRUNCH = {
         }
        ],
        "q": "فين بتنضج كل من الـ T والـ B، وإيه نسبة كل واحدة في الدم؟",
+       "qEn": "Where do T and B lymphocytes mature, and what is the T/B proportion in peripheral blood?",
+       "opts": [
+        "T in bone marrow, B in thymus; T = 25% of PBLs",
+        "Both in bone marrow; T = 75% of PBLs (Th/Tc 2:1) and B = 10% of PBLs",
+        "T in thymus, B in spleen; B = 75% of PBLs",
+        "Both in thymus; T and B are equal in number"
+       ],
+       "oi": 1,
        "ans": "Both produced in bone marrow. T lymphocytes mature in thymus (75% of PBLs, Th/Tc ratio 2:1). B lymphocytes mature in bone marrow (10% of PBLs).",
        "written": "Both produced in bone marrow. T lymphocytes mature in thymus (75% of PBLs, Th/Tc ratio 2:1). B lymphocytes mature in bone marrow (10% of PBLs).",
        "hy": false
@@ -179,6 +195,14 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر الأعضاء الليمفاوية المركزية والمحيطية ووظيفة كل نوع.",
+       "qEn": "Which pair correctly lists the primary (central) lymphoid organs?",
+       "opts": [
+        "Spleen and lymph nodes",
+        "Bone marrow and thymus",
+        "Tonsils and MALT",
+        "Thymus and spleen"
+       ],
+       "oi": 1,
        "ans": "Primary (central): bone marrow (B-cell maturation) and thymus (T-cell maturation) — site of lymphocyte maturation. Secondary (peripheral): spleen, lymph nodes, MALT — site where lymphocytes meet Ag and become activated.",
        "written": "Primary (central): bone marrow (B-cell maturation) and thymus (T-cell maturation) — site of lymphocyte maturation. Secondary (peripheral): spleen, lymph nodes, MALT — site where lymphocytes meet Ag and become activated.",
        "hy": false
@@ -227,6 +251,14 @@ window.CRUNCH = {
         }
        ],
        "q": "اشرح نظرية الاختيار الاستنساخي (Clonal Selection Theory).",
+       "qEn": "According to the clonal selection theory, what happens to a naive lymphocyte that recognises a specific antigen?",
+       "opts": [
+        "It is deleted by apoptosis",
+        "It is selected to proliferate, forming clones of identical effector cells for that antigen",
+        "It changes its receptor specificity to match the antigen",
+        "It produces antibodies of many different specificities"
+       ],
+       "oi": 1,
        "ans": "Every naive lymphocyte carries receptors of single specificity; only lymphocytes recognizing a specific Ag are selected to proliferate, forming clones of identical effector cells that respond to the same antigen.",
        "written": "Every naive lymphocyte carries receptors of single specificity; only lymphocytes recognizing a specific Ag are selected to proliferate, forming clones of identical effector cells that respond to the same antigen.",
        "hy": false
@@ -275,6 +307,14 @@ window.CRUNCH = {
         }
        ],
        "q": "إيه وظايف الـ NK cells ونسبتهم في الدم؟",
+       "qEn": "Which description fits natural killer cells?",
+       "opts": [
+        "Large granular lymphocytes, 15% of peripheral blood lymphocytes, non-specific killers of tumour and virus-infected cells",
+        "Small lymphocytes, 75% of PBLs, antigen-specific killers",
+        "Phagocytic cells that present antigen to T cells",
+        "Granulocytes that kill helminths by releasing toxic contents"
+       ],
+       "oi": 0,
        "ans": "Large granular lymphocytes, 15% of peripheral blood lymphocytes. Functions: non-specific killing of tumour cells & virus-infected cells; secrete cytokines as interferon-γ.",
        "written": "Large granular lymphocytes, 15% of peripheral blood lymphocytes. Functions: non-specific killing of tumour cells & virus-infected cells; secrete cytokines as interferon-γ.",
        "hy": false
@@ -323,6 +363,14 @@ window.CRUNCH = {
         }
        ],
        "q": "إيه وظيفة الإيزينوفيلز، وإيه المشترك بين البازوفيلز والماست سيلز؟",
+       "qEn": "Which statement about eosinophils, basophils and mast cells is correct?",
+       "opts": [
+        "Eosinophils kill helminths too large to be phagocytosed; basophils and mast cells release histamine in allergic reactions",
+        "Eosinophils are the main antibody-producing cells",
+        "Basophils phagocytose bacteria in the blood",
+        "Both are the main source of complement proteins"
+       ],
+       "oi": 0,
        "ans": "Eosinophils kill helminths (too large to be phagocytosed) by releasing toxic contents and play an important role in allergic reactions. Basophils (in blood) & mast cells (in tissues) possess granules containing histamine, contribute to inflammation and have an important role in allergy.",
        "written": "Eosinophils kill helminths (too large to be phagocytosed) by releasing toxic contents and play an important role in allergic reactions. Basophils (in blood) & mast cells (in tissues) possess granules containing histamine, contribute to inflammation and have an important role in allergy.",
        "hy": false
@@ -383,6 +431,14 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر خطوات البلعمة، وإيه المقصود بالـ opsonization؟",
+       "qEn": "What is the correct order of the steps of phagocytosis?",
+       "opts": [
+        "Attachment → migration → killing → engulfment",
+        "Migration (chemotaxis) → attachment → engulfment → killing",
+        "Engulfment → chemotaxis → attachment → killing",
+        "Killing → attachment → engulfment → migration"
+       ],
+       "oi": 1,
        "ans": "Steps: migration (chemotaxis), attachment, engulfment (phagosome → phagolysosome) and killing (O2-dependent respiratory burst and O2-independent lysosomal enzymes). Opsonization: attachment helped by antibody, complement or other molecules (e.g. CRP); the helping substances are opsonins.",
        "written": "Steps: migration (chemotaxis), attachment, engulfment (phagosome → phagolysosome) and killing (O2-dependent respiratory burst and O2-independent lysosomal enzymes). Opsonization: attachment helped by antibody, complement or other molecules (e.g. CRP); the helping substances are opsonins.",
        "hy": false
@@ -431,6 +487,14 @@ window.CRUNCH = {
         }
        ],
        "q": "إيه أحداث الالتهاب بالترتيب؟",
+       "qEn": "Which sequence lists the events of inflammation?",
+       "opts": [
+        "Vasoconstriction → decreased permeability → no cellular exudate",
+        "Vasodilation → increased vascular permeability → cellular exudate",
+        "Complement activation only, with no vascular change",
+        "Antibody production followed by vasodilation"
+       ],
+       "oi": 1,
        "ans": "A protective response triggered by infection or tissue injury. Events: vasodilation, increased vascular permeability, migration of leucocytes from blood stream into inflamed tissues.",
        "written": "A protective response triggered by infection or tissue injury. Events: vasodilation, increased vascular permeability, migration of leucocytes from blood stream into inflamed tissues.",
        "hy": false
@@ -473,6 +537,14 @@ window.CRUNCH = {
         }
        ],
        "q": "عرّف الأنتيجن/الإيميونوجين.",
+       "qEn": "An antigen (immunogen) is best defined as:",
+       "opts": [
+        "Any molecule recognised by antibodies only",
+        "A substance that can stimulate the immune system to produce an acquired immune response and react specifically with its products",
+        "A protein produced by lymphocytes",
+        "A drug that suppresses the immune response"
+       ],
+       "oi": 1,
        "ans": "A substance that can stimulate the immune system to produce an acquired immune response & can react specifically with the product of this response.",
        "written": "A substance that can stimulate the immune system to produce an acquired immune response & can react specifically with the product of this response.",
        "hy": false
@@ -521,6 +593,14 @@ window.CRUNCH = {
         }
        ],
        "q": "إيه الفرق بين الـ epitope والهابتين؟",
+       "qEn": "What distinguishes an epitope from a hapten?",
+       "opts": [
+        "An epitope is the small part of the antigen that determines its specificity; a hapten is a small molecule that is not immunogenic alone but becomes immunogenic when attached to a carrier",
+        "A hapten is a large protein and an epitope is a carbohydrate",
+        "They are identical terms",
+        "An epitope can never be part of a protein"
+       ],
+       "oi": 0,
        "ans": "Epitope: very small, determines specificity of antigen; one antigen may contain multiple epitopes; Ags sharing common epitopes are cross-reactive (heterophil) antigens. Hapten: low molecular weight Ag, incapable of inducing an immune response alone; when coupled with a carrier molecule (protein) it acts as an immunogen (e.g. penicillin).",
        "written": "Epitope: very small, determines specificity of antigen; one antigen may contain multiple epitopes; Ags sharing common epitopes are cross-reactive (heterophil) antigens. Hapten: low molecular weight Ag, incapable of inducing an immune response alone; when coupled with a carrier molecule (protein) it acts as an immunogen (e.g. penicillin).",
        "hy": false
@@ -581,6 +661,14 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر العوامل اللي بتأثر على قدرة الأنتيجن إنه ينشّط المناعة.",
+       "qEn": "Which factor increases the immunogenicity of an antigen?",
+       "opts": [
+        "Being a small, simple molecule identical to self",
+        "Greater foreignness, larger molecular size and more complex chemical structure",
+        "Being given orally in a very low dose",
+        "Being a hapten without a carrier"
+       ],
+       "oi": 1,
        "ans": "Foreignness; molecular size (larger = stronger, with exceptions); chemical nature (more complex = more immunogenic, proteins most potent); route of administration (S.C. & I.M. best); dosage (optimum dose; very low or very high → tolerance); adjuvants (non-specific potentiators).",
        "written": "Foreignness; molecular size (larger = stronger, with exceptions); chemical nature (more complex = more immunogenic, proteins most potent); route of administration (S.C. & I.M. best); dosage (optimum dose; very low or very high → tolerance); adjuvants (non-specific potentiators).",
        "hy": false
@@ -635,6 +723,14 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر دفاعات المناعة الطبيعية الميكانيكية والكيميائية والفلورا الطبيعية.",
+       "qEn": "Which of the following is a mechanical (innate) barrier to infection?",
+       "opts": [
+        "T cytotoxic cells",
+        "Intact skin and mucous membranes with mucus and ciliary action",
+        "IgG antibodies",
+        "Memory B cells"
+       ],
+       "oi": 1,
        "ans": "Intact skin & mucous membranes; mucus & ciliary action; protective reflexes (blinking, sneezing, coughing); body fluids (saliva, tears, urine); antimicrobial substances in secretions (lactic acid in sweat, sebum & lysozyme, gastric & vaginal acidity). Normal flora compete with pathogens for nutrients and produce bacteriocins & acids that destroy pathogens.",
        "written": "Intact skin & mucous membranes; mucus & ciliary action; protective reflexes (blinking, sneezing, coughing); body fluids (saliva, tears, urine); antimicrobial substances in secretions (lactic acid in sweat, sebum & lysozyme, gastric & vaginal acidity). Normal flora compete with pathogens for nutrients and produce bacteriocins & acids that destroy pathogens.",
        "hy": false
@@ -701,6 +797,14 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر العوامل الذائبة في المناعة الطبيعية، والفرق بين نوعي الإنترفيرون.",
+       "qEn": "Which statement about interferons is correct?",
+       "opts": [
+        "Type I (α & β) is secreted by virus-infected cells and type II (γ) mainly by T cells",
+        "Type I is secreted by T cells and type II by virus-infected cells",
+        "Interferons belong to acquired immunity only",
+        "Interferons destroy peptidoglycan of bacterial cell walls"
+       ],
+       "oi": 0,
        "ans": "Lysozyme (destroys peptidoglycan of bacterial cell wall), complement, interferons and acute phase proteins. Type I (α & β) is secreted by virus-infected cells and is part of innate immunity; type II (γ) is secreted mainly by T-cells and is part of the acquired immune response.",
        "written": "Lysozyme (destroys peptidoglycan of bacterial cell wall), complement, interferons and acute phase proteins. Type I (α & β) is secreted by virus-infected cells and is part of innate immunity; type II (γ) is secreted mainly by T-cells and is part of the acquired immune response.",
        "hy": false
@@ -779,6 +883,14 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر وظايف خلايا T ومستقبلاتها السطحية بإيجاز.",
+       "qEn": "Which pair correctly matches a T cell function with its receptor?",
+       "opts": [
+        "Killing of extracellular bacteria — Fc receptor",
+        "Destruction of intracellular pathogens and helping other immune cells — TCR (α & β chains)",
+        "Antibody secretion — BCR",
+        "Histamine release — IgE receptor"
+       ],
+       "oi": 1,
        "ans": "Functions: destruction of intracellular pathogens; helping other immune cells. Receptors: TCR (α & β chains; variable region determines antigen specificity), CD3 (on all T cells, transmits activation signals), CD28 (binds B7 on APCs → costimulation), CD40L (on activated Th, binds CD40 on macrophages & B cells), CD4 on Th / CD8 on Tc, FasL (on activated Tc, binds Fas → apoptosis).",
        "written": "Functions: destruction of intracellular pathogens; helping other immune cells. Receptors: TCR (α & β chains; variable region determines antigen specificity), CD3 (on all T cells, transmits activation signals), CD28 (binds B7 on APCs → costimulation), CD40L (on activated Th, binds CD40 on macrophages & B cells), CD4 on Th / CD8 on Tc, FasL (on activated Tc, binds Fas → apoptosis).",
        "hy": false
@@ -845,6 +957,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر الخلايا العارضة للأنتيجن المحترفة، ومين أهمها وليه؟",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Only cells capable of activating naive T cells: dendritic cells (the most important APCs), macrophages (important link between innate & acquired immunity) and B cells (in addition to their action in humoral immunity).",
        "written": "Only cells capable of activating naive T cells: dendritic cells (the most important APCs), macrophages (important link between innate & acquired immunity) and B cells (in addition to their action in humoral immunity).",
        "hy": false
@@ -899,6 +1014,9 @@ window.CRUNCH = {
         }
        ],
        "q": "إيه الفرق بين MHC I و MHC II في مكان الوجود؟",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "MHC I molecules are present on the surface of body cells (including professional APCs); MHC II molecules are present only on the surface of professional APCs.",
        "written": "MHC I molecules are present on the surface of body cells (including professional APCs); MHC II molecules are present only on the surface of professional APCs.",
        "hy": false
@@ -953,6 +1071,9 @@ window.CRUNCH = {
         }
        ],
        "q": "قارن بين تقديم الأنتيجن السيتوبلازمي والحويصلي من حيث التكسير والـ MHC والخلايا.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Cytosolic (endogenous) Ag (viruses, intracellular bacteria): degraded in cytoplasm, binds MHC I, presented to CD8 cytotoxic T cells. Vesicular (exogenous) Ag (extracellular bacteria and their products, extracellular viral components): degraded in vesicles, binds MHC II, presented to CD4 helper T cells.",
        "written": "Cytosolic (endogenous) Ag (viruses, intracellular bacteria): degraded in cytoplasm, binds MHC I, presented to CD8 cytotoxic T cells. Vesicular (exogenous) Ag (extracellular bacteria and their products, extracellular viral components): degraded in vesicles, binds MHC II, presented to CD4 helper T cells.",
        "hy": false
@@ -1025,6 +1146,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر خطوات تنشيط خلية T الساذجة، وإيه الإشارة التانية المطلوبة؟",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "1st signal through TCR binding to peptide on MHC; 2nd co-stimulatory signal when CD28 on T cells binds B7 on APCs. Then activation (lymphoblast), proliferation and differentiation into effector T cells, driven by IL-2 secreted by the activated T cell itself — the primary immune response, forming effector and long-lived memory T cells. On re-exposure memory T cells rapidly differentiate into effector cells (faster, more effective secondary response).",
        "written": "1st signal through TCR binding to peptide on MHC; 2nd co-stimulatory signal when CD28 on T cells binds B7 on APCs. Then activation (lymphoblast), proliferation and differentiation into effector T cells, driven by IL-2 secreted by the activated T cell itself — the primary immune response, forming effector and long-lived memory T cells. On re-exposure memory T cells rapidly differentiate into effector cells (faster, more effective secondary response).",
        "hy": false
@@ -1085,6 +1209,9 @@ window.CRUNCH = {
         }
        ],
        "q": "قارن بين Th1 و Th2 في السيتوكينات والخلايا اللي بتنشّطها ونوع المناعة.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Th-1: IFN-γ, IL-2, TNF → activate macrophages → cell-mediated immunity. Th-2: IL-4, IL-5, IL-6 → activate B cells → humoral immunity.",
        "written": "Th-1: IFN-γ, IL-2, TNF → activate macrophages → cell-mediated immunity. Th-2: IL-4, IL-5, IL-6 → activate B cells → humoral immunity.",
        "hy": false
@@ -1133,6 +1260,9 @@ window.CRUNCH = {
         }
        ],
        "q": "إزاي Th1 بتنشّط الماكروفاج وإيه النتيجة؟",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "CD40-CD40L interaction & Th1 cell secretion of IFN-γ activate the macrophage by promoting phagosome-lysosome fusion and inducing production of bactericidals as nitric oxide (NO) → enhanced killing of intracellular bacteria.",
        "written": "CD40-CD40L interaction & Th1 cell secretion of IFN-γ activate the macrophage by promoting phagosome-lysosome fusion and inducing production of bactericidals as nitric oxide (NO) → enhanced killing of intracellular bacteria.",
        "hy": false
@@ -1199,6 +1329,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر طريقتين لقتل خلايا Tc للخلايا الهدف.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "By induction of apoptosis through: (1) perforin-granzyme pathway — perforin forms pores in the cytoplasmic membrane of the target cell and granzymes enter; (2) Fas-FasL pathway — Fas ligand on Tc cells binds Fas receptors on target cells → activating signaling pathways → apoptosis.",
        "written": "By induction of apoptosis through: (1) perforin-granzyme pathway — perforin forms pores in the cytoplasmic membrane of the target cell and granzymes enter; (2) Fas-FasL pathway — Fas ligand on Tc cells binds Fas receptors on target cells → activating signaling pathways → apoptosis.",
        "hy": false
@@ -1271,6 +1404,9 @@ window.CRUNCH = {
         }
        ],
        "q": "إيه الفروق بين NK وخلايا Tc القاتلة؟",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "NK cells kill by mechanisms similar to cytotoxic T cells but differ: no MHC restriction; act early in infection before the adaptive immune response develops; non-specific recognition of abnormal cells; antibody-dependent killing (ADCC).",
        "written": "NK cells kill by mechanisms similar to cytotoxic T cells but differ: no MHC restriction; act early in infection before the adaptive immune response develops; non-specific recognition of abnormal cells; antibody-dependent killing (ADCC).",
        "hy": false
@@ -1331,6 +1467,9 @@ window.CRUNCH = {
         }
        ],
        "q": "إيه وظيفة كل من الـ Fab والـ Fc في الجسم المضاد؟",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Variable domains are responsible for Ag-binding and are called antigen-binding fragment (Fab); each Ab has 2 identical Fab. The constant domain of the heavy chain (Fc fragment) carries various biologic functions as complement activation and binding to cell surface receptors.",
        "written": "Variable domains are responsible for Ag-binding and are called antigen-binding fragment (Fab); each Ab has 2 identical Fab. The constant domain of the heavy chain (Fc fragment) carries various biologic functions as complement activation and binding to cell surface receptors.",
        "hy": false
@@ -1397,6 +1536,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر وظايف الأجسام المضادة الخمسة.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Agglutination (clumping limits spread and enhances removal, e.g. phagocytosis), neutralization (blocking pathogens or toxins from attaching to host cell receptors), opsonization, complement activation and ADCC (antibody-dependent cell-mediated cytotoxicity).",
        "written": "Agglutination (clumping limits spread and enhances removal, e.g. phagocytosis), neutralization (blocking pathogens or toxins from attaching to host cell receptors), opsonization, complement activation and ADCC (antibody-dependent cell-mediated cytotoxicity).",
        "hy": false
@@ -1457,6 +1599,9 @@ window.CRUNCH = {
         }
        ],
        "q": "إيه اللي بيتغير في class switching وإيه اللي بيفضل زي ما هو، ومين بيحفّزه؟",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "B cells switch from IgM to IgG or other classes; it is mediated by a change in the constant domains of the H chain, so the later Ig (IgG, IgA, IgE) has the same specificity as the original IgM but differs in biological characteristics. It depends on cytokines from helper T cells — IL-4 from Th2 cells induces switching to IgE.",
        "written": "B cells switch from IgM to IgG or other classes; it is mediated by a change in the constant domains of the H chain, so the later Ig (IgG, IgA, IgE) has the same specificity as the original IgM but differs in biological characteristics. It depends on cytokines from helper T cells — IL-4 from Th2 cells induces switching to IgE.",
        "hy": false
@@ -1511,6 +1656,9 @@ window.CRUNCH = {
         }
        ],
        "q": "قارن بين الاستجابة الأولية والثانوية للأجسام المضادة.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Primary: first exposure, long lag (7-10 days), low Ab level, short duration (decline to undetectable), predominantly IgM, memory cells develop at the end. Secondary: subsequent exposure, short lag (few hours to few days), high Ab level (10 times greater), long duration (months), predominantly IgG, memory present from the start and boostable — hence booster doses in most vaccines.",
        "written": "Primary: first exposure, long lag (7-10 days), low Ab level, short duration (decline to undetectable), predominantly IgM, memory cells develop at the end. Secondary: subsequent exposure, short lag (few hours to few days), high Ab level (10 times greater), long duration (months), predominantly IgG, memory present from the start and boostable — hence booster doses in most vaccines.",
        "hy": false
@@ -1565,6 +1713,9 @@ window.CRUNCH = {
         }
        ],
        "q": "إيه تعريف الأجسام المضادة وحيدة النسيلة؟",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Highly specific antibodies against a single epitope, produced by a single B-cell clone and artificially produced for diagnostic and therapeutic use.",
        "written": "Highly specific antibodies against a single epitope, produced by a single B-cell clone and artificially produced for diagnostic and therapeutic use.",
        "hy": false
@@ -1625,6 +1776,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر وظايف الكومبليمنت التلاتة.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Direct cytolysis (insertion of MAC into the cell surface → killing by osmotic lysis), opsonization, and inflammatory response (C3a & C5a anaphylatoxins → degranulation of mast cells & basophils → histamine release).",
        "written": "Direct cytolysis (insertion of MAC into the cell surface → killing by osmotic lysis), opsonization, and inflammatory response (C3a & C5a anaphylatoxins → degranulation of mast cells & basophils → histamine release).",
        "hy": false
@@ -1685,6 +1839,9 @@ window.CRUNCH = {
         }
        ],
        "q": "إيه المناعة السلبية، وإيه أنواعها وأمثلتها؟",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Transfer of ready-made Abs and/or lymphocytes, with no activation of the immune system — immediate and temporary. Natural: transfer of maternal Abs (IgG via placenta, IgA in colostrum) protecting the newborn during the first 6 months. Artificial: antitoxic sera (tetanus & diphtheria), gamma globulin for immunodeficient individuals, specific Ig after exposure (rabies, hepatitis B, tetanus).",
        "written": "Transfer of ready-made Abs and/or lymphocytes, with no activation of the immune system — immediate and temporary. Natural: transfer of maternal Abs (IgG via placenta, IgA in colostrum) protecting the newborn during the first 6 months. Artificial: antitoxic sera (tetanus & diphtheria), gamma globulin for immunodeficient individuals, specific Ig after exposure (rabies, hepatitis B, tetanus).",
        "hy": false
@@ -1739,6 +1896,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر مميزات وعيوب التطعيمات الحية.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Live vaccines: organism replication stimulates the immune system and mimics natural disease. Advantages: access to MHC-I & II pathways → stimulate both cytotoxic & helper T cells; more effective in inducing a better immune response. Disadvantages: cannot be used in pregnant women and immunocompromised hosts.",
        "written": "Live vaccines: organism replication stimulates the immune system and mimics natural disease. Advantages: access to MHC-I & II pathways → stimulate both cytotoxic & helper T cells; more effective in inducing a better immune response. Disadvantages: cannot be used in pregnant women and immunocompromised hosts.",
        "hy": false
@@ -1805,6 +1965,9 @@ window.CRUNCH = {
         }
        ],
        "q": "قارن بين Th1 وTh2 في السيتوكينات، وعامل التطوير والتثبيط، والمناعة اللي بيقووها.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Th1: IL-2, IFN-γ, TNF; development promoted by IFN-γ and inhibited by IL-4; promotes cell-mediated immunity and activates macrophages. Th2: IL-4, IL-5, IL-6; development promoted by IL-4 and inhibited by IFN-γ; promotes humoral immunity and activates B cells.",
        "written": "Th1: IL-2, IFN-γ, TNF; development promoted by IFN-γ and inhibited by IL-4; promotes cell-mediated immunity and activates macrophages. Th2: IL-4, IL-5, IL-6; development promoted by IL-4 and inhibited by IFN-γ; promotes humoral immunity and activates B cells.",
        "hy": false
@@ -1865,6 +2028,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر نسبة وتركيب IgG ووظايفه الأساسية.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "75% of immunoglobulins, monomer; major antibody of the secondary immune response; crosses the placenta protecting the newborn during the first few months; functions: neutralization, opsonization, complement activation, ADCC; anti-Rh antibodies are IgG.",
        "written": "75% of immunoglobulins, monomer; major antibody of the secondary immune response; crosses the placenta protecting the newborn during the first few months; functions: neutralization, opsonization, complement activation, ADCC; anti-Rh antibodies are IgG.",
        "hy": false
@@ -1919,6 +2085,9 @@ window.CRUNCH = {
         }
        ],
        "q": "ليه IgM أقوى في التلزيم، وإيه دوره في الاستجابة المناعية؟",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "10%, pentamer (5 units), which makes it the most efficient at agglutination and complement fixation; it is the major antibody of the primary immune response and is found on the surface of B cells forming the BCR.",
        "written": "10%, pentamer (5 units), which makes it the most efficient at agglutination and complement fixation; it is the major antibody of the primary immune response and is found on the surface of B cells forming the BCR.",
        "hy": false
@@ -1973,6 +2142,9 @@ window.CRUNCH = {
         }
        ],
        "q": "إيه شكل IgA في الدم والإفرازات وإيه وظيفته؟",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "15%; monomer in blood and dimer in secretions (secretory IgA); provides mucosal surface protection by neutralization, preventing attachment of pathogens.",
        "written": "15%; monomer in blood and dimer in secretions (secretory IgA); provides mucosal surface protection by neutralization, preventing attachment of pathogens.",
        "hy": false
@@ -2021,6 +2193,9 @@ window.CRUNCH = {
         }
        ],
        "q": "إيه دور IgE وIgD؟",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "IgE: very trace amount, monomer, important role in Type I hypersensitivity (allergy) and against parasite infections. IgD: <1%, monomer, acts as an antigen receptor (BCR).",
        "written": "IgE: very trace amount, monomer, important role in Type I hypersensitivity (allergy) and against parasite infections. IgD: <1%, monomer, acts as an antigen receptor (BCR).",
        "hy": false
@@ -2093,6 +2268,9 @@ window.CRUNCH = {
         }
        ],
        "q": "علّل: ترسّب المعقّدات المناعية في الأنسجة في فرط الحساسية من النوع الثالث.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Antibodies bind to soluble antigens forming immune complexes. Normally complexes are cleared by RES (macrophages), but small soluble immune complexes may form if there is Ag excess; they escape phagocytosis, get deposited in tissues (joints & kidneys) and cause tissue damage.",
        "written": "Antibodies bind to soluble antigens forming immune complexes. Normally complexes are cleared by RES (macrophages), but small soluble immune complexes may form if there is Ag excess; they escape phagocytosis, get deposited in tissues (joints & kidneys) and cause tissue damage.",
        "hy": false
@@ -2165,6 +2343,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر ميكانيزم تلف الأنسجة في فرط الحساسية من النوع الثالث.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Soluble immune complex formation (antigen with IgG or IgM) → deposition on vascular basement membrane → complement activation with release of C3a & C5a (anaphylatoxins) and histamine → C5a recruits neutrophils which release lysosomal enzymes that damage the basement membrane.",
        "written": "Soluble immune complex formation (antigen with IgG or IgM) → deposition on vascular basement membrane → complement activation with release of C3a & C5a (anaphylatoxins) and histamine → C5a recruits neutrophils which release lysosomal enzymes that damage the basement membrane.",
        "hy": false
@@ -2219,6 +2400,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر أسباب ومظاهر داء المصل (serum sickness).",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Systemic reaction caused by immune complexes, formed after injection of a large amount of foreign serum (horse anti-tetanic or anti-diphtheritic serum) or drugs (penicillin). Manifestations: fever, urticaria, arthralgia, lymphadenopathy & splenomegaly.",
        "written": "Systemic reaction caused by immune complexes, formed after injection of a large amount of foreign serum (horse anti-tetanic or anti-diphtheritic serum) or drugs (penicillin). Manifestations: fever, urticaria, arthralgia, lymphadenopathy & splenomegaly.",
        "hy": false
@@ -2279,6 +2463,9 @@ window.CRUNCH = {
         }
        ],
        "q": "عدّد أمثلة فرط الحساسية من النوع الثالث.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Serum sickness (systemic), Arthus reaction (local immune complex disease due to repeated S.C. injection of a low dose of foreign antigen as insulin & rabies vaccine), post-streptococcal glomerulonephritis and autoimmune diseases as systemic lupus erythematosus (SLE).",
        "written": "Serum sickness (systemic), Arthus reaction (local immune complex disease due to repeated S.C. injection of a low dose of foreign antigen as insulin & rabies vaccine), post-streptococcal glomerulonephritis and autoimmune diseases as systemic lupus erythematosus (SLE).",
        "hy": false
@@ -2351,6 +2538,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر خصائص فرط الحساسية من النوع الرابع.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Exaggerated cell mediated immune response damaging host cells; main cell involved is activated T lymphocyte (mainly TH1); antibodies and histamine play no role; the response is delayed, starting hours or days after contact with antigen.",
        "written": "Exaggerated cell mediated immune response damaging host cells; main cell involved is activated T lymphocyte (mainly TH1); antibodies and histamine play no role; the response is delayed, starting hours or days after contact with antigen.",
        "hy": false
@@ -2429,6 +2619,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر أمثلة فرط الحساسية من النوع الرابع.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Tuberculin skin test, contact dermatitis (due to sensitization with chemicals, plant materials, topically applied drugs or cosmetics), granuloma formation, autoimmune diseases and graft rejection.",
        "written": "Tuberculin skin test, contact dermatitis (due to sensitization with chemicals, plant materials, topically applied drugs or cosmetics), granuloma formation, autoimmune diseases and graft rejection.",
        "hy": false
@@ -2483,6 +2676,9 @@ window.CRUNCH = {
         }
        ],
        "q": "عرّف الرقابة المناعية واذكر الأدلة على وجود استجابة مناعية ضد الأورام.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Immuno-surveillance is the ability of the immune system to prevent development of tumours by early recognition & destruction of tumour cells. Evidence: immunosuppressed patients develop tumours frequently; very young & very old people have an increased incidence of tumours; Abs & T lymphocytes against tumour Ags are detected in patients with tumours; experimental animals specifically immunized against various tumours.",
        "written": "Immuno-surveillance is the ability of the immune system to prevent development of tumours by early recognition & destruction of tumour cells. Evidence: immunosuppressed patients develop tumours frequently; very young & very old people have an increased incidence of tumours; Abs & T lymphocytes against tumour Ags are detected in patients with tumours; experimental animals specifically immunized against various tumours.",
        "hy": false
@@ -2537,6 +2733,9 @@ window.CRUNCH = {
         }
        ],
        "q": "قارن بين TSA وTAA مع أمثلة.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "TSAs are present only on tumour cells (not found on normal cells) and are found in tumours caused by oncogenic viruses (HPV, HBV) and tumours due to genetic mutations from carcinogens. TAAs are present on both normal & tumour cells but abnormally expressed in tumours; types include over-expressed normal proteins (HER-2, low on normal cells but over-expressed on some breast tumours) and oncofetal antigens (α-foetoprotein & carcinoembryonic antigen) normally present in embryos and re-expressed in adult tumours.",
        "written": "TSAs are present only on tumour cells (not found on normal cells) and are found in tumours caused by oncogenic viruses (HPV, HBV) and tumours due to genetic mutations from carcinogens. TAAs are present on both normal & tumour cells but abnormally expressed in tumours; types include over-expressed normal proteins (HER-2, low on normal cells but over-expressed on some breast tumours) and oncofetal antigens (α-foetoprotein & carcinoembryonic antigen) normally present in embryos and re-expressed in adult tumours.",
        "hy": false
@@ -2597,6 +2796,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر آليات المناعة الفطرية والمكتسبة ضد الأورام.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Innate: macrophages/monocytes present tumour antigens, secrete cytokines (TNF) with direct tumour toxicity and can directly kill tumour cells; NK cells recognize and kill tumour cells directly and act via ADCC. Acquired: tumour-specific antibodies eliminate tumour cells by complement activation and ADCC; T cells produce cytokines that enhance anti-tumour responses — IL-2 activates T, B and NK cells, IFN-γ activates macrophages and NK cells, TNF contributes to tumour cell killing.",
        "written": "Innate: macrophages/monocytes present tumour antigens, secrete cytokines (TNF) with direct tumour toxicity and can directly kill tumour cells; NK cells recognize and kill tumour cells directly and act via ADCC. Acquired: tumour-specific antibodies eliminate tumour cells by complement activation and ADCC; T cells produce cytokines that enhance anti-tumour responses — IL-2 activates T, B and NK cells, IFN-γ activates macrophages and NK cells, TNF contributes to tumour cell killing.",
        "hy": false
@@ -2651,6 +2853,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر أسباب هروب الورم من الاستجابة المناعية.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Host may be immunocompromised; tumours may be localized at sites inaccessible to the immune system as CNS; virally induced tumours express reduced levels of MHC I molecules; viruses block expression of co-stimulatory molecules (B7) by APCs. Antigen-related: absence of strongly immunogenic tumour antigens; failure of tumour antigen processing or presentation with MHC; very low antigen levels; shedding of tumour Ags blocking Abs & T cells; masking of tumour antigens by a fibrin coat.",
        "written": "Host may be immunocompromised; tumours may be localized at sites inaccessible to the immune system as CNS; virally induced tumours express reduced levels of MHC I molecules; viruses block expression of co-stimulatory molecules (B7) by APCs. Antigen-related: absence of strongly immunogenic tumour antigens; failure of tumour antigen processing or presentation with MHC; very low antigen levels; shedding of tumour Ags blocking Abs & T cells; masking of tumour antigens by a fibrin coat.",
        "hy": false
@@ -2711,6 +2916,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر طرق العلاج المناعي للأورام.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Monoclonal antibodies (mAbs) against tumour Ags, used alone (naked) or coupled (conjugated) to radioisotopes or cytotoxic drugs (magic bullet therapy); and anti-tumour vaccines — active immunization against oncogenic viruses to prevent virus-associated cancers, e.g. hepatitis B vaccination reduces the risk of hepatocellular carcinoma and HPV vaccination prevents cervical cancer.",
        "written": "Monoclonal antibodies (mAbs) against tumour Ags, used alone (naked) or coupled (conjugated) to radioisotopes or cytotoxic drugs (magic bullet therapy); and anti-tumour vaccines — active immunization against oncogenic viruses to prevent virus-associated cancers, e.g. hepatitis B vaccination reduces the risk of hepatocellular carcinoma and HPV vaccination prevents cervical cancer.",
        "hy": false
@@ -2777,6 +2985,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر موقع جينات MHC ودور كل كلاس، ولماذا سمّيت HLA.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "MHC is a group of genes on the short arm of chromosome 6. Class I & II genes encode cell surface MHC involved in immune recognition & transplantation; class III genes code for a number of complement components and play no role in transplantation. MHC molecules are called HLA because they were first identified on leukocytes.",
        "written": "MHC is a group of genes on the short arm of chromosome 6. Class I & II genes encode cell surface MHC involved in immune recognition & transplantation; class III genes code for a number of complement components and play no role in transplantation. MHC molecules are called HLA because they were first identified on leukocytes.",
        "hy": false
@@ -2837,6 +3048,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر أهمية جزيئات MHC.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "MHC I & II molecules present peptides to naive Tc & Th cells; graft rejection results from mis-matching of donor & recipient MHC molecules; certain MHC (HLA) alleles are associated with increased susceptibility to autoimmune diseases.",
        "written": "MHC I & II molecules present peptides to naive Tc & Th cells; graft rejection results from mis-matching of donor & recipient MHC molecules; certain MHC (HLA) alleles are associated with increased susceptibility to autoimmune diseases.",
        "hy": false
@@ -2909,6 +3123,9 @@ window.CRUNCH = {
         }
        ],
        "q": "قارن بين أنواع الطُعوم الأربعة من حيث المصدر والرفض.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Autograft: from one site to another within the same individual. Isograft: between genetically identical individuals (identical twins), not rejected. Allograft: between genetically different individuals of the same species, most common in clinical practice, may be rejected due to MHC differences. Xenograft: between different species, greatest genetic mismatch, rapidly rejected.",
        "written": "Autograft: from one site to another within the same individual. Isograft: between genetically identical individuals (identical twins), not rejected. Allograft: between genetically different individuals of the same species, most common in clinical practice, may be rejected due to MHC differences. Xenograft: between different species, greatest genetic mismatch, rapidly rejected.",
        "hy": false
@@ -2957,6 +3174,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر الأنتيجينات المسؤولة عن رفض الطُعم.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Blood group antigens of the ABO system; major histocompatibility complex (MHC) antigens; minor histocompatibility complex Ags (rejection responses less than MHC Ags).",
        "written": "Blood group antigens of the ABO system; major histocompatibility complex (MHC) antigens; minor histocompatibility complex Ags (rejection responses less than MHC Ags).",
        "hy": false
@@ -3023,6 +3243,9 @@ window.CRUNCH = {
         }
        ],
        "q": "قارن بين أنواع رفض الطُعم من حيث الشيوع والشدة والسرعة.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Acute rejection is the most common type; hyperacute rejection is the most dramatic form; chronic/late rejection is the slowest and least severe.",
        "written": "Acute rejection is the most common type; hyperacute rejection is the most dramatic form; chronic/late rejection is the slowest and least severe.",
        "hy": false
@@ -3089,6 +3312,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر آلية وميعاد رفض الطُعم فوق الحاد.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "It is the most dramatic form: preformed anti-donor Abs bind to either ABO blood group or HLA class I Ags on the graft, it is a type II HSR and occurs within minutes.",
        "written": "It is the most dramatic form: preformed anti-donor Abs bind to either ABO blood group or HLA class I Ags on the graft, it is a type II HSR and occurs within minutes.",
        "hy": false
@@ -3155,6 +3381,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر سبب وآلية وميعاد رفض الطُعم الحاد.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Acute rejection is the most common type; it is due to HLA incompatibility, is a type IV delayed HSR (cell mediated) and occurs within days or weeks.",
        "written": "Acute rejection is the most common type; it is due to HLA incompatibility, is a type IV delayed HSR (cell mediated) and occurs within days or weeks.",
        "hy": false
@@ -3209,6 +3438,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر خصائص رفض الطُعم المزمن.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "It is the slowest and least severe type, a type IV delayed HSR (cell mediated), occurring after months or years.",
        "written": "It is the slowest and least severe type, a type IV delayed HSR (cell mediated), occurring after months or years.",
        "hy": false
@@ -3263,6 +3495,9 @@ window.CRUNCH = {
         }
        ],
        "q": "عرّف GVHD واذكر أشهر إجراء بيحصل بعده.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "GVHD is a condition in which the graft reacts against the recipient tissues instead of the recipient reacting against the graft. It may follow bone marrow transplantation, where immunologically competent T cells are transplanted into a genetically non-matching immunosuppressed recipient.",
        "written": "GVHD is a condition in which the graft reacts against the recipient tissues instead of the recipient reacting against the graft. It may follow bone marrow transplantation, where immunologically competent T cells are transplanted into a genetically non-matching immunosuppressed recipient.",
        "hy": false
@@ -3311,6 +3546,9 @@ window.CRUNCH = {
         }
        ],
        "q": "كيف يمكن منع رفض الطُعم؟",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "By proper selection of the donor (ABO compatibility, HLA typing and cross-matching) and immunosuppressive therapy.",
        "written": "By proper selection of the donor (ABO compatibility, HLA typing and cross-matching) and immunosuppressive therapy.",
        "hy": false
@@ -3371,6 +3609,9 @@ window.CRUNCH = {
         }
        ],
        "q": "عرّف التحمّل والتحمّل الذاتي واذكر آلية التحمّل المركزي.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Tolerance is the absence of specific immune response against some Ags in a fully immunocompetent person. Self-tolerance is tolerance to self-antigens and its failure may result in autoimmune disease. Central tolerance occurs in primary lymphoid organs (thymus for T cells, BM for B cells): immature lymphocytes that recognize self-antigens undergo negative selection (clonal deletion) → apoptosis or inactivation, removing most self-reactive B & T cells during development.",
        "written": "Tolerance is the absence of specific immune response against some Ags in a fully immunocompetent person. Self-tolerance is tolerance to self-antigens and its failure may result in autoimmune disease. Central tolerance occurs in primary lymphoid organs (thymus for T cells, BM for B cells): immature lymphocytes that recognize self-antigens undergo negative selection (clonal deletion) → apoptosis or inactivation, removing most self-reactive B & T cells during development.",
        "hy": false
@@ -3425,6 +3666,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر آلية التحمّل الطرفي ومفهوم التحمّل المكتسب واستخدامه.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Peripheral tolerance: some self-reactive lymphocytes escape central deletion and are controlled in peripheral tissues by lack of T cell help, as helper T cells specific for self-antigens are deleted. Acquired (induced) tolerance is induction of tolerance to an antigen at any time during life, used for therapy of autoimmune diseases, allergic conditions & graft rejection; such an antigen is called a tolerogen.",
        "written": "Peripheral tolerance: some self-reactive lymphocytes escape central deletion and are controlled in peripheral tissues by lack of T cell help, as helper T cells specific for self-antigens are deleted. Acquired (induced) tolerance is induction of tolerance to an antigen at any time during life, used for therapy of autoimmune diseases, allergic conditions & graft rejection; such an antigen is called a tolerogen.",
        "hy": false
@@ -3473,6 +3717,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اشرح دور انكشاف الأنتيجينات المعزولة في حدوث المناعة الذاتية مع مثال.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Some Ags are normally hidden from the immune system (eye lens or sperm); when exposed following injury or infection they trigger an immune response. Example: sperms released after testicular injury or infection may result in autoimmune orchitis and sterility.",
        "written": "Some Ags are normally hidden from the immune system (eye lens or sperm); when exposed following injury or infection they trigger an immune response. Example: sperms released after testicular injury or infection may result in autoimmune orchitis and sterility.",
        "hy": false
@@ -3533,6 +3780,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر مثالين على تعديل بروتينات الأنسجة والتفاعل المتصالب في المناعة الذاتية.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Structural modification of tissue proteins by drugs, chemicals or viruses — drugs may modify proteins on the surface of RBCs causing autoimmune haemolytic anaemia. Cross reactivity — some strains of Streptococcus pyogenes share antigenic determinants with heart, so Abs produced against such strains react with heart tissue causing rheumatic fever.",
        "written": "Structural modification of tissue proteins by drugs, chemicals or viruses — drugs may modify proteins on the surface of RBCs causing autoimmune haemolytic anaemia. Cross reactivity — some strains of Streptococcus pyogenes share antigenic determinants with heart, so Abs produced against such strains react with heart tissue causing rheumatic fever.",
        "hy": false
@@ -3599,6 +3849,9 @@ window.CRUNCH = {
         }
        ],
        "q": "صنّف أمراض المناعة الذاتية حسب آلية تلف الأنسجة.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Type II (antibody-mediated): autoimmune haemolytic anaemia, Graves disease. Type III (immune-complex mediated): SLE, rheumatoid arthritis. Type IV (cell-mediated): ulcerative colitis.",
        "written": "Type II (antibody-mediated): autoimmune haemolytic anaemia, Graves disease. Type III (immune-complex mediated): SLE, rheumatoid arthritis. Type IV (cell-mediated): ulcerative colitis.",
        "hy": false
@@ -3659,6 +3912,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر أنواع نقص المناعة الأولي مع مثال على كل مجموعة.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Primary immunodeficiency is inborn. Innate defects: phagocytic cell defects and complement deficiencies — deficiency of terminal complement components (C5–C9/MAC) increases susceptibility to Neisseria infections. Acquired-system defects: B cell immunodeficiency (antibody), T cell immunodeficiency and combined T and B cell deficiency.",
        "written": "Primary immunodeficiency is inborn. Innate defects: phagocytic cell defects and complement deficiencies — deficiency of terminal complement components (C5–C9/MAC) increases susceptibility to Neisseria infections. Acquired-system defects: B cell immunodeficiency (antibody), T cell immunodeficiency and combined T and B cell deficiency.",
        "hy": false
@@ -3713,6 +3969,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر أسباب نقص المناعة الثانوي.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Malnutrition (the leading cause of immunodeficiency worldwide), HIV, malignancies affecting the immune system (lymphomas & leukaemias), chronic debilitating diseases (diabetes and renal failure) and other causes such as treatment with X-ray, steroids, cytotoxic drugs and immunosuppressive drugs.",
        "written": "Malnutrition (the leading cause of immunodeficiency worldwide), HIV, malignancies affecting the immune system (lymphomas & leukaemias), chronic debilitating diseases (diabetes and renal failure) and other causes such as treatment with X-ray, steroids, cytotoxic drugs and immunosuppressive drugs.",
        "hy": false
@@ -3767,6 +4026,9 @@ window.CRUNCH = {
         }
        ],
        "q": "اذكر مؤشرات الشك في نقص المناعة.",
+       "qEn": "",
+       "opts": [],
+       "oi": -1,
        "ans": "Increased frequency of infections; failure to clear infections rapidly despite adequate therapy; dissemination of local infections to distant sites; occurrence of opportunistic infections; failure to thrive in infants and children; development of tumours.",
        "written": "Increased frequency of infections; failure to clear infections rapidly despite adequate therapy; dissemination of local infections to distant sites; occurrence of opportunistic infections; failure to thrive in infants and children; development of tumours.",
        "hy": false

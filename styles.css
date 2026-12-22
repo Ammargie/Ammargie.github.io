@@ -389,3 +389,15 @@ mark{background:var(--goldsoft);color:var(--gold2);padding:0 3px;border-radius:4
 
 .pagewrap{max-height:none;overflow:visible}
 .pdfload.on{display:flex}
+
+/* ---------- MCQ card ---------- */
+.opts{display:flex;flex-direction:column;gap:8px;margin:8px 0 10px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:13.5px;line-height:1.45;cursor:pointer;direction:ltr}
+.opt b{color:var(--gold);font-size:13px;flex:0 0 auto}
+.opt.locked{cursor:default}
+.opt.right{border-color:#2f9e44;background:rgba(47,158,68,.16)}
+.opt.wrong{border-color:#e03131;background:rgba(224,49,49,.14)}
+.ansblock{margin-top:4px}
+.selfcheck{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-size:12px;color:var(--muted)}
+.selfcheck .btn{flex:1}
+.revbtn{width:100%;margin-top:6px;padding:10px;border-radius:12px;border:1px dashed var(--gold);background:transparent;color:var(--gold);font-size:12.5px;cursor:pointer}

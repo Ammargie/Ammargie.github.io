@@ -224,6 +224,11 @@
     }).join('');
     html += '<div class="pdfbox" id="pdfbox"><canvas id="pdfcanvas"></canvas><div class="pdftext" id="pdftext"></div>' +
       '<div class="pdfov" id="pdfov">' + masks + hs + '</div><div class="pdfload" id="pdfload">بيحمّل الصفحة…</div></div>';
+    var wl = wrongList(b.id + '|' + c.id);
+    var wcount = Object.keys(wl).length;
+    if (wcount) {
+      html += '<button class="revbtn" id="btnReview">🔁 مراجعة الأخطاء (' + wcount + ' سؤال محتاج مراجعة)</button>';
+    }
     html += '<button class="maskbtn' + (S.maskAll ? ' on' : '') + '" id="btnMask">' + (S.maskAll ? '👁 إظهار نص الأسئلة' : '🙈 إخفاء نص الأسئلة') + '</button>';
     html += '<div class="zoombar">' +
       '<button class="zbtn" data-zoom="out" aria-label="تصغير">−</button>' +
@@ -257,7 +262,7 @@
       el.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation();
         var o3 = (allHot || [])[+el.dataset.hot];
-        if (o3 && o3.s) showHot(o3.s);
+        if (o3 && o3.s) showHot(o3.s, b.id + '|' + c.id);
       });
     });
     $$('#paneContent [data-mask]').forEach(function (el) {
@@ -270,6 +275,15 @@
       el.addEventListener('click', function () {
         S.panel = +el.dataset.panel; save(); renderSection();
       });
+    });
+    var br = $('#btnReview');
+    if (br) br.addEventListener('click', function () {
+      var wl2 = wrongList(b.id + '|' + c.id);
+      var ids = Object.keys(wl2);
+      if (!ids.length) return;
+      var target = null;
+      pageSecs.forEach(function (x) { if (x.id === ids[0]) target = x; });
+      if (target) showHot(target, b.id + '|' + c.id);
     });
     var bm = $('#btnMask');
     if (bm) bm.addEventListener('click', function () {
@@ -531,20 +545,84 @@
   }
 
   /* ---------------- hotspot popup ---------------- */
-  function showHot(s) {
+  function hotPop() {
     var o = $('#hotPop');
     if (!o) {
       o = document.createElement('div');
       o.className = 'hotpop';
       o.id = 'hotPop';
       document.body.appendChild(o);
+      o.addEventListener('click', function (e) { if (e.target === o) o.hidden = true; });
     }
-    o.innerHTML = '<div class="hotcard"><div class="hotq" dir="auto">' + esc(s.q || s.title || '') + '</div>' +
-      (s.ans ? '<div class="model"><h4>الإجابة (نص الكتاب)</h4><div class="ans">' + esc(s.ans) + '</div></div>' : '') +
-      '<button class="btn ghost hotclose">اقفل</button></div>';
+    return o;
+  }
+
+  function wrongKey(b, c) { return (b && b.id) + '|' + (c && c.id); }
+  function wrongList(bk) {
+    S.wrong = S.wrong || {};
+    return S.wrong[bk] || {};
+  }
+  function markWrong(bk, sid) {
+    S.wrong = S.wrong || {};
+    S.wrong[bk] = S.wrong[bk] || {};
+    S.wrong[bk][sid] = (S.wrong[bk][sid] || 0) + 1;
+    save();
+  }
+  function markRight(bk, sid) {
+    if (S.wrong && S.wrong[bk] && S.wrong[bk][sid] != null) { delete S.wrong[bk][sid]; save(); }
+  }
+
+  function showHot(s, bk) {
+    var o = hotPop();
+    var opts = (s.opts && s.opts.length === 4) ? s.opts : null;
+    var oi = (typeof s.oi === 'number') ? s.oi : -1;
+    var qtext = s.qEn || s.q || s.title || '';
+    var h = '<div class="hotcard"><div class="hotq" dir="ltr">' + esc(qtext) + '</div>';
+    if (opts && oi >= 0) {
+      h += '<div class="opts">' + opts.map(function (t, i) {
+        return '<button class="opt" data-opt="' + i + '"><b>' + 'ABCD'[i] + '</b><span>' + esc(t) + '</span></button>';
+      }).join('') + '</div>';
+    } else {
+      h += '<button class="btn primary reveal" id="revealAns">أظهر الإجابة</button>';
+    }
+    h += '<div class="ansblock" id="ansBlock" hidden>' +
+      '<div class="model"><h4>الإجابة (نص الكتاب)</h4><div class="ans" dir="ltr">' + esc(s.ans || '') + '</div></div>' +
+      '<div class="selfcheck"><span>عرفت؟</span>' +
+      '<button class="btn ghost" id="ckRight">✓ عرفتها</button>' +
+      '<button class="btn ghost" id="ckWrong">✗ غلطت</button></div>' +
+      '</div>';
+    h += '<button class="btn ghost hotclose">اقفل</button></div>';
+    o.innerHTML = h;
     o.hidden = false;
-    $('.hotclose', o).addEventListener('click', function () { o.hidden = true; });
-    o.addEventListener('click', function (e) { if (e.target === o) o.hidden = true; });
+    var sid = s.id || '';
+    var key = bk || '';
+    var revealed = function () {
+      var ab = $('#ansBlock', o); if (ab) ab.hidden = false;
+      var ob = $('#revealAns', o); if (ob) ob.style.display = 'none';
+    };
+    var optsEls = $$('.opt', o);
+    optsEls.forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (o.dataset.done === '1') return;
+        o.dataset.done = '1';
+        var pick = +el.dataset.opt;
+        optsEls.forEach(function (x, i) {
+          x.classList.add('locked');
+          if (i === oi) x.classList.add('right');
+          else if (i === pick) x.classList.add('wrong');
+        });
+        if (pick === oi) markRight(key, sid); else markWrong(key, sid);
+        revealed();
+        if (key) renderProgress();
+      });
+    });
+    var rv = $('#revealAns', o);
+    if (rv) rv.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); revealed(); });
+    var cr = $('#ckRight', o), cw = $('#ckWrong', o);
+    if (cr) cr.addEventListener('click', function (e) { e.stopPropagation(); markRight(key, sid); cr.textContent = '✓ مسجّل'; });
+    if (cw) cw.addEventListener('click', function (e) { e.stopPropagation(); markWrong(key, sid); cw.textContent = '✗ هترجعلك'; });
+    $('.hotclose', o).addEventListener('click', function () { o.hidden = true; o.dataset.done = ''; });
   }
 
   /* ---------------- say it and compare ---------------- */
