@@ -1282,900 +1282,390 @@ window.CRUNCH = {
      "title": "Sheet 3 — CH 1–7",
      "sections": [
       {
-       "title": "7 The variable domains:",
+       "hotspots": [
+        {
+         "x": 2.709,
+         "y": 11.373,
+         "w": 17.454,
+         "h": 1.564
+        },
+        {
+         "x": 3.822,
+         "y": 12.989,
+         "w": 8.58,
+         "h": 1.613
+        },
+        {
+         "x": 3.822,
+         "y": 17.622,
+         "w": 23.26,
+         "h": 1.613
+        }
+       ],
+       "id": "c17s3-domains",
+       "title": "Importance of the immunoglobulin domains (Fab & Fc)",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
-        "¢ Responsible for Ag-binding & are called antigen-binding fragment (Fab).",
-        "¢ Each Ab has 2 identical antigen-binding fragments"
+        "The variable domains: responsible for Ag-binding & are called antigen-binding fragment (Fab). Each Ab has 2 identical antigen-binding fragments.",
+        "The constant domain of the heavy chain → called Fc fragment: various biologic functions as complement activation & binding to cell surface receptors."
        ],
+       "src": [
+        "The variable domains: responsible for Ag-binding & are called antigen-binding fragment (Fab). Each Ab has 2 identical antigen-binding fragments.",
+        "The constant domain of the heavy chain → called Fc fragment: various biologic functions as complement activation & binding to cell surface receptors."
+       ],
+       "ar": "الجسم المضاد متقسّم لوظيفتين: الجزء المتغير (variable) هو اللي بيمسك الأنتيجن، وده اسمه Fab، وكل جسم مضاد فيه اتنين متطابقين منه (علشان كده يقدر يمسك أنتيجنين). والجزء الثابت في السلسلة الثقيلة هو الـ Fc، وهو المسؤول عن الوظايف البيولوجية: تنشيط الكومبليمنت والارتباط بمستقبلات على سطح الخلايا.",
+       "mn": "«Fab يمسك، Fc ينشّط ويلزق»",
        "blocks": [
         {
          "t": "h",
-         "x": "7 The variable domains:"
+         "x": "Importance of the immunoglobulin domains (Fab & Fc)"
         },
         {
          "t": "li",
-         "x": "¢ Responsible for Ag-binding & are called antigen-binding fragment (Fab)."
+         "x": "The variable domains: responsible for Ag-binding & are called antigen-binding fragment (Fab). Each Ab has 2 identical antigen-binding fragments."
         },
         {
          "t": "li",
-         "x": "¢ Each Ab has 2 identical antigen-binding fragments"
+         "x": "The constant domain of the heavy chain → called Fc fragment: various biologic functions as complement activation & binding to cell surface receptors."
         }
        ],
-       "written": "¢ Responsible for Ag-binding & are called antigen-binding fragment (Fab).\n¢ Each Ab has 2 identical antigen-binding fragments"
+       "q": "إيه وظيفة كل من الـ Fab والـ Fc في الجسم المضاد؟",
+       "ans": "Variable domains are responsible for Ag-binding and are called antigen-binding fragment (Fab); each Ab has 2 identical Fab. The constant domain of the heavy chain (Fc fragment) carries various biologic functions as complement activation and binding to cell surface receptors.",
+       "written": "Variable domains are responsible for Ag-binding and are called antigen-binding fragment (Fab); each Ab has 2 identical Fab. The constant domain of the heavy chain (Fc fragment) carries various biologic functions as complement activation and binding to cell surface receptors.",
+       "hy": false
       },
       {
-       "title": "The constant domain of the heavy chain —> called Ec fragment:",
+       "hotspots": [
+        {
+         "x": 4.71,
+         "y": 22.965,
+         "w": 6.448,
+         "h": 1.905
+        },
+        {
+         "x": 4.888,
+         "y": 25.125,
+         "w": 6.066,
+         "h": 1.724
+        },
+        {
+         "x": 4.888,
+         "y": 29.738,
+         "w": 6.176,
+         "h": 1.724
+        },
+        {
+         "x": 4.888,
+         "y": 34.351,
+         "w": 5.424,
+         "h": 1.724
+        }
+       ],
+       "id": "c17s3-abfunctions",
+       "title": "Functions of antibodies",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
-        "¢ Various biologic functions as complement activation & binding to cell surface",
-        "receptors"
+        "1. Agglutination: clumping → limits spread & enhances removal by other mechanisms (e.g. phagocytosis).",
+        "2. Neutralization: antibodies block pathogens (viruses/bacteria) or toxins by binding to them → preventing attachment to host cell receptors.",
+        "3. Opsonization. 4. Complement activation. 5. ADCC (antibody-dependent cell-mediated cytotoxicity)."
        ],
+       "src": [
+        "1. Agglutination: clumping → limits spread & enhances removal by other mechanisms (e.g. phagocytosis).",
+        "2. Neutralization: antibodies block pathogens (viruses/bacteria) or toxins by binding to them → preventing attachment to host cell receptors.",
+        "3. Opsonization. 4. Complement activation. 5. ADCC (antibody-dependent cell-mediated cytotoxicity)."
+       ],
+       "ar": "شغل الأجسام المضادة: التلزيم (agglutination) اللي بيلم الميكروبات في كتل فيقل انتشارها ويسهل بلعها؛ والتعطيل (neutralization) اللي بيمنع الفيروس أو السم إنه يلزق في مستقبلات الخلية؛ وبعدهم الـ opsonization اللي بيسهّل البلعمة، وتنشيط الكومبليمنت، وقتل الخلايا المعتمدة على الأجسام المضادة (ADCC).",
+       "mn": "«A-N-O-C-A» = Agglutination, Neutralization, Opsonization, Complement, ADCC",
        "blocks": [
         {
          "t": "h",
-         "x": "The constant domain of the heavy chain —> called Ec fragment:"
+         "x": "Functions of antibodies"
         },
         {
          "t": "li",
-         "x": "¢ Various biologic functions as complement activation & binding to cell surface"
+         "x": "1. Agglutination: clumping → limits spread & enhances removal by other mechanisms (e.g. phagocytosis)."
         },
         {
          "t": "li",
-         "x": "receptors"
+         "x": "2. Neutralization: antibodies block pathogens (viruses/bacteria) or toxins by binding to them → preventing attachment to host cell receptors."
+        },
+        {
+         "t": "li",
+         "x": "3. Opsonization. 4. Complement activation. 5. ADCC (antibody-dependent cell-mediated cytotoxicity)."
         }
        ],
-       "written": "¢ Various biologic functions as complement activation & binding to cell surface\nreceptors"
+       "q": "اذكر وظايف الأجسام المضادة الخمسة.",
+       "ans": "Agglutination (clumping limits spread and enhances removal, e.g. phagocytosis), neutralization (blocking pathogens or toxins from attaching to host cell receptors), opsonization, complement activation and ADCC (antibody-dependent cell-mediated cytotoxicity).",
+       "written": "Agglutination (clumping limits spread and enhances removal, e.g. phagocytosis), neutralization (blocking pathogens or toxins from attaching to host cell receptors), opsonization, complement activation and ADCC (antibody-dependent cell-mediated cytotoxicity).",
+       "hy": false
       },
       {
-       "title": ". Clumpina > Limits soread & enhances removal by other mechanisms",
+       "hotspots": [
+        {
+         "x": 4.485,
+         "y": 40.39,
+         "w": 21.924,
+         "h": 1.905
+        },
+        {
+         "x": 4.888,
+         "y": 42.561,
+         "w": 25.808,
+         "h": 1.573
+        }
+       ],
+       "id": "c17s3-switching",
+       "title": "Immunoglobulin class switching (isotype switching)",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
-        "(e.g. phagocytosis)"
+        "B cells switch from producing IgM to producing IgG or other Ig classes.",
+        "Mediated by a change in constant domains of the H chain (CH).",
+        "So Ig produced later (IgG, IgA or IgE) has the same specificity as the original IgM but differs in biological characteristics.",
+        "Class switching depends on type of cytokines released from helper T cells: IL-4 secreted by TH2 cells induces class switching to IgE."
        ],
+       "src": [
+        "B cells switch from producing IgM to producing IgG or other Ig classes.",
+        "Mediated by a change in constant domains of the H chain (CH).",
+        "So Ig produced later (IgG, IgA or IgE) has the same specificity as the original IgM but differs in biological characteristics.",
+        "Class switching depends on type of cytokines released from helper T cells: IL-4 secreted by TH2 cells induces class switching to IgE."
+       ],
+       "ar": "خلية B بتبدأ بـ IgM، وبعدين بتبدّل لإنتاج IgG أو IgA أو IgE. التبديل بيحصل في الجزء الثابت من السلسلة الثقيلة بس، فالتخصص (نفس الأنتيجن) بيفضل زي ما هو، واللي بيتغير هي الخصائص البيولوجية. التبديل بيعتمد على سيتوكينات خلايا T المساعدة — مثلًا IL-4 من Th2 بيوجّه التبديل ناحية IgE.",
+       "mn": "«نفس المسدّس، رصاصة مختلفة» (نفس التخصص، كلاس مختلف) — وIL-4 → IgE",
        "blocks": [
         {
          "t": "h",
-         "x": ". Clumpina > Limits soread & enhances removal by other mechanisms"
+         "x": "Immunoglobulin class switching (isotype switching)"
         },
         {
          "t": "li",
-         "x": "(e.g. phagocytosis)"
+         "x": "B cells switch from producing IgM to producing IgG or other Ig classes."
+        },
+        {
+         "t": "li",
+         "x": "Mediated by a change in constant domains of the H chain (CH)."
+        },
+        {
+         "t": "li",
+         "x": "So Ig produced later (IgG, IgA or IgE) has the same specificity as the original IgM but differs in biological characteristics."
+        },
+        {
+         "t": "li",
+         "x": "Class switching depends on type of cytokines released from helper T cells: IL-4 secreted by TH2 cells induces class switching to IgE."
         }
        ],
-       "written": "(e.g. phagocytosis)"
+       "q": "إيه اللي بيتغير في class switching وإيه اللي بيفضل زي ما هو، ومين بيحفّزه؟",
+       "ans": "B cells switch from IgM to IgG or other classes; it is mediated by a change in the constant domains of the H chain, so the later Ig (IgG, IgA, IgE) has the same specificity as the original IgM but differs in biological characteristics. It depends on cytokines from helper T cells — IL-4 from Th2 cells induces switching to IgE.",
+       "written": "B cells switch from IgM to IgG or other classes; it is mediated by a change in the constant domains of the H chain, so the later Ig (IgG, IgA, IgE) has the same specificity as the original IgM but differs in biological characteristics. It depends on cytokines from helper T cells — IL-4 from Th2 cells induces switching to IgE.",
+       "hy": false
       },
       {
-       "title": "Immunoglobulin Class Switching (Isotype Switching)",
+       "hotspots": [
+        {
+         "x": 4.604,
+         "y": 54.634,
+         "w": 17.674,
+         "h": 1.905
+        },
+        {
+         "x": 10.601,
+         "y": 57.588,
+         "w": 7.234,
+         "h": 1.326
+        },
+        {
+         "x": 4.604,
+         "y": 54.634,
+         "w": 17.674,
+         "h": 1.905
+        }
+       ],
+       "id": "c17s3-primary-secondary",
+       "title": "Primary & secondary antibody responses",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
-        "B cells switch from producing IgM to producing IgG or other lg classes",
-        "Mediated by a change in constant domains of the H chain (CH)",
-        "So lg produced later (IgG, IgA or IgE) has the same specificity as the original",
-        "IgM but differs in biological characteristics.",
-        "Class switching depend on type of cytokines released from helper T cells:",
-        "e IL4- secreted by TH2 cells",
-        "induces class switching to IgE"
+        "Primary: antigen introduced for the first time — long induction (lag) period (7-10 days) — low Ab level — short duration (Abs decline rapidly to undetectable levels) — predominantly IgM — memory cells develop at the end.",
+        "Secondary: subsequent exposure to the same antigen — short lag (few hours to few days) — high Ab level (10 times greater) — long duration (months) — predominantly IgG — memory present from the start, can be boosted by further exposures. So most vaccines are given in more than one dose (booster doses)."
        ],
+       "src": [
+        "Primary: antigen introduced for the first time — long induction (lag) period (7-10 days) — low Ab level — short duration (Abs decline rapidly to undetectable levels) — predominantly IgM — memory cells develop at the end.",
+        "Secondary: subsequent exposure to the same antigen — short lag (few hours to few days) — high Ab level (10 times greater) — long duration (months) — predominantly IgG — memory present from the start, can be boosted by further exposures. So most vaccines are given in more than one dose (booster doses)."
+       ],
+       "ar": "الاستجابة الأولية بتحصل أول مرة يقابل فيها الجسم الأنتيجن: فترة تأخير طويلة (٧–١٠ أيام)، مستوى أجسام مضادة قليل، ومدة قصيرة، والغالب IgM، وخلايا الذاكرة بتتكوّن في الآخر. الاستجابة التانية بتحصل مع نفس الأنتيجن تاني: التأخير قصير (ساعات لأيام)، والمستوى أعلى بعشر مرات، والمدة شهور، والغالب IgG، والذاكرة موجودة من الأول. علشان كده معظم التطعيمات بتيجي أكتر من جرعة (جرعات منشّطة).",
+       "mn": "«أول مرة: IgM وبطيء وقصير — تاني مرة: IgG وسريع وقوي وطويل»",
        "blocks": [
         {
          "t": "h",
-         "x": "Immunoglobulin Class Switching (Isotype Switching)"
+         "x": "Primary & secondary antibody responses"
         },
         {
          "t": "li",
-         "x": "B cells switch from producing IgM to producing IgG or other lg classes"
+         "x": "Primary: antigen introduced for the first time — long induction (lag) period (7-10 days) — low Ab level — short duration (Abs decline rapidly to undetectable levels) — predominantly IgM — memory cells develop at the end."
         },
         {
          "t": "li",
-         "x": "Mediated by a change in constant domains of the H chain (CH)"
-        },
-        {
-         "t": "li",
-         "x": "So lg produced later (IgG, IgA or IgE) has the same specificity as the original"
-        },
-        {
-         "t": "li",
-         "x": "IgM but differs in biological characteristics."
-        },
-        {
-         "t": "li",
-         "x": "Class switching depend on type of cytokines released from helper T cells:"
-        },
-        {
-         "t": "li",
-         "x": "e IL4- secreted by TH2 cells"
-        },
-        {
-         "t": "li",
-         "x": "induces class switching to IgE"
+         "x": "Secondary: subsequent exposure to the same antigen — short lag (few hours to few days) — high Ab level (10 times greater) — long duration (months) — predominantly IgG — memory present from the start, can be boosted by further exposures. So most vaccines are given in more than one dose (booster doses)."
         }
        ],
-       "written": "B cells switch from producing IgM to producing IgG or other lg classes\nMediated by a change in constant domains of the H chain (CH)\nSo lg produced later (IgG, IgA or IgE) has the same specificity as the original\nIgM but differs in biological characteristics.\nClass switching depend on type of cytokines released from helper T cells:\ne IL4- secreted by TH2 cells\ninduces class switching to IgE"
+       "q": "قارن بين الاستجابة الأولية والثانوية للأجسام المضادة.",
+       "ans": "Primary: first exposure, long lag (7-10 days), low Ab level, short duration (decline to undetectable), predominantly IgM, memory cells develop at the end. Secondary: subsequent exposure, short lag (few hours to few days), high Ab level (10 times greater), long duration (months), predominantly IgG, memory present from the start and boostable — hence booster doses in most vaccines.",
+       "written": "Primary: first exposure, long lag (7-10 days), low Ab level, short duration (decline to undetectable), predominantly IgM, memory cells develop at the end. Secondary: subsequent exposure, short lag (few hours to few days), high Ab level (10 times greater), long duration (months), predominantly IgG, memory present from the start and boostable — hence booster doses in most vaccines.",
+       "hy": false
       },
       {
-       "title": "Secondary antibody response",
+       "hotspots": [
+        {
+         "x": 2.709,
+         "y": 76.019,
+         "w": 9.576,
+         "h": 1.564
+        },
+        {
+         "x": 3.822,
+         "y": 79.113,
+         "w": 12.832,
+         "h": 1.63
+        }
+       ],
+       "id": "c17s3-mab",
+       "title": "Monoclonal antibodies",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
-        "Occurs",
-        "Antigen is introduced for the first time",
-        "Subsequent exposure to the same antigen",
-        "when",
-        "Induction",
-        "Long (7-10 days)",
-        "Short (Few hours to few days)",
-        "(lag) period",
-        "Low",
-        "High (10 times greater)"
+        "Highly specific antibodies against a single epitope.",
+        "Produced by a single B-cell clone.",
+        "Artificially produced for diagnostic and therapeutic use."
        ],
+       "src": [
+        "Highly specific antibodies against a single epitope.",
+        "Produced by a single B-cell clone.",
+        "Artificially produced for diagnostic and therapeutic use."
+       ],
+       "ar": "الأجسام المضادة وحيدة النسيلة (monoclonal) متخصصة في epitope واحد بس، وبتبقى من نسخة خلية B واحدة (clone)، وبتتصنّع للاستخدام التشخيصي والعلاجي.",
+       "mn": "«clone واحد = epitope واحد»",
        "blocks": [
         {
          "t": "h",
-         "x": "Secondary antibody response"
+         "x": "Monoclonal antibodies"
         },
         {
          "t": "li",
-         "x": "Occurs"
+         "x": "Highly specific antibodies against a single epitope."
         },
         {
          "t": "li",
-         "x": "Antigen is introduced for the first time"
+         "x": "Produced by a single B-cell clone."
         },
         {
          "t": "li",
-         "x": "Subsequent exposure to the same antigen"
-        },
-        {
-         "t": "li",
-         "x": "when"
-        },
-        {
-         "t": "li",
-         "x": "Induction"
-        },
-        {
-         "t": "li",
-         "x": "Long (7-10 days)"
-        },
-        {
-         "t": "li",
-         "x": "Short (Few hours to few days)"
-        },
-        {
-         "t": "li",
-         "x": "(lag) period"
-        },
-        {
-         "t": "li",
-         "x": "Low"
-        },
-        {
-         "t": "li",
-         "x": "High (10 times greater)"
-        },
-        {
-         "t": "li",
-         "x": "Ab level"
-        },
-        {
-         "t": "li",
-         "x": "Short"
-        },
-        {
-         "t": "li",
-         "x": "Long (Months)"
-        },
-        {
-         "t": "li",
-         "x": "Duration"
-        },
-        {
-         "t": "li",
-         "x": "(Abs decline rapidly to undetectable levels)"
-        },
-        {
-         "t": "li",
-         "x": "— Falling slowly over period of months"
-        },
-        {
-         "t": "li",
-         "x": "Predominantly IgM"
-        },
-        {
-         "t": "li",
-         "x": "Predominantly IgG"
-        },
-        {
-         "t": "li",
-         "x": "Ig class"
-        },
-        {
-         "t": "li",
-         "x": "Present from the start"
-        },
-        {
-         "t": "li",
-         "x": "Can be boosted by further exposures"
-        },
-        {
-         "t": "li",
-         "x": "Memory"
-        },
-        {
-         "t": "li",
-         "x": "Develop at the end"
-        },
-        {
-         "t": "li",
-         "x": "— So, most vaccines are given in more"
-        },
-        {
-         "t": "li",
-         "x": "cells"
-        },
-        {
-         "t": "li",
-         "x": "than one dose (Booster doses)"
+         "x": "Artificially produced for diagnostic and therapeutic use."
         }
        ],
-       "written": "Occurs\nAntigen is introduced for the first time\nSubsequent exposure to the same antigen\nwhen\nInduction\nLong (7-10 days)\nShort (Few hours to few days)\n(lag) period\nLow\nHigh (10 times greater)\nAb level\nShort\nLong (Months)\nDuration\n(Abs decline rapidly to undetectable levels)\n— Falling slowly over period of months\nPredominantly IgM\nPredominantly IgG\nIg class\nPresent from the start\nCan be boosted by further exposures\nMemory\nDevelop at the end\n— So, most vaccines are given in more\ncells\nthan one dose (Booster doses)"
+       "q": "إيه تعريف الأجسام المضادة وحيدة النسيلة؟",
+       "ans": "Highly specific antibodies against a single epitope, produced by a single B-cell clone and artificially produced for diagnostic and therapeutic use.",
+       "written": "Highly specific antibodies against a single epitope, produced by a single B-cell clone and artificially produced for diagnostic and therapeutic use.",
+       "hy": false
       },
       {
-       "title": "Monoclonal Antibodies",
+       "hotspots": [
+        {
+         "x": 36.786,
+         "y": 80.743,
+         "w": 10.677,
+         "h": 1.905
+        },
+        {
+         "x": 37.221,
+         "y": 82.939,
+         "w": 6.572,
+         "h": 1.724
+        },
+        {
+         "x": 4.888,
+         "y": 34.351,
+         "w": 5.424,
+         "h": 1.724
+        }
+       ],
+       "id": "c17s3-complement",
+       "title": "Functions of complement",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
-        "Highly specific antibodies against a single epitope",
-        "Produced by a single B-cell clone",
-        "Artificially produced for diagnostic and therapeutic use",
-        "IMMONITY"
+        "1. Direct cytolysis: insertion of MAC into cell surface → killing of cells by osmotic lysis.",
+        "2. Opsonization.",
+        "3. Inflammatory response: C3a & C5a (anaphylatoxins) → degranulation of mast cells & basophils → release of histamine."
        ],
+       "src": [
+        "1. Direct cytolysis: insertion of MAC into cell surface → killing of cells by osmotic lysis.",
+        "2. Opsonization.",
+        "3. Inflammatory response: C3a & C5a (anaphylatoxins) → degranulation of mast cells & basophils → release of histamine."
+       ],
+       "ar": "الكومبليمنت ليه ٣ وظايف أساسية: قتل مباشر للخلية عن طريق تركيب مركّب MAC في غشاء الخلية فيحصل انحلال أسموزي؛ وتسهيل البلعمة (opsonization)؛ وإحداث التهاب عن طريق C3a وC5a اللي بيعملوا تحلّل للماست سيلز والبازوفيلز ويطلع الهيستامين (anaphylatoxins).",
+       "mn": "«MAC يقتل، C3b يبلعم، C3a/C5a يلهّب»",
        "blocks": [
         {
          "t": "h",
-         "x": "Monoclonal Antibodies"
+         "x": "Functions of complement"
         },
         {
          "t": "li",
-         "x": "Highly specific antibodies against a single epitope"
+         "x": "1. Direct cytolysis: insertion of MAC into cell surface → killing of cells by osmotic lysis."
         },
         {
          "t": "li",
-         "x": "Produced by a single B-cell clone"
+         "x": "2. Opsonization."
         },
         {
          "t": "li",
-         "x": "Artificially produced for diagnostic and therapeutic use"
-        },
-        {
-         "t": "li",
-         "x": "IMMONITY"
+         "x": "3. Inflammatory response: C3a & C5a (anaphylatoxins) → degranulation of mast cells & basophils → release of histamine."
         }
        ],
-       "written": "Highly specific antibodies against a single epitope\nProduced by a single B-cell clone\nArtificially produced for diagnostic and therapeutic use\nIMMONITY"
+       "q": "اذكر وظايف الكومبليمنت التلاتة.",
+       "ans": "Direct cytolysis (insertion of MAC into the cell surface → killing by osmotic lysis), opsonization, and inflammatory response (C3a & C5a anaphylatoxins → degranulation of mast cells & basophils → histamine release).",
+       "written": "Direct cytolysis (insertion of MAC into the cell surface → killing by osmotic lysis), opsonization, and inflammatory response (C3a & C5a anaphylatoxins → degranulation of mast cells & basophils → histamine release).",
+       "hy": false
       },
       {
-       "title": "Biological activities",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "Neutralization",
-        "Major Ab of secondary immune response",
-        "Blood (Most abundant ~ 75%)",
-        "Opsonization",
-        "Crosses placenta > Protects newborn during 1 few months of life",
-        "Monomer",
-        "IgG",
-        "\" Complement activation",
-        "(Single basic unit)",
-        "(Passive imm.)"
-       ],
-       "blocks": [
+       "hotspots": [
         {
-         "t": "h",
-         "x": "Biological activities"
+         "x": 86.036,
+         "y": 46.412,
+         "w": 7.737,
+         "h": 1.418
         },
         {
-         "t": "li",
-         "x": "Neutralization"
+         "x": 86.395,
+         "y": 53.725,
+         "w": 7.019,
+         "h": 1.119
         },
         {
-         "t": "li",
-         "x": "Major Ab of secondary immune response"
-        },
-        {
-         "t": "li",
-         "x": "Blood (Most abundant ~ 75%)"
-        },
-        {
-         "t": "li",
-         "x": "Opsonization"
-        },
-        {
-         "t": "li",
-         "x": "Crosses placenta > Protects newborn during 1 few months of life"
-        },
-        {
-         "t": "li",
-         "x": "Monomer"
-        },
-        {
-         "t": "li",
-         "x": "IgG"
-        },
-        {
-         "t": "li",
-         "x": "\" Complement activation"
-        },
-        {
-         "t": "li",
-         "x": "(Single basic unit)"
-        },
-        {
-         "t": "li",
-         "x": "(Passive imm.)"
-        },
-        {
-         "t": "li",
-         "x": "Extracellular fluids"
-        },
-        {
-         "t": "li",
-         "x": "ADCC"
-        },
-        {
-         "t": "li",
-         "x": "Anti-Rh antibodies are IgG"
-        },
-        {
-         "t": "li",
-         "x": "Major antibody in primary immune response"
-        },
-        {
-         "t": "li",
-         "x": "Most efficient at complement fixation and agglutination"
-        },
-        {
-         "t": "li",
-         "x": "Agglutination"
-        },
-        {
-         "t": "li",
-         "x": "Found on the surface of B-cells forming the BCR"
-        },
-        {
-         "t": "li",
-         "x": "Confined to blood (8-10%)"
-        },
-        {
-         "t": "li",
-         "x": "Pentamer"
-        },
-        {
-         "t": "li",
-         "x": ". Complement activation"
-        },
-        {
-         "t": "li",
-         "x": "IgM"
-        },
-        {
-         "t": "li",
-         "x": "Does not cross placenta (presence in newborn = intrauterine inf.)"
-        },
-        {
-         "t": "li",
-         "x": "(5 basic units)"
-        },
-        {
-         "t": "li",
-         "x": "— Because of its large size"
-        },
-        {
-         "t": "li",
-         "x": "Acts as BCR"
-        },
-        {
-         "t": "li",
-         "x": "Only Ab produced in response to thymus-independent Ags"
-        },
-        {
-         "t": "li",
-         "x": "(ABO blood group antigen)"
-        },
-        {
-         "t": "li",
-         "x": "Serum IgA — Uncertain function"
-        },
-        {
-         "t": "li",
-         "x": "Secretory IgA provides mucosal immunity — As it prevents"
-        },
-        {
-         "t": "li",
-         "x": "Secretory IgA found in mucosal"
-        },
-        {
-         "t": "li",
-         "x": "Monomer (Serum IgA) (15-20%)"
-        },
-        {
-         "t": "li",
-         "x": ". Secretory IgA — Neutralization"
-        },
-        {
-         "t": "li",
-         "x": "secretions (Saliva, tears, GIT,"
-        },
-        {
-         "t": "li",
-         "x": "microbial adhesion to epithelial surfaces"
-        },
-        {
-         "t": "li",
-         "x": "IgA"
-        },
-        {
-         "t": "li",
-         "x": "Dimer (Secretory IgA) (2 basic units)"
-        },
-        {
-         "t": "li",
-         "x": "respiratory, genitourinary, colostrum)"
-        },
-        {
-         "t": "li",
-         "x": "Monomer"
-        },
-        {
-         "t": "li",
-         "x": "Very low serum level"
-        },
-        {
-         "t": "li",
-         "x": "Surface of mature B cells — It acts as"
-        },
-        {
-         "t": "li",
-         "x": "IgD"
-        },
-        {
-         "t": "li",
-         "x": "(<1%)"
-        },
-        {
-         "t": "li",
-         "x": "Ag receptor (BCR)"
-        },
-        {
-         "t": "li",
-         "x": "Bound to Fc receptors on mast cells and basophils — Mediates Type | hypersensitivity (Allergy)"
-        },
-        {
-         "t": "li",
-         "x": "Monomer"
-        },
-        {
-         "t": "li",
-         "x": "Trace amounts in serum"
-        },
-        {
-         "t": "li",
-         "x": "IgE"
-        },
-        {
-         "t": "li",
-         "x": "Important in immunity to parasitic worms > triggers eosinophils to release toxic substances e"
+         "x": 86.247,
+         "y": 59.185,
+         "w": 7.316,
+         "h": 1.119
         }
        ],
-       "written": "Neutralization\nMajor Ab of secondary immune response\nBlood (Most abundant ~ 75%)\nOpsonization\nCrosses placenta > Protects newborn during 1 few months of life\nMonomer\nIgG\n\" Complement activation\n(Single basic unit)\n(Passive imm.)\nExtracellular fluids\nADCC\nAnti-Rh antibodies are IgG\nMajor antibody in primary immune response\nMost efficient at complement fixation and agglutination\nAgglutination\nFound on the surface of B-cells forming the BCR\nConfined to blood (8-10%)\nPentamer\n. Complement activation\nIgM\nDoes not cross placenta (presence in newborn = intrauterine inf.)\n(5 basic units)\n— Because of its large size\nActs as BCR\nOnly Ab produced in response to thymus-independent Ags\n(ABO blood group antigen)\nSerum IgA — Uncertain function\nSecretory IgA provides mucosal immunity — As it prevents\nSecretory IgA found in mucosal\nMonomer (Serum IgA) (15-20%)\n. Secretory IgA — Neutralization\nsecretions (Saliva, tears, GIT,\nmicrobial adhesion to epithelial surfaces\nIgA\nDimer (Secretory IgA) (2 basic units)\nrespiratory, genitourinary, colostrum)\nMonomer\nVery low serum level\nSurface of mature B cells — It acts as\nIgD\n(<1%)\nAg receptor (BCR)\nBound to Fc receptors on mast cells and basophils — Mediates Type | hypersensitivity (Allergy)\nMonomer\nTrace amounts in serum\nIgE\nImportant in immunity to parasitic worms > triggers eosinophils to release toxic substances e"
-      },
-      {
-       "title": "Active acquired immunity",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "Ags — Stimulate B and/or T cells >"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Active acquired immunity"
-        },
-        {
-         "t": "li",
-         "x": "Ags — Stimulate B and/or T cells >"
-        }
-       ],
-       "written": "Ags — Stimulate B and/or T cells >"
-      },
-      {
-       "title": "Heat-labile plasma ptns found in blood & tissue fluids (Except urine & CSF)",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "Mechanism",
-        "IR & immunological memory"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Heat-labile plasma ptns found in blood & tissue fluids (Except urine & CSF)"
-        },
-        {
-         "t": "li",
-         "x": "Mechanism"
-        },
-        {
-         "t": "li",
-         "x": "IR & immunological memory"
-        }
-       ],
-       "written": "Mechanism\nIR & immunological memory"
-      },
-      {
-       "title": ". Produced in inactive form",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "Slowly developed"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": ". Produced in inactive form"
-        },
-        {
-         "t": "li",
-         "x": "Slowly developed"
-        }
-       ],
-       "written": "Slowly developed"
-      },
-      {
-       "title": ". Named as they “Complement” action of antibodies in destroying microbes",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "Features",
-        ". Long-lasting"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": ". Named as they “Complement” action of antibodies in destroying microbes"
-        },
-        {
-         "t": "li",
-         "x": "Features"
-        },
-        {
-         "t": "li",
-         "x": ". Long-lasting"
-        }
-       ],
-       "written": "Features\n. Long-lasting"
-      },
-      {
-       "title": "Activated through complement cascade — One component activates the",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "Natural active immunity",
-        "next in sequence"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Activated through complement cascade — One component activates the"
-        },
-        {
-         "t": "li",
-         "x": "Natural active immunity"
-        },
-        {
-         "t": "li",
-         "x": "next in sequence"
-        }
-       ],
-       "written": "Natural active immunity\nnext in sequence"
-      },
-      {
-       "title": ". Main components include C1-C9, along with factors B, D, properdin &",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "Follows natural infection",
-        "(Clinical or subclinical)",
-        "regulatory ptns",
-        "Artificial active immunity"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": ". Main components include C1-C9, along with factors B, D, properdin &"
-        },
-        {
-         "t": "li",
-         "x": "Follows natural infection"
-        },
-        {
-         "t": "li",
-         "x": "(Clinical or subclinical)"
-        },
-        {
-         "t": "li",
-         "x": "regulatory ptns"
-        },
-        {
-         "t": "li",
-         "x": "Artificial active immunity"
-        }
-       ],
-       "written": "Follows natural infection\n(Clinical or subclinical)\nregulatory ptns\nArtificial active immunity"
-      },
-      {
-       "title": "Complement Activation",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "Types"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Complement Activation"
-        },
-        {
-         "t": "li",
-         "x": "Types"
-        }
-       ],
-       "written": "Types"
-      },
-      {
-       "title": "▪ 3 pathways for complement activation",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "Vaccination"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "▪ 3 pathways for complement activation"
-        },
-        {
-         "t": "li",
-         "x": "Vaccination"
-        }
-       ],
-       "written": "Vaccination"
-      },
-      {
-       "title": "cell membrane → Leads to cell death (Osmotic lysis).",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "Killed organisms or parts/products of organism"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "cell membrane → Leads to cell death (Osmotic lysis)."
-        },
-        {
-         "t": "li",
-         "x": "Killed organisms or parts/products of organism"
-        }
-       ],
-       "written": "Killed organisms or parts/products of organism"
-      },
-      {
-       "title": ". Can't enter the MHC class | pathway —> Can't induce cytotoxic T cells.",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "Acquired",
-        "Innate",
-        "Innate",
-        "Types of"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": ". Can't enter the MHC class | pathway —> Can't induce cytotoxic T cells."
-        },
-        {
-         "t": "li",
-         "x": "Acquired"
-        },
-        {
-         "t": "li",
-         "x": "Innate"
-        },
-        {
-         "t": "li",
-         "x": "Innate"
-        },
-        {
-         "t": "li",
-         "x": "Types of"
-        }
-       ],
-       "written": "Acquired\nInnate\nInnate\nTypes of"
-      },
-      {
-       "title": "2. Live vaccines:",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "(Specific)",
-        "(Non-specific)",
-        "(Non-specific)",
-        "Advantages:",
-        "Antigen-antibody",
-        "Lectin binding to",
-        "Deposition of C3b",
-        "Initiation"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "2. Live vaccines:"
-        },
-        {
-         "t": "li",
-         "x": "(Specific)"
-        },
-        {
-         "t": "li",
-         "x": "(Non-specific)"
-        },
-        {
-         "t": "li",
-         "x": "(Non-specific)"
-        },
-        {
-         "t": "li",
-         "x": "Advantages:"
-        },
-        {
-         "t": "li",
-         "x": "Antigen-antibody"
-        },
-        {
-         "t": "li",
-         "x": "Lectin binding to"
-        },
-        {
-         "t": "li",
-         "x": "Deposition of C3b"
-        },
-        {
-         "t": "li",
-         "x": "Initiation"
-        }
-       ],
-       "written": "(Specific)\n(Non-specific)\n(Non-specific)\nAdvantages:\nAntigen-antibody\nLectin binding to\nDeposition of C3b\nInitiation"
-      },
-      {
-       "title": "o Have access to MHC-I & II pathways — tt both cytotoxic & helper T cells",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "complex",
-        "pathogen surface",
-        "on microbial surface"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "o Have access to MHC-I & II pathways — tt both cytotoxic & helper T cells"
-        },
-        {
-         "t": "li",
-         "x": "complex"
-        },
-        {
-         "t": "li",
-         "x": "pathogen surface"
-        },
-        {
-         "t": "li",
-         "x": "on microbial surface"
-        }
-       ],
-       "written": "complex\npathogen surface\non microbial surface"
-      },
-      {
-       "title": "Organism replication —> Stimulate immune system — Mimics natural disease",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "Role of Abs",
-        "More effective in inducing better immune response"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Organism replication —> Stimulate immune system — Mimics natural disease"
-        },
-        {
-         "t": "li",
-         "x": "Role of Abs"
-        },
-        {
-         "t": "li",
-         "x": "More effective in inducing better immune response"
-        }
-       ],
-       "written": "Role of Abs\nMore effective in inducing better immune response"
-      },
-      {
-       "title": "Functions of Complement",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "Disadvantages:",
-        "Can't be used in pregnant women & immunocompromised hosts"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Functions of Complement"
-        },
-        {
-         "t": "li",
-         "x": "Disadvantages:"
-        },
-        {
-         "t": "li",
-         "x": "Can't be used in pregnant women & immunocompromised hosts"
-        }
-       ],
-       "written": "Disadvantages:\nCan't be used in pregnant women & immunocompromised hosts"
-      },
-      {
-       "title": "Chenaisiac pheswarrocdistactectiniemmetiom,",
-       "page": 3,
-       "pageImg": "pages/c17/p3.webp",
-       "points": [
-        "Et}"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Chenaisiac pheswarrocdistactectiniemmetiom,"
-        },
-        {
-         "t": "li",
-         "x": "Et}"
-        }
-       ],
-       "written": "Et}"
-      },
-      {
+       "id": "c17s3-passive",
        "title": "Passive acquired immunity",
        "page": 3,
        "pageImg": "pages/c17/p3.webp",
        "points": [
-        "Transfer of ready-made Abs &/or lymphocytes",
-        "No activation of immune system",
-        "Immediate",
-        "Temporary",
-        "Natural passive immunity",
-        "Transfer of maternal Abs -",
-        "e IgG via placenta e IgA in colostrum",
-        ". Protecting newborn during the first 6 months of life",
-        "Artificial passive immunity",
-        "Transfer of ready-made Abs"
+        "Transfer of ready-made Abs &/or lymphocytes — no activation of immune system — immediate — temporary.",
+        "Natural passive immunity: transfer of maternal Abs (IgG via placenta, IgA in colostrum) — protecting newborn during the first 6 months of life.",
+        "Artificial passive immunity: transfer of ready-made Abs — antitoxic sera (tetanus & diphtheria), gamma globulin for immunodeficient individuals, specific Ig after exposure to certain infections (rabies, hepatitis B, tetanus)."
        ],
+       "src": [
+        "Transfer of ready-made Abs &/or lymphocytes — no activation of immune system — immediate — temporary.",
+        "Natural passive immunity: transfer of maternal Abs (IgG via placenta, IgA in colostrum) — protecting newborn during the first 6 months of life.",
+        "Artificial passive immunity: transfer of ready-made Abs — antitoxic sera (tetanus & diphtheria), gamma globulin for immunodeficient individuals, specific Ig after exposure to certain infections (rabies, hepatitis B, tetanus)."
+       ],
+       "ar": "المناعة السلبية معناها إنك تستلم أجسام مضادة جاهزة (أو خلايا) من غير ما جهازك يتنشّط — فبتيجي فورًا بس مؤقتة. الطبيعية من الأم: IgG عن طريق المشيمة وIgA في اللبأ، وبتحمي الطفل أول ٦ شهور. والصناعية بحقن أجسام مضادة جاهزة: أمصال مضادة للسموم (التيتانوس والدفتيريا)، وجلوبيولين جاما للمناعة الضعيفة، وأجسام مضادة نوعية بعد التعرض لعدوى زي داء الكلب والالتهاب الكبدي B والتيتانوس.",
+       "mn": "«جاهزة = سريعة ومؤقتة» (Natural: مشيمة ولبأ — Artificial: أمصال وجلوبيولين)",
        "blocks": [
         {
          "t": "h",
@@ -2183,62 +1673,75 @@ window.CRUNCH = {
         },
         {
          "t": "li",
-         "x": "Transfer of ready-made Abs &/or lymphocytes"
+         "x": "Transfer of ready-made Abs &/or lymphocytes — no activation of immune system — immediate — temporary."
         },
         {
          "t": "li",
-         "x": "No activation of immune system"
+         "x": "Natural passive immunity: transfer of maternal Abs (IgG via placenta, IgA in colostrum) — protecting newborn during the first 6 months of life."
         },
         {
          "t": "li",
-         "x": "Immediate"
-        },
-        {
-         "t": "li",
-         "x": "Temporary"
-        },
-        {
-         "t": "li",
-         "x": "Natural passive immunity"
-        },
-        {
-         "t": "li",
-         "x": "Transfer of maternal Abs -"
-        },
-        {
-         "t": "li",
-         "x": "e IgG via placenta e IgA in colostrum"
-        },
-        {
-         "t": "li",
-         "x": ". Protecting newborn during the first 6 months of life"
-        },
-        {
-         "t": "li",
-         "x": "Artificial passive immunity"
-        },
-        {
-         "t": "li",
-         "x": "Transfer of ready-made Abs"
-        },
-        {
-         "t": "li",
-         "x": "Antitoxic sera (Tetanus & diphtheria)"
-        },
-        {
-         "t": "li",
-         "x": "e Gamma globulin for immunodeficient individuals"
-        },
-        {
-         "t": "li",
-         "x": "e Specific Ig after exposure to certain infections"
-        },
-        {
-         "t": "li",
-         "x": "(Rabies, hepatitis B, tetanus)"
+         "x": "Artificial passive immunity: transfer of ready-made Abs — antitoxic sera (tetanus & diphtheria), gamma globulin for immunodeficient individuals, specific Ig after exposure to certain infections (rabies, hepatitis B, tetanus)."
         }
        ],
-       "written": "Transfer of ready-made Abs &/or lymphocytes\nNo activation of immune system\nImmediate\nTemporary\nNatural passive immunity\nTransfer of maternal Abs -\ne IgG via placenta e IgA in colostrum\n. Protecting newborn during the first 6 months of life\nArtificial passive immunity\nTransfer of ready-made Abs\nAntitoxic sera (Tetanus & diphtheria)\ne Gamma globulin for immunodeficient individuals\ne Specific Ig after exposure to certain infections\n(Rabies, hepatitis B, tetanus)"
+       "q": "إيه المناعة السلبية، وإيه أنواعها وأمثلتها؟",
+       "ans": "Transfer of ready-made Abs and/or lymphocytes, with no activation of the immune system — immediate and temporary. Natural: transfer of maternal Abs (IgG via placenta, IgA in colostrum) protecting the newborn during the first 6 months. Artificial: antitoxic sera (tetanus & diphtheria), gamma globulin for immunodeficient individuals, specific Ig after exposure (rabies, hepatitis B, tetanus).",
+       "written": "Transfer of ready-made Abs and/or lymphocytes, with no activation of the immune system — immediate and temporary. Natural: transfer of maternal Abs (IgG via placenta, IgA in colostrum) protecting the newborn during the first 6 months. Artificial: antitoxic sera (tetanus & diphtheria), gamma globulin for immunodeficient individuals, specific Ig after exposure (rabies, hepatitis B, tetanus).",
+       "hy": false
+      },
+      {
+       "hotspots": [
+        {
+         "x": 69.603,
+         "y": 73.784,
+         "w": 5.775,
+         "h": 1.724
+        },
+        {
+         "x": 70.794,
+         "y": 78.111,
+         "w": 26.459,
+         "h": 1.517
+        }
+       ],
+       "id": "c17s3-vaccines",
+       "title": "Types of immunity — live vaccines",
+       "page": 3,
+       "pageImg": "pages/c17/p3.webp",
+       "points": [
+        "2. Live vaccines: organism replication → stimulate immune system → mimics natural disease.",
+        "Advantages: have access to MHC-I & II pathways → stimulate both cytotoxic & helper T cells; more effective in inducing better immune response.",
+        "Disadvantages: can't be used in pregnant women & immunocompromised hosts."
+       ],
+       "src": [
+        "2. Live vaccines: organism replication → stimulate immune system → mimics natural disease.",
+        "Advantages: have access to MHC-I & II pathways → stimulate both cytotoxic & helper T cells; more effective in inducing better immune response.",
+        "Disadvantages: can't be used in pregnant women & immunocompromised hosts."
+       ],
+       "ar": "التطعيم الحي: الميكروب ضعيف لكنه بيتكاثر → ينشّط الجهاز المناعي ويشبه المرض الطبيعي. مميزاته إنه بيوصل لمسارات MHC-I وMHC-II فبينشّط خلايا T القاتلة والمساعدة، وبيعمل استجابة أقوى. عيبه إنه ممنوع في الحمل وفي نقص المناعة.",
+       "mn": "«حي = أقوى استجابة، وممنوع في الحمل ونقص المناعة»",
+       "blocks": [
+        {
+         "t": "h",
+         "x": "Types of immunity — live vaccines"
+        },
+        {
+         "t": "li",
+         "x": "2. Live vaccines: organism replication → stimulate immune system → mimics natural disease."
+        },
+        {
+         "t": "li",
+         "x": "Advantages: have access to MHC-I & II pathways → stimulate both cytotoxic & helper T cells; more effective in inducing better immune response."
+        },
+        {
+         "t": "li",
+         "x": "Disadvantages: can't be used in pregnant women & immunocompromised hosts."
+        }
+       ],
+       "q": "اذكر مميزات وعيوب التطعيمات الحية.",
+       "ans": "Live vaccines: organism replication stimulates the immune system and mimics natural disease. Advantages: access to MHC-I & II pathways → stimulate both cytotoxic & helper T cells; more effective in inducing a better immune response. Disadvantages: cannot be used in pregnant women and immunocompromised hosts.",
+       "written": "Live vaccines: organism replication stimulates the immune system and mimics natural disease. Advantages: access to MHC-I & II pathways → stimulate both cytotoxic & helper T cells; more effective in inducing a better immune response. Disadvantages: cannot be used in pregnant women and immunocompromised hosts.",
+       "hy": false
       }
      ]
     }
