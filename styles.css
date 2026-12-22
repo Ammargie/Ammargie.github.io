@@ -314,7 +314,7 @@ mark{background:var(--goldsoft);color:var(--gold2);padding:0 3px;border-radius:4
 .pwrap{position:relative;display:block;margin:0 0 12px}
 .pwrap.covered .pimg{filter:blur(9px)}
 .pwrap .pzoomlink{position:absolute;inset-inline-end:8px;top:8px;font-size:10px;color:var(--ink2);background:color-mix(in srgb,var(--bg) 80%,transparent);border:1px solid var(--line);border-radius:99px;padding:2px 8px;text-decoration:none}
-.hot{position:absolute;padding:0;border:0;border-radius:3px;background:rgba(214,178,92,.34);box-shadow:0 0 0 1px rgba(214,178,92,.55) inset;cursor:pointer;transition:background .15s}
+.hot{position:absolute;padding:0;border:0;border-radius:3px;cursor:pointer;background:rgba(255,214,10,.55);mix-blend-mode:multiply;box-shadow:0 0 0 1.5px rgba(240,160,0,.9),0 0 6px rgba(255,196,0,.45);transition:background .15s,box-shadow .15s;min-height:9px}.hot::after{content:'';position:absolute;inset-inline-start:-2px;top:-2px;width:6px;height:6px;border-radius:50%;background:#f0a000;box-shadow:0 0 0 2px rgba(255,255,255,.6)}.hot:hover,.hot:active{background:rgba(255,196,0,.75)}
 .hot:hover{background:rgba(214,178,92,.6)}
 .blocks.covered,.arexplain.covered{filter:blur(6px);user-select:none}
 .hidebar{display:flex;gap:8px;margin-bottom:10px}
@@ -350,7 +350,7 @@ mark{background:var(--goldsoft);color:var(--gold2);padding:0 3px;border-radius:4
 .pagewrap{position:relative;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--card2);max-height:76vh;touch-action:pinch-zoom}
 .pimgbox{position:relative;width:100%;transition:width .15s ease}
 .pimgbox .pimg{border:0;border-radius:0;margin:0;display:block;width:100%}
-.zoombar{position:absolute;inset-inline-end:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.zoombar{display:flex;flex-direction:row;gap:6px;justify-content:flex-end;margin-top:6px}
 .zoombar .zbtn{pointer-events:auto;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);font-size:18px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
 .pagebar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);padding:0 4px}
 .secchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
@@ -362,3 +362,5 @@ mark{background:var(--goldsoft);color:var(--gold2);padding:0 3px;border-radius:4
 @media (min-width:860px){.pagewrap{max-height:none}}
 
 @media (max-width:859px){.openbox{display:none}}
+
+.hothint{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--gold);background:var(--goldsoft);border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:0 0 6px}

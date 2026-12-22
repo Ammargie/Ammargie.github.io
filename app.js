@@ -211,6 +211,8 @@
       html += '<div class="empty">مفيش صورة للصفحة دي.</div>';
     }
     html += '</div>';
+    var nhot = (s.hotspots || []).length;
+    if (nhot) html += '<div class="hothint">🟡 السطور الملوّلة فيها أسئلة — دوس على أي سطر ملوّن (' + nhot + ' على الصفحة دي)</div>';
     html += '<div class="pagebar"><span>صفحة ' + (s.page || '—') + '</span>' +
       '<span class="meta">' + (S.sec + 1) + ' / ' + pageSecs.length + ' جزئية في الصفحة</span></div>';
     html += '<div class="secchips">' + pageSecs.map(function (x, i) {
