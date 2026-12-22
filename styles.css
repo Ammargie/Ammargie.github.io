@@ -180,7 +180,7 @@ mark{background:var(--goldsoft);color:var(--gold2);padding:0 3px;border-radius:4
 .score{margin-top:8px;font-size:13px;font-weight:700;color:var(--ok)}
 .rec{color:var(--bad)}
 .empty{
-  text-align:center;color:var(--muted);padding:34px 18px;border:1px dashed var(--line);
+  grid-column:1/-1;text-align:center;color:var(--muted);padding:34px 18px;border:1px dashed var(--line);
   border-radius:var(--r);font-size:14px;line-height:1.8;
 }
 .empty b{color:var(--ink2);display:block;margin-bottom:6px;font-size:15px}
