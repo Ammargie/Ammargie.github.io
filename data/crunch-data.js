@@ -2968,1062 +2968,808 @@ window.CRUNCH = {
      "title": "Sheet 3 — CH 8–13",
      "sections": [
       {
-       "title": "Acute Rejection",
+       "hotspots": [
+        {
+         "x": 7.815,
+         "y": 16.235,
+         "w": 6.363,
+         "h": 1.266
+        },
+        {
+         "x": 15.191,
+         "y": 16.235,
+         "w": 6.421,
+         "h": 1.266
+        },
+        {
+         "x": 24.964,
+         "y": 16.235,
+         "w": 7.536,
+         "h": 1.266
+        }
+       ],
+       "id": "c813s3-rej-types",
+       "title": "Types of allograft rejection — overview",
        "page": 3,
        "pageImg": "pages/c813/p3.webp",
        "points": [
-        "Most common type",
-        "About",
-        "HLA incompatibility",
-        "Type IV delayed HSR",
-        "HSR",
-        "(Cell mediated)",
-        "Days or weeks",
-        "Time"
+        "Acute rejection: most common type.",
+        "Hyperacute rejection: most dramatic form.",
+        "Chronic / late rejection: slowest & least severe."
        ],
+       "src": [
+        "Acute rejection: most common type.",
+        "Hyperacute rejection: most dramatic form.",
+        "Chronic / late rejection: slowest & least severe."
+       ],
+       "ar": "رفض الطُعم ثلاث أنواع بترتيب مختلف في الشدة والتكرار: الحاد (Acute) هو الأكثر شيوعًا، وفوق الحاد (Hyperacute) هو الأكثر عنفًا ودرامية، والمزمن/المتأخر (Chronic) هو الأبطأ وأقلهم شدة. متلخبطش بين «الأشيع» و«الأعنف».",
+       "mn": "«حاد = الأشيع — فوق حاد = الأعنف — مزمن = الأبطأ وأهدأ»",
        "blocks": [
         {
          "t": "h",
-         "x": "Acute Rejection"
+         "x": "Types of allograft rejection — overview"
         },
         {
          "t": "li",
-         "x": "Most common type"
+         "x": "Acute rejection: most common type."
         },
         {
          "t": "li",
-         "x": "About"
+         "x": "Hyperacute rejection: most dramatic form."
         },
         {
          "t": "li",
-         "x": "HLA incompatibility"
-        },
-        {
-         "t": "li",
-         "x": "Type IV delayed HSR"
-        },
-        {
-         "t": "li",
-         "x": "HSR"
-        },
-        {
-         "t": "li",
-         "x": "(Cell mediated)"
-        },
-        {
-         "t": "li",
-         "x": "Days or weeks"
-        },
-        {
-         "t": "li",
-         "x": "Time"
+         "x": "Chronic / late rejection: slowest & least severe."
         }
        ],
-       "written": "Most common type\nAbout\nHLA incompatibility\nType IV delayed HSR\nHSR\n(Cell mediated)\nDays or weeks\nTime"
+       "q": "قارن بين أنواع رفض الطُعم من حيث الشيوع والشدة والسرعة.",
+       "ans": "Acute rejection is the most common type; hyperacute rejection is the most dramatic form; chronic/late rejection is the slowest and least severe.",
+       "written": "Acute rejection is the most common type; hyperacute rejection is the most dramatic form; chronic/late rejection is the slowest and least severe.",
+       "hy": false
       },
       {
-       "title": "▪May follow bone marrow transplantation → Immunologically competent T",
+       "hotspots": [
+        {
+         "x": 15.191,
+         "y": 17.966,
+         "w": 8.502,
+         "h": 1.266
+        },
+        {
+         "x": 15.191,
+         "y": 23.009,
+         "w": 4.015,
+         "h": 1.266
+        },
+        {
+         "x": 15.191,
+         "y": 25.776,
+         "w": 5.065,
+         "h": 1.266
+        }
+       ],
+       "id": "c813s3-hyperacute",
+       "title": "Hyperacute rejection",
        "page": 3,
        "pageImg": "pages/c813/p3.webp",
        "points": [
-        "cells are transplanted into a genetically non-matching immunosuppressed recipient"
+        "Hyperacute rejection: most dramatic form.",
+        "Preformed anti-donor Abs binding to either ABO blood group or HLA class I Ags on the graft.",
+        "Type II HSR.",
+        "Within minutes."
        ],
+       "src": [
+        "Hyperacute rejection: most dramatic form.",
+        "Preformed anti-donor Abs binding to either ABO blood group or HLA class I Ags on the graft.",
+        "Type II HSR.",
+        "Within minutes."
+       ],
+       "ar": "الرفض فوق الحاد بيحصل في دقايق لأن المستقبل عنده أجسام مضادة **جاهزة** ضد المتبرع، بترتبط بأنتيجينات ABO أو HLA class I على الطُعم. النوع ده تفاعل فرط حساسية من النوع الثاني (بأجسام مضادة) — وده اللي بيميّزه عن الحاد والمزمن اللي بيتصنّفوا Type IV خلوي.",
+       "mn": "«أجسام مضادة جاهزة + دقايق = فوق حاد Type II»",
        "blocks": [
         {
          "t": "h",
-         "x": "▪May follow bone marrow transplantation → Immunologically competent T"
+         "x": "Hyperacute rejection"
         },
         {
          "t": "li",
-         "x": "cells are transplanted into a genetically non-matching immunosuppressed recipient"
+         "x": "Hyperacute rejection: most dramatic form."
+        },
+        {
+         "t": "li",
+         "x": "Preformed anti-donor Abs binding to either ABO blood group or HLA class I Ags on the graft."
+        },
+        {
+         "t": "li",
+         "x": "Type II HSR."
+        },
+        {
+         "t": "li",
+         "x": "Within minutes."
         }
        ],
-       "written": "cells are transplanted into a genetically non-matching immunosuppressed recipient"
+       "q": "اذكر آلية وميعاد رفض الطُعم فوق الحاد.",
+       "ans": "It is the most dramatic form: preformed anti-donor Abs bind to either ABO blood group or HLA class I Ags on the graft, it is a type II HSR and occurs within minutes.",
+       "written": "It is the most dramatic form: preformed anti-donor Abs bind to either ABO blood group or HLA class I Ags on the graft, it is a type II HSR and occurs within minutes.",
+       "hy": false
       },
       {
-       "title": "▪Proper Selection of Donor:",
+       "hotspots": [
+        {
+         "x": 7.815,
+         "y": 17.966,
+         "w": 6.517,
+         "h": 1.266
+        },
+        {
+         "x": 7.815,
+         "y": 25.776,
+         "w": 4.906,
+         "h": 1.266
+        },
+        {
+         "x": 7.815,
+         "y": 23.009,
+         "w": 6.824,
+         "h": 1.266
+        }
+       ],
+       "id": "c813s3-acute",
+       "title": "Acute rejection",
        "page": 3,
        "pageImg": "pages/c813/p3.webp",
        "points": [
-        ". ABO compatibility e HLA typing e Cross-matching"
+        "Acute rejection: most common type.",
+        "About: HLA incompatibility.",
+        "Type IV delayed HSR (cell mediated).",
+        "Time: days or weeks."
        ],
+       "src": [
+        "Acute rejection: most common type.",
+        "About: HLA incompatibility.",
+        "Type IV delayed HSR (cell mediated).",
+        "Time: days or weeks."
+       ],
+       "ar": "الرفض الحاد هو الأشيع، سببه عدم توافق HLA، وآليته تفاعل فرط حساسية متأخر من النوع الرابع (خلوي)، وبيظهر بعد أيام أو أسابيع من الزرع.",
+       "mn": "«عدم توافق HLA + أيام/أسابيع = حاد Type IV»",
        "blocks": [
         {
          "t": "h",
-         "x": "▪Proper Selection of Donor:"
+         "x": "Acute rejection"
         },
         {
          "t": "li",
-         "x": ". ABO compatibility e HLA typing e Cross-matching"
+         "x": "Acute rejection: most common type."
+        },
+        {
+         "t": "li",
+         "x": "About: HLA incompatibility."
+        },
+        {
+         "t": "li",
+         "x": "Type IV delayed HSR (cell mediated)."
+        },
+        {
+         "t": "li",
+         "x": "Time: days or weeks."
         }
        ],
-       "written": ". ABO compatibility e HLA typing e Cross-matching"
+       "q": "اذكر سبب وآلية وميعاد رفض الطُعم الحاد.",
+       "ans": "Acute rejection is the most common type; it is due to HLA incompatibility, is a type IV delayed HSR (cell mediated) and occurs within days or weeks.",
+       "written": "Acute rejection is the most common type; it is due to HLA incompatibility, is a type IV delayed HSR (cell mediated) and occurs within days or weeks.",
+       "hy": false
       },
       {
-       "title": "▪Absence of specific immune response against some Ags in fully",
+       "hotspots": [
+        {
+         "x": 24.964,
+         "y": 25.776,
+         "w": 5.553,
+         "h": 1.266
+        },
+        {
+         "x": 24.964,
+         "y": 16.235,
+         "w": 7.536,
+         "h": 1.266
+        }
+       ],
+       "id": "c813s3-chronic",
+       "title": "Chronic / late rejection",
        "page": 3,
        "pageImg": "pages/c813/p3.webp",
        "points": [
-        "immunocompetent person."
+        "Chronic / late rejection: slowest & least severe.",
+        "Type IV delayed HSR (cell mediated).",
+        "Time: months or years."
        ],
+       "src": [
+        "Chronic / late rejection: slowest & least severe.",
+        "Type IV delayed HSR (cell mediated).",
+        "Time: months or years."
+       ],
+       "ar": "الرفض المزمن هو الأبطأ وأقلهم شدة، وآليته برضه تفاعل من النوع الرابع الخلوي المتأخر، لكن بيظهر بعد شهور أو سنين من الزرع.",
+       "mn": "«شهور/سنين = مزمن، Type IV»",
        "blocks": [
         {
          "t": "h",
-         "x": "▪Absence of specific immune response against some Ags in fully"
+         "x": "Chronic / late rejection"
         },
         {
          "t": "li",
-         "x": "immunocompetent person."
+         "x": "Chronic / late rejection: slowest & least severe."
+        },
+        {
+         "t": "li",
+         "x": "Type IV delayed HSR (cell mediated)."
+        },
+        {
+         "t": "li",
+         "x": "Time: months or years."
         }
        ],
-       "written": "immunocompetent person."
+       "q": "اذكر خصائص رفض الطُعم المزمن.",
+       "ans": "It is the slowest and least severe type, a type IV delayed HSR (cell mediated), occurring after months or years.",
+       "written": "It is the slowest and least severe type, a type IV delayed HSR (cell mediated), occurring after months or years.",
+       "hy": false
       },
       {
-       "title": "▪ Tolerance to self-antigens → Failure may result in autoimmune disease",
+       "hotspots": [
+        {
+         "x": 4.53,
+         "y": 31.26,
+         "w": 24.454,
+         "h": 1.8
+        },
+        {
+         "x": 4.53,
+         "y": 32.685,
+         "w": 25.638,
+         "h": 1.8
+        },
+        {
+         "x": 4.53,
+         "y": 32.685,
+         "w": 25.638,
+         "h": 1.8
+        }
+       ],
+       "id": "c813s3-gvhd",
+       "title": "Graft-versus-host disease (GVHD)",
        "page": 3,
        "pageImg": "pages/c813/p3.webp",
        "points": [
-        "Mechanism of self-tolerance:"
+        "Graft-versus-host disease (GVHD): graft reacts against recipient tissues instead of recipient reacting against graft.",
+        "May follow bone marrow transplantation: immunologically competent T cells are transplanted into a genetically non-matching immunosuppressed recipient."
        ],
+       "src": [
+        "Graft-versus-host disease (GVHD): graft reacts against recipient tissues instead of recipient reacting against graft.",
+        "May follow bone marrow transplantation: immunologically competent T cells are transplanted into a genetically non-matching immunosuppressed recipient."
+       ],
+       "ar": "في GVHD الاتجاه بيتعكس: الطُعم هو اللي بيهاجم أنسجة المستقبل، مش المستقبل اللي بيرفض الطُعم. وده بيحصل أساسًا بعد زرع نخاع العظم، لأن الخلايا التائية الناضجة المناعية الموجودة في النخاع بتتنقل لمستقبل مُثبَّط المناعة وغير متطابق وراثيًا، فبتهاجم أنسجته.",
+       "mn": "«النخاع هو اللي بيهاجم — T cells ناضجة في مستقبل مُثبَّط المناعة»",
        "blocks": [
         {
          "t": "h",
-         "x": "▪ Tolerance to self-antigens → Failure may result in autoimmune disease"
+         "x": "Graft-versus-host disease (GVHD)"
         },
         {
          "t": "li",
-         "x": "Mechanism of self-tolerance:"
+         "x": "Graft-versus-host disease (GVHD): graft reacts against recipient tissues instead of recipient reacting against graft."
+        },
+        {
+         "t": "li",
+         "x": "May follow bone marrow transplantation: immunologically competent T cells are transplanted into a genetically non-matching immunosuppressed recipient."
         }
        ],
-       "written": "Mechanism of self-tolerance:"
+       "q": "عرّف GVHD واذكر أشهر إجراء بيحصل بعده.",
+       "ans": "GVHD is a condition in which the graft reacts against the recipient tissues instead of the recipient reacting against the graft. It may follow bone marrow transplantation, where immunologically competent T cells are transplanted into a genetically non-matching immunosuppressed recipient.",
+       "written": "GVHD is a condition in which the graft reacts against the recipient tissues instead of the recipient reacting against the graft. It may follow bone marrow transplantation, where immunologically competent T cells are transplanted into a genetically non-matching immunosuppressed recipient.",
+       "hy": false
       },
       {
-       "title": "● Negative selection (Clonal deletion) → apoptosis or inactivation",
+       "hotspots": [
+        {
+         "x": 4.53,
+         "y": 38.791,
+         "w": 9.847,
+         "h": 1.8
+        },
+        {
+         "x": 4.53,
+         "y": 40.098,
+         "w": 25.66,
+         "h": 1.512
+        }
+       ],
+       "id": "c813s3-prevention",
+       "title": "Prevention of graft rejection",
        "page": 3,
        "pageImg": "pages/c813/p3.webp",
        "points": [
-        ". This removes most self-reactive B & T cells during development"
+        "Proper selection of donor: ABO compatibility, HLA typing and cross-matching.",
+        "Immunosuppressive therapy."
        ],
+       "src": [
+        "Proper selection of donor: ABO compatibility, HLA typing and cross-matching.",
+        "Immunosuppressive therapy."
+       ],
+       "ar": "منع الرفض خطوتين: (1) اختيار كويس للمتبرع عن طريق توافق ABO، وتحديد نوع HLA (typing)، والـ cross-matching، (2) العلاج المثبّط للمناعة بعد الزرع.",
+       "mn": "«ABO + HLA typing + cross-match، وبعدها مثبّطات المناعة»",
        "blocks": [
         {
          "t": "h",
-         "x": "● Negative selection (Clonal deletion) → apoptosis or inactivation"
+         "x": "Prevention of graft rejection"
         },
         {
          "t": "li",
-         "x": ". This removes most self-reactive B & T cells during development"
+         "x": "Proper selection of donor: ABO compatibility, HLA typing and cross-matching."
+        },
+        {
+         "t": "li",
+         "x": "Immunosuppressive therapy."
         }
        ],
-       "written": ". This removes most self-reactive B & T cells during development"
+       "q": "كيف يمكن منع رفض الطُعم؟",
+       "ans": "By proper selection of the donor (ABO compatibility, HLA typing and cross-matching) and immunosuppressive therapy.",
+       "written": "By proper selection of the donor (ABO compatibility, HLA typing and cross-matching) and immunosuppressive therapy.",
+       "hy": false
       },
       {
-       "title": "▪Controlled in peripheral tissues by lack of T cell help → As Helper T",
+       "hotspots": [
+        {
+         "x": 4.471,
+         "y": 49.06,
+         "w": 23.552,
+         "h": 1.97
+        },
+        {
+         "x": 5.661,
+         "y": 53.573,
+         "w": 26.614,
+         "h": 1.729
+        },
+        {
+         "x": 6.614,
+         "y": 61.299,
+         "w": 25.182,
+         "h": 1.642
+        }
+       ],
+       "id": "c813s3-tolerance",
+       "title": "Tolerance & self-tolerance (central)",
        "page": 3,
        "pageImg": "pages/c813/p3.webp",
        "points": [
-        "cells specific for self-antigens are deleted."
+        "Tolerance: absence of specific immune response against some Ags in a fully immunocompetent person.",
+        "Self-tolerance: tolerance to self-antigens; failure may result in autoimmune disease.",
+        "Central tolerance: occurs in primary lymphoid organs (thymus for T cells, bone marrow for B cells); immature lymphocytes that recognize self-antigens undergo negative selection (clonal deletion) → apoptosis or inactivation; this removes most self-reactive B & T cells during development."
        ],
+       "src": [
+        "Tolerance: absence of specific immune response against some Ags in a fully immunocompetent person.",
+        "Self-tolerance: tolerance to self-antigens; failure may result in autoimmune disease.",
+        "Central tolerance: occurs in primary lymphoid organs (thymus for T cells, bone marrow for B cells); immature lymphocytes that recognize self-antigens undergo negative selection (clonal deletion) → apoptosis or inactivation; this removes most self-reactive B & T cells during development."
+       ],
+       "ar": "التحمّل هو غياب استجابة مناعية نوعية لأنتيجين معين في شخص سليم المناعة (مش نقص مناعة). والتحمّل الذاتي هو التحمل لأنتيجينات الجسم نفسه، ولو فشل بيحصل مرض مناعة ذاتية. النوع المركزي بيحصل في الأعضاء الليمفاوية الأولية (التيموس لخلايا T ونخاع العظم لخلايا B)، والخلايا الليمفاوية غير الناضجة اللي بتتعرّف على الذات بتخضع لانتقاء سلبي (حذف نسلي) بالاستماتة أو التعطيل، فبيتشال أغلب الخلايا التفاعلية للذات.",
+       "mn": "«تيموس T ونخاع B — انتقاء سلبي = حذف نسلي بالاستماتة»",
        "blocks": [
         {
          "t": "h",
-         "x": "▪Controlled in peripheral tissues by lack of T cell help → As Helper T"
+         "x": "Tolerance & self-tolerance (central)"
         },
         {
          "t": "li",
-         "x": "cells specific for self-antigens are deleted."
+         "x": "Tolerance: absence of specific immune response against some Ags in a fully immunocompetent person."
+        },
+        {
+         "t": "li",
+         "x": "Self-tolerance: tolerance to self-antigens; failure may result in autoimmune disease."
+        },
+        {
+         "t": "li",
+         "x": "Central tolerance: occurs in primary lymphoid organs (thymus for T cells, bone marrow for B cells); immature lymphocytes that recognize self-antigens undergo negative selection (clonal deletion) → apoptosis or inactivation; this removes most self-reactive B & T cells during development."
         }
        ],
-       "written": "cells specific for self-antigens are deleted."
+       "q": "عرّف التحمّل والتحمّل الذاتي واذكر آلية التحمّل المركزي.",
+       "ans": "Tolerance is the absence of specific immune response against some Ags in a fully immunocompetent person. Self-tolerance is tolerance to self-antigens and its failure may result in autoimmune disease. Central tolerance occurs in primary lymphoid organs (thymus for T cells, BM for B cells): immature lymphocytes that recognize self-antigens undergo negative selection (clonal deletion) → apoptosis or inactivation, removing most self-reactive B & T cells during development.",
+       "written": "Tolerance is the absence of specific immune response against some Ags in a fully immunocompetent person. Self-tolerance is tolerance to self-antigens and its failure may result in autoimmune disease. Central tolerance occurs in primary lymphoid organs (thymus for T cells, BM for B cells): immature lymphocytes that recognize self-antigens undergo negative selection (clonal deletion) → apoptosis or inactivation, removing most self-reactive B & T cells during development.",
+       "hy": false
       },
       {
-       "title": "B. Acquired (Induced) Tolerance",
+       "hotspots": [
+        {
+         "x": 6.614,
+         "y": 65.931,
+         "w": 21.315,
+         "h": 1.871
+        },
+        {
+         "x": 4.471,
+         "y": 70.467,
+         "w": 11.255,
+         "h": 1.724
+        },
+        {
+         "x": 5.661,
+         "y": 74.894,
+         "w": 14.255,
+         "h": 1.654
+        }
+       ],
+       "id": "c813s3-periph-acquired",
+       "title": "Peripheral & acquired (induced) tolerance",
        "page": 3,
        "pageImg": "pages/c813/p3.webp",
        "points": [
-        "Induction of tolerance to an antigen at any time during life",
-        "Used for therapy of autoimmune dis., allergic conditions & graft rejection.",
-        "Such an antigen is called a tolerogen"
+        "Peripheral tolerance: some self-reactive lymphocytes escape central deletion; they are controlled in peripheral tissues by lack of T cell help, as helper T cells specific for self-antigens are deleted.",
+        "Acquired (induced) tolerance: induction of tolerance to an antigen at any time during life; used for therapy of autoimmune diseases, allergic conditions & graft rejection; such an antigen is called a tolerogen."
        ],
+       "src": [
+        "Peripheral tolerance: some self-reactive lymphocytes escape central deletion; they are controlled in peripheral tissues by lack of T cell help, as helper T cells specific for self-antigens are deleted.",
+        "Acquired (induced) tolerance: induction of tolerance to an antigen at any time during life; used for therapy of autoimmune diseases, allergic conditions & graft rejection; such an antigen is called a tolerogen."
+       ],
+       "ar": "بعض الخلايا التفاعلية للذات بتفلت من الحذف المركزي، فبيتم التحكم فيها في الأنسجة الطرفية بغياب مساعدة الخلايا التائية (لأن الخلايا التائية المساعدة النوعية للذات بتتحذف). أما التحمّل المكتسب فهو تحمّل بنعمله صناعيًا لأنتيجين في أي وقت من العمر، وبنستخدمه في علاج أمراض المناعة الذاتية والحساسية ورفض الطُعم، والأنتيجين ده اسمه tolerogen.",
+       "mn": "«طرفي = غياب مساعدة T — مكتسب = tolerogen للعلاج»",
        "blocks": [
         {
          "t": "h",
-         "x": "B. Acquired (Induced) Tolerance"
+         "x": "Peripheral & acquired (induced) tolerance"
         },
         {
          "t": "li",
-         "x": "Induction of tolerance to an antigen at any time during life"
+         "x": "Peripheral tolerance: some self-reactive lymphocytes escape central deletion; they are controlled in peripheral tissues by lack of T cell help, as helper T cells specific for self-antigens are deleted."
         },
         {
          "t": "li",
-         "x": "Used for therapy of autoimmune dis., allergic conditions & graft rejection."
-        },
-        {
-         "t": "li",
-         "x": "Such an antigen is called a tolerogen"
+         "x": "Acquired (induced) tolerance: induction of tolerance to an antigen at any time during life; used for therapy of autoimmune diseases, allergic conditions & graft rejection; such an antigen is called a tolerogen."
         }
        ],
-       "written": "Induction of tolerance to an antigen at any time during life\nUsed for therapy of autoimmune dis., allergic conditions & graft rejection.\nSuch an antigen is called a tolerogen"
+       "q": "اذكر آلية التحمّل الطرفي ومفهوم التحمّل المكتسب واستخدامه.",
+       "ans": "Peripheral tolerance: some self-reactive lymphocytes escape central deletion and are controlled in peripheral tissues by lack of T cell help, as helper T cells specific for self-antigens are deleted. Acquired (induced) tolerance is induction of tolerance to an antigen at any time during life, used for therapy of autoimmune diseases, allergic conditions & graft rejection; such an antigen is called a tolerogen.",
+       "written": "Peripheral tolerance: some self-reactive lymphocytes escape central deletion and are controlled in peripheral tissues by lack of T cell help, as helper T cells specific for self-antigens are deleted. Acquired (induced) tolerance is induction of tolerance to an antigen at any time during life, used for therapy of autoimmune diseases, allergic conditions & graft rejection; such an antigen is called a tolerogen.",
+       "hy": false
       },
       {
-       "title": "A. Aetiology of Autoimmune Diseases:",
+       "hotspots": [
+        {
+         "x": 5.661,
+         "y": 81.046,
+         "w": 14.004,
+         "h": 1.654
+        },
+        {
+         "x": 5.661,
+         "y": 82.531,
+         "w": 27.001,
+         "h": 1.654
+        },
+        {
+         "x": 5.661,
+         "y": 87.063,
+         "w": 17.053,
+         "h": 1.517
+        }
+       ],
+       "id": "c813s3-auto-aetiology",
+       "title": "Aetiology of autoimmunity — sequestered antigens",
        "page": 3,
        "pageImg": "pages/c813/p3.webp",
        "points": [
-        ". Exposure of sequestered antigens:",
-        "Some Ags are normally hidden from imm. system (Eye lens or sperm)"
+        "Exposure of sequestered antigens: some Ags are normally hidden from the immune system (eye lens or sperm); when these Ags are exposed following injury or infection → trigger immune response. Example: sperms released after testicular injury or infection may result in autoimmune orchitis and sterility."
        ],
+       "src": [
+        "Exposure of sequestered antigens: some Ags are normally hidden from the immune system (eye lens or sperm); when these Ags are exposed following injury or infection → trigger immune response. Example: sperms released after testicular injury or infection may result in autoimmune orchitis and sterility."
+       ],
+       "ar": "أول سبب للمناعة الذاتية هو انكشاف الأنتيجينات المعزولة: فيه أنتيجينات طبيعي مخفية عن جهاز المناعة (عدسة العين والحيوانات المنوية)، ولما تنكشف بعد إصابة أو عدوى بتحرّض استجابة مناعية. مثال: الحيوانات المنوية اللي بتتسرّب بعد إصابة أو التهاب في الخصية بتعمل التهاب خصية مناعي ذاتي وعقم.",
+       "mn": "«عدسة العين + الحيوانات المنوية = مخفية، ولما تنكشف بتعمل هجوم»",
        "blocks": [
         {
          "t": "h",
-         "x": "A. Aetiology of Autoimmune Diseases:"
+         "x": "Aetiology of autoimmunity — sequestered antigens"
         },
         {
          "t": "li",
-         "x": ". Exposure of sequestered antigens:"
-        },
-        {
-         "t": "li",
-         "x": "Some Ags are normally hidden from imm. system (Eye lens or sperm)"
+         "x": "Exposure of sequestered antigens: some Ags are normally hidden from the immune system (eye lens or sperm); when these Ags are exposed following injury or infection → trigger immune response. Example: sperms released after testicular injury or infection may result in autoimmune orchitis and sterility."
         }
        ],
-       "written": ". Exposure of sequestered antigens:\nSome Ags are normally hidden from imm. system (Eye lens or sperm)"
+       "q": "اشرح دور انكشاف الأنتيجينات المعزولة في حدوث المناعة الذاتية مع مثال.",
+       "ans": "Some Ags are normally hidden from the immune system (eye lens or sperm); when exposed following injury or infection they trigger an immune response. Example: sperms released after testicular injury or infection may result in autoimmune orchitis and sterility.",
+       "written": "Some Ags are normally hidden from the immune system (eye lens or sperm); when exposed following injury or infection they trigger an immune response. Example: sperms released after testicular injury or infection may result in autoimmune orchitis and sterility.",
+       "hy": false
       },
       {
-       "title": "● When these Ags exposed following injury or infection → Trigger I.R.",
+       "hotspots": [
+        {
+         "x": 5.661,
+         "y": 88.47,
+         "w": 21.139,
+         "h": 1.654
+        },
+        {
+         "x": 5.661,
+         "y": 92.978,
+         "w": 15.372,
+         "h": 1.675
+        },
+        {
+         "x": 37.963,
+         "y": 13.025,
+         "w": 7.109,
+         "h": 1.654
+        },
+        {
+         "x": 37.963,
+         "y": 17.479,
+         "w": 27.512,
+         "h": 1.729
+        }
+       ],
+       "id": "c813s3-auto-modif-cross",
+       "title": "Altered self-proteins & cross-reactivity",
        "page": 3,
        "pageImg": "pages/c813/p3.webp",
        "points": [
-        "e Example: Sperms released after testicular injury or infection may",
-        "result in autoimmune orchitis and sterility",
-        "Structural modification or alteration of tissue proteins:",
-        "e By drugs, chemicals or viruses",
-        ". Example: Drugs may modify proteins on surface of RBCs"
+        "Structural modification or alteration of tissue proteins by drugs, chemicals or viruses. Example: drugs may modify proteins on surface of RBCs → autoimmune haemolytic anaemia.",
+        "Cross reactivity: some strains of Streptococcus pyogenes share antigenic determinants with heart; Abs produced against such strains react with heart tissue → rheumatic fever."
        ],
+       "src": [
+        "Structural modification or alteration of tissue proteins by drugs, chemicals or viruses. Example: drugs may modify proteins on surface of RBCs → autoimmune haemolytic anaemia.",
+        "Cross reactivity: some strains of Streptococcus pyogenes share antigenic determinants with heart; Abs produced against such strains react with heart tissue → rheumatic fever."
+       ],
+       "ar": "سببين تانيين للمناعة الذاتية: (1) تغيّر تركيب بروتينات الأنسجة بأدوية أو مواد كيماوية أو فيروسات — مثال: أدوية بتعدّل بروتينات سطح كرات الدم الحمراء فتعمل أنيميا انحلالية مناعية ذاتية. (2) التفاعل المتصالب: سلالات من المكور السُبحي (Streptococcus pyogenes) بتشترك في حواتم أنتيجينية مع القلب، فالأجسام المضادة اللي بتتكوّن ضد البكتيريا بتتفاعل مع أنسجة القلب وتعمل الحمى الروماتيزمية.",
+       "mn": "«دواء يعدّل كرات الدم = AIHA — مكور سُبحي يشبه القلب = حمى روماتيزمية»",
        "blocks": [
         {
          "t": "h",
-         "x": "● When these Ags exposed following injury or infection → Trigger I.R."
+         "x": "Altered self-proteins & cross-reactivity"
         },
         {
          "t": "li",
-         "x": "e Example: Sperms released after testicular injury or infection may"
+         "x": "Structural modification or alteration of tissue proteins by drugs, chemicals or viruses. Example: drugs may modify proteins on surface of RBCs → autoimmune haemolytic anaemia."
         },
         {
          "t": "li",
-         "x": "result in autoimmune orchitis and sterility"
-        },
-        {
-         "t": "li",
-         "x": "Structural modification or alteration of tissue proteins:"
-        },
-        {
-         "t": "li",
-         "x": "e By drugs, chemicals or viruses"
-        },
-        {
-         "t": "li",
-         "x": ". Example: Drugs may modify proteins on surface of RBCs"
+         "x": "Cross reactivity: some strains of Streptococcus pyogenes share antigenic determinants with heart; Abs produced against such strains react with heart tissue → rheumatic fever."
         }
        ],
-       "written": "e Example: Sperms released after testicular injury or infection may\nresult in autoimmune orchitis and sterility\nStructural modification or alteration of tissue proteins:\ne By drugs, chemicals or viruses\n. Example: Drugs may modify proteins on surface of RBCs"
+       "q": "اذكر مثالين على تعديل بروتينات الأنسجة والتفاعل المتصالب في المناعة الذاتية.",
+       "ans": "Structural modification of tissue proteins by drugs, chemicals or viruses — drugs may modify proteins on the surface of RBCs causing autoimmune haemolytic anaemia. Cross reactivity — some strains of Streptococcus pyogenes share antigenic determinants with heart, so Abs produced against such strains react with heart tissue causing rheumatic fever.",
+       "written": "Structural modification of tissue proteins by drugs, chemicals or viruses — drugs may modify proteins on the surface of RBCs causing autoimmune haemolytic anaemia. Cross reactivity — some strains of Streptococcus pyogenes share antigenic determinants with heart, so Abs produced against such strains react with heart tissue causing rheumatic fever.",
+       "hy": false
       },
       {
-       "title": "Hyperacute Rejection",
+       "hotspots": [
+        {
+         "x": 36.773,
+         "y": 30.226,
+         "w": 16.74,
+         "h": 1.724
+        },
+        {
+         "x": 37.963,
+         "y": 31.684,
+         "w": 15.291,
+         "h": 1.654
+        },
+        {
+         "x": 37.963,
+         "y": 34.653,
+         "w": 18.609,
+         "h": 1.654
+        },
+        {
+         "x": 37.963,
+         "y": 37.623,
+         "w": 13.622,
+         "h": 1.654
+        }
+       ],
+       "id": "c813s3-auto-mech",
+       "title": "Mechanisms of autoimmune tissue damage",
        "page": 3,
        "pageImg": "pages/c813/p3.webp",
        "points": [
-        "Most dramatic form",
-        "Preformed anti-donor Abs",
-        "binding to either ABO blood",
-        "group or HLA class | Ags on",
-        "the graft",
-        "Type Il HSR",
-        "Within minutes"
+        "Type II (antibody-mediated) reactions: autoimmune haemolytic anaemia, Graves disease.",
+        "Type III (immune-complex mediated) reactions: e.g. SLE, rheumatoid arthritis.",
+        "Type IV (cell-mediated) reactions: e.g. ulcerative colitis."
        ],
+       "src": [
+        "Type II (antibody-mediated) reactions: autoimmune haemolytic anaemia, Graves disease.",
+        "Type III (immune-complex mediated) reactions: e.g. SLE, rheumatoid arthritis.",
+        "Type IV (cell-mediated) reactions: e.g. ulcerative colitis."
+       ],
+       "ar": "تلف الأنسجة في المناعة الذاتية ممكن يحصل بثلاث آليات حسب نوع فرط الحساسية: النوع الثاني بأجسام مضادة (أنيميا انحلالية مناعية ذاتية، ومرض جريفز)، النوع الثالث بمعقّدات مناعية (الذئبة الحمراء SLE، والتهاب المفاصل الروماتويدي)، والنوع الرابع خلوي (التهاب القولون التقرحي).",
+       "mn": "«II: AIHA وجريفز — III: SLE وRA — IV: القولون التقرحي»",
        "blocks": [
         {
          "t": "h",
-         "x": "Hyperacute Rejection"
+         "x": "Mechanisms of autoimmune tissue damage"
         },
         {
          "t": "li",
-         "x": "Most dramatic form"
+         "x": "Type II (antibody-mediated) reactions: autoimmune haemolytic anaemia, Graves disease."
         },
         {
          "t": "li",
-         "x": "Preformed anti-donor Abs"
+         "x": "Type III (immune-complex mediated) reactions: e.g. SLE, rheumatoid arthritis."
         },
         {
          "t": "li",
-         "x": "binding to either ABO blood"
-        },
-        {
-         "t": "li",
-         "x": "group or HLA class | Ags on"
-        },
-        {
-         "t": "li",
-         "x": "the graft"
-        },
-        {
-         "t": "li",
-         "x": "Type Il HSR"
-        },
-        {
-         "t": "li",
-         "x": "Within minutes"
+         "x": "Type IV (cell-mediated) reactions: e.g. ulcerative colitis."
         }
        ],
-       "written": "Most dramatic form\nPreformed anti-donor Abs\nbinding to either ABO blood\ngroup or HLA class | Ags on\nthe graft\nType Il HSR\nWithin minutes"
+       "q": "صنّف أمراض المناعة الذاتية حسب آلية تلف الأنسجة.",
+       "ans": "Type II (antibody-mediated): autoimmune haemolytic anaemia, Graves disease. Type III (immune-complex mediated): SLE, rheumatoid arthritis. Type IV (cell-mediated): ulcerative colitis.",
+       "written": "Type II (antibody-mediated): autoimmune haemolytic anaemia, Graves disease. Type III (immune-complex mediated): SLE, rheumatoid arthritis. Type IV (cell-mediated): ulcerative colitis.",
+       "hy": false
       },
       {
-       "title": "Chronic / Late Rejection",
+       "hotspots": [
+        {
+         "x": 37.137,
+         "y": 46.751,
+         "w": 15.007,
+         "h": 1.541
+        },
+        {
+         "x": 37.137,
+         "y": 49.523,
+         "w": 12.136,
+         "h": 1.68
+        },
+        {
+         "x": 37.137,
+         "y": 52.428,
+         "w": 20.532,
+         "h": 1.701
+        },
+        {
+         "x": 37.137,
+         "y": 58.075,
+         "w": 14.629,
+         "h": 1.68
+        }
+       ],
+       "id": "c813s3-primary-imm",
+       "title": "Primary (inborn) immunodeficiency",
        "page": 3,
        "pageImg": "pages/c813/p3.webp",
        "points": [
-        "Slowest & least severe",
-        "Type IV delayed HSR",
-        "(Cell mediated)",
-        "Months or years"
+        "Primary immunodeficiency = inborn. Defects of the innate immune system: phagocytic cell defects; complement deficiencies — deficiency of terminal complement components (C5–C9/MAC) → increased susceptibility to Neisseria infections.",
+        "Defects of the acquired immune system: B cell immunodeficiency (antibody immunodeficiency); T cell immunodeficiency; combined T and B cell deficiency."
        ],
+       "src": [
+        "Primary immunodeficiency = inborn. Defects of the innate immune system: phagocytic cell defects; complement deficiencies — deficiency of terminal complement components (C5–C9/MAC) → increased susceptibility to Neisseria infections.",
+        "Defects of the acquired immune system: B cell immunodeficiency (antibody immunodeficiency); T cell immunodeficiency; combined T and B cell deficiency."
+       ],
+       "ar": "نقص المناعة الأولي خلقي. لو العيب في المناعة الطبيعية: إما خلل في الخلايا البلعمية، أو نقص في المكمّل — ونقص المكوّنات النهائية (C5–C9/MAC) بيزوّد القابلية لعدوى النيسيريا. ولو العيب في المناعة المكتسبة: نقص خلايا B (نقص أجسام مضادة)، أو نقص خلايا T، أو نقص مشترك في الاتنين.",
+       "mn": "«C5–C9 = نيسيريا — وB وT ومشترك للمكتسبة»",
        "blocks": [
         {
          "t": "h",
-         "x": "Chronic / Late Rejection"
+         "x": "Primary (inborn) immunodeficiency"
         },
         {
          "t": "li",
-         "x": "Slowest & least severe"
+         "x": "Primary immunodeficiency = inborn. Defects of the innate immune system: phagocytic cell defects; complement deficiencies — deficiency of terminal complement components (C5–C9/MAC) → increased susceptibility to Neisseria infections."
         },
         {
          "t": "li",
-         "x": "Type IV delayed HSR"
-        },
-        {
-         "t": "li",
-         "x": "(Cell mediated)"
-        },
-        {
-         "t": "li",
-         "x": "Months or years"
+         "x": "Defects of the acquired immune system: B cell immunodeficiency (antibody immunodeficiency); T cell immunodeficiency; combined T and B cell deficiency."
         }
        ],
-       "written": "Slowest & least severe\nType IV delayed HSR\n(Cell mediated)\nMonths or years"
+       "q": "اذكر أنواع نقص المناعة الأولي مع مثال على كل مجموعة.",
+       "ans": "Primary immunodeficiency is inborn. Innate defects: phagocytic cell defects and complement deficiencies — deficiency of terminal complement components (C5–C9/MAC) increases susceptibility to Neisseria infections. Acquired-system defects: B cell immunodeficiency (antibody), T cell immunodeficiency and combined T and B cell deficiency.",
+       "written": "Primary immunodeficiency is inborn. Innate defects: phagocytic cell defects and complement deficiencies — deficiency of terminal complement components (C5–C9/MAC) increases susceptibility to Neisseria infections. Acquired-system defects: B cell immunodeficiency (antibody), T cell immunodeficiency and combined T and B cell deficiency.",
+       "hy": false
       },
       {
-       "title": "Autoimmunity",
+       "hotspots": [
+        {
+         "x": 36.734,
+         "y": 60.527,
+         "w": 17.192,
+         "h": 1.905
+        },
+        {
+         "x": 37.137,
+         "y": 62.658,
+         "w": 23.877,
+         "h": 1.701
+        },
+        {
+         "x": 37.137,
+         "y": 64.108,
+         "w": 2.275,
+         "h": 1.541
+        },
+        {
+         "x": 37.137,
+         "y": 71.156,
+         "w": 7.26,
+         "h": 1.68
+        }
+       ],
+       "id": "c813s3-secondary-imm",
+       "title": "Secondary (acquired) immunodeficiency",
        "page": 3,
        "pageImg": "pages/c813/p3.webp",
        "points": [
-        "Cross reactivity:",
-        "e« Some strains of Strept. pyogenes share antigenic determinants with",
-        "heart"
+        "Secondary immunodeficiency = acquired. Causes: malnutrition (leading cause of immunodeficiency worldwide); HIV; malignancies affecting the immune system (lymphomas & leukaemias); chronic debilitating diseases (diabetes and renal failure); other causes as treatment with X-ray, steroids, cytotoxic drugs and immunosuppressive drugs."
        ],
+       "src": [
+        "Secondary immunodeficiency = acquired. Causes: malnutrition (leading cause of immunodeficiency worldwide); HIV; malignancies affecting the immune system (lymphomas & leukaemias); chronic debilitating diseases (diabetes and renal failure); other causes as treatment with X-ray, steroids, cytotoxic drugs and immunosuppressive drugs."
+       ],
+       "ar": "نقص المناعة الثانوي مكتسب مش خلقي. أسبابه: سوء التغذية (وهو السبب الأول عالميًا)، وفيروس HIV، والأورام اللي بتصيب جهاز المناعة (الليمفوما واللوكيميا)، والأمراض المزمنة المُنهِكة زي السكر والفشل الكلوي، وأسباب علاجية زي الأشعة والستيرويدات والأدوية السامة للخلايا والمثبّطات المناعية.",
+       "mn": "«سوء تغذية أولًا — HIV — ليمفوما/لوكيميا — سكر وفشل كلوي — أشعة وستيرويد»",
        "blocks": [
         {
          "t": "h",
-         "x": "Autoimmunity"
+         "x": "Secondary (acquired) immunodeficiency"
         },
         {
          "t": "li",
-         "x": "Cross reactivity:"
-        },
-        {
-         "t": "li",
-         "x": "e« Some strains of Strept. pyogenes share antigenic determinants with"
-        },
-        {
-         "t": "li",
-         "x": "heart"
+         "x": "Secondary immunodeficiency = acquired. Causes: malnutrition (leading cause of immunodeficiency worldwide); HIV; malignancies affecting the immune system (lymphomas & leukaemias); chronic debilitating diseases (diabetes and renal failure); other causes as treatment with X-ray, steroids, cytotoxic drugs and immunosuppressive drugs."
         }
        ],
-       "written": "Cross reactivity:\ne« Some strains of Strept. pyogenes share antigenic determinants with\nheart"
+       "q": "اذكر أسباب نقص المناعة الثانوي.",
+       "ans": "Malnutrition (the leading cause of immunodeficiency worldwide), HIV, malignancies affecting the immune system (lymphomas & leukaemias), chronic debilitating diseases (diabetes and renal failure) and other causes such as treatment with X-ray, steroids, cytotoxic drugs and immunosuppressive drugs.",
+       "written": "Malnutrition (the leading cause of immunodeficiency worldwide), HIV, malignancies affecting the immune system (lymphomas & leukaemias), chronic debilitating diseases (diabetes and renal failure) and other causes such as treatment with X-ray, steroids, cytotoxic drugs and immunosuppressive drugs.",
+       "hy": false
       },
       {
-       "title": "● Abs produced # such strains → React with heart tissue → Rheumatic",
+       "hotspots": [
+        {
+         "x": 36.085,
+         "y": 74.834,
+         "w": 13.103,
+         "h": 1.68
+        },
+        {
+         "x": 36.085,
+         "y": 76.378,
+         "w": 22.535,
+         "h": 1.68
+        },
+        {
+         "x": 36.085,
+         "y": 79.466,
+         "w": 15.016,
+         "h": 1.68
+        },
+        {
+         "x": 36.085,
+         "y": 81.011,
+         "w": 15.03,
+         "h": 1.68
+        }
+       ],
+       "id": "c813s3-suspect",
+       "title": "When to suspect immunodeficiency",
        "page": 3,
        "pageImg": "pages/c813/p3.webp",
        "points": [
-        "fever"
+        "Increased frequency of infections; failure to clear infections rapidly despite adequate therapy; dissemination of local infections to distant sites; occurrence of opportunistic infections; failure to thrive in infants and children; development of tumours."
        ],
+       "src": [
+        "Increased frequency of infections; failure to clear infections rapidly despite adequate therapy; dissemination of local infections to distant sites; occurrence of opportunistic infections; failure to thrive in infants and children; development of tumours."
+       ],
+       "ar": "إمتى نشك في نقص المناعة؟ ست علامات: تكرار العدوى، وعدم القدرة على القضاء عليها بسرعة رغم العلاج الكافي، وانتشار العدوى الموضعية لأماكن بعيدة، وظهور عدوى انتهازية، وفشل النمو عند الرضع والأطفال، وتكوّن أورام.",
+       "mn": "«تكرار — بطء شفاء — انتشار — انتهازية — فشل نمو — أورام»",
        "blocks": [
         {
          "t": "h",
-         "x": "● Abs produced # such strains → React with heart tissue → Rheumatic"
+         "x": "When to suspect immunodeficiency"
         },
         {
          "t": "li",
-         "x": "fever"
+         "x": "Increased frequency of infections; failure to clear infections rapidly despite adequate therapy; dissemination of local infections to distant sites; occurrence of opportunistic infections; failure to thrive in infants and children; development of tumours."
         }
        ],
-       "written": "fever"
-      },
-      {
-       "title": "B. Mechanisms of Autoimmune Tissue Damage:",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "Type II (Antibody-mediated) reactions:",
-        "Autoimmune haemolytic anaemia, Graves' disease",
-        "Type Ill (Immune-complex mediated) reactions:",
-        "eg. SLE, rheumatoid arthritis",
-        ". Type IV (Cell-mediated) reactions:",
-        ". eg. ulcerative colitis"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "B. Mechanisms of Autoimmune Tissue Damage:"
-        },
-        {
-         "t": "li",
-         "x": "Type II (Antibody-mediated) reactions:"
-        },
-        {
-         "t": "li",
-         "x": "Autoimmune haemolytic anaemia, Graves' disease"
-        },
-        {
-         "t": "li",
-         "x": "Type Ill (Immune-complex mediated) reactions:"
-        },
-        {
-         "t": "li",
-         "x": "eg. SLE, rheumatoid arthritis"
-        },
-        {
-         "t": "li",
-         "x": ". Type IV (Cell-mediated) reactions:"
-        },
-        {
-         "t": "li",
-         "x": ". eg. ulcerative colitis"
-        }
-       ],
-       "written": "Type II (Antibody-mediated) reactions:\nAutoimmune haemolytic anaemia, Graves' disease\nType Ill (Immune-complex mediated) reactions:\neg. SLE, rheumatoid arthritis\n. Type IV (Cell-mediated) reactions:\n. eg. ulcerative colitis"
-      },
-      {
-       "title": "Primary immunodeficiency = Inborn",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "© Defects of the Innate Immune System:",
-        "e Phagocytic cell defects",
-        ". Complement deficiencies"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Primary immunodeficiency = Inborn"
-        },
-        {
-         "t": "li",
-         "x": "© Defects of the Innate Immune System:"
-        },
-        {
-         "t": "li",
-         "x": "e Phagocytic cell defects"
-        },
-        {
-         "t": "li",
-         "x": ". Complement deficiencies"
-        }
-       ],
-       "written": "© Defects of the Innate Immune System:\ne Phagocytic cell defects\n. Complement deficiencies"
-      },
-      {
-       "title": "→ Increased susceptibility to Neisseria infections",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "© Defects of the Acquired Immune System:",
-        "e Bcell immunodeficiency (Antibody immunodeficiency)",
-        "e T cell immunodeficiency",
-        "e Combined T and B cell deficiency"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "→ Increased susceptibility to Neisseria infections"
-        },
-        {
-         "t": "li",
-         "x": "© Defects of the Acquired Immune System:"
-        },
-        {
-         "t": "li",
-         "x": "e Bcell immunodeficiency (Antibody immunodeficiency)"
-        },
-        {
-         "t": "li",
-         "x": "e T cell immunodeficiency"
-        },
-        {
-         "t": "li",
-         "x": "e Combined T and B cell deficiency"
-        }
-       ],
-       "written": "© Defects of the Acquired Immune System:\ne Bcell immunodeficiency (Antibody immunodeficiency)\ne T cell immunodeficiency\ne Combined T and B cell deficiency"
-      },
-      {
-       "title": "1Malnutrition→ leading cause of immunodeficiency worldwide",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "@ HIV"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "1Malnutrition→ leading cause of immunodeficiency worldwide"
-        },
-        {
-         "t": "li",
-         "x": "@ HIV"
-        }
-       ],
-       "written": "@ HIV"
-      },
-      {
-       "title": "4Chronic debilitating diseases→ Diabetes and renal failure",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "© Other causes as treatment with:",
-        "e X-ray",
-        "° Steroids"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "4Chronic debilitating diseases→ Diabetes and renal failure"
-        },
-        {
-         "t": "li",
-         "x": "© Other causes as treatment with:"
-        },
-        {
-         "t": "li",
-         "x": "e X-ray"
-        },
-        {
-         "t": "li",
-         "x": "° Steroids"
-        }
-       ],
-       "written": "© Other causes as treatment with:\ne X-ray\n° Steroids"
-      },
-      {
-       "title": "When to Suspect Immunodeficiency ?",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        ". Increased frequency of infections",
-        "Failure to clear infections rapidly despite adequate therapy",
-        "Dissemination of local infections to distant sites",
-        "Occurrence of opportunistic infections",
-        "Failure to thrive in infants and children",
-        "Development of tumours",
-        "IMMONITY"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "When to Suspect Immunodeficiency ?"
-        },
-        {
-         "t": "li",
-         "x": ". Increased frequency of infections"
-        },
-        {
-         "t": "li",
-         "x": "Failure to clear infections rapidly despite adequate therapy"
-        },
-        {
-         "t": "li",
-         "x": "Dissemination of local infections to distant sites"
-        },
-        {
-         "t": "li",
-         "x": "Occurrence of opportunistic infections"
-        },
-        {
-         "t": "li",
-         "x": "Failure to thrive in infants and children"
-        },
-        {
-         "t": "li",
-         "x": "Development of tumours"
-        },
-        {
-         "t": "li",
-         "x": "IMMONITY"
-        }
-       ],
-       "written": ". Increased frequency of infections\nFailure to clear infections rapidly despite adequate therapy\nDissemination of local infections to distant sites\nOccurrence of opportunistic infections\nFailure to thrive in infants and children\nDevelopment of tumours\nIMMONITY"
-      },
-      {
-       "title": "IMMUNODEFICIENCY",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "e Cytotoxic drugs",
-        ". Imm. suppressive drugs"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "IMMUNODEFICIENCY"
-        },
-        {
-         "t": "li",
-         "x": "e Cytotoxic drugs"
-        },
-        {
-         "t": "li",
-         "x": ". Imm. suppressive drugs"
-        }
-       ],
-       "written": "e Cytotoxic drugs\n. Imm. suppressive drugs"
-      },
-      {
-       "title": "Which of these cells reacts specifically to microbes & produces memory cells ?",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "B lymphocytes",
-        "Neutrophils"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Which of these cells reacts specifically to microbes & produces memory cells ?"
-        },
-        {
-         "t": "li",
-         "x": "B lymphocytes"
-        },
-        {
-         "t": "li",
-         "x": "Neutrophils"
-        }
-       ],
-       "written": "B lymphocytes\nNeutrophils"
-      },
-      {
-       "title": "globulins to protect her baby from the virus. Which type of immunity is this ?",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "Artificial active immunity",
-        "Natural active immunity"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "globulins to protect her baby from the virus. Which type of immunity is this ?"
-        },
-        {
-         "t": "li",
-         "x": "Artificial active immunity"
-        },
-        {
-         "t": "li",
-         "x": "Natural active immunity"
-        }
-       ],
-       "written": "Artificial active immunity\nNatural active immunity"
-      },
-      {
-       "title": "and hypotension. What is the underlying immune mechanism in this patient ?",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "Type | hypersensitivity",
-        "Type Ill hypersensitivity"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "and hypotension. What is the underlying immune mechanism in this patient ?"
-        },
-        {
-         "t": "li",
-         "x": "Type | hypersensitivity"
-        },
-        {
-         "t": "li",
-         "x": "Type Ill hypersensitivity"
-        }
-       ],
-       "written": "Type | hypersensitivity\nType Ill hypersensitivity"
-      },
-      {
-       "title": "Which immune response is most likely responsible ?",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "Humoral immunity",
-        "Type Ill hypersensitivity"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Which immune response is most likely responsible ?"
-        },
-        {
-         "t": "li",
-         "x": "Humoral immunity"
-        },
-        {
-         "t": "li",
-         "x": "Type Ill hypersensitivity"
-        }
-       ],
-       "written": "Humoral immunity\nType Ill hypersensitivity"
-      },
-      {
-       "title": "with its clinical example ?",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "Type | hypesensitivity - Rheumatoid arthritis",
-        "Type Il hypersensitivity - Graves' disease",
-        "Type Ill hypersensitivity - Atopic dermatitis",
-        "Type IV hypersensitivity - Anaphylaxis"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "with its clinical example ?"
-        },
-        {
-         "t": "li",
-         "x": "Type | hypesensitivity - Rheumatoid arthritis"
-        },
-        {
-         "t": "li",
-         "x": "Type Il hypersensitivity - Graves' disease"
-        },
-        {
-         "t": "li",
-         "x": "Type Ill hypersensitivity - Atopic dermatitis"
-        },
-        {
-         "t": "li",
-         "x": "Type IV hypersensitivity - Anaphylaxis"
-        }
-       ],
-       "written": "Type | hypesensitivity - Rheumatoid arthritis\nType Il hypersensitivity - Graves' disease\nType Ill hypersensitivity - Atopic dermatitis\nType IV hypersensitivity - Anaphylaxis"
-      },
-      {
-       "title": "expected to have a decreased number of which of these cells ?",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "Macrophages",
-        "Neutrophils"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "expected to have a decreased number of which of these cells ?"
-        },
-        {
-         "t": "li",
-         "x": "Macrophages"
-        },
-        {
-         "t": "li",
-         "x": "Neutrophils"
-        }
-       ],
-       "written": "Macrophages\nNeutrophils"
-      },
-      {
-       "title": "Which cells have NO role in combating tumors ?",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "Macrophages",
-        "Natural killer cells"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Which cells have NO role in combating tumors ?"
-        },
-        {
-         "t": "li",
-         "x": "Macrophages"
-        },
-        {
-         "t": "li",
-         "x": "Natural killer cells"
-        }
-       ],
-       "written": "Macrophages\nNatural killer cells"
-      },
-      {
-       "title": "Which of the following is NOT a mechanism of tumor-mediated immune evasion ?",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "Blocking the expression of co-stimulatory molecules",
-        "Lack of antigens on tumor cells",
-        "Lack of expression of MHC II on tumor cells",
-        "Localization of tumor in an inaccessible site to the immune system"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Which of the following is NOT a mechanism of tumor-mediated immune evasion ?"
-        },
-        {
-         "t": "li",
-         "x": "Blocking the expression of co-stimulatory molecules"
-        },
-        {
-         "t": "li",
-         "x": "Lack of antigens on tumor cells"
-        },
-        {
-         "t": "li",
-         "x": "Lack of expression of MHC II on tumor cells"
-        },
-        {
-         "t": "li",
-         "x": "Localization of tumor in an inaccessible site to the immune system"
-        }
-       ],
-       "written": "Blocking the expression of co-stimulatory molecules\nLack of antigens on tumor cells\nLack of expression of MHC II on tumor cells\nLocalization of tumor in an inaccessible site to the immune system"
-      },
-      {
-       "title": "Which term describes grafts between members of the same species ?",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "Allograft",
-        "Autograft"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Which term describes grafts between members of the same species ?"
-        },
-        {
-         "t": "li",
-         "x": "Allograft"
-        },
-        {
-         "t": "li",
-         "x": "Autograft"
-        }
-       ],
-       "written": "Allograft\nAutograft"
-      },
-      {
-       "title": "Graft-versus-host disease often follows transplantation of which organ ?",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "Bone marrow",
-        "Heart"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Graft-versus-host disease often follows transplantation of which organ ?"
-        },
-        {
-         "t": "li",
-         "x": "Bone marrow"
-        },
-        {
-         "t": "li",
-         "x": "Heart"
-        }
-       ],
-       "written": "Bone marrow\nHeart"
-      },
-      {
-       "title": "aGravesˈ disease",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "Myasthenia gravis"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "aGravesˈ disease"
-        },
-        {
-         "t": "li",
-         "x": "Myasthenia gravis"
-        }
-       ],
-       "written": "Myasthenia gravis"
-      },
-      {
-       "title": "Which term describes the normal immunological control of tumors ?",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "Immunological tolerance",
-        "Immune surveillance",
-        "Macrophages",
-        "Artificial passive immunity",
-        "Natural passive immunity",
-        "Type II hypersensitivity",
-        "Type IV hypersensitivity",
-        "Type | hypersensitivity",
-        "Type IV hypersensitivity",
-        "Eosinophils"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Which term describes the normal immunological control of tumors ?"
-        },
-        {
-         "t": "li",
-         "x": "Immunological tolerance"
-        },
-        {
-         "t": "li",
-         "x": "Immune surveillance"
-        },
-        {
-         "t": "li",
-         "x": "Macrophages"
-        },
-        {
-         "t": "li",
-         "x": "Artificial passive immunity"
-        },
-        {
-         "t": "li",
-         "x": "Natural passive immunity"
-        },
-        {
-         "t": "li",
-         "x": "Type II hypersensitivity"
-        },
-        {
-         "t": "li",
-         "x": "Type IV hypersensitivity"
-        },
-        {
-         "t": "li",
-         "x": "Type | hypersensitivity"
-        },
-        {
-         "t": "li",
-         "x": "Type IV hypersensitivity"
-        },
-        {
-         "t": "li",
-         "x": "Eosinophils"
-        },
-        {
-         "t": "li",
-         "x": "T cytotoxic cells"
-        },
-        {
-         "t": "li",
-         "x": "lsograft"
-        },
-        {
-         "t": "li",
-         "x": "Kidney"
-        },
-        {
-         "t": "li",
-         "x": "Insulin-dependent diabetes mellitus"
-        },
-        {
-         "t": "li",
-         "x": "systemic Lupus Erythematosus (SLE)"
-        },
-        {
-         "t": "li",
-         "x": "Tumor evasion"
-        },
-        {
-         "t": "li",
-         "x": "Superantigen recognition"
-        }
-       ],
-       "written": "Immunological tolerance\nImmune surveillance\nMacrophages\nArtificial passive immunity\nNatural passive immunity\nType II hypersensitivity\nType IV hypersensitivity\nType | hypersensitivity\nType IV hypersensitivity\nEosinophils\nT cytotoxic cells\nlsograft\nKidney\nInsulin-dependent diabetes mellitus\nsystemic Lupus Erythematosus (SLE)\nTumor evasion\nSuperantigen recognition"
-      },
-      {
-       "title": "8 : 13",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "Natural killer cells",
-        "Mast cells",
-        "Basophils",
-        "Xenograft",
-        "Lung"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "8 : 13"
-        },
-        {
-         "t": "li",
-         "x": "Natural killer cells"
-        },
-        {
-         "t": "li",
-         "x": "Mast cells"
-        },
-        {
-         "t": "li",
-         "x": "Basophils"
-        },
-        {
-         "t": "li",
-         "x": "Xenograft"
-        },
-        {
-         "t": "li",
-         "x": "Lung"
-        }
-       ],
-       "written": "Natural killer cells\nMast cells\nBasophils\nXenograft\nLung"
-      },
-      {
-       "title": "Answers",
-       "page": 3,
-       "pageImg": "pages/c813/p3.webp",
-       "points": [
-        "10\\a",
-        "Tid",
-        "12\\c"
-       ],
-       "blocks": [
-        {
-         "t": "h",
-         "x": "Answers"
-        },
-        {
-         "t": "li",
-         "x": "10\\a"
-        },
-        {
-         "t": "li",
-         "x": "Tid"
-        },
-        {
-         "t": "li",
-         "x": "12\\c"
-        }
-       ],
-       "written": "10\\a\nTid\n12\\c"
+       "q": "اذكر مؤشرات الشك في نقص المناعة.",
+       "ans": "Increased frequency of infections; failure to clear infections rapidly despite adequate therapy; dissemination of local infections to distant sites; occurrence of opportunistic infections; failure to thrive in infants and children; development of tumours.",
+       "written": "Increased frequency of infections; failure to clear infections rapidly despite adequate therapy; dissemination of local infections to distant sites; occurrence of opportunistic infections; failure to thrive in infants and children; development of tumours.",
+       "hy": false
       }
      ]
     }

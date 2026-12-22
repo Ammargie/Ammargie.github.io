@@ -1,5 +1,5 @@
 /* MARO offline shell — cache the app, keep it light. */
-var V = 'maro-crunch-v3';
+var V = 'maro-crunch-v4';
 var CORE = ['./', 'index.html', 'styles.css', 'app.js', 'data/crunch-data.js',
   'manifest.webmanifest', 'avatars.js', 'friends.js', 'icons/maro-180.png', 'icons/maro-192.png', 'icons/maro-512.png',
   'icons/maro-32.png', 'icons/favicon.ico'];
