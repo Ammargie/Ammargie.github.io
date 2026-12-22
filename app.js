@@ -198,8 +198,11 @@
     html += '<div class="reader">';
     html += '<div class="pagewrap' + (hidden ? ' covered' : '') + '" id="pagewrap">';
     if (s.pageImg) {
-      var hs = (s.hotspots || []).map(function (b, i) {
-        return '<button class="hot" style="left:' + b.x + '%;top:' + b.y + '%;width:' + b.w + '%;height:' + b.h + '%" data-hot="' + i + '" aria-label="سؤال"></button>';
+      var allHot = [];
+      pageSecs.forEach(function (x) { (x.hotspots || []).forEach(function (b) { allHot.push({ b: b, s: x }); }); });
+      var hs = allHot.map(function (o2, i) {
+        var b = o2.b;
+        return '<button class="hot" style="left:calc(' + b.x + '% - 10px);top:calc(' + b.y + '% - 13px);width:calc(' + b.w + '% + 20px);height:max(32px,calc(' + b.h + '% + 26px))" data-hot="' + i + '" aria-label="سؤال"></button>';
       }).join('');
       html += '<div class="pimgbox" id="pimgbox"><img class="pimg" src="' + esc(s.pageImg) + '" alt="page" decoding="async">' + hs + '</div>';
       html += '<div class="zoombar">' +
@@ -211,7 +214,7 @@
       html += '<div class="empty">مفيش صورة للصفحة دي.</div>';
     }
     html += '</div>';
-    var nhot = (s.hotspots || []).length;
+    var nhot = (allHot || []).length;
     if (nhot) html += '<div class="hothint">🟡 السطور الملوّلة فيها أسئلة — دوس على أي سطر ملوّن (' + nhot + ' على الصفحة دي)</div>';
     html += '<div class="pagebar"><span>صفحة ' + (s.page || '—') + '</span>' +
       '<span class="meta">' + (S.sec + 1) + ' / ' + pageSecs.length + ' جزئية في الصفحة</span></div>';
@@ -230,9 +233,11 @@
     html += '</div>';
     $('#paneContent').innerHTML = html;
     $$('#paneContent [data-hot]').forEach(function (el) {
-      el.addEventListener('click', function () {
-        var bx = (s.hotspots || [])[+el.dataset.hot];
-        if (bx) showHot(s);
+      el.addEventListener('pointerdown', function (e) { el.classList.add('tap'); setTimeout(function () { el.classList.remove('tap'); }, 220); }, { passive: true });
+      el.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var o3 = (allHot || [])[+el.dataset.hot];
+        if (o3 && o3.s) showHot(o3.s);
       });
     });
     $$('#paneContent [data-sec]').forEach(function (el) {

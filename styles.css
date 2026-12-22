@@ -314,13 +314,15 @@ mark{background:var(--goldsoft);color:var(--gold2);padding:0 3px;border-radius:4
 .pwrap{position:relative;display:block;margin:0 0 12px}
 .pwrap.covered .pimg{filter:blur(9px)}
 .pwrap .pzoomlink{position:absolute;inset-inline-end:8px;top:8px;font-size:10px;color:var(--ink2);background:color-mix(in srgb,var(--bg) 80%,transparent);border:1px solid var(--line);border-radius:99px;padding:2px 8px;text-decoration:none}
-.hot{position:absolute;padding:0;border:0;border-radius:3px;cursor:pointer;background:rgba(255,214,10,.55);mix-blend-mode:multiply;box-shadow:0 0 0 1.5px rgba(240,160,0,.9),0 0 6px rgba(255,196,0,.45);transition:background .15s,box-shadow .15s;min-height:9px}.hot::after{content:'';position:absolute;inset-inline-start:-2px;top:-2px;width:6px;height:6px;border-radius:50%;background:#f0a000;box-shadow:0 0 0 2px rgba(255,255,255,.6)}.hot:hover,.hot:active{background:rgba(255,196,0,.75)}
-.hot:hover{background:rgba(214,178,92,.6)}
+.hot{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;border-radius:6px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:3}
+.hot::after{content:'';position:absolute;left:10px;right:10px;top:13px;bottom:13px;border-radius:3px;background:rgba(255,214,10,.55);mix-blend-mode:multiply;box-shadow:0 0 0 1.5px rgba(240,160,0,.9),0 0 6px rgba(255,196,0,.45)}
+.hot::before{content:'';position:absolute;left:6px;top:11px;width:7px;height:7px;border-radius:50%;background:#f0a000;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+.hot:active::after,.hot.tap::after{background:rgba(255,170,0,.85)}
 .blocks.covered,.arexplain.covered{filter:blur(6px);user-select:none}
 .hidebar{display:flex;gap:8px;margin-bottom:10px}
 .hidebar .btn{flex:1;font-size:12.5px;padding:9px 8px}
-.hotpop{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
-.hotcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;max-width:520px;width:100%;max-height:80vh;overflow:auto;box-shadow:var(--shadow)}
+.hotpop{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.hotcard{background:var(--card);border:1px solid var(--gold);border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));max-width:560px;width:100%;max-height:64vh;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
 .hotq{font-size:15px;font-weight:700;margin-bottom:10px}
 .hotclose{margin-top:10px;width:100%}
 
