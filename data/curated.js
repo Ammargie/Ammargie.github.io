@@ -10,7 +10,7 @@ window.CURATED = {
     page: 1,
     sections: [
       {
-        id: 'c17s1-innate-vs-acquired',
+        id: 'c17s1-innate-vs-acquired', hot: ['Since birth', 'After infection', 'Depends on:'],
         title: 'Innate vs Acquired (Adaptive) Immunity',
         src: [
           'Innate: since birth — immediately at the beginning of infection — non-specific (in all individuals, against all M.O. without previous exposure) — less efficient — does not increase with repeated exposure (absent memory).',
@@ -24,7 +24,7 @@ window.CURATED = {
         ans: 'Innate: since birth, immediate, non-specific, less efficient, no memory — granulocytes, monocytes/macrophages, NK cells. Acquired: after infection, delayed, specific, more efficient, improves with each exposure (memory cells), lifelong protection — T and B lymphocytes.'
       },
       {
-        id: 'c17s1-t-vs-b',
+        id: 'c17s1-t-vs-b', hot: ['Both are produced in bone marrow', 'T lymphocytes'],
         title: 'T lymphocytes vs B lymphocytes',
         src: [
           'Both are produced in bone marrow.',
@@ -37,7 +37,7 @@ window.CURATED = {
         ans: 'Both produced in bone marrow. T lymphocytes mature in thymus (75% of PBLs, Th/Tc ratio 2:1). B lymphocytes mature in bone marrow (10% of PBLs).'
       },
       {
-        id: 'c17s1-lymphoid-organs',
+        id: 'c17s1-lymphoid-organs', hot: ['The Lymphoid Organs', 'Primary (Central)', 'Secondary (Peripheral)'],
         title: 'The Lymphoid Organs',
         src: [
           'Primary (Central) Lymphoid Organs — main function: site of lymphocyte maturation — organs: bone marrow (B-cell maturation), thymus (T-cell maturation).',
@@ -49,7 +49,7 @@ window.CURATED = {
         ans: 'Primary (central): bone marrow (B-cell maturation) and thymus (T-cell maturation) — site of lymphocyte maturation. Secondary (peripheral): spleen, lymph nodes, MALT — site where lymphocytes meet Ag and become activated.'
       },
       {
-        id: 'c17s1-clonal-selection',
+        id: 'c17s1-clonal-selection', hot: ['Clonal Selection Theory', 'Every naive lymphocyte carries'],
         title: 'Clonal Selection Theory',
         src: [
           'Every naive lymphocyte carries receptors of single specificity.',
@@ -61,7 +61,7 @@ window.CURATED = {
         ans: 'Every naive lymphocyte carries receptors of single specificity; only lymphocytes recognizing a specific Ag are selected to proliferate, forming clones of identical effector cells that respond to the same antigen.'
       },
       {
-        id: 'c17s1-nk',
+        id: 'c17s1-nk', hot: ['Natural killer', 'Functions:'],
         title: 'Cellular defence factors — Natural Killer cells',
         src: [
           'Natural killer: large granular lymphocytes — 15% of peripheral blood lymphocytes.',
@@ -73,7 +73,7 @@ window.CURATED = {
         ans: 'Large granular lymphocytes, 15% of peripheral blood lymphocytes. Functions: non-specific killing of tumour cells & virus-infected cells; secrete cytokines as interferon-γ.'
       },
       {
-        id: 'c17s1-eos-baso',
+        id: 'c17s1-eos-baso', hot: ['Eosinophils', 'Basophils'],
         title: 'Cellular defence factors — Eosinophils, Basophils & mast cells',
         src: [
           'Eosinophils: functions — kill helminths (too large to be phagocytosed) by releasing toxic contents; play important role in allergic reactions.',
@@ -85,7 +85,7 @@ window.CURATED = {
         ans: 'Eosinophils kill helminths (too large to be phagocytosed) by releasing toxic contents and play an important role in allergic reactions. Basophils (in blood) & mast cells (in tissues) possess granules containing histamine, contribute to inflammation and have an important role in allergy.'
       },
       {
-        id: 'c17s1-phagocytes',
+        id: 'c17s1-phagocytes', hot: ['Phagocytes', 'Steps of Phagocytosis'],
         title: 'Cellular defence factors — Phagocytes & steps of phagocytosis',
         src: [
           'Main phagocytic cells: neutrophils, dendritic cells, monocytes/macrophages.',
@@ -99,7 +99,7 @@ window.CURATED = {
         ans: 'Steps: migration (chemotaxis), attachment, engulfment (phagosome → phagolysosome) and killing (O2-dependent respiratory burst and O2-independent lysosomal enzymes). Opsonization: attachment helped by antibody, complement or other molecules (e.g. CRP); the helping substances are opsonins.'
       },
       {
-        id: 'c17s1-inflammation',
+        id: 'c17s1-inflammation', hot: ['Inflammation', 'Events that occur during inflammation'],
         title: 'Inflammation',
         src: [
           'It is a protective response triggered by infection or tissue injury.',
@@ -111,7 +111,7 @@ window.CURATED = {
         ans: 'A protective response triggered by infection or tissue injury. Events: vasodilation, increased vascular permeability, migration of leucocytes from blood stream into inflamed tissues.'
       },
       {
-        id: 'c17s1-antigen',
+        id: 'c17s1-antigen', hot: ['Antigen or Immunogen', 'Substance that can stimulate'],
         title: 'Antigen or Immunogen',
         src: [
           'Substance that can stimulate immune system to produce an acquired immune response & can react specifically with product of this response.'
@@ -122,7 +122,7 @@ window.CURATED = {
         ans: 'A substance that can stimulate the immune system to produce an acquired immune response & can react specifically with the product of this response.'
       },
       {
-        id: 'c17s1-epitopes',
+        id: 'c17s1-epitopes', hot: ['Antigenic Determinants or Epitopes', 'Hapten'],
         title: 'Antigenic Determinants or Epitopes & Hapten',
         src: [
           'Antigenic determinants: very small — determine specificity of antigen — one antigen may contain multiple epitopes — Ags sharing common epitopes → cross-reactive (heterophil) antigens.',
@@ -134,7 +134,7 @@ window.CURATED = {
         ans: 'Epitope: very small, determines specificity of antigen; one antigen may contain multiple epitopes; Ags sharing common epitopes are cross-reactive (heterophil) antigens. Hapten: low molecular weight Ag, incapable of inducing an immune response alone; when coupled with a carrier molecule (protein) it acts as an immunogen (e.g. penicillin).'
       },
       {
-        id: 'c17s1-immunogenicity',
+        id: 'c17s1-immunogenicity', hot: ['Factors Affecting Immunogenicity', 'Molecular Size', 'Adjuvants'],
         title: 'Factors Affecting Immunogenicity',
         src: [
           '1. Foreignness. 2. Molecular Size — the larger the molecule, the stronger the antigenicity (exceptions: insulin is small molecule → immunogenic; carbon particles are large → non-immunogenic).',
@@ -147,7 +147,7 @@ window.CURATED = {
         ans: 'Foreignness; molecular size (larger = stronger, with exceptions); chemical nature (more complex = more immunogenic, proteins most potent); route of administration (S.C. & I.M. best); dosage (optimum dose; very low or very high → tolerance); adjuvants (non-specific potentiators).'
       },
       {
-        id: 'c17s1-barriers',
+        id: 'c17s1-barriers', hot: ['Mechanical Barriers', 'Normal bacterial flora'],
         title: 'Innate immunity — Mechanical barriers & normal bacterial flora',
         src: [
           'Intact skin & mucous membranes — barriers to microbial entry.',
@@ -160,7 +160,7 @@ window.CURATED = {
         ans: 'Intact skin & mucous membranes; mucus & ciliary action; protective reflexes (blinking, sneezing, coughing); body fluids (saliva, tears, urine); antimicrobial substances in secretions (lactic acid in sweat, sebum & lysozyme, gastric & vaginal acidity). Normal flora compete with pathogens for nutrients and produce bacteriocins & acids that destroy pathogens.'
       },
       {
-        id: 'c17s1-soluble',
+        id: 'c17s1-soluble', hot: ['Soluble defence factors', 'Interferons', 'Acute phase proteins'],
         title: 'Innate immunity — Soluble defence factors',
         src: [
           '1. Lysozyme: destroys peptidoglycan (P.G.) of bacterial cell wall.',
@@ -174,7 +174,7 @@ window.CURATED = {
         ans: 'Lysozyme (destroys peptidoglycan of bacterial cell wall), complement, interferons and acute phase proteins. Type I (α & β) is secreted by virus-infected cells and is part of innate immunity; type II (γ) is secreted mainly by T-cells and is part of the acquired immune response.'
       },
       {
-        id: 'c17s1-tcell',
+        id: 'c17s1-tcell', hot: ['T CELL-MEDIATED IMMUNITY', 'T cell surface receptors'],
         title: 'T cell-mediated immunity — functions & surface receptors',
         src: [
           'Functions of T cells: destruction of intracellular pathogens; helping other immune cells.',

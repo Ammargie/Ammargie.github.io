@@ -310,3 +310,24 @@ mark{background:var(--goldsoft);color:var(--gold2);padding:0 3px;border-radius:4
 
 .pzoom{display:block;position:relative;text-decoration:none}
 .pzoomhint{position:absolute;inset-inline-end:8px;bottom:18px;font-size:10px;color:var(--ink2);background:color-mix(in srgb,var(--bg) 80%,transparent);border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+
+.pwrap{position:relative;display:block;margin:0 0 12px}
+.pwrap.covered .pimg{filter:blur(9px)}
+.pwrap .pzoomlink{position:absolute;inset-inline-end:8px;top:8px;font-size:10px;color:var(--ink2);background:color-mix(in srgb,var(--bg) 80%,transparent);border:1px solid var(--line);border-radius:99px;padding:2px 8px;text-decoration:none}
+.hot{position:absolute;padding:0;border:0;border-radius:3px;background:rgba(214,178,92,.34);box-shadow:0 0 0 1px rgba(214,178,92,.55) inset;cursor:pointer;transition:background .15s}
+.hot:hover{background:rgba(214,178,92,.6)}
+.blocks.covered,.arexplain.covered{filter:blur(6px);user-select:none}
+.hidebar{display:flex;gap:8px;margin-bottom:10px}
+.hidebar .btn{flex:1;font-size:12.5px;padding:9px 8px}
+.hotpop{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.hotcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;max-width:520px;width:100%;max-height:80vh;overflow:auto;box-shadow:var(--shadow)}
+.hotq{font-size:15px;font-weight:700;margin-bottom:10px}
+.hotclose{margin-top:10px;width:100%}
+
+#kara{position:relative}
+#kara .w{transition:color .12s ease,background .12s ease}
+#kara .w.on{color:var(--gold2);background:rgba(214,178,92,.18);border-radius:3px}
+#kara .w.next{outline:1px dashed var(--gold);border-radius:3px}
+.karameter{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin:0 0 8px}
+.karameter .karabar{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.karameter .karabar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .2s ease}

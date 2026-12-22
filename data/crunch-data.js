@@ -10,6 +10,26 @@ window.CRUNCH = {
      "title": "Sheet 1 — CH 1–7",
      "sections": [
       {
+       "hotspots": [
+        {
+         "x": 3.457,
+         "y": 15.765,
+         "w": 3.43,
+         "h": 1.18
+        },
+        {
+         "x": 18.508,
+         "y": 15.765,
+         "w": 4.285,
+         "h": 1.18
+        },
+        {
+         "x": 3.457,
+         "y": 24.786,
+         "w": 3.992,
+         "h": 1.18
+        }
+       ],
        "id": "c17s1-innate-vs-acquired",
        "title": "Innate vs Acquired (Adaptive) Immunity",
        "page": 1,
@@ -56,6 +76,20 @@ window.CRUNCH = {
        "hy": false
       },
       {
+       "hotspots": [
+        {
+         "x": 14.446,
+         "y": 32.033,
+         "w": 9.99,
+         "h": 1.183
+        },
+        {
+         "x": 18.508,
+         "y": 25.965,
+         "w": 5.287,
+         "h": 1.098
+        }
+       ],
        "id": "c17s1-t-vs-b",
        "title": "T lymphocytes vs B lymphocytes",
        "page": 1,
@@ -96,6 +130,26 @@ window.CRUNCH = {
        "hy": false
       },
       {
+       "hotspots": [
+        {
+         "x": 4.485,
+         "y": 37.073,
+         "w": 8.899,
+         "h": 1.905
+        },
+        {
+         "x": 5.918,
+         "y": 42.241,
+         "w": 4.58,
+         "h": 1.083
+        },
+        {
+         "x": 5.184,
+         "y": 45.456,
+         "w": 6.047,
+         "h": 1.083
+        }
+       ],
        "id": "c17s1-lymphoid-organs",
        "title": "The Lymphoid Organs",
        "page": 1,
@@ -130,6 +184,20 @@ window.CRUNCH = {
        "hy": false
       },
       {
+       "hotspots": [
+        {
+         "x": 4.423,
+         "y": 49.531,
+         "w": 10.184,
+         "h": 1.905
+        },
+        {
+         "x": 4.888,
+         "y": 51.702,
+         "w": 21.984,
+         "h": 1.573
+        }
+       ],
        "id": "c17s1-clonal-selection",
        "title": "Clonal Selection Theory",
        "page": 1,
@@ -164,6 +232,20 @@ window.CRUNCH = {
        "hy": false
       },
       {
+       "hotspots": [
+        {
+         "x": 3.457,
+         "y": 28.212,
+         "w": 7.546,
+         "h": 1.099
+        },
+        {
+         "x": 38.38,
+         "y": 17.674,
+         "w": 4.738,
+         "h": 1.705
+        }
+       ],
        "id": "c17s1-nk",
        "title": "Cellular defence factors — Natural Killer cells",
        "page": 1,
@@ -198,6 +280,20 @@ window.CRUNCH = {
        "hy": false
       },
       {
+       "hotspots": [
+        {
+         "x": 3.457,
+         "y": 25.965,
+         "w": 14.504,
+         "h": 1.099
+        },
+        {
+         "x": 3.457,
+         "y": 25.965,
+         "w": 14.504,
+         "h": 1.099
+        }
+       ],
        "id": "c17s1-eos-baso",
        "title": "Cellular defence factors — Eosinophils, Basophils & mast cells",
        "page": 1,
@@ -232,6 +328,20 @@ window.CRUNCH = {
        "hy": false
       },
       {
+       "hotspots": [
+        {
+         "x": 37.189,
+         "y": 34.093,
+         "w": 5.371,
+         "h": 1.724
+        },
+        {
+         "x": 38.38,
+         "y": 38.341,
+         "w": 9.561,
+         "h": 1.63
+        }
+       ],
        "id": "c17s1-phagocytes",
        "title": "Cellular defence factors — Phagocytes & steps of phagocytosis",
        "page": 1,
@@ -278,6 +388,20 @@ window.CRUNCH = {
        "hy": false
       },
       {
+       "hotspots": [
+        {
+         "x": 38.38,
+         "y": 31.137,
+         "w": 17.97,
+         "h": 1.663
+        },
+        {
+         "x": 37.189,
+         "y": 79.419,
+         "w": 16.862,
+         "h": 1.698
+        }
+       ],
        "id": "c17s1-inflammation",
        "title": "Inflammation",
        "page": 1,
@@ -312,6 +436,20 @@ window.CRUNCH = {
        "hy": false
       },
       {
+       "hotspots": [
+        {
+         "x": 35.063,
+         "y": 89.737,
+         "w": 9.494,
+         "h": 1.564
+        },
+        {
+         "x": 36.179,
+         "y": 91.31,
+         "w": 29.454,
+         "h": 1.63
+        }
+       ],
        "id": "c17s1-antigen",
        "title": "Antigen or Immunogen",
        "page": 1,
@@ -340,6 +478,20 @@ window.CRUNCH = {
        "hy": false
       },
       {
+       "hotspots": [
+        {
+         "x": 67.313,
+         "y": 11.594,
+         "w": 14.224,
+         "h": 1.564
+        },
+        {
+         "x": 67.313,
+         "y": 19.98,
+         "w": 3.579,
+         "h": 1.564
+        }
+       ],
        "id": "c17s1-epitopes",
        "title": "Antigenic Determinants or Epitopes & Hapten",
        "page": 1,
@@ -374,6 +526,26 @@ window.CRUNCH = {
        "hy": false
       },
       {
+       "hotspots": [
+        {
+         "x": 69.313,
+         "y": 26.909,
+         "w": 14.324,
+         "h": 1.905
+        },
+        {
+         "x": 69.491,
+         "y": 30.494,
+         "w": 5.961,
+         "h": 1.724
+        },
+        {
+         "x": 69.491,
+         "y": 50.165,
+         "w": 4.855,
+         "h": 1.724
+        }
+       ],
        "id": "c17s1-immunogenicity",
        "title": "Factors Affecting Immunogenicity",
        "page": 1,
@@ -414,6 +586,20 @@ window.CRUNCH = {
        "hy": false
       },
       {
+       "hotspots": [
+        {
+         "x": 4.516,
+         "y": 62.684,
+         "w": 17.697,
+         "h": 1.905
+        },
+        {
+         "x": 4.485,
+         "y": 75.423,
+         "w": 9.323,
+         "h": 1.905
+        }
+       ],
        "id": "c17s1-barriers",
        "title": "Innate immunity — Mechanical barriers & normal bacterial flora",
        "page": 1,
@@ -454,6 +640,26 @@ window.CRUNCH = {
        "hy": false
       },
       {
+       "hotspots": [
+        {
+         "x": 4.485,
+         "y": 80.784,
+         "w": 10.103,
+         "h": 1.905
+        },
+        {
+         "x": 4.998,
+         "y": 85.795,
+         "w": 4.894,
+         "h": 1.724
+        },
+        {
+         "x": 4.998,
+         "y": 90.823,
+         "w": 23.753,
+         "h": 1.724
+        }
+       ],
        "id": "c17s1-soluble",
        "title": "Innate immunity — Soluble defence factors",
        "page": 1,
@@ -500,6 +706,20 @@ window.CRUNCH = {
        "hy": false
       },
       {
+       "hotspots": [
+        {
+         "x": 75.153,
+         "y": 57.395,
+         "w": 19.228,
+         "h": 2.275
+        },
+        {
+         "x": 69.313,
+         "y": 64.451,
+         "w": 10.151,
+         "h": 1.905
+        }
+       ],
        "id": "c17s1-tcell",
        "title": "T cell-mediated immunity — functions & surface receptors",
        "page": 1,
@@ -5552,222 +5772,222 @@ window.CRUNCH = {
  "practical": {
   "title": "Practical — Immunity",
   "categories": [
-   "Antigen–Antibody"
+   "Practical"
   ],
   "cards": [
    {
     "id": "prac-2",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "1. Specificity:",
     "back": "' Unknown antigen can be identified using a known antibody » Unknown antibody can be identified using a known antigen",
     "hy": false
    },
    {
     "id": "prac-3",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "2. Physical State of Antigen:",
     "back": "Determines the Type of Reaction:\ne Soluble antigens react with their specific antibodies to produce precipitation.\ne Particulate antigens (e.g., bacterial cells) react with their specific antibodies to produce agglutination.\nExample:\n° Antibodies against pneumococcal capsule produce precipitation when reacting with the purified soluble capsular\nantigen (soluble antigen) but produce agglutination when reacting with encapsulated pneumococci (particulate antigen).",
     "hy": false
    },
    {
     "id": "prac-5",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Precipitation",
     "back": "Occurs when a soluble antigen reacts with its specific antibody\nApplications (Agar gel diffusion):\nSoluble antigen & antibody diffuse through agar and form\nvisible precipitates (line or ring) where they meet in optimal\nproportions.\n° Agar gel diffusion can be performed in two ways:\nDouble immunodiffusion\nElek's Test:\nElek's test is an example of double immunodiffusion\nused to demonstrate toxin production by\ncorynebacterium diphtheriae\noA positive test is indicated by the appearance of",
     "hy": false
    },
    {
     "id": "prac-7",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Agglutination",
     "back": "IMMONITY PRACTICAL",
     "hy": false
    },
    {
     "id": "prac-9",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Reactions Accompanied by Visible Phenomena",
     "back": "Passive agglutination converts a precipitation reaction into an\nagglutination reaction by coating a known soluble antigen or\nantibody onto latex particles.\nThis converts soluble reactant into a particulate form, allowing\nthe reaction to be detected as visible agglutination.\nApplications:\n. Passive agglutination can be used to detect either unknown\nantigens or unknown antibodies\n© Detection of Unknown Antigens\n© C-reactive protein (CRP)\n@ Human chorionic gonadotropin (HCG)\n(Pregnancy test)",
     "hy": false
    },
    {
     "id": "prac-11",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Passive Agglutination",
     "back": "the ASO antibody titer",
     "hy": false
    },
    {
     "id": "prac-13",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "1. Reactions Accompanied by Visible Phenomena:",
     "back": "The resulting antigen-antibody complexes can be seen either by the naked eye or under the microscope.\nExamples:\nPrecipitation\nCoombs' (Antiglobulin) Test",
     "hy": false
    },
    {
     "id": "prac-14",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "2. Serological Tests Using Labelled Reagents:",
     "back": ". Examples:\nImmunofluorescent Techniques",
     "hy": false
    },
    {
     "id": "prac-16",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Coombs’ (Antiglobulin) Test",
     "back": "Some ABS to RBC antigens bind to\nsurface of RBCs without causing visible\nagglutination.\nCoombs' (antiglobulin) test detects these\nnon-agglutinating antibodies by adding\nanti-human globulin (AHG), which\nbridges the antibodies attached to the\nRBCs, producing visible agglutination.\nCoombs' test is performed in two ways:",
     "hy": false
    },
    {
     "id": "prac-17",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Direct Coombs' Test",
     "back": "Detects:\ne Non-agglutinating Abs already attached to patient's RBCs\n. Applications:\n. Haemolytic disease of newborn (erythroblastosis fetalis)\n. Autoimmune haemolytic anaemia\nPrinciple:\n° The patient's RBCs are washed & mixed with anti-human\nglobulin (AHG).\n. If RBCs are coated with Abs, visible agglutination occurs",
     "hy": false
    },
    {
     "id": "prac-18",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Indirect Coombs' Test",
     "back": ". Detects:\ne Free (circulating) non-agglutinating antibodies in\npatient's serum.\n+ Applications:\n. Detection of anti-Rh antibodies in Rh-negative mothers\ne Pre-transfusion antibody screening\n. Principle:\n. Patient's serum is incubated with Group O Rh +ve RBCs\nIf anti-Rh antibodies are present, they bind to Rh+ve RBCs\ne After washing, anti-human globulin (AHG) is added.\ne Visible agglutination indicates presence of circulating Abs\nAgglutination",
     "hy": false
    },
    {
     "id": "prac-20",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Flocculation",
     "back": "Flocculation is an antigen-antibody reaction that occurs when\nthe antigen is present as a small insoluble particulate antigen,\nresulting in the formation of visible aggregates.\n. Applications:\n° The serological diagnosis of syphilis\nVenereal Disease Research Laboratory (VDRL) test\nAslide flocculation test\nThe antigen used is water-insoluble cardiolipin\naA positive reaction is indicated by the appearance of\nmicroscopic aggregates\nRapid Plasma Reagin (RPR) test\n. A modification of the VDRL test.",
     "hy": false
    },
    {
     "id": "prac-27",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "VDRL",
     "back": "RPR\nImmunofluorescence uses fluorescent-labelled antibodies to detect antigens or antibodies.\nA positive reaction is visualized as fluorescence using a fluorescence microscope.\n. Two techniques are used:\nDirect Immunofluorescence\nIndirect Immunofluorescence\nDirect Immunofiuorescence\nUsed to detect an unknown antigen using a specific fluorescent-labelled antibody\nIf the antigen is present, the labelled antibody binds directly to it and fluorescence is observed\n. Example: Detection of rabies virus antigen\nIndirect Immunofiuorescence\nUsed to detect unknown antibodies in the patient's serum using a known antigen.",
     "hy": false
    },
    {
     "id": "prac-29",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Immunofluorescent Techniques",
     "back": "Detects\nFluorescent-labelled reagent\nUnknown antigen\nSpecific antibody\nUnknown antibody\nAnti-human globulin\nDetection of toxin production by C. diptheriae\nQuantitation of serum immunoglobulins\nBlood grouping Serotyping Monospot test\nWidal test Brucella agglutination test showing zone phenomenon\nSerological diagnosis of syphilis\nserological diagnosis of syphilis",
     "hy": false
    },
    {
     "id": "prac-32",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Enzyme-Linked Immunosorbent Assay (ELISA)",
     "back": "ELISA is a highly sensitive and specific immunological technique used for the detection & quantitation of\nantigens or antibodies.\nln ELISA, an enzyme-labelled antibody (or enzyme-labelled anti-human globulin) is used to detect the\nantigen-antibody reaction.\n. Addition ofa colourless substrate produces a coloured product in the presence of the enzyme.\nThe intensity of the colour is proportional to the amount of antigen or antibody present in the sample\nELISA plate showing positive and\nnegative reactions.\nThe intensity of colour is proportional\nto the concentration of antigen or\nantibody in the sample.\nTwo common ELISA methods are used:",
     "hy": false
    },
    {
     "id": "prac-35",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Indirect Coombs' test",
     "back": "Detects\nNon-agglutinating antibodies attached to RBCs\nFree antibodies in serum\nSample\nPatient's RBCs\nPatient's serum\nHaemolytic disease of the newborn\nAnti-Rh antibody detection\nClinical Use\nAutoimmune haemolytic anaemia\nPre-transfusion antibody screening",
     "hy": false
    },
    {
     "id": "prac-38",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Latex Particle Coated With",
     "back": "CRP test\nCRP antigen\nAnti-CRP antibody\nPregnancy test\nhCG antigen\nAnti-HCG antibody\nASO test\nASO antibodies\nStreptolysin O antigen",
     "hy": false
    },
    {
     "id": "prac-40",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Western Blot (Immunoblot)",
     "back": "It is a highly specific immunological technique used to detect specific antibodies against individual proteins.\nItis commonly used to confirm human immunodeficiency virus (HIV) infection in patients who have a\npositive ELISA test.\n. Principle:\n° Viral proteins are immobilized on a membrane.\ne If anti-HIV antibodies are present in the patient's serum, they bind to their corresponding viral proteins.\ne An enzyme-labelled anti-human globulin is then added.\n° Following addition of the substrate, coloured bands appear, indicating the presence of antibodies\nagainst specific HIV proteins\n. Positive Result:\ne Appearance of coloured bands on the membrane\n. Example:",
     "hy": false
    },
    {
     "id": "prac-44",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Define Agglutination and state its primary requirement.",
     "back": "Agglutination is an antigen-antibody reaction detected by the clumping of the antigen.\nThe primary requirement is that the antigen must be cellular or particulate.",
     "hy": false
    },
    {
     "id": "prac-47",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Slide agglutination",
     "back": "Qualitative test\n. Used to detect the presence of an\nunknown cellular or particulate\nPurpose/\nuse\nantigen using known antibodies\n. e.g., Serotyping or Blood\ngrouping",
     "hy": false
    },
    {
     "id": "prac-49",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "diagnosing active infection.",
     "back": "The Tube Agglutination: is used to measure the level of antibodies to particulate anti-\ngens (serological diagnosis) by testing serial dilutions of the patient's serum.\n+The antibody titer: is the highest serum dilution (lowest concentration) showing a\npositive reaction (agglutination).\nRising Ab Titer is confirmed by testing two serum samples separated by a 7-10 day in-\nterval; a rising antibody titer of four folds or more indicates that the antibody response\nis increasing (active infection).",
     "hy": false
    },
    {
     "id": "prac-50",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Discuss the Zone Phenomenon in agglutination reactions.",
     "back": "The Zone Phenomenon describes the requirement for optimal proportions between\nthe antigen (Ag) and antibody (Ab) for an observable Ag-Ab reaction to occur.",
     "hy": false
    },
    {
     "id": "prac-53",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "soluble known antigen.",
     "back": "This is achieved by coating the soluble known reactant (either Ag or Ab) onto inert\nparticles, such as Latex particles or RBCs (Passive Hemagglutination). Once coated,\nthe known reactant becomes particulate (instead of soluble), and the reaction\nbecomes Agglutination.\nExamples using soluble known antigen coated on latex include the pregnancy test and\nthe CRP (C-reactive protein) test.",
     "hy": false
    },
    {
     "id": "prac-55",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "examples of non-agglutinating antibodies detected.",
     "back": "The Coomb's test is used to detect non-agglutinating antibodies (antibodies that only\nhave one functioning antigen binding site).\nIt uses anti-human globulin to detect these antibodies.\nThe Direct Coomb's Test detects non-agglutinating antibodies already attached\nto RBCs (e,g., in newborns with erythroblastosis fetalis), Patients with haemolytic\nanaemia\nThe Indirect Coomb's Test detects non-agglutinating antibodies in the serum (e.g., to\ndetect anti-Rh antibodies in an Rh-negative mother).",
     "hy": false
    },
    {
     "id": "prac-57",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "the visual detection method for RPR.",
     "back": "Both VDRL and RPR are Flocculation tests used for syphilis screening.\nFlocculation involves small insoluble particulate antigen reacting with antibody.\nThe VDRL test result is typically seen by microscope.\nThe RPR test, finely divided carbon particles are added to the reaction, which makes\nthe result visible to the naked eye.",
     "hy": false
    },
    {
     "id": "prac-58",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Tube agglutination",
     "back": "Quantitative test\n+ Used to measure the level of unknown\nantibodies (e.g., Widal test) in serum\nusing known cellular or particulate\nantigen, leading to the determination\nof the antibody titer.\nIMMONITY PRACTICAL",
     "hy": false
    },
    {
     "id": "prac-60",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "their principle and specific use.",
     "back": "Elek''s Test (Double Immunodiffusion):\n+ This test detects the toxigenicity of C. diphtheriae.\ne Itis a double diffusion precipitation test where soluble antigen reacts with antibody.\nSingle Radial Immunodiffusion (SRID):\n+ The principle is that soluble antigen reacts with antibody.\ne The interpretation is based on the diameter of the precipitation ring, which is\nproportional to the concentration of the antigen (Ag) in the sample.\nIt is used for the quantitation of immunoglobulins.",
     "hy": false
    },
    {
     "id": "prac-62",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "application and methodology of Direct IF.",
     "back": "The general principle of IF is that a Fluorescent substance (e.g., Fluorescein\nisothiocyanate) is attached to a known antibody.",
     "hy": false
    },
    {
     "id": "prac-63",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "• Seen by a fluorescence microscope using UV light, where fluorescence → positive",
     "back": "reaction.\nDirect IF detects an unknown antigen (Ag) (e.g., in tissue) by adding a labeled known\nantibody. It is used for the detection of unknown antigens, such as viruses,",
     "hy": false
    },
    {
     "id": "prac-64",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "Describe the steps, labeled reagent, and application of Indirect IF.",
     "back": "Indirect IF detects unknown antibodies (Ab) in serum, serving as an indirect diagnosis\nof disease.\nA known antigen is bound to a slide.\nThe serum (containing the unknown Ab) is added.\nA labeled anti-human globulin (anti-Ab) is added. The label used is a fluorescent\nsubstance, and the resulting\nFluorescence indicates the presence of the unknown antibody.",
     "hy": false
    },
    {
     "id": "prac-66",
-    "cat": "Antigen–Antibody",
+    "cat": "Practical",
     "front": "of the Indirect ELISA method.",
     "back": "ELISA (Enzyme-Linked Immunosorbent Assay) is a very sensitive and very specific\ntest used to detect Ag or Ab.\n+ The label used is an enzyme (e.g., alkaline phosphatase), which is conjugated to\nthe Ag or Ab. The enzyme acts on a colourless substrate to produce a colored\nproduct.\n. The color intensity (measured by spectrophotometer) is proportional to the\namount of Ag or Ab, making the test quantitative.\n¢ The overall goal of the Indirect ELISA method is the detection and quantitation of\nunknown antibodies in serum.",
     "hy": false

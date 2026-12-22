@@ -191,23 +191,38 @@
     setHash();
 
     /* content pane */
+    var sid0 = s.id || key;
+    var hidden = !!(S.hide && S.hide[sid0]);
     var html = '';
     if (s.pageImg) {
-      html += '<a class=pzoom href="' + esc(s.pageImg) + '" target=_blank rel=noopener><img class=pimg src="' + esc(s.pageImg) + '" alt="' + esc(s.title || 'page') + '" loading=lazy decoding=async><span class=pzoomhint>اضغط تفتح الصورة بحجمها الكامل</span></a>';
+      var hs = (s.hotspots || []).map(function (b, i) {
+        return '<button class="hot" style="left:' + b.x + '%;top:' + b.y + '%;width:' + b.w + '%;height:' + b.h + '%" data-hot="' + i + '" aria-label="سؤال"></button>';
+      }).join('');
+      html += '<div class="pwrap' + (hidden ? ' covered' : '') + '">' +
+        '<img class="pimg" src="' + esc(s.pageImg) + '" alt="' + esc(s.title || 'page') + '" loading="lazy" decoding="async">' +
+        hs + '<a class="pzoomlink" href="' + esc(s.pageImg) + '" target="_blank" rel="noopener">تكبير</a></div>';
     }
     html += '<div class="sec-eyebrow">' + esc(b.title || '') + '</div>';
     html += '<h2 class="sec-title" dir="auto">' + esc(s.title || ('جزئية ' + (S.sec + 1))) + '</h2>';
     if (s.src && s.src.length) {
       html += '<div class="srclabel">📖 من الكتاب — المصدر</div>';
-      html += '<div class="blocks">' + s.src.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>';
+      html += '<div class="blocks' + (hidden ? ' covered' : '') + '" id="kara">' + s.src.map(function (x) {
+        return '<p>' + words(x) + '</p>';
+      }).join('') + '</div>';
     } else {
       html += '<div class="blocks">' + renderBlocks(s) + '</div>';
     }
     if (s.ar) {
       html += '<div class="arlabel">💬 شرح مبسط — إضافة من عندنا (مش من الكتاب)</div>';
-      html += '<div class="arexplain">' + esc(s.ar) + '</div>';
+      html += '<div class="arexplain' + (hidden ? ' covered' : '') + '">' + esc(s.ar) + '</div>';
     }
     $('#paneContent').innerHTML = html;
+    $$('#paneContent [data-hot]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var bx = (s.hotspots || [])[+el.dataset.hot];
+        if (bx) showHot(s);
+      });
+    });
 
     /* box pane */
     var box = renderBox(b, c, s, key);
@@ -243,6 +258,7 @@
     var done = !!S.done[key];
     var picked = S.quiz[key];
     var sid = s.id || key;
+    var hidden = !!(S.hide && S.hide[sid]);
     var h = '<h3>صندوق المذاكرة</h3>';
     var mnVal = (S.mn && S.mn[sid] != null) ? S.mn[sid] : (s.mn || '');
     h += '<div class="mnbox"><label>البصمجة / الكلمة المفتاحية</label>' +
@@ -252,6 +268,9 @@
     if (s.points && s.points.length) {
       h += '<ul class="points">' + s.points.map(function (p) { return '<li dir="auto">' + esc(p) + '</li>'; }).join('') + '</ul>';
     }
+    h += '<div class="hidebar">' +
+      '<button class="btn ghost" data-act="hide">' + (hidden ? '👁 أظهر الكلام' : '🙈 اخفِ الكلام') + '</button>' +
+      (hidden ? '<button class="btn ghost" data-act="say">🎤 سمّعني وقارن</button>' : '') + '</div>';
     h += '<button class="btn ' + (done ? 'ghost' : 'primary') + ' donebtn" data-act="done">' +
       (done ? '✓ خلصتها — عيد السؤال' : 'أنهيت هذه الجزئية') + '</button>';
 
@@ -304,6 +323,14 @@
         S.quiz[key] = +el.dataset.i; save(); renderSection();
       });
     });
+    var hb = $('[data-act=hide]', root);
+    if (hb) hb.addEventListener('click', function () {
+      if (!S.hide) S.hide = {};
+      if (S.hide[sid]) delete S.hide[sid]; else S.hide[sid] = 1;
+      save(); renderSection();
+    });
+    var sayb = $('[data-act=say]', root);
+    if (sayb) sayb.addEventListener('click', function () { speakCompare(root, s); });
     $$('[data-mn]', root).forEach(function (inp) {
       inp.addEventListener('input', function () {
         if (!S.mn) S.mn = {};
@@ -323,6 +350,151 @@
     S.sec = Math.min(n - 1, Math.max(0, S.sec + d));
     save(); renderSection(); setHash();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+
+  /* ---------------- karaoke alignment ---------------- */
+  var WID = 0;
+  function words(text) {
+    return String(text).split(/(\s+)/).map(function (piece) {
+      if (!piece.trim()) return esc(piece);
+      return '<span class="w" data-w="' + (WID++) + '">' + esc(piece) + '</span>';
+    }).join('');
+  }
+  function norm(w) {
+    return String(w || '').toLowerCase()
+      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+      .replace(/[^\p{L}\p{N}]+/gu, '')
+      .replace(/^(the|a|an)$/, '');
+  }
+  function stem(w) {
+    return w.replace(/(ies)$/, 'y').replace(/(es|s)$/, '').replace(/(ing|ed)$/, '');
+  }
+  function near(a, b) {
+    if (!a || !b) return false;
+    if (a === b) return true;
+    if (stem(a) === stem(b)) return true;
+    if (a.length > 3 && b.length > 3 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)) return true;
+    // cheap edit distance for short words
+    if (Math.abs(a.length - b.length) > 2) return false;
+    var d = [];
+    for (var i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (var j = 0; j <= b.length; j++) { d[0][j] = j; }
+    for (i = 1; i <= a.length; i++) {
+      for (j = 1; j <= b.length; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+    }
+    return d[a.length][b.length] <= Math.max(1, Math.floor(b.length / 5));
+  }
+  function align(said, tokens, ptr) {
+    var spoken = said.split(/\s+/).map(norm).filter(Boolean);
+    var i = ptr;
+    for (var k = 0; k < spoken.length; k++) {
+      var hit = -1;
+      for (var j = i; j < Math.min(tokens.length, i + 4); j++) {
+        if (near(spoken[k], tokens[j])) { hit = j; break; }
+      }
+      if (hit >= 0) { i = hit + 1; }
+    }
+    return i;
+  }
+
+  /* ---------------- hotspot popup ---------------- */
+  function showHot(s) {
+    var o = $('#hotPop');
+    if (!o) {
+      o = document.createElement('div');
+      o.className = 'hotpop';
+      o.id = 'hotPop';
+      document.body.appendChild(o);
+    }
+    o.innerHTML = '<div class="hotcard"><div class="hotq" dir="auto">' + esc(s.q || s.title || '') + '</div>' +
+      (s.ans ? '<div class="model"><h4>الإجابة (نص الكتاب)</h4><div class="ans">' + esc(s.ans) + '</div></div>' : '') +
+      '<button class="btn ghost hotclose">اقفل</button></div>';
+    o.hidden = false;
+    $('.hotclose', o).addEventListener('click', function () { o.hidden = true; });
+    o.addEventListener('click', function (e) { if (e.target === o) o.hidden = true; });
+  }
+
+  /* ---------------- say it and compare ---------------- */
+  function speakCompare(root, s) {
+    var kara = $('#kara') || root;
+    var spans = Array.prototype.slice.call(kara.querySelectorAll('.w'));
+    var tokens = spans.map(function (el) { return norm(el.textContent); });
+    var total = tokens.filter(Boolean).length;
+    var isArabic = /[\u0600-\u06FF]/.test((s.src || []).join(' ') || s.ar || '');
+
+    var meter = $('#karaMeter');
+    if (!meter) {
+      meter = document.createElement('div');
+      meter.id = 'karaMeter';
+      meter.className = 'karameter';
+      kara.parentNode.insertBefore(meter, kara);
+    }
+    meter.hidden = false;
+    meter.innerHTML = '<span>التغطية: 0%</span><span class="karabar"><i></i></span>';
+
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { meter.innerHTML = '<span>المتصفح مش بيدعم الميكروفون — قارن بعينك.</span>'; return; }
+
+    var said = '';
+    var ptr = 0;
+    function paint() {
+      spans.forEach(function (el, i) { el.className = 'w' + (i < ptr ? ' on' : (i === ptr ? ' next' : '')); });
+      var pct = total ? Math.round(ptr / total * 100) : 0;
+      var bar = meter.querySelector('.karabar i');
+      if (bar) bar.style.width = pct + '%';
+      meter.firstChild.textContent = 'التغطية: ' + pct + '%';
+    }
+    paint();
+
+    try {
+      rec = new SR();
+      rec.lang = isArabic ? 'ar-EG' : 'en-US';
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.onresult = function (ev) {
+        var interim = '';
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          var r = ev.results[i];
+          if (r.isFinal) said += r[0].transcript + ' ';
+          else interim += r[0].transcript;
+        }
+        ptr = align(said + ' ' + interim, tokens, 0);
+        paint();
+      };
+      rec.onerror = function (ev) {
+        meter.firstChild.textContent = 'الميكروفون: ' + ev.error;
+      };
+      rec.onend = function () { recOn = false; };
+      rec.start(); recOn = true;
+    } catch (e) {
+      meter.firstChild.textContent = 'مش قادر أفتح الميكروفون: ' + e.message;
+      return;
+    }
+
+    var box = $('[data-tr]', $('#paneBox') || root);
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'transcript';
+      box.setAttribute('data-tr', '');
+      ($('#paneBox') || root).appendChild(box);
+    }
+    box.hidden = false;
+    box.innerHTML = '<b>بيسمعك… اتكلم</b><div data-live></div>' +
+      '<div class="audiobar"><button class="btn primary" data-stop>خلصت ⏹</button></div><div data-cmp></div>';
+    var live = $('[data-live]', box);
+    var iv = setInterval(function () { if (live) live.textContent = said.trim() || '…'; }, 400);
+    $('[data-stop]', box).addEventListener('click', function () {
+      clearInterval(iv);
+      if (rec && recOn) { try { rec.stop(); } catch (e) {} }
+      var missing = [];
+      spans.forEach(function (el, i) { if (i >= ptr && tokens[i]) missing.push(el.textContent); });
+      $('[data-cmp]', box).innerHTML =
+        '<div class="score">غطّيت ' + Math.round(ptr / (total || 1) * 100) + '% من نص الجزئية</div>' +
+        (missing.length ? '<div class="transcript"><b>ناقص:</b><br>' + esc(missing.slice(0, 20).join(' · ')) + '</div>' : '<div class="score">كمّل كله ✓</div>');
+    });
   }
 
   /* ---------------- audio quiz ---------------- */
