@@ -3,50 +3,29 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Type books to assemble the bundled PDFs'
+        description: 'Type remove to delete the studyroom page and its payload'
         required: true
 permissions:
   contents: write
   pages: write
 jobs:
-  assemble:
+  remove:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Assemble bundled books
+      - name: Delete studyroom page and payload
         run: |
           set -euo pipefail
-          test "${{ github.event.inputs.confirm }}" = "books"
-          mkdir -p studyroom/books
-          for g in ch17 ch813 prac; do
-            if ls studyroom-books/$g/part-* >/dev/null 2>&1; then
-              echo "--- $g: $(ls studyroom-books/$g/part-* | wc -l) parts, $(cat studyroom-books/$g/part-* | wc -c) bytes"
-              cat studyroom-books/$g/part-* > /tmp/$g.b64
-              if base64 -d /tmp/$g.b64 > /tmp/$g.tgz 2>/dev/null && tar tzf /tmp/$g.tgz >/dev/null 2>&1; then
-                echo "extracting $g"
-                tar xzf /tmp/$g.tgz -C studyroom/books
-              else
-                echo "SKIP $g (incomplete or corrupt archive)"
-              fi
-            else
-              echo "SKIP $g (no parts)"
-            fi
-          done
-          ls -la studyroom/books
+          test "${{ github.event.inputs.confirm }}" = "remove"
+          git rm -r --ignore-unmatch studyroom studyroom-books
+          git rm --ignore-unmatch .github/workflows/studyroom-books.yml
           git config user.name "maro-site"
           git config user.email "actions@users.noreply.github.com"
-          git add -A studyroom/books
-          if git diff --cached --quiet; then
-            echo "nothing to commit"
-            exit 0
-          fi
-          git commit -m "AI Study Room: bundle book PDFs"
-          for i in 1 2 3; do
-            git pull --rebase --autostash origin main && git push origin HEAD:main && break
-            echo "push retry $i"; sleep 5
-          done
+          git commit -m "Remove AI Study Room page and bundled book payload"
+          git push origin HEAD:main
+          echo removed
       - name: Rebuild Pages
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
