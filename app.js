@@ -325,6 +325,36 @@
     });
     applyZoom();
 
+    /* pinch to zoom + one-finger pan inside the fixed PDF frame */
+    (function () {
+      var wrap = $('#pagewrap');
+      if (!wrap || wrap.dataset.pz) return;
+      wrap.dataset.pz = '1';
+      var st = null;
+      function dist(t) {
+        var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+        return Math.sqrt(dx * dx + dy * dy) || 1;
+      }
+      wrap.addEventListener('touchstart', function (e) {
+        if (e.touches.length === 2) {
+          st = { d: dist(e.touches), z: zl, cx: (e.touches[0].clientX + e.touches[1].clientX) / 2, cy: (e.touches[0].clientY + e.touches[1].clientY) / 2 };
+        }
+      }, { passive: true });
+      wrap.addEventListener('touchmove', function (e) {
+        if (!st || e.touches.length !== 2) return;
+        e.preventDefault();
+        var k = dist(e.touches) / st.d;
+        zl = Math.max(1, Math.min(4, st.z * k));
+        var img = $('#pimgbox'), pb = $('#pdfbox'), target = img || pb;
+        if (target) target.style.width = (zl * 100) + '%';
+        var lbl = $('#zoomlbl'); if (lbl) lbl.textContent = Math.round(zl * 100) + '%';
+      }, { passive: false });
+      wrap.addEventListener('touchend', function () {
+        if (!st) return;
+        st = null; S.zoom = zl; save();
+      }, { passive: true });
+    })();
+
     /* box pane */
     var box = renderBox(b, c, s, key);
     $('#sheetBody').innerHTML = box;
