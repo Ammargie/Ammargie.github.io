@@ -84,7 +84,7 @@
       '<label>الباسورد<input class="search" id="accPass" type="password" autocomplete="current-password" placeholder="••••••••"></label>' +
       '<div class="audiobar"><button class="btn primary" id="accIn">دخول</button>' +
       '<button class="btn ghost" id="accUp">حساب جديد</button></div>' +
-      '<div class="accmsg" id="accMsg">الحساب بيخلّي تقدمك محفوظ على كل الأجهزة، وتشوف تقدم صحابك.</div>' +
+      '<div class="accmsg" id="accMsg">الحساب بيعمل اسم وصحابك. حفظ التقدم على السيرفر متوقف مؤقتًا، وتقدمك محفوظ على الجهاز ده.</div>' +
       '</div>');
     $('#accIn').addEventListener('click', function () { auth(false); });
     $('#accUp').addEventListener('click', function () { auth(true); });
@@ -135,7 +135,14 @@
       client().then(function (c) { return c.auth.signOut(); }).then(function () { session = null; renderAuth(); });
     });
     $('#accSave').addEventListener('click', saveProfile);
-    $('#accSync').addEventListener('click', function () { pushProgress(true).then(function () { msg('اترفع ✓'); }); });
+    $('#accSync').addEventListener('click', function () {
+      msg('لحظة…');
+      pushProgress(true).then(function (res) {
+        if (res.ok) { msg('اترفع ✓'); return; }
+        if (res.off) { msg('الرفع للسيرفر متوقف مؤقتًا لحد ما نتأكد مفيش تعارض — تقدمك محفوظ على الجهاز ده ✓', false); return; }
+        msg('مش اترفع: ' + res.reason, true);
+      });
+    });
     $('#frFind').addEventListener('click', findPeople);
 
     var presets = (window.AVATAR && window.AVATAR.presets) || [];
@@ -166,28 +173,78 @@
     });
   }
 
-  /* ---------- progress ---------- */
-  function snapshot() {
+  /* ---------- progress ----------
+     Cross-device WRITES are disabled until they are verified: the old code
+     upserted this device's snapshot over the whole study_state row, which
+     could destroy a record written from another device. Reads still work.
+     When writes are enabled the row is read first and merged, never replaced. */
+  var WRITE_STUDY = false;
+
+  function myScope() {
     var st = window.CRUNCH_SNAPSHOT ? window.CRUNCH_SNAPSHOT() : { done: [], total: 0 };
     var status = {};
     (st.done || []).forEach(function (k) { status[k] = 'known'; });
-    return { status: status, total: st.total || 0, crunch: { done: (st.done || []).length, total: st.total || 0 } };
+    return { status: status, done: (st.done || []).length, total: st.total || 0, at: new Date().toISOString() };
   }
-  var pushT = 0;
+
+  /* Keep every field already stored; union the status maps; take the larger
+     counts. Unknown fields written by other versions are copied untouched. */
+  function mergeStudy(existing, mine) {
+    var out = {}, prev = (existing && typeof existing === 'object') ? existing : {};
+    Object.keys(prev).forEach(function (k) { out[k] = prev[k]; });
+    var ps = (prev.status && typeof prev.status === 'object') ? prev.status : {};
+    var ns = {};
+    Object.keys(ps).forEach(function (k) { ns[k] = ps[k]; });
+    Object.keys(mine.status || {}).forEach(function (k) { ns[k] = mine.status[k]; });
+    out.status = ns;
+    var pc = prev.crunch || {};
+    out.crunch = { done: Math.max(pc.done || 0, mine.done || 0), total: Math.max(pc.total || 0, mine.total || 0) };
+    var pv = (prev.crunch_v1 && typeof prev.crunch_v1 === 'object') ? prev.crunch_v1 : {};
+    var vs = {};
+    Object.keys(pv.status || {}).forEach(function (k) { vs[k] = pv.status[k]; });
+    Object.keys(mine.status || {}).forEach(function (k) { vs[k] = mine.status[k]; });
+    out.crunch_v1 = {
+      status: vs,
+      done: Math.max(pv.done || 0, mine.done || 0),
+      total: Math.max(pv.total || 0, mine.total || 0),
+      at: mine.at
+    };
+    return out;
+  }
+
   function pushProgress(now) {
-    if (!session) return Promise.resolve(false);
-    clearTimeout(pushT);
-    return new Promise(function (resolve) {
-      pushT = setTimeout(function () {
-        client().then(function (c) {
-          var data = snapshot();
-          return c.from('study_state').upsert({ user_id: session.user.id, data: data, updated_at: new Date().toISOString() })
-            .then(function (r) { resolve(!r.error); });
+    if (!session) return Promise.resolve({ ok: false, reason: 'مش مسجّل دخول' });
+    if (!WRITE_STUDY) {
+      return Promise.resolve({ ok: false, off: true, reason: 'الرفع للسيرفر متوقف مؤقتًا' });
+    }
+    return client().then(function (c) {
+      return c.from('study_state').select('data').eq('user_id', session.user.id).limit(1)
+        .then(function (r) {
+          if (r.error) throw r.error;
+          var stored = (r.data && r.data[0] && r.data[0].data) || null;
+          var merged = mergeStudy(stored, myScope());
+          return c.from('study_state').upsert({
+            user_id: session.user.id, data: merged, updated_at: new Date().toISOString()
+          }).then(function (r2) {
+            if (r2.error) throw r2.error;
+            return { ok: true };
+          });
         });
-      }, now ? 0 : 2500);
+    }).catch(function (e) {
+      return { ok: false, reason: (e && (e.message || e.error_description)) || 'مشكلة في الاتصال' };
     });
   }
   window.CRUNCH_ONSAVE = function () { pushProgress(false); };
+
+  /* test hooks: used by the two-session verification, harmless in the page */
+  window.CRUNCH_SYNC = {
+    merge: mergeStudy,
+    push: pushProgress,
+    isEnabled: function () { return WRITE_STUDY; },
+    _setEnabled: function (v) { WRITE_STUDY = !!v; },
+    _setSession: function (s) { session = s; },
+    _setClient: function (c) { sb = c; }
+  };
 
   /* ---------- friends ---------- */
   function loadFriends() {
