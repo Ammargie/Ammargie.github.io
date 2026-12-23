@@ -303,3 +303,20 @@ mark.hl{background:#ffe6a3;color:#5a3d00;border-radius:4px;padding:0 2px;font-we
   padding:11px 13px;font-size:12.5px;line-height:1.5;box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
 .notice .nx{background:none;border:0;color:#cfe1f2;font-size:18px;line-height:1;padding:0 2px;font-family:inherit}
 .notice.warn{background:#7a4a12}
+
+/* card gesture hardening: horizontal drag stays inside the card */
+html,body{overscroll-behavior-x:none}
+.card{touch-action:pan-y;will-change:transform}
+.stage{touch-action:pan-y}
+.under{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.under-count{font-size:11px;color:#5b6b7f;font-weight:700}
+.actions{display:flex;gap:8px;margin-top:10px}
+.actbtn{flex:1;border:0;border-radius:12px;padding:13px 8px;font-family:inherit;font-weight:800;font-size:14px;color:#fff}
+.actbtn.know{background:#1f8a4c}
+.actbtn.forgot{background:#c8372d}
+.actbtn.skip{background:#e7eef7;color:#12406e;border:1px solid #cfe1f2}
+/* countdown box: one readable line instead of a column of fragments */
+.cd{display:block;line-height:1.9}
+.cd .cdn{display:block;font-weight:800;color:#12406e;margin-bottom:2px}
+.cd .big{display:inline;font-size:15px;color:#c8372d;font-weight:800}
+.cd .cdnote{display:block;font-weight:600;font-size:11px;color:#5b6b7f;margin-top:3px}
