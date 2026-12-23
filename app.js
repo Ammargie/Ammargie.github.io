@@ -176,6 +176,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     if (S.view === 'settings') return renderSettings();
     if (S.view === 'acc') return renderAcc();
     if (S.view === 'admin') return renderAdmin();
+    if (S.view === 'friends') return renderFriends();
     if (S.view === 'dash') return renderDash();
     return renderDeck();
   }
@@ -197,6 +198,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     });
     h += '<button class="chip gear" id="acc">My account</button>';
     h += '<button class="chip" id="gear">Settings</button>';
+    h += '<button class="chip" id="friendschip">Friends</button>';
     if (A && A.owner) h += '<button class="chip adminchip" id="admin">Admin</button>';
     h += '</div>';
     h += (A ? '<div class="who">Signed in: <b>' + esc(A.name || A.email) + '</b>' + (A.owner ? ' <span class="badge">Admin</span>' : '') + ' <span class="sync" id="syncst">' + esc(SYNC) + '</span></div>'
@@ -230,6 +232,8 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     });
     var g = document.getElementById('gear');
     if (g) g.onclick = function () { go('settings'); };
+    var fc = document.getElementById('friendschip');
+    if (fc) fc.onclick = function () { go('friends'); };
     var ad = document.getElementById('admin');
     if (ad) ad.onclick = function () { go('admin'); };
     var ac = document.getElementById('acc');
@@ -830,6 +834,147 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
         })
         .catch(function (e) { box.innerHTML = '<div class="panel"><div class="hintline">Could not load accounts: ' + esc(e.message || '') + '</div></div>'; });
     }
+  }
+
+
+  /* ================= friends (same tables as the old site) ================= */
+  var FTAB = 'friends';
+  var fcache = { friends: [], incoming: [], outgoing: [], people: {} };
+
+  function fname(id) { var p = fcache.people[id]; return (p && p.username) || 'Someone'; }
+
+  function loadFriends() {
+    if (!A) return Promise.resolve();
+    return api('/rest/v1/friendships?select=id,requester,addressee,status&or=(requester.eq.' + A.uid + ',addressee.eq.' + A.uid + ')')
+      .then(function (rows) {
+        fcache.friends = []; fcache.incoming = []; fcache.outgoing = [];
+        rows = rows || [];
+        rows.forEach(function (r) {
+          var other = r.requester === A.uid ? r.addressee : r.requester;
+          var mine = r.requester === A.uid;
+          if (r.status === 'accepted') fcache.friends.push({ id: r.id, uid: other });
+          else if (r.status === 'pending') (mine ? fcache.outgoing : fcache.incoming).push({ id: r.id, uid: other });
+        });
+        var ids = fcache.friends.concat(fcache.incoming, fcache.outgoing).map(function (x) { return x.uid; });
+        if (!ids.length) return;
+        return api('/rest/v1/profiles?select=id,username,avatar&id=in.(' + ids.join(',') + ')')
+          .then(function (ps) { (ps || []).forEach(function (p) { fcache.people[p.id] = p; }); })
+          .catch(function () {});
+      })
+      .catch(function () {});
+  }
+
+  function renderFriends() {
+    if (!A) { root.innerHTML = '<div class="done"><div class="big">Sign in to use Friends</div><button class="btn ghost" id="back">Back</button></div>'; document.getElementById('back').onclick = function () { go('dash'); }; return; }
+    var h = '<div class="deckbar"><button class="mini" id="back">‹ Back</button><span class="secname">Friends</span><span></span></div>';
+    h += '<div class="tabs"><button class="tab" id="tf1">Friends</button><button class="tab" id="tf2">Requests</button><button class="tab" id="tf3">Find people</button></div>';
+    h += '<div id="fbox"><div class="panel"><div class="hintline">Loading...</div></div></div>';
+    root.innerHTML = h;
+    document.getElementById('back').onclick = function () { go('dash'); };
+    document.getElementById('tf1').onclick = function () { FTAB = 'friends'; draw(); };
+    document.getElementById('tf2').onclick = function () { FTAB = 'requests'; draw(); };
+    document.getElementById('tf3').onclick = function () { FTAB = 'find'; draw(); };
+    function mark() {
+      ['tf1', 'tf2', 'tf3'].forEach(function (id, i) {
+        var el = document.getElementById(id);
+        el.className = 'tab' + ((FTAB === ['friends', 'requests', 'find'][i]) ? ' on' : '');
+      });
+    }
+    function draw() {
+      mark();
+      var box = document.getElementById('fbox');
+      if (FTAB === 'find') return drawFind();
+      if (FTAB === 'requests') return drawRequests();
+      return drawList();
+    }
+    function drawList() {
+      var box = document.getElementById('fbox');
+      loadFriends().then(function () {
+        var x = '<div class="panel">';
+        if (!fcache.friends.length) x += '<div class="hintline">No friends yet. Use Find people to add someone.</div>';
+        fcache.friends.forEach(function (f) {
+          x += '<div class="arow"><span class="atext">' + esc(fname(f.uid)) + '</span><button class="mini del" data-rm="' + esc(f.id) + '">Remove</button></div>';
+        });
+        x += '</div>';
+        box.innerHTML = x;
+        Array.prototype.forEach.call(box.querySelectorAll('[data-rm]'), function (b) {
+          b.onclick = function () {
+            if (!window.confirm('Remove this friend?')) return;
+            api('/rest/v1/friendships?id=eq.' + b.getAttribute('data-rm'), { method: 'DELETE' })
+              .then(function () { drawList(); }).catch(function () {});
+          };
+        });
+      });
+    }
+    function drawRequests() {
+      var box = document.getElementById('fbox');
+      loadFriends().then(function () {
+        var x = '<div class="panel"><div class="hintline">Requests people sent you</div>';
+        if (!fcache.incoming.length) x += '<div class="arow"><span class="atext">Nothing waiting.</span></div>';
+        fcache.incoming.forEach(function (r) {
+          x += '<div class="arow"><span class="atext">' + esc(fname(r.uid)) + '</span>' +
+               '<button class="mini" data-acc="' + esc(r.id) + '">Accept</button>' +
+               '<button class="mini del" data-dec="' + esc(r.id) + '">Decline</button></div>';
+        });
+        x += '</div><div class="panel"><div class="hintline">Requests you sent</div>';
+        if (!fcache.outgoing.length) x += '<div class="arow"><span class="atext">None pending.</span></div>';
+        fcache.outgoing.forEach(function (r) {
+          x += '<div class="arow"><span class="atext">' + esc(fname(r.uid)) + '</span><span class="acount">waiting</span>' +
+               '<button class="mini del" data-can="' + esc(r.id) + '">Cancel</button></div>';
+        });
+        x += '</div>';
+        box.innerHTML = x;
+        function setStatus(id, st) {
+          return api('/rest/v1/friendships?id=eq.' + id, { method: 'PATCH', prefer: 'return=minimal', body: { status: st } });
+        }
+        Array.prototype.forEach.call(box.querySelectorAll('[data-acc]'), function (b) {
+          b.onclick = function () { setStatus(b.getAttribute('data-acc'), 'accepted').then(drawRequests).catch(function () {}); };
+        });
+        Array.prototype.forEach.call(box.querySelectorAll('[data-dec]'), function (b) {
+          b.onclick = function () { setStatus(b.getAttribute('data-dec'), 'declined').then(drawRequests).catch(function () {}); };
+        });
+        Array.prototype.forEach.call(box.querySelectorAll('[data-can]'), function (b) {
+          b.onclick = function () {
+            api('/rest/v1/friendships?id=eq.' + b.getAttribute('data-can'), { method: 'DELETE' }).then(drawRequests).catch(function () {});
+          };
+        });
+      });
+    }
+    function drawFind() {
+      var box = document.getElementById('fbox');
+      box.innerHTML = '<div class="panel"><div class="arow"><input class="ain" id="fq2" placeholder="Search by username"><button class="mini" id="fgo2">Search</button></div><div id="fres"></div></div>';
+      function run() {
+        var q = document.getElementById('fq2').value.trim();
+        var res = document.getElementById('fres');
+        if (q.length < 2) { res.innerHTML = '<div class="hintline">Type at least two letters.</div>'; return; }
+        res.innerHTML = '<div class="hintline">Searching...</div>';
+        api('/rest/v1/profiles?select=id,username&username=ilike.*' + encodeURIComponent(q) + '*&id=neq.' + A.uid + '&limit=20')
+          .then(function (rows) {
+            rows = rows || [];
+            if (!rows.length) { res.innerHTML = '<div class="hintline">Nobody found with that name.</div>'; return; }
+            var x = '';
+            rows.forEach(function (p) {
+              var known = fcache.friends.some(function (f) { return f.uid === p.id; });
+              x += '<div class="arow"><span class="atext">' + esc(p.username || '(no name)') + '</span>' +
+                   (known ? '<span class="acount">friend</span>' : '<button class="mini" data-add="' + esc(p.id) + '">Add friend</button>') + '</div>';
+            });
+            res.innerHTML = x;
+            Array.prototype.forEach.call(res.querySelectorAll('[data-add]'), function (b) {
+              b.onclick = function () {
+                var id = b.getAttribute('data-add');
+                b.disabled = true; b.textContent = 'Sending...';
+                api('/rest/v1/friendships', { method: 'POST', prefer: 'return=minimal', body: { requester: A.uid, addressee: id, status: 'pending' } })
+                  .then(function () { b.textContent = 'Request sent'; loadFriends(); })
+                  .catch(function (e) { b.disabled = false; b.textContent = 'Add friend'; window.alert((e && e.message) || 'Could not send the request.'); });
+              };
+            });
+          })
+          .catch(function () { res.innerHTML = '<div class="hintline">Could not search right now.</div>'; });
+      }
+      document.getElementById('fgo2').onclick = run;
+      document.getElementById('fq2').addEventListener('keydown', function (e) { if (e.key === 'Enter') run(); });
+    }
+    loadFriends().then(draw);
   }
 
   /* ---------- boot ---------- */
