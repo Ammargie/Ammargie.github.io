@@ -102,7 +102,13 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
 
   /* ---------- formatting ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
-  function inline(x) { return esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+  var KEY = /\b(IgG|IgM|IgA|IgE|IgD|Ig[0-9]|IL-[0-9]+|IFN-[a-zγ]+|TNF-[a-z]*|MHC(?:\s*(?:I|II))?|HLA(?:-[A-Z0-9]+)?|CD[0-9]+|Th1|Th2|Treg|NK(?:\s*cells)?|B\s*cells?|T\s*cells?|plasma\s*cells?|memory\s*cells?|macrophages?|neutrophils?|eosinophils?|basophils?|mast\s*cells?|dendritic\s*cells?|complement|antibod(?:y|ies)|antigen[s]?|cytokines?|chemokines?|opsoni[sz]ation|apoptosis|phagocytosis|hypersensitivity|autoimmun\w*|tolerance|immunoglobulins?|[0-9]+(?:\.[0-9]+)?\s?%)\b/g;
+  function inline(x) {
+    return esc(x).split(/(\*\*.+?\*\*)/).map(function (part) {
+      if (/^\*\*.+\*\*$/.test(part)) return '<b class="kw">' + part.slice(2, -2) + '</b>';
+      return part.replace(KEY, '<span class="kt">$1</span>');
+    }).join('');
+  }
   function fmt(s) {
     var lines = String(s == null ? '' : s).split('\n'), out = '', list = false;
     function close() { if (list) { out += '</ul>'; list = false; } }
