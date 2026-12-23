@@ -191,3 +191,10 @@ select{background:#f4f8fc;border:1px solid #cfe1f2;color:#12406e;border-radius:9
 .examhide{font-size:14px;color:#5b6b7f;font-weight:700;text-align:center}
 .forgot{margin-top:8px;text-align:center}
 .linkbtn{background:none;border:0;color:#1f6fb2;font-family:inherit;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer}
+
+.installbox{display:flex;align-items:center;gap:8px;background:#eaf3fb;border:1px solid #cfe1f2;border-radius:12px;padding:8px 10px;margin:0 0 10px}
+.ib-t{flex:1;font-size:11px;line-height:1.5;color:#12406e}
+.ib-t b{display:block;font-size:12px}
+.ib-t span{color:#5b6b7f}
+.ib-btn{background:#1f6fb2;border:0;color:#fff;border-radius:9px;padding:7px 12px;font-family:inherit;font-weight:800;font-size:12px;white-space:nowrap}
+.ib-x{background:none;border:0;color:#7a8ea6;font-size:16px;line-height:1;padding:0 2px;cursor:pointer}
