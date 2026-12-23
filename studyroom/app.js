@@ -513,26 +513,34 @@
   $('#pwrap').addEventListener('click', function (e) { if (e.target.id === 'pwrap') closeSheet(); });
 
   function openSummary(p, a, selText) {
-    $('#stitle').textContent = 'ملخص';
     var body = $('#sbody');
-    var text = (selText && selText.length > 40) ? selText : p.text;
+    var sel = (selText || '').replace(/\s+/g, ' ').trim();
+    var whole = p.text.replace(/\s+/g, ' ').trim();
+    var isSel = sel.length >= 20 && sel !== whole;
+    var text = isSel ? sel : whole;
+    var words = text.split(/\s+/).filter(Boolean).length;
+    $('#stitle').textContent = isSel ? 'ملخص النص المحدد' : 'ملخص الفقرة';
     var existing = a.summary || '';
     body.innerHTML =
       '<div class="quote">' + esc(text.slice(0, 300)) + (text.length > 300 ? '…' : '') + '</div>' +
-      '<div class="sum" id="sumOut">' + (existing ? esc(existing) : '…') + '</div>' +
-      '<div class="srow"><span class="chip gray">ملخص محلي بالاستخلاص من نص الكتاب — مش AI</span></div>' +
-      '<div class="srow"><button class="btn primary" id="sumSave">' + (existing ? 'أعد التلخيص' : 'احفظ الملخص') + '</button>' +
-      (existing ? '<button class="btn" id="sumDel">شيل</button>' : '') +
+      '<div class="sum" id="sumOut">' + (isSel ? '' : (existing ? esc(existing) : '…')) + '</div>' +
+      '<div class="srow"><span class="chip gray">' +
+        (isSel ? 'المصدر: النص اللي حددته (' + words + ' كلمة)' : 'المصدر: الفقرة كاملة (' + words + ' كلمة)') +
+      '</span><span class="chip gray">استخلاص محلي — مش AI</span></div>' +
+      '<div class="srow"><button class="btn primary" id="sumSave">' +
+        (isSel ? 'احفظه على الفقرة' : (existing ? 'أعد التلخيص' : 'احفظ الملخص')) + '</button>' +
+      (isSel ? '<button class="btn" id="sumWhole">لخّص الفقرة كاملة</button>' : '') +
+      (existing && !isSel ? '<button class="btn" id="sumDel">شيل</button>' : '') +
       '<button class="btn" id="sumCopy">انسخ النص</button></div>';
     $('#pwrap').hidden = false;
     var out = localSummary(text);
-    if (!existing) $('#sumOut').textContent = out;
+    $('#sumOut').textContent = out;
     $('#sumSave').onclick = function () {
-      var fresh = localSummary(text);
-      a.summary = fresh; save(); paintParas(cur.pages[cur.sel.page - 1]); closeSheet();
-      toast('اتحفظ الملخص ✓');
+      a.summary = out; save(); paintParas(cur.pages[cur.sel.page - 1]); closeSheet();
+      toast(isSel ? 'اتحفظ ملخص النص المحدد على الفقرة ✓' : 'اتحفظ الملخص ✓');
     };
-    if (existing) $('#sumDel').onclick = function () { delete a.summary; save(); paintParas(cur.pages[cur.sel.page - 1]); closeSheet(); toast('اتشال'); };
+    if (isSel) $('#sumWhole').onclick = function () { openSummary(p, a, ''); };
+    if (existing && !isSel) $('#sumDel').onclick = function () { delete a.summary; save(); paintParas(cur.pages[cur.sel.page - 1]); closeSheet(); toast('اتشال'); };
     $('#sumCopy').onclick = function () {
       navigator.clipboard && navigator.clipboard.writeText(text).then(function () { toast('اتنسخ ✓'); }, function () { toast('النسخ محتاج إذن'); });
     };
