@@ -431,8 +431,24 @@
       });
     }).then(function () {
       if (ld) ld.classList.remove('on');
+      var ov = $('#pdfov'); if (ov) ov.style.display = '';
     }).catch(function (err) {
-      if (ld) { ld.classList.add('on'); ld.textContent = 'تعذّر تحميل الصفحة — جرّب تحديث.'; ld.dataset.err = String(err && err.message || err); }
+      // never leave highlights floating over a page that did not render
+      var ov = $('#pdfov'); if (ov) ov.style.display = 'none';
+      if (ld) {
+        ld.classList.add('on');
+        ld.innerHTML = '<div style="text-align:center;padding:14px">' +
+          '<div style="margin-bottom:10px">تعذّر تحميل الصفحة</div>' +
+          '<button class="btn primary" id="pdfRetry">إعادة المحاولة</button></div>';
+        ld.dataset.err = String(err && err.message || err);
+        var rb = $('#pdfRetry');
+        if (rb) rb.addEventListener('click', function () {
+          ld.classList.remove('on');
+          ld.textContent = 'بيحمّل الصفحة…';
+          var ov2 = $('#pdfov'); if (ov2) ov2.style.display = '';
+          mountPdf(s);
+        });
+      }
     });
   }
 
