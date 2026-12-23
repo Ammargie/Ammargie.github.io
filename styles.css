@@ -91,3 +91,13 @@ table.cmp tbody th{background:#161f2a;font-weight:600}
   .shell{max-width:720px}
   .card{min-height:380px;max-height:56vh}
 }
+
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:600}
+.chip.on{background:var(--panel2);color:var(--tx);border-color:#37506b}
+.chip.gear{margin-inline-start:auto;color:var(--blue);border-color:#2c4763}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.fld{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0;font-size:13px;color:var(--dim)}
+.fld input{width:110px;background:var(--panel2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:9px 10px;font-family:inherit;font-size:14px;text-align:center}
+.hintline{font-size:11px;color:#5b6b7f;margin:10px 0 14px;line-height:1.6}
+.btn.primary{width:100%;background:var(--green);color:#08120c;border:0;border-radius:14px;padding:14px;font-family:inherit;font-weight:800;font-size:15px}
