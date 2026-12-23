@@ -386,22 +386,25 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       (item.options || []).forEach(function (o, k) { h += '<button class="opt" dir="auto" data-k="' + k + '">' + esc(o) + '</button>'; });
       h += '</div>';
     }
-    if (isExam) {
-      h += '<div class="examrow"><button class="exbtn got" id="got">Got it</button><button class="exbtn miss" id="miss">Missed it</button></div>';
-    }
     h += '<div class="under"><button class="arrow" id="prev" aria-label="Previous">‹</button>' +
-      '<button class="skip" id="skip">SKIP</button>' +
-      '<button class="arrow" id="next" aria-label="Next">›</button></div>';
+      '<span class="under-count" dir="ltr">' + (i + 1) + ' / ' + list.length + '</span>' +
+      '<button class="arrow" id="next" aria-label="Next">›</button></div>' +
+      '<div class="actions">' +
+      '<button class="actbtn know" id="bknow">Knew it</button>' +
+      '<button class="actbtn forgot" id="bforgot">Didn\'t know</button>' +
+      '<button class="actbtn skip" id="bskip">Skip</button>' +
+      '</div>';
     root.innerHTML = h;
 
     elCard = document.getElementById('card');
     document.getElementById('back').onclick = function () { go('dash'); };
     document.getElementById('prev').onclick = function () { step(-1, list); };
     document.getElementById('next').onclick = function () { step(1, list); };
-    document.getElementById('skip').onclick = function () { act(item.id, 'skip', list); };
+    document.getElementById('bknow').onclick = function () { act(item.id, 'know', list); };
+    document.getElementById('bforgot').onclick = function () { act(item.id, 'forgot', list); };
+    document.getElementById('bskip').onclick = function () { act(item.id, 'skip', list); };
+    blockPageSwipe(document.getElementById('card'));
     if (isExam) {
-      document.getElementById('got').onclick = function () { act(item.id, 'know', list); };
-      document.getElementById('miss').onclick = function () { act(item.id, 'forgot', list); };
       var cardEl = document.getElementById('card');
       cardEl.onclick = null;
       cardEl.style.cursor = 'default';
@@ -494,50 +497,81 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
 
   /* ---------- card: flip + swipe ---------- */
   function bindCard(item, list) {
-    var card = elCard, startX = 0, startY = 0, dx = 0, dragging = false, moved = false;
-    var THRESH = 90;
+    var card = elCard;
+    var startX = 0, startY = 0, dx = 0, dragging = false, moved = false, axis = null;
+
+    function maxDrag() { return Math.max(60, Math.round(card.offsetWidth * 0.35)); }
+    function threshold() { return Math.max(70, Math.round(card.offsetWidth * 0.22)); }
+
+    function reset() {
+      card.style.transition = 'transform .18s cubic-bezier(.2,.8,.3,1)';
+      card.style.transform = 'translate3d(0,0,0)';
+      card.classList.remove('sw-right', 'sw-left');
+      card.style.setProperty('--tint', 0);
+      setTimeout(function () { card.style.transition = ''; }, 200);
+    }
+
     card.addEventListener('pointerdown', function (e) {
       if (e.button && e.button !== 0) return;
-      dragging = true; moved = false; startX = e.clientX; startY = e.clientY; dx = 0;
+      dragging = true; moved = false; axis = null; dx = 0;
+      startX = e.clientX; startY = e.clientY;
       card.classList.add('grab');
       try { card.setPointerCapture(e.pointerId); } catch (err) {}
     });
+
     card.addEventListener('pointermove', function (e) {
       if (!dragging) return;
-      dx = e.clientX - startX;
-      var dy = e.clientY - startY;
-      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
-      if (Math.abs(dx) < 4) return;
-      var t = Math.min(Math.abs(dx) / THRESH, 1);
-      card.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx / 22) + 'deg)';
-      card.classList.toggle('sw-right', dx > 0);
-      card.classList.toggle('sw-left', dx < 0);
-      card.style.setProperty('--tint', t.toFixed(3));
-    });
-    function end(e) {
+      var ddx = e.clientX - startX, ddy = e.clientY - startY;
+      if (axis === null) {
+        if (Math.abs(ddx) < 8 && Math.abs(ddy) < 8) return;
+        axis = Math.abs(ddx) > Math.abs(ddy) * 1.2 ? 'x' : 'y';
+        if (axis === 'y') { dragging = false; card.classList.remove('grab'); return; }
+      }
+      if (axis !== 'x') return;
+      if (e.cancelable) e.preventDefault();
+      moved = true;
+      var lim = maxDrag();
+      dx = Math.max(-lim, Math.min(lim, ddx));
+      card.style.transform = 'translate3d(' + dx + 'px,0,0)';
+      card.classList.toggle('sw-right', dx > 4);
+      card.classList.toggle('sw-left', dx < -4);
+      card.style.setProperty('--tint', Math.min(Math.abs(dx) / threshold(), 1).toFixed(3));
+    }, { passive: false });
+
+    function end() {
       if (!dragging) return;
       dragging = false;
       card.classList.remove('grab');
-      var passed = Math.abs(dx) >= THRESH;
-      if (passed) {
+      if (Math.abs(dx) >= threshold()) {
         var right = dx > 0;
-        card.style.transition = 'transform .25s ease, opacity .25s ease';
-        card.style.transform = 'translateX(' + (right ? 140 : -140) + '%) rotate(' + (right ? 18 : -18) + 'deg)';
+        card.style.transition = 'transform .22s ease-out, opacity .22s ease-out';
+        card.style.transform = 'translate3d(' + (right ? 120 : -120) + '%,0,0)';
         card.style.opacity = '0';
-        setTimeout(function () { act(item.id, right ? 'know' : 'forgot', list); }, 200);
+        setTimeout(function () { act(item.id, right ? 'know' : 'forgot', list); }, 190);
         return;
       }
-      // not far enough: snap back, no rating
-      card.style.transition = 'transform .22s ease';
-      card.style.transform = '';
-      card.classList.remove('sw-right', 'sw-left');
-      card.style.setProperty('--tint', 0);
-      setTimeout(function () { card.style.transition = ''; }, 240);
+      reset();
       if (!moved && !S.exam) doFlip(card);
+      dx = 0;
     }
     card.addEventListener('pointerup', end);
     card.addEventListener('pointercancel', end);
-    card.addEventListener('pointerleave', function () { if (dragging && !moved) { /* keep */ } });
+  }
+
+  /* iOS Safari turns a horizontal drag into back/forward navigation. Keep the gesture on the card. */
+  function blockPageSwipe(el) {
+    if (!el) return;
+    var sx = 0, sy = 0, lock = false;
+    el.addEventListener('touchstart', function (e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; lock = false;
+    }, { passive: true });
+    el.addEventListener('touchmove', function (e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      var mx = Math.abs(e.touches[0].clientX - sx), my = Math.abs(e.touches[0].clientY - sy);
+      if (!lock && (mx > 6 || my > 6)) lock = mx > my;
+      if (lock && e.cancelable) e.preventDefault();
+    }, { passive: false });
   }
 
 
