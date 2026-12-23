@@ -403,7 +403,7 @@
     var libRef = null;
     ensurePdf().then(function (lib) {
       libRef = lib;
-      return lib.getDocument(url).promise;
+      return lib.getDocument({ url: url, disableRange: true, disableStream: true }).promise;
     }).then(function (doc) {
       return doc.getPage(1);
     }).then(function (page) {
