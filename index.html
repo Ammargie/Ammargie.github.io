@@ -3,126 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08080a">
-<title>MARO — Exam Crunch</title>
-<meta name="description" content="منصة مذاكرة مكثفة: ميكرو، مناعة، عملي. ريتن و MCQ مع اختبار صوتي وتغطية إجابات.">
-<link rel="icon" href="icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/maro-32.png">
-<link rel="apple-touch-icon" href="icons/maro-180.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta property="og:type" content="website">
-<meta property="og:title" content="MARO — Exam Crunch">
-<meta property="og:description" content="Micro · Immunology · Practical — written, MCQ and oral crunch.">
-<meta property="og:image" content="https://ammargie.github.io/icons/og-1200x630-v2.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261222l">
+<meta name="theme-color" content="#0d1117">
+<title>MARO — فلاش كارد د. هشام</title>
+<link rel="stylesheet" href="styles.css?v=fc1">
 </head>
 <body>
-<div class="app">
 
-  <header class="top">
-    <div class="brand">
-      <img class="docav" src="icons/hesham.jpg" alt="د. هشام عصمت" title="Dr. Hesham Esmat · Zatoona — Module 311">
-      <span class="brandtxt"><span class="mark">MARO</span>
-      <span class="sub">Exam Crunch</span></span>
-    </div>
-    <div class="prog" id="prog" title="تقدمك">
-      <div class="track"><i id="progFill"></i></div>
-      <span class="ptxt" id="progTxt">0%</span>
-    </div>
-    <div class="acts">
-      <button class="ibtn" id="btnAccount" aria-label="حسابي وأصحابي">☺</button>
-      <button class="ibtn" id="btnHY" aria-label="High-Yield">⚡</button>
-      <button class="ibtn" id="btnTheme" aria-label="الوضع الليلي">☀</button>
-    </div>
-  </header>
-
-  <nav class="tabs" role="tablist">
-    <button class="tab on" data-tab="written" role="tab">مذاكرة الريتن <small>Written &amp; MCQ</small></button>
-    <button class="tab" data-tab="practical" role="tab">مذاكرة العملي <small>Practical</small></button>
-  </nav>
-
-  <main>
-    <!-- ================= WRITTEN ================= -->
-    <section id="view-written" class="view">
-      <div class="bookbar" id="bookBar"></div>
-
-      <div id="chapterList" class="chapwrap">
-        <div class="searchrow">
-          <input id="chapSearch" class="search" type="search" placeholder="دوّر على فصل…" autocomplete="off">
-        </div>
-        <div class="chapgrid" id="chapGrid"></div>
-      </div>
-
-      <div id="chapterView" class="chapview" hidden>
-        <div class="chaphead">
-          <button class="btn ghost" id="backChaps">→ الفصول</button>
-          <div class="chaptitle">
-            <h2 id="chTitle">—</h2>
-            <span id="chMeta" class="meta">—</span>
-          </div>
-          <div class="secnav">
-            <button class="ibtn" id="prevSec" aria-label="السابق">→</button>
-            <button class="ibtn" id="nextSec" aria-label="التالي">←</button>
-          </div>
-        </div>
-
-        <div class="split">
-          <article class="pane content" id="paneContent"></article>
-          <aside class="pane box" id="paneBox"></aside>
-        </div>
-
-        <div class="mobilebar">
-          <button class="btn primary" id="mBox">🛠 أدوات الجزئية — بصمجة · اختبار · سؤال</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= PRACTICAL ================= -->
-    <section id="view-practical" class="view" hidden>
-      <div class="practicalbar">
-        <div class="chips" id="pracCats"></div>
-        <div class="pracacts">
-          <button class="btn ghost" id="pracShuffle">اختبار عشوائي</button>
-          <button class="btn ghost" id="pracHide">اخفاء الكل</button>
-        </div>
-      </div>
-      <div class="pracgrid" id="pracGrid"></div>
-    </section>
-  </main>
-</div>
-
-<!-- mobile study sheet -->
-<div class="sheetwrap" id="sheetWrap" hidden>
-  <div class="sheet" id="sheet">
-    <div class="sheethead">
-      <button class="ibtn" id="sheetClose" aria-label="قفل">✕</button>
-      <span id="sheetTitle">الصندوق</span>
-    </div>
-    <div class="sheetbody" id="sheetBody"></div>
+<header class="top">
+  <div class="brand">
+    <span class="logo">MARO</span>
+    <span class="sub">Immunity 311 · د. هشام عصمت</span>
   </div>
-</div>
-
-<!-- high yield -->
-<div class="overlay" id="hyOverlay" hidden>
-  <div class="ovcard">
-    <div class="ovhead">
-      <h2>⚡ High-Yield — أهم النقاط</h2>
-      <button class="ibtn" id="hyClose" aria-label="قفل">✕</button>
-    </div>
-    <div class="ovbody" id="hyBody"></div>
-    <div class="ovfoot">
-      <button class="btn ghost" id="hyPrint">طباعة / PDF</button>
-      <button class="btn ghost" id="btnReset">تصفير التقدم</button>
-    </div>
+  <div class="tabs" role="tablist">
+    <button id="tab-written" class="tab on" role="tab">ريتن</button>
+    <button id="tab-practical" class="tab" role="tab">عملي MCQ</button>
   </div>
+</header>
+
+<div class="meter">
+  <div class="row">
+    <div class="count"><span id="count">0 / 0</span> <span class="lbl">عرفتها</span></div>
+    <div class="left" id="left"></div>
+  </div>
+  <div class="track"><div class="fill" id="bar"></div></div>
 </div>
 
-<script src="data/panels.js"></script>
-<script src="data/crunch-data.js?v=20261222l"></script>
-<script src="avatars.js"></script>
-<script src="app.js?v=20261222l"></script>
-<script src="friends.js?v=20261222l" defer></script>
+<main id="card" class="card"></main>
+
+<div class="actions" id="actions">
+  <button class="btn unknown" id="unknown">ما عرفتهاش</button>
+  <button class="btn known" id="known">عرفتها</button>
+</div>
+
+<footer class="foot">كل الأسئلة والإجابات بكلام د. هشام نفسه من المذكرات.</footer>
+
+<script src="app.js?v=fc1"></script>
 </body>
 </html>
