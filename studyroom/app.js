@@ -23,6 +23,17 @@
   }
   function annOf(docId, page, idx) { return (S.ann[docId] && S.ann[docId][page] && S.ann[docId][page][idx]) || null; }
 
+  /* ---------------- hosted shelf (bundled books, served from the site) ---------------- */
+  var SHELF = [
+    { id: 'shelf-ch17', name: 'Immunity — Ch 1 to 7', file: 'books/immunity-ch1-7.pdf', pages: 9,
+      sha: 'b077d71542000245d54c952ede7bb25c70a1c0b2557de436a2e98a734c7b01fb' },
+    { id: 'shelf-ch813', name: 'Immunity — Ch 8 to 13', file: 'books/immunity-ch8-13.pdf', pages: 7,
+      sha: 'd66c878e45d698d66aec0418ebd7fcbad4b3e0e33f8e69c3c3960c0b23e565a6' },
+    { id: 'shelf-prac', name: 'Practical — Immunity', file: 'books/practical.pdf', pages: 3,
+      sha: '2a40f294af44d351e11181cbf21ff9c2cea84f942733c07931e28a928e608345' }
+  ];
+  var shelfBuf = {};
+
   /* ---------------- IndexedDB ---------------- */
   var DB = null;
   function db() {
@@ -120,6 +131,8 @@
   }
 
   function openDoc(id, page) {
+    var shelf = SHELF.filter(function (x) { return x.id === id; })[0];
+    if (shelf) { openShelf(shelf, page); return; }
     var meta = S.docs.filter(function (d) { return d.id === id; })[0];
     if (!meta) { toast('الملف مش موجود'); return; }
     show('reader');
@@ -146,6 +159,7 @@
               var vp = p.getViewport({ scale: 1 });
               cur.pageW = vp.width; cur.pageH = vp.height;
               buildPageShells();
+            applyWidth();
               return renderVisible(true);
             });
           })
@@ -223,6 +237,42 @@
       if (force || (r < bot + 800 && r + h > top - 800)) return renderPageObj(pg);
       return null;
     }));
+  }
+
+  function openShelf(shelf, page) {
+    show('reader');
+    cur.docId = shelf.id; cur.pages = []; cur.sel = null; cur.selText = ''; cur.ocr = null;
+    cur.hash = shelf.sha || '';
+    $('#docName').textContent = shelf.name;
+    $('#pages').innerHTML = '';
+    $('#loadmsg').style.display = 'grid';
+    $('#loadmsg').textContent = 'بيحمّل الكتاب…';
+    setMode(S.mode || 'study', true);
+    var got = shelfBuf[shelf.id]
+      ? Promise.resolve(shelfBuf[shelf.id])
+      : fetch(shelf.file, { cache: 'force-cache' }).then(function (r) {
+          if (!r.ok) throw new Error('الكتاب مش متاح');
+          return r.arrayBuffer();
+        }).then(function (buf) { shelfBuf[shelf.id] = buf; return buf; });
+    got.then(function (buf) {
+      return ensureLib().then(function (L) { return L.getDocument({ data: new Uint8Array(buf) }).promise; });
+    }).then(function (doc) {
+      pdf = doc; cur.total = doc.numPages;
+      $('#pageTotal').textContent = doc.numPages;
+      return pdf.getPage(1).then(function (p) {
+        var vp = p.getViewport({ scale: 1 });
+        cur.pageW = vp.width; cur.pageH = vp.height;
+        buildPageShells(); applyWidth();
+        return renderVisible(true);
+      });
+    }).then(function () {
+      $('#loadmsg').style.display = 'none';
+      var start = page || (S.last && S.last.docId === shelf.id ? S.last.page : 1);
+      gotoPage(start, true);
+    }).catch(function (e) {
+      $('#loadmsg').textContent = 'تعذّر فتح الكتاب — ' + (e.message || e);
+      toast('الكتاب مش متاح دلوقتي');
+    });
   }
 
   function renderPageObj(pg) {
@@ -686,12 +736,77 @@
   $('#zoomIn').addEventListener('click', function () { setZoom((cur.zoom || 1) + 0.15); });
   $('#zoomOut').addEventListener('click', function () { setZoom((cur.zoom || 1) - 0.15); });
   $('#zoomFit').addEventListener('click', function () { setZoom(1); });
-  function setZoom(z) {
-    cur.zoom = Math.max(0.6, Math.min(2.5, z));
-    $('#zoomVal').textContent = Math.round(cur.zoom * 100) + '%';
-    var at = cur.at;
-    Promise.all(cur.pages.map(function (pg) { pg.done = false; return renderPageObj(pg); })).then(function () { gotoPage(at, true); });
+  function applyWidth() {
+    var pages = $('#pages');
+    pages.style.width = Math.round((cur.zoom || 1) * 100) + '%';
+    pages.style.transform = '';
   }
+  function setZoom(z, focal) {
+    var prev = cur.zoom || 1;
+    cur.zoom = Math.max(0.6, Math.min(4, z));
+    $('#zoomVal').textContent = Math.round(cur.zoom * 100) + '%';
+    var stage = $('#stage');
+    var f = focal || { x: stage.clientWidth / 2, y: stage.clientHeight / 2 };
+    var relX = (stage.scrollLeft + f.x) / prev;
+    var relY = (stage.scrollTop + f.y) / prev;
+    applyWidth();
+    var at = cur.at;
+    Promise.all(cur.pages.map(function (pg) { pg.done = false; return renderPageObj(pg); })).then(function () {
+      stage.scrollLeft = relX * cur.zoom - f.x;
+      stage.scrollTop = relY * cur.zoom - f.y;
+      cur.lockAt = Date.now() + 900;
+      cur.at = at; $('#pageNow').textContent = at;
+    });
+  }
+
+  /* ---- pinch zoom, panning and double tap (mobile) ---- */
+  var pinch = null, lastTap = 0, lastTapXY = null;
+  function touchDist(t) {
+    var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  $('#stage').addEventListener('touchstart', function (e) {
+    if (e.touches.length === 2) {
+      var r = $('#stage').getBoundingClientRect();
+      pinch = {
+        d0: touchDist(e.touches) || 1, z0: cur.zoom || 1,
+        cx: (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left,
+        cy: (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top
+      };
+      $('#pages').style.transformOrigin = pinch.cx + 'px ' + pinch.cy + 'px';
+      hideTools();
+    }
+  }, { passive: true });
+  $('#stage').addEventListener('touchmove', function (e) {
+    if (!pinch || e.touches.length !== 2) return;
+    e.preventDefault();
+    var k = touchDist(e.touches) / pinch.d0;
+    var live = Math.max(0.6, Math.min(4, pinch.z0 * k));
+    $('#pages').style.transform = 'scale(' + (live / (cur.zoom || 1)).toFixed(3) + ')';
+    $('#zoomVal').textContent = Math.round(live * 100) + '%';
+    pinch.live = live;
+  }, { passive: false });
+  $('#stage').addEventListener('touchend', function (e) {
+    if (pinch && pinch.live) {
+      var z = pinch.live, f = { x: pinch.cx, y: pinch.cy };
+      pinch = null;
+      setZoom(z, f);
+      return;
+    }
+    if (e.touches.length === 0) pinch = null;
+    if (e.changedTouches.length === 1) {
+      var t = e.changedTouches[0], now = Date.now();
+      if (lastTap && now - lastTap < 320 && lastTapXY &&
+          Math.abs(t.clientX - lastTapXY.x) < 40 && Math.abs(t.clientY - lastTapXY.y) < 40) {
+        var r = $('#stage').getBoundingClientRect();
+        var focal = { x: t.clientX - r.left, y: t.clientY - r.top };
+        var target = (cur.zoom || 1) > 1.15 ? 1 : 2.2;
+        lastTap = 0; lastTapXY = null;
+        setZoom(target, focal);
+        e.preventDefault();
+      } else { lastTap = now; lastTapXY = { x: t.clientX, y: t.clientY }; }
+    }
+  }, { passive: false });
   $('#btnFull').addEventListener('click', function () {
     if (document.fullscreenElement) document.exitFullscreen();
     else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
@@ -871,8 +986,20 @@
   function renderHome() {
     var g = $('#libGrid'), empty = $('#libEmpty');
     g.innerHTML = '';
-    $('#libCount').textContent = S.docs.length ? S.docs.length + ' ملف' : '';
-    empty.hidden = !!S.docs.length;
+    var total = S.docs.length + SHELF.length;
+    $('#libCount').textContent = total ? total + ' ملف' : '';
+    empty.hidden = total > 0;
+    SHELF.forEach(function (b) {
+      var el = document.createElement('button');
+      el.className = 'doc shelf';
+      var done = Object.keys((S.progress[b.id] || {}).pages || {}).length;
+      var pct = b.pages ? Math.min(100, Math.round(done / b.pages * 100)) : 0;
+      el.innerHTML = '<span class="dname">' + esc(b.name) + '</span>' +
+        '<span class="dmeta">' + b.pages + ' صفحة · ' + pct + '% · جاهز من الموقع</span>' +
+        '<span class="dbar"><i style="width:' + pct + '%"></i></span>';
+      el.addEventListener('click', function () { openDoc(b.id, 1); });
+      g.appendChild(el);
+    });
     S.docs.forEach(function (d) {
       var el = document.createElement('button');
       el.className = 'doc';
@@ -908,7 +1035,8 @@
       rd.appendChild(b);
     });
 
-    var last = S.last && S.docs.filter(function (d) { return d.id === S.last.docId; })[0];
+    var last = S.last && (S.docs.filter(function (d) { return d.id === S.last.docId; })[0]
+      || SHELF.filter(function (b) { return b.id === S.last.docId; })[0]);
     if (last) {
       $('#cardContinue').hidden = false;
       $('#contName').textContent = niceName(last.name);
@@ -968,6 +1096,7 @@
   window.SR = {
     state: S, open: openDoc, mode: setMode, summary: localSummary,
     at: function () { return cur.at; },
+    zoom: function (z) { if (z) setZoom(z); return cur.zoom; },
     paras: function (n) { var pg = cur.pages[(n || cur.at) - 1]; return pg ? pg.paras.length : 0; },
     pageText: function (n) { var pg = cur.pages[(n || cur.at) - 1]; return pg && pg.lines ? pg.lines.map(function (l) { return l.t; }).join(' ') : ''; }
   };
