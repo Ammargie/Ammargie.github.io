@@ -224,19 +224,19 @@ window.IMN = {
    "type": "Mention",
    "marks": "2",
    "q": "Investigations required for proper donor selection in organ transplantation",
-   "a": "1) ABO compatibility\n2) HLA typing\n3) Cross-matching\n\nليه: للتأكد من توافق فصيلة الدم والأنسجة، وعدم وجود أجسام مضادة مسبقة عند المستقبل ضد أنسجة المتبرع، لتجنب رفض العضو."
+   "a": "1) ABO compatibility\n2) HLA typing\n3) Cross-matching\n\nWhy: to confirm blood group and tissue compatibility, and that the recipient has no pre-formed antibodies against the donor's tissue, so the organ is not rejected."
   },
   {
    "type": "Mention",
    "marks": "1",
    "q": "Mechanisms of microbe killing inside phagocytes",
-   "a": "1) O2-dependent: reactive oxygen species (respiratory burst) مثل H2O2\n2) O2-independent: lysosomal enzymes (lysozyme)\n\nليه: البلعمة بتقتل الميكروب إما بمركبات الأكسجين التفاعلية أو بأنزيمات الليزوزوم."
+   "a": "1) O2-dependent: reactive oxygen species (respiratory burst) such as H2O2\n2) O2-independent: lysosomal enzymes (lysozyme)\n\nWhy: phagocytosis kills the microbe either with reactive oxygen compounds or with lysosomal enzymes."
   },
   {
    "type": "Mention",
    "marks": "1",
    "q": "Biological activities of IgM",
-   "a": "1) Agglutination & complement activation (الأكفأ في التلازن وتثبيت المتمم)\n2) Acts as BCR على سطح خلايا B\n3) Major antibody in primary immune response\n4) Does not cross placenta (وجوده في المولود يعني عدوى داخل الرحم)\n5) Only Ab produced against thymus-independent Ags (زي مستضدات فصائل الدم ABO)\n\nليه: لأنه pentamer، فده بيديه أعلى كفاءة في التلازن وتنشيط المتمم، وبيمنع عبوره المشيمة."
+   "a": "1) Agglutination & complement activation (the most efficient in agglutination and complement fixation)\n2) Acts as BCR on the surface of B cells\n3) Major antibody in primary immune response\n4) Does not cross the placenta (its presence in a newborn means intrauterine infection)\n5) The only Ab produced against thymus-independent Ags (such as ABO blood group antigens)\n\nWhy: because it is a pentamer, which gives it the highest efficiency in agglutination and complement activation, and prevents it crossing the placenta."
   },
   {
    "type": "Explain why",
@@ -262,21 +262,21 @@ window.IMN = {
    "type": "Station 1",
    "marks": "1.5",
    "q": "a) Name the test in the photograph\nb) Define the antibody titer\nc) Read the antibody titer",
-   "a": "a) Tube agglutination (quantitative test)\nb) The highest serum dilution showing visible agglutination\nc) 1/160 — أعلى تخفيف لسه فيه تلازن واضح، والأنابيب اللي بعده 1/320 و 1/640 صافية.",
+   "a": "a) Tube agglutination (quantitative test)\nb) The highest serum dilution showing visible agglutination\nc) 1/160 — the highest dilution that still shows clear agglutination; the tubes after it (1/320 and 1/640) are clear.",
    "img": "img/imn/st1.jpg"
   },
   {
    "type": "Station 2",
    "marks": "1.5",
    "q": "a) Name the test\nb) Name the type of serological reaction\nc) Interpret the result",
-   "a": "a) Elek's test\nb) Precipitation → double immunodiffusion\nc) Positive for toxigenic Corynebacterium diphtheriae (خطوط ترسيب مائلة عند التقاء السم بمضاد السم).",
+   "a": "a) Elek's test\nb) Precipitation → double immunodiffusion\nc) Positive for toxigenic Corynebacterium diphtheriae (precipitation lines slanting where the toxin meets the antitoxin).",
    "img": "img/imn/st2.jpg"
   },
   {
    "type": "Station 3",
    "marks": "1.5",
    "q": "Newborn suspected of erythroblastosis fetalis.\na) Name the test used to diagnose this case\nb) Mention the principle of the test",
-   "a": "a) Coombs' (antiglobulin) test — direct Coombs'.\nb) بعض الأجسام المضادة غير الملازنة (non-agglutinating) بترتبط بسطح كريات الدم الحمراء من غير تلازن مرئي؛ اختبار كومبس بيكشفها بإضافة anti-human globulin (AHG) اللي بيربط بين الأجسام المضادة الملتصقة بالكريات فيعمل تلازن مرئي.",
+   "a": "a) Coombs' (antiglobulin) test — direct Coombs'.\nb) Some antibodies are non-agglutinating: they bind to the surface of red cells without visible agglutination; Coombs' test detects them by adding anti-human globulin (AHG), which bridges the antibodies attached to the cells and produces visible agglutination.",
    "img": "img/imn/st3.jpg"
   },
   {
@@ -290,14 +290,14 @@ window.IMN = {
    "type": "Station 5",
    "marks": "1.5",
    "q": "a) Name the test\nb) What does the diameter of the ring represent?\nc) Mention one use",
-   "a": "a) Single radial immunodiffusion\nb) Concentration of antigen in the sample (كل ما القطر زاد، التركيز زاد، بالمقارنة بالمعايير)\nc) Quantitation of serum immunoglobulins",
+   "a": "a) Single radial immunodiffusion\nb) Concentration of antigen in the sample (the larger the diameter, the higher the concentration, compared with the standards)\nc) Quantitation of serum immunoglobulins",
    "img": "img/imn/st5.jpg"
   },
   {
    "type": "Station 6",
    "marks": "1.5",
    "q": "Direct immunofluorescence test.\na) What label is used?\nb) What is being detected?\nc) What type of microscope is used?",
-   "a": "a) Fluorescent-labelled antibodies\nb) Unknown antigen (زي الكشف عن rabies virus antigen)\nc) Fluorescence microscope",
+   "a": "a) Fluorescent-labelled antibodies\nb) Unknown antigen (such as detection of rabies virus antigen)\nc) Fluorescence microscope",
    "img": "img/imn/st6.jpg"
   }
  ]
