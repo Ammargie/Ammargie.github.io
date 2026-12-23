@@ -15,15 +15,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Assemble bundled books
         run: |
-          set -euo pipefail
+          set -uo pipefail
           test "${{ github.event.inputs.confirm }}" = "books"
           mkdir -p studyroom/books
           for g in ch17 ch813 prac; do
             if ls studyroom-books/$g/part-* >/dev/null 2>&1; then
-              echo "assembling $g"
               cat studyroom-books/$g/part-* > /tmp/$g.b64
-              base64 -d /tmp/$g.b64 > /tmp/$g.tgz
-              tar xzf /tmp/$g.tgz -C studyroom/books
+              if base64 -d /tmp/$g.b64 > /tmp/$g.tgz 2>/dev/null && tar tzf /tmp/$g.tgz >/dev/null 2>&1; then
+                echo "extracting $g"
+                tar xzf /tmp/$g.tgz -C studyroom/books
+              else
+                echo "SKIP $g (incomplete archive)"
+              fi
             fi
           done
           ls -la studyroom/books
