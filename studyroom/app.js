@@ -75,6 +75,18 @@
     clearTimeout(toastT);
     toastT = setTimeout(function () { t.hidden = true; }, 2600);
   }
+  function niceName(n) {
+    var s = String(n).replace(/\.pdf$/i, '')
+      .replace(/^\d+_/, '')
+      .replace(/[-_][0-9a-f]{8}$/i, '')
+      .replace(/^Dr[_.\s]+Hesham[_.\s]+Esmat[_.\s]+Zatoona[_.\s]+/i, '')
+      .replace(/[_.]+/g, ' ')
+      .replace(/\s*Module\s*311\s*/i, ' ')
+      .replace(/\s+/g, ' ').trim();
+    s = s.replace(/^\d+\s+/, '');
+    if (/^\d+$/.test(s)) s = 'كتاب ' + s;
+    return s || String(n);
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function sha256(buf) {
     if (!window.crypto || !crypto.subtle) return Promise.resolve('');
@@ -112,7 +124,7 @@
     if (!meta) { toast('الملف مش موجود'); return; }
     show('reader');
     cur.docId = id; cur.pages = []; cur.sel = null; cur.selText = ''; cur.ocr = null;
-    $('#docName').textContent = meta.name;
+    $('#docName').textContent = niceName(meta.name);
     $('#pages').innerHTML = '';
     $('#loadmsg').style.display = 'grid';
     $('#loadmsg').textContent = 'بيحمّل…';
@@ -191,7 +203,12 @@
         if (!pg) return;
         if (en.isIntersecting) {
           renderPageObj(pg);
-          if (en.intersectionRatio > 0.35) { cur.at = pg.n; $('#pageNow').textContent = pg.n; remember(pg.n); }
+          cur.vis = cur.vis || {};
+          cur.vis[pg.n] = en.intersectionRatio;
+        } else if (cur.vis) { delete cur.vis[pg.n]; }
+        if (!(cur.lockAt && Date.now() < cur.lockAt)) {
+          var nums = Object.keys(cur.vis || {}).filter(function (k) { return cur.vis[k] > 0.15; }).map(Number).sort(function (a, b) { return a - b; });
+          if (nums.length && nums[0] !== cur.at) { cur.at = nums[0]; $('#pageNow').textContent = cur.at; remember(cur.at); }
         }
       });
     }, { root: $('#stage'), rootMargin: '600px 0px', threshold: [0, 0.35, 0.8] });
@@ -654,7 +671,7 @@
     if (!pg) return;
     var stage = $('#stage');
     stage.scrollTo({ top: pg.el.offsetTop - 6, behavior: instant ? 'auto' : 'smooth' });
-    cur.at = n; $('#pageNow').textContent = n;
+    cur.at = n; cur.lockAt = Date.now() + 1000; $('#pageNow').textContent = n;
     remember(n);
   }
   function remember(n) {
@@ -825,6 +842,7 @@
   var fileIn = $('#fileIn');
   $('#drop').addEventListener('click', function () { fileIn.click(); });
   $('#btnNew').addEventListener('click', function () { fileIn.click(); closeRail(); });
+  var ab = $('#btnAddBook'); if (ab) ab.addEventListener('click', function () { fileIn.click(); });
   $('#drop').addEventListener('dragover', function (e) { e.preventDefault(); this.classList.add('over'); });
   $('#drop').addEventListener('dragleave', function () { this.classList.remove('over'); });
   $('#drop').addEventListener('drop', function (e) { e.preventDefault(); this.classList.remove('over'); handleFiles(e.dataTransfer.files); });
@@ -860,7 +878,7 @@
       el.className = 'doc';
       var done = Object.keys((S.progress[d.id] || {}).pages || {}).length;
       var pct = d.pages ? Math.min(100, Math.round(done / d.pages * 100)) : 0;
-      el.innerHTML = '<span class="dname">' + esc(d.name.replace(/\.pdf$/i, '')) + '</span>' +
+      el.innerHTML = '<span class="dname">' + esc(niceName(d.name)) + '</span>' +
         '<span class="dmeta">' + (d.pages || '?') + ' صفحة · ' + pct + '%</span>' +
         '<span class="dbar"><i style="width:' + pct + '%"></i></span><span class="del" title="حذف">✕</span>';
       el.addEventListener('click', function (e) {
@@ -885,7 +903,7 @@
     S.docs.slice(0, 12).forEach(function (d) {
       var b = document.createElement('button');
       b.className = 'rd';
-      b.innerHTML = '<span class="ico">▤</span><span>' + esc(d.name.replace(/\.pdf$/i, '')) + '</span>';
+      b.innerHTML = '<span class="ico">▤</span><span>' + esc(niceName(d.name)) + '</span>';
       b.addEventListener('click', function () { openDoc(d.id, 1); });
       rd.appendChild(b);
     });
@@ -893,7 +911,7 @@
     var last = S.last && S.docs.filter(function (d) { return d.id === S.last.docId; })[0];
     if (last) {
       $('#cardContinue').hidden = false;
-      $('#contName').textContent = last.name.replace(/\.pdf$/i, '');
+      $('#contName').textContent = niceName(last.name);
       $('#contMeta').textContent = 'صفحة ' + (S.last.page || 1) + ' من ' + (last.pages || '?');
       $('#btnContinue').onclick = function () { openDoc(last.id, S.last.page || 1); };
     } else $('#cardContinue').hidden = true;
@@ -929,6 +947,7 @@
   $('#stage').addEventListener('scroll', function () {
     clearTimeout(stageScrollT);
     stageScrollT = setTimeout(function () {
+      if (cur.lockAt && Date.now() < cur.lockAt) return;
       var mid = $('#stage').scrollTop + 90;
       var best = cur.pages[0], bd = 1e9;
       cur.pages.forEach(function (pg) { var d = Math.abs(pg.el.offsetTop - mid); if (d < bd) { bd = d; best = pg; } });
