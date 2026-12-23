@@ -214,41 +214,25 @@
       var hei = m ? (b.h / (m.y1 - m.y0) * 100) : b.h;
       return '<button class="hot" style="left:calc(' + left + '% - 10px);top:calc(' + top + '% - 13px);width:calc(' + wid + '% + 20px);height:max(30px,calc(' + hei + '% + 26px))" data-hot="' + i + '" aria-label="سؤال"></button>';
     }).join('');
-    // masks are built from the OCR text LINES of this page (line by line), not from section blocks,
-    // so table frames, headings and column labels stay visible
-    var pk = (s.pageImg || '').replace(/^pages\/(\w+)\/p(\d+)\.webp$/, '$1/p$2');
-    if (!window.HOT && !window.__hotLoading) {
-      window.__hotLoading = 1;
-      var hs = document.createElement('script');
-      hs.src = 'data/hotspots.js';
-      hs.onload = function () { window.__hotLoading = 0; renderSection(); };
-      hs.onerror = function () { window.__hotLoading = 0; };
-      document.head.appendChild(hs);
+    // hide mode masks whole topics as one block, but never the topic heading
+    var blockSrc = (s.hotspots || []).slice();
+    if (blockSrc.length > 1) {
+      var ttl = String(s.title || '').toLowerCase().slice(0, 10);
+      var headIdx = 0;
+      blockSrc.forEach(function (b3, i3) {
+        var ht = String((b3 && b3.t) || '').toLowerCase();
+        if (ttl && ht && ht.indexOf(ttl.slice(0, 6)) === 0) headIdx = i3;
+      });
+      blockSrc = blockSrc.filter(function (b4, i4) { return i4 !== headIdx; });
     }
-    var lineSrc = ((window.HOT || {})[pk] || []).slice();
-    if (!lineSrc.length) lineSrc = allHot.map(function (o4) { return o4.b; });
-    if (pmeta) lineSrc = lineSrc.filter(function (l) { return l.x >= pmeta.x0 - 1 && l.x < pmeta.x1 + 1; });
-    var ys = (s.hotspots || []).map(function (b2) { return [b2.y, b2.y + b2.h]; });
-    if (ys.length) {
-      var y0 = Math.min.apply(null, ys.map(function (v) { return v[0]; })) - 1;
-      var y1 = Math.max.apply(null, ys.map(function (v) { return v[1]; })) + 1;
-      lineSrc = lineSrc.filter(function (l) { return (l.y + l.h) > y0 && l.y < y1; });
-    }
-    lineSrc = lineSrc.filter(function (l) {
-      var t = String(l.t || '').trim();
-      if (!t) return false;
-      if (t.length <= 34 && /^[A-Z0-9 ()\-–:&.,'\/]+$/.test(t)) return false;   // headings / table labels
-      if (s.title && t.toLowerCase().indexOf(String(s.title).toLowerCase().slice(0, 12)) === 0) return false;
-      return true;
-    });
     var showMasks = !!S.maskAll;
-    var masks = lineSrc.map(function (b, i) {
+    var masks = blockSrc.map(function (b, i) {
       var m = pmeta;
       var left = m ? ((b.x - m.x0) / (m.x1 - m.x0) * 100) : b.x;
       var top = m ? ((b.y - m.y0) / (m.y1 - m.y0) * 100) : b.y;
       var wid = m ? (b.w / (m.x1 - m.x0) * 100) : b.w;
       var hei = m ? (b.h / (m.y1 - m.y0) * 100) : b.h;
-      return '<button class="mask' + (showMasks ? '' : ' rev') + '" style="left:' + left + '%;top:' + top + '%;width:' + wid + '%;height:' + hei + '%" data-mask="' + i + '" aria-label="اخفاء السطر"></button>';
+      return '<button class="mask blk' + (showMasks ? '' : ' rev') + '" style="left:' + left + '%;top:' + top + '%;width:' + wid + '%;height:' + hei + '%" data-mask="' + i + '" aria-label="اخفاء الموضوع"></button>';
     }).join('');
     html += '<div class="pdfbox" id="pdfbox"><canvas id="pdfcanvas"></canvas><div class="pdftext" id="pdftext"></div>' +
       '<div class="pdfov" id="pdfov">' + masks + hs + '</div><div class="pdfload" id="pdfload">بيحمّل الصفحة…</div></div>';
