@@ -27,6 +27,30 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
 
   /* ---------- store ---------- */
   var S = load();
+  /* ---------- small, non-blocking notices (never a white screen) ---------- */
+  var noticeEl = null, noticeTimer = null;
+  function notify(msg, kind) {
+    try {
+      if (!noticeEl || !document.body.contains(noticeEl)) {
+        noticeEl = document.createElement('div');
+        noticeEl.className = 'notice';
+        document.body.appendChild(noticeEl);
+      }
+      noticeEl.className = 'notice' + (kind ? ' ' + kind : '');
+      noticeEl.innerHTML = '<span>' + esc(msg) + '</span><button class="nx" aria-label="Dismiss">×</button>';
+      noticeEl.querySelector('.nx').onclick = function () { noticeEl.remove(); };
+      noticeEl.style.display = 'flex';
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(function () { if (noticeEl) noticeEl.style.display = 'none'; }, 9000);
+    } catch (e) {}
+  }
+  window.addEventListener('error', function (ev) {
+    if (window.console && console.error) console.error('[studydeck] error', ev.message || ev.error);
+  });
+  window.addEventListener('unhandledrejection', function (ev) {
+    if (window.console && console.error) console.error('[studydeck] unhandled', ev.reason);
+  });
+
   function stateKey() { return LS + ((typeof A !== 'undefined' && A && A.uid) ? '-' + A.uid : ''); }
   function load() {
     try {
@@ -38,7 +62,15 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     } catch (e) {}
     return { q: {}, view: 'dash', filter: null, cursor: {}, exam: null, log: [], iv: [10, 1440, 4320, 10080], ch: 'all' };
   }
-  function save() { try { localStorage.setItem(stateKey(), JSON.stringify(S)); } catch (e) {} if (typeof queuePush === 'function') queuePush(); }
+  var storageWarned = false;
+  function save() {
+    try {
+      localStorage.setItem(stateKey(), JSON.stringify(S));
+    } catch (e) {
+      if (!storageWarned) { storageWarned = true; notify('This browser could not save your progress on the device. It is still in memory for this visit.', 'warn'); }
+    }
+    if (typeof queuePush === 'function') queuePush();
+  }
   if (!S.iv) S.iv = [10, 1440, 4320, 10080];
   if (S.deck && S.deck.length) {
     Q = []; byId = {};
@@ -172,12 +204,24 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   function go(view, filter) { S.view = view; if (filter !== undefined) S.filter = filter; save(); render(); }
 
   function render() {
-    tickCd();
-    if (S.view === 'settings') return renderSettings();
-    if (S.view === 'acc') return renderAcc();
-    if (S.view === 'admin') return renderAdmin();
-    if (S.view === 'dash') return renderDash();
-    return renderDeck();
+    try {
+      tickCd();
+      if (S.view === 'settings') return renderSettings();
+      if (S.view === 'acc') return renderAcc();
+      if (S.view === 'admin') return renderAdmin();
+      if (S.view === 'dash') return renderDash();
+      return renderDeck();
+    } catch (e) {
+      // never leave a blank screen: fall back to a small recoverable panel
+      try {
+        root.innerHTML = '<div class="done"><div class="big">Something went wrong on this screen</div>' +
+          '<p>Your cards and progress are safe. Nothing was lost.</p>' +
+          '<button class="btn ghost" id="rload">Reload the screen</button></div>';
+        var rb = document.getElementById('rload');
+        if (rb) rb.onclick = function () { S.view = 'dash'; render(); };
+      } catch (e2) {}
+      if (window.console && console.error) console.error('[studydeck] render failed', e);
+    }
   }
 
   function renderDash() {
@@ -200,7 +244,8 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     if (A && A.owner) h += '<button class="chip adminchip" id="admin">Admin</button>';
     h += '</div>';
     h += installBox();
-    h += (A ? '<div class="who">Signed in: <b>' + esc(A.name || A.email) + '</b>' + (A.owner ? ' <span class="badge">Admin</span>' : '') + ' <span class="sync" id="syncst">' + esc(SYNC) + '</span></div>'
+    h += (A ? '<div class="who">Signed in: <b>' + esc(A.name || A.email) + '</b>' + (A.owner ? ' <span class="badge">Admin</span>' : '') + ' <span class="sync" id="syncst">' + esc(SYNC) + '</span>' +
+           (/paused|retry/i.test(SYNC) ? ' <button class="mini" id="retrysync">Retry</button>' : '') + '</div>'
            : '<div class="guestbar">You are studying as a guest — progress is saved on this device only. Create an account to sync it across your phones.<button id="goacc">Sign in / Sign up</button></div>');
     h += '<div class="stats">';
     h += stat('All', c.total, '');
@@ -234,6 +279,8 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     wireInstall();
     var ad = document.getElementById('admin');
     if (ad) ad.onclick = function () { go('admin'); };
+    var rs = document.getElementById('retrysync');
+    if (rs) rs.onclick = function () { SYNC = 'Syncing...'; retryCount = 0; pushNow(); };
     var ac = document.getElementById('acc');
     if (ac) ac.onclick = function () { go('acc'); };
     var ga = document.getElementById('goacc');
@@ -589,9 +636,25 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
         SYNC = 'Synced';
         var e = document.getElementById('syncst'); if (e) e.textContent = SYNC;
       })
-      .catch(function () { SYNC = 'Sync paused'; var s = document.getElementById('syncst'); if (s) s.textContent = SYNC; });
+      .catch(function () {
+        SYNC = 'Sync paused — retrying';
+        var s = document.getElementById('syncst'); if (s) s.textContent = SYNC;
+        scheduleRetry();
+      });
   }
 
+  var retryTimer = null, retryCount = 0;
+  function scheduleRetry() {
+    if (!A || retryTimer) return;
+    retryCount = Math.min(retryCount + 1, 5);
+    var wait = Math.min(30000 * retryCount, 120000);
+    retryTimer = setTimeout(function () {
+      retryTimer = null;
+      if (!A) return;
+      if (JSON.stringify(cloudPayload()) === lastPush) return;
+      pushNow();
+    }, wait);
+  }
   function queuePush() {
     if (!A) return;
     clearTimeout(pushTimer);
@@ -600,6 +663,15 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       pushNow();
     }, 1500);
   }
+  window.addEventListener('online', function () {
+    if (!A) return;
+    notify('Back online — syncing your progress.');
+    retryCount = 0;
+    if (JSON.stringify(cloudPayload()) !== lastPush) pushNow();
+  });
+  window.addEventListener('offline', function () {
+    notify('You are offline. You can keep studying; progress syncs when you are back.', 'warn');
+  });
 
   function signIn(email, pass) {
     return api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email, password: pass } })
