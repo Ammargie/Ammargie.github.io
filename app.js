@@ -75,7 +75,6 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       return r.s !== 'know' || (r.due && r.due <= now);
     });
   }
-  function inCh(x) { return S.ch === 'all' || x.ch === S.ch; }
   function listOf(kind) {
     var base = function (arr) { return arr.filter(inCh); };
     if (kind === 'due') return base(dueList());
@@ -86,16 +85,19 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
+  function inCh(x) { return S.ch === 'all' || x.ch === S.ch; }
   function counts() {
     var k = 0, f = 0, s = 0, d = 0, now = Date.now();
     Q.forEach(function (x) {
+      if (!inCh(x)) return;
       var r = S.q[x.id];
       if (!r || !r.s) { d++; return; }
       if (r.s === 'know') { k++; if (r.due && r.due <= now) d++; }
       else if (r.s === 'forgot') { f++; d++; }
       else if (r.s === 'skip') s++;
     });
-    return { total: Q.length, know: k, forgot: f, skipped: s, due: d };
+    var tot = 0; Q.forEach(function (x) { if (inCh(x)) tot++; });
+    return { total: tot, know: k, forgot: f, skipped: s, due: d };
   }
 
   /* ---------- formatting ---------- */
