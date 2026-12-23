@@ -258,9 +258,17 @@
     html += '</div>';
     $('#paneContent').innerHTML = html;
     $$('#paneContent [data-hot]').forEach(function (el) {
-      el.addEventListener('pointerdown', function (e) { el.classList.add('tap'); setTimeout(function () { el.classList.remove('tap'); }, 220); }, { passive: true });
+      var sx = 0, sy = 0, moved = false;
+      el.addEventListener('pointerdown', function (e) {
+        sx = e.clientX; sy = e.clientY; moved = false;
+        el.classList.add('tap'); setTimeout(function () { el.classList.remove('tap'); }, 220);
+      }, { passive: true });
+      el.addEventListener('pointermove', function (e) {
+        if (Math.abs(e.clientX - sx) > 9 || Math.abs(e.clientY - sy) > 9) moved = true;
+      }, { passive: true });
       el.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation();
+        if (moved) { moved = false; return; }
         var o3 = (allHot || [])[+el.dataset.hot];
         if (o3 && o3.s) showHot(o3.s, b.id + '|' + c.id);
       });
@@ -297,18 +305,25 @@
     });
     var ob = $('#openBox');
     if (ob) ob.addEventListener('click', openSheet);
-    var zl = 1;
+    var zl = (S.zoom && S.zoom > 0) ? S.zoom : 1;
+    function applyZoom() {
+      var img = $('#pimgbox'), pb = $('#pdfbox'), wrap = $('#pagewrap');
+      var target = img || pb;
+      if (!target) return;
+      target.style.width = (zl * 100) + '%';
+      if (wrap) wrap.style.overflow = zl > 1.02 ? 'auto' : 'auto';
+      var lbl = $('#zoomlbl'); if (lbl) lbl.textContent = Math.round(zl * 100) + '%';
+    }
     $$('#paneContent [data-zoom]').forEach(function (el) {
       el.addEventListener('click', function () {
-        var box = $('#pimgbox');
-        if (!box) return;
         var mode = el.dataset.zoom;
         if (mode === 'in') zl = Math.min(4, zl + 0.35);
         else if (mode === 'out') zl = Math.max(1, zl - 0.35);
         else zl = 1;
-        box.style.width = (zl * 100) + '%';
+        S.zoom = zl; save(); applyZoom();
       });
     });
+    applyZoom();
 
     /* box pane */
     var box = renderBox(b, c, s, key);
