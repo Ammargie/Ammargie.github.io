@@ -201,6 +201,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     h += '<button class="chip" id="friendschip">Friends</button>';
     if (A && A.owner) h += '<button class="chip adminchip" id="admin">Admin</button>';
     h += '</div>';
+    h += installBox();
     h += (A ? '<div class="who">Signed in: <b>' + esc(A.name || A.email) + '</b>' + (A.owner ? ' <span class="badge">Admin</span>' : '') + ' <span class="sync" id="syncst">' + esc(SYNC) + '</span></div>'
            : '<div class="guestbar">You are studying as a guest — progress is saved on this device only. Create an account to sync it across your phones.<button id="goacc">Sign in / Sign up</button></div>');
     h += '<div class="stats">';
@@ -232,6 +233,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     });
     var g = document.getElementById('gear');
     if (g) g.onclick = function () { go('settings'); };
+    wireInstall();
     var fc = document.getElementById('friendschip');
     if (fc) fc.onclick = function () { go('friends'); };
     var ad = document.getElementById('admin');
@@ -836,6 +838,51 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     }
   }
 
+
+
+  /* ---------- install (small inline box, not a banner) ---------- */
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e; });
+
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+           window.navigator.standalone === true;
+  }
+  function isIOS() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  }
+  function installBox() {
+    if (isStandalone()) return '';
+    if (localStorage.getItem('sd-install-off') === '1') return '';
+    if (isIOS()) {
+      return '<div class="installbox" id="ibox"><div class="ib-t"><b>Install StudyDeck</b><span>Add it to your home screen and it opens full screen.</span></div>' +
+             '<button class="ib-btn" id="ibtn">How</button><button class="ib-x" id="ix" aria-label="Hide">×</button></div>';
+    }
+    return '<div class="installbox" id="ibox"><div class="ib-t"><b>Install StudyDeck</b><span>Open it from your home screen, works offline too.</span></div>' +
+           '<button class="ib-btn" id="ibtn">Install</button><button class="ib-x" id="ix" aria-label="Hide">×</button></div>';
+  }
+  function wireInstall() {
+    var btn = document.getElementById('ibtn'), x = document.getElementById('ix'), box = document.getElementById('ibox');
+    if (!box) return;
+    if (x) x.onclick = function () { try { localStorage.setItem('sd-install-off', '1'); } catch (e) {} box.remove(); };
+    if (!btn) return;
+    btn.onclick = function () {
+      if (isIOS()) {
+        var t = box.querySelector('.ib-t');
+        t.innerHTML = '<b>On iPhone</b><span>Open this page in Safari, tap the Share button at the bottom, then “Add to Home Screen”.</span>';
+        btn.style.display = 'none';
+        return;
+      }
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function () { deferredPrompt = null; box.remove(); });
+        return;
+      }
+      var t = box.querySelector('.ib-t');
+      t.innerHTML = '<b>Install StudyDeck</b><span>Open the browser menu and choose “Install app” or “Add to Home screen”.</span>';
+      btn.style.display = 'none';
+    };
+  }
 
   /* ================= friends (same tables as the old site) ================= */
   var FTAB = 'friends';
