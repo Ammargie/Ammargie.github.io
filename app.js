@@ -206,51 +206,55 @@
         return o2.b.x >= pmeta.x0 - 1 && o2.b.x < pmeta.x1 + 1;
       });
     }
-    // yellow marks sit exactly on question LINES (from the OCR line boxes of this page)
+    var pk = (s.pageImg || '').replace(/^pages\/(\w+)\/p(\d+)\.webp$/, '$1/p$2');
+    // yellow boxes = union of the OCR WORD boxes of each marked question line.
+    // The book's own question markers are the hotspot fragments; a line's box is
+    // the union of every marked word on that printed row, so the yellow covers
+    // exactly those words: never a heading band, never a table cell, never a row.
     var hotLines = (function () {
-      var pk = (s.pageImg || '').replace(/^pages\/(\w+)\/p(\d+)\.webp$/, '$1/p$2');
-      var arr = ((window.HOT || {})[pk] || []).slice();
-      if (pmeta) arr = arr.filter(function (l) { return l.x >= pmeta.x0 - 0.5 && l.x < pmeta.x1 + 0.5; });
-      var hs0 = (s.hotspots || []);
-      if (hs0.length) {
-        var ys2 = hs0.map(function (b6) { return [b6.y, b6.y + b6.h]; });
-        var xs2 = hs0.map(function (b6) { return [b6.x, b6.x + b6.w]; });
-        var y0h = Math.min.apply(null, ys2.map(function (v) { return v[0]; })) - 0.4;
-        var y1h = Math.max.apply(null, ys2.map(function (v) { return v[1]; })) + 0.8;
-        var x0h = Math.min.apply(null, xs2.map(function (v) { return v[0]; })) - 1.5;
-        var x1h = Math.max.apply(null, xs2.map(function (v) { return v[1]; })) + 1.5;
-        arr = arr.filter(function (l) {
-          var cx = l.x + l.w / 2;
-          return (l.y + l.h) > y0h && l.y < y1h && cx > x0h && cx < x1h;
-        });
+      var words = (s.hotspots || []).map(function (b6) {
+        return { x: b6.x, y: b6.y, w: b6.w, h: b6.h };
+      }).filter(function (b6) { return b6.w > 0 && b6.h > 0; });
+      if (pmeta) {
+        words = words.filter(function (b6) { return b6.x >= pmeta.x0 - 1 && b6.x < pmeta.x1 + 1; });
       }
+      // group words that sit on the same printed row
+      var rows = [];
+      words.slice().sort(function (p, q) { return (p.y - q.y) || (p.x - q.x); }).forEach(function (b6) {
+        var cy = b6.y + b6.h / 2;
+        var row = null;
+        for (var i = 0; i < rows.length; i++) {
+          if (Math.abs(rows[i].cy - cy) < b6.h * 0.6) { row = rows[i]; break; }
+        }
+        if (!row) { row = { cy: cy, x0: b6.x, x1: b6.x + b6.w, y0: b6.y, y1: b6.y + b6.h }; rows.push(row); }
+        else {
+          row.x0 = Math.min(row.x0, b6.x);
+          row.x1 = Math.max(row.x1, b6.x + b6.w);
+          row.y0 = Math.min(row.y0, b6.y);
+          row.y1 = Math.max(row.y1, b6.y + b6.h);
+        }
+      });
+      // role check from the data: a heading row or a table-cell row is not a question line
       var ttl2 = String(s.title || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
-      arr = arr.filter(function (l) {
-        var t = String(l.t || '').trim();
-        if (t.length < 3) return false;
-        var tl = t.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
-        if (ttl2 && (tl === ttl2 || ttl2.indexOf(tl) === 0 || tl.indexOf(ttl2) === 0)) return false;   // topic heading
-        if (t.length <= 40 && /^[A-Z0-9 ()\-–:&.,'\/]+$/.test(t)) return false;                        // table labels / caps headings
+      var pageLines = ((window.HOT || {})[pk] || []);
+      function textOf(r) {
+        var out = [];
+        pageLines.forEach(function (l) {
+          var cy = l.y + (l.h || 2) / 2;
+          if (cy >= r.y0 - 0.3 && cy <= r.y1 + 0.3 && l.x + l.w > r.x0 - 1 && l.x < r.x1 + 1) out.push(l.t || '');
+        });
+        return out.join(' ').replace(/\s+/g, ' ').trim();
+      }
+      return rows.map(function (r) {
+        return { x: r.x0, y: r.y0, w: r.x1 - r.x0, h: r.y1 - r.y0, t: textOf(r) };
+      }).filter(function (r) {
+        var tl = String(r.t || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
+        if (!tl) return true;                       // no OCR text for this row: keep the book's own box
+        if (ttl2 && (tl === ttl2 || tl.indexOf(ttl2) === 0 || tl.indexOf(ttl2) > -1)) return false;  // topic heading
+        if (/^(chapter|sheet|dr\.|module|zatoona|overview)\b/.test(tl)) return false;
         return true;
       });
-      return arr;
     })();
-    // merge fragments that sit on the same printed row so one mark = one line
-    hotLines = (function (arr) {
-      var ls = arr.slice().sort(function (p, q) { return (p.y - q.y) || (p.x - q.x); });
-      var out = [];
-      ls.forEach(function (l) {
-        var h = l.h || 2;
-        var cur = out[out.length - 1];
-        if (cur && Math.abs((l.y + h / 2) - (cur.y + cur.h / 2)) < h * 0.45 && l.x >= cur.x - 1 && l.x <= cur.x + cur.w + 2.5) {
-          cur.w = Math.max(cur.x + cur.w, l.x + l.w) - cur.x;
-          cur.h = Math.max(cur.h, h);
-          return;
-        }
-        out.push({ x: l.x, y: l.y, w: l.w, h: h, t: l.t });
-      });
-      return out;
-    })(hotLines);
     var markSrc = hotLines.length ? hotLines.map(function (l) { return { b: l, s: s }; }) : allHot;
     var hs = markSrc.map(function (o2, i) {
       var b = o2.b, m = pmeta;
