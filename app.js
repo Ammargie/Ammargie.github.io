@@ -195,7 +195,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     Object.keys(chapters).forEach(function (k) {
       h += '<button class="chip' + (S.ch === k ? ' on' : '') + '" data-ch="' + esc(k) + '">' + esc(k) + '</button>';
     });
-    h += '<button class="chip gear" id="acc">' + (A ? esc(A.name || A.email || 'My account') : 'Account') + '</button>';
+    h += '<button class="chip gear" id="acc">My account</button>';
     h += '<button class="chip" id="gear">Settings</button>';
     if (A && A.owner) h += '<button class="chip adminchip" id="admin">Admin</button>';
     h += '</div>';
@@ -786,5 +786,5 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     render();
     initAcc();
   });
-  window.SD = { state: function () { return S; }, counts: counts, reset: function () { S = { q: {}, view: 'dash', filter: null, cursor: {}, exam: null, log: [], iv: [10, 1440, 4320, 10080], ch: 'all' }; save(); render(); } };
+  window.SD = { state: function () { return S; }, counts: counts, owner: function (v) { A.owner = !!v; render(); }, reset: function () { S = { q: {}, view: 'dash', filter: null, cursor: {}, exam: null, log: [], iv: [10, 1440, 4320, 10080], ch: 'all' }; save(); render(); } };
 })();
