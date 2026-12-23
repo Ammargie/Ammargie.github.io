@@ -208,7 +208,98 @@ select{background:#f4f8fc;border:1px solid #cfe1f2;color:#12406e;border-radius:9
 
 .dlsub{margin:12px 0 6px;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#5b6b7f}
 
-.notice{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;display:none;align-items:center;gap:10px;background:#12406e;color:#fff;border-radius:12px;padding:11px 13px;font-size:12px;line-height:1.5;box-shadow:0 6px 22px rgba(18,64,110,.28)}
-.notice.warn{background:#8a5a12}
-.notice span{flex:1}
-.notice .nx{background:none;border:0;color:#fff;font-size:18px;line-height:1;padding:0 2px;cursor:pointer;opacity:.8}
+/* ---------- Previous years — IMN 311 (exam 197) ---------- */
+.ihero{background:#dbeaf6;border:1px solid #cfe1f2;border-radius:16px;padding:14px;margin-bottom:12px}
+.ih1{font-weight:800;font-size:18px;color:#12406e;line-height:1.5}
+.ih2{font-size:12px;color:#3f6c96;margin-top:5px;line-height:1.5}
+.itile{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:start;width:100%;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-family:inherit;color:var(--tx);margin-bottom:9px}
+.itile:active{background:#f4f8fc}
+.it1{font-weight:800;font-size:15px}
+.it2{font-size:11.5px;color:var(--dim);line-height:1.5}
+.iprog{height:5px;background:#dbe7f3;border-radius:99px;overflow:hidden;margin:0 0 12px}
+.ifill{height:100%;background:linear-gradient(90deg,#1f6fb2,#0e8f8f);transition:width .25s ease}
+.iq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.iqn{font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#1f6fb2;margin-bottom:7px}
+.iqt{font-size:15.5px;line-height:1.55;font-weight:600;color:var(--tx);white-space:pre-wrap}
+.iopts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.iopt{display:flex;align-items:flex-start;gap:9px;text-align:start;width:100%;padding:11px 12px;border-radius:12px;
+  border:1px solid var(--line);background:#f4f8fc;color:var(--tx);font-family:inherit;font-size:14px;line-height:1.45}
+.iopt .ilett{flex:0 0 21px;height:21px;border-radius:6px;background:#dbeaf6;color:#12406e;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center}
+.iopt .ioptx{flex:1}
+.iopt .imk{font-weight:800;color:var(--green);font-size:14px}
+.iopt .imk.x{color:var(--red)}
+.iopt.ok{border-color:var(--green);background:rgba(15,157,107,.12)}
+.iopt.ok .ilett{background:var(--green);color:#fff}
+.iopt.no{border-color:var(--red);background:rgba(200,55,45,.10)}
+.iopt.no .ilett{background:var(--red);color:#fff}
+.iopt.dim{opacity:.5}
+.iopt:disabled{opacity:1}
+.iopt.dim:disabled{opacity:.5}
+mark.hl{background:#ffe6a3;color:#5a3d00;border-radius:4px;padding:0 2px;font-weight:700}
+.iopt.ok mark.hl{background:#bff0da;color:#0b4a34}
+.iopt.no mark.hl{background:#ffd6d2;color:#6b1a15}
+.ifb{margin-top:12px;border-radius:12px;padding:11px 12px;font-size:13.5px;line-height:1.6;border:1px solid}
+.ifb.ok{background:rgba(15,157,107,.10);border-color:var(--green);color:#0b4a34}
+.ifb.no{background:rgba(200,55,45,.08);border-color:var(--red);color:#7d211a}
+.iwhy{margin-top:9px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--amber);border-radius:12px;padding:11px 12px}
+.iwh{font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--amber);margin-bottom:5px}
+.iwt{font-size:13.5px;line-height:1.85;color:#22374f}
+.inav{display:flex;gap:8px;margin-top:14px}
+.ibtn2{flex:1;padding:12px;border-radius:13px;border:1px solid var(--line);background:#fff;color:var(--tx);font-family:inherit;font-weight:800;font-size:14px}
+.ibtn2.go{background:#1f6fb2;border-color:#1f6fb2;color:#fff}
+.ibtn2:disabled{opacity:.45}
+.ihint{margin-top:8px;text-align:center;font-size:11.5px;color:var(--dim)}
+.iscore{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;box-shadow:0 12px 26px -22px rgba(23,42,70,.6)}
+.isn{font-size:46px;font-weight:900;color:#12406e;line-height:1}
+.isd{font-size:20px;color:var(--dim);font-weight:800}
+.isl{font-size:12px;color:var(--dim);margin-top:5px}
+.ism{margin-top:9px;font-size:13.5px;font-weight:700;color:#0e8f8f}
+.irev-h{margin:18px 0 8px;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#5b6b7f}
+.irev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.irevh{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px}
+.irevn{flex:0 0 24px;height:24px;border-radius:8px;background:#dbeaf6;color:#12406e;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.irevq{font-size:14px;line-height:1.5;font-weight:600}
+.irow{margin-top:7px;font-size:12.5px;line-height:1.5}
+.irow b{font-weight:800}
+.irow.good{color:#0b6b4b}
+.irow.bad{color:#8f2319}
+.iq2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}
+.iq2h{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.itype{font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#1f6fb2}
+.imk2{font-size:10px;font-weight:800;color:#7a5a12;background:#fdf0cd;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.ifig{margin:2px 0 11px;background:#f7fbff;border:1px solid #e0edf9;border-radius:12px;padding:6px}
+.ifig img{display:block;width:100%;height:auto;border-radius:8px}
+.ians{margin-top:10px;background:#f7fbff;border:1px solid #e0edf9;border-radius:12px;padding:10px 11px}
+.iatx{font-size:13.5px;line-height:1.7;color:#22374f;white-space:pre-wrap}
+.whybox{margin-top:7px;font-size:13px;line-height:1.9;color:#7a5210;background:#fff8e6;border-radius:10px;padding:8px 10px}
+.ishow{margin-top:10px;width:100%;padding:11px;border-radius:12px;border:1px solid #b9d4ea;background:#eef5fb;color:#12406e;font-family:inherit;font-weight:800;font-size:13px}
+
+/* ---------- reset progress + problem toast ---------- */
+.dz{margin:22px 0 6px;padding-top:16px;border-top:1px dashed #cddced}
+.dzbtn{width:100%;padding:13px;border-radius:14px;border:1px solid #e0b4b0;background:#fff1f0;color:#a8261c;font-family:inherit;font-weight:800;font-size:14px}
+.dzbtn:active{background:#ffe3e0}
+.dzn{margin-top:7px;font-size:11px;line-height:1.5;color:#8a9bb0;text-align:center}
+.dzc{margin-top:10px;border:1px solid #e0b4b0;background:#fff6f5;border-radius:14px;padding:12px}
+.dzq{font-size:14px;font-weight:800;color:#a8261c;text-align:center;margin-bottom:10px}
+.dzrow{display:flex;gap:8px}
+.dzno,.dzyes{flex:1;padding:11px;border-radius:12px;font-family:inherit;font-weight:800;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--tx)}
+.dzyes{background:#c8372d;border-color:#c8372d;color:#fff}
+.sdtoast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto;
+  background:#172a46;color:#fff;font-size:12.5px;line-height:1.5;padding:11px 13px;border-radius:12px;
+  box-shadow:0 10px 26px -12px rgba(0,0,0,.5);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:60}
+.sdtoast.on{opacity:1;transform:none}
+
+/* ---------- exam sections as cards + small notice bar ---------- */
+.icardtop{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;margin-bottom:10px}
+.icq{font-size:16px;line-height:1.5;text-align:center;font-weight:700}
+.card .face .ifig{width:100%;margin:0 0 10px}
+.card .face .ifig img{width:100%;height:auto;border-radius:10px;display:block}
+.card .back .ians{background:transparent;border:0;padding:0;width:100%;margin:0}
+.card .back{justify-content:flex-start}
+.arrow[disabled]{opacity:.35}
+.notice{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;max-width:600px;margin:0 auto;
+  display:flex;gap:10px;align-items:center;justify-content:space-between;background:#172a46;color:#fff;border-radius:12px;
+  padding:11px 13px;font-size:12.5px;line-height:1.5;box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
+.notice .nx{background:none;border:0;color:#cfe1f2;font-size:18px;line-height:1;padding:0 2px;font-family:inherit}
+.notice.warn{background:#7a4a12}
