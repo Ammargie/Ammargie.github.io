@@ -206,94 +206,22 @@
         return o2.b.x >= pmeta.x0 - 1 && o2.b.x < pmeta.x1 + 1;
       });
     }
-    var pk = (s.pageImg || '').replace(/^pages\/(\w+)\/p(\d+)\.webp$/, '$1/p$2');
-    // yellow boxes = union of the OCR WORD boxes of each marked question line.
-    // The book's own question markers are the hotspot fragments; a line's box is
-    // the union of every marked word on that printed row, so the yellow covers
-    // exactly those words: never a heading band, never a table cell, never a row.
-    var hotLines = (function () {
-      var words = (s.hotspots || []).map(function (b6) {
-        return { x: b6.x, y: b6.y, w: b6.w, h: b6.h };
-      }).filter(function (b6) { return b6.w > 0 && b6.h > 0; });
-      if (pmeta) {
-        words = words.filter(function (b6) { return b6.x >= pmeta.x0 - 1 && b6.x < pmeta.x1 + 1; });
-      }
-      // group words that sit on the same printed row
-      var rows = [];
-      words.slice().sort(function (p, q) { return (p.y - q.y) || (p.x - q.x); }).forEach(function (b6) {
-        var cy = b6.y + b6.h / 2;
-        var row = null;
-        for (var i = 0; i < rows.length; i++) {
-          if (Math.abs(rows[i].cy - cy) < b6.h * 0.6) { row = rows[i]; break; }
-        }
-        if (!row) { row = { cy: cy, x0: b6.x, x1: b6.x + b6.w, y0: b6.y, y1: b6.y + b6.h, segs: [[b6.x, b6.x + b6.w]] }; rows.push(row); }
-        else {
-          row.x0 = Math.min(row.x0, b6.x);
-          row.x1 = Math.max(row.x1, b6.x + b6.w);
-          row.y0 = Math.min(row.y0, b6.y);
-          row.y1 = Math.max(row.y1, b6.y + b6.h);
-          row.segs.push([b6.x, b6.x + b6.w]);
-        }
-      });
-      // role check from the data: a heading row or a table-cell row is not a question line
-      var ttl2 = String(s.title || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
-      var pageLines = ((window.HOT || {})[pk] || []);
-      function textOf(r) {
-        var out = [];
-        pageLines.forEach(function (l) {
-          var cy = l.y + (l.h || 2) / 2;
-          if (cy >= r.y0 - 0.3 && cy <= r.y1 + 0.3 && l.x + l.w > r.x0 - 1 && l.x < r.x1 + 1) out.push(l.t || '');
-        });
-        return out.join(' ').replace(/\s+/g, ' ').trim();
-      }
-      // a printed row can hold two separate columns: never bridge a wide gap
-      var boxes = [];
-      rows.forEach(function (r) {
-        var segs = r.segs.slice().sort(function (p, q) { return p[0] - q[0]; });
-        var cur = null;
-        segs.forEach(function (sg) {
-          if (cur && (sg[0] - cur[1]) < 6) { cur[1] = Math.max(cur[1], sg[1]); }
-          else { cur = [sg[0], sg[1]]; boxes.push({ x0: sg[0], x1: sg[1], y0: r.y0, y1: r.y1, cy: r.cy }); }
-        });
-      });
-      return boxes.map(function (r) {
-        return { x: r.x0, y: r.y0, w: r.x1 - r.x0, h: r.y1 - r.y0, t: textOf(r) };
-      }).filter(function (r) {
-        var tl = String(r.t || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
-        if (!tl) return true;                       // no OCR text for this row: keep the book's own box
-        if (ttl2 && (tl === ttl2 || tl.indexOf(ttl2) === 0 || tl.indexOf(ttl2) > -1)) return false;  // topic heading
-        if (/^(chapter|sheet|dr\.|module|zatoona|overview)\b/.test(tl)) return false;
-        return true;
-      });
-    })();
-    var qhot = (window.QHOT || {})[s.id] || null;
-    var markSrc = qhot ? qhot.map(function (b6) { return { b: b6, s: s }; })
-      : (hotLines.length ? hotLines.map(function (l) { return { b: l, s: s }; }) : allHot);
-    var hs = markSrc.map(function (o2, i) {
+    var hs = allHot.map(function (o2, i) {
       var b = o2.b, m = pmeta;
       var left = m ? ((b.x - m.x0) / (m.x1 - m.x0) * 100) : b.x;
       var top = m ? ((b.y - m.y0) / (m.y1 - m.y0) * 100) : b.y;
       var wid = m ? (b.w / (m.x1 - m.x0) * 100) : b.w;
       var hei = m ? (b.h / (m.y1 - m.y0) * 100) : b.h;
-      return '<button class="hot" style="left:' + left + '%;top:' + top + '%;width:' + wid + '%;height:' + hei + '%" data-hot="' + i + '" aria-label="سؤال"></button>';
+      return '<button class="hot" style="left:calc(' + left + '% - 10px);top:calc(' + top + '% - 13px);width:calc(' + wid + '% + 20px);height:max(30px,calc(' + hei + '% + 26px))" data-hot="' + i + '" aria-label="سؤال"></button>';
     }).join('');
-    // hide mode: one block covering the whole topic, heading band left readable
-    var showMasks = !!S.maskAll;
-    var masks = '';
-    if (showMasks && (s.hotspots || []).length) {
-      var hs2 = s.hotspots.slice().sort(function (p, q) { return p.y - q.y; });
-      var headH = hs2[0].h || 3;
-      var x0b = Math.min.apply(null, hs2.map(function (b5) { return b5.x; }));
-      var x1b = Math.max.apply(null, hs2.map(function (b5) { return b5.x + b5.w; }));
-      var y0b = Math.min.apply(null, hs2.map(function (b5) { return b5.y; })) + headH + 0.4;
-      var y1b = Math.max.apply(null, hs2.map(function (b5) { return b5.y + b5.h; }));
-      var m = pmeta;
-      var left = m ? ((x0b - m.x0) / (m.x1 - m.x0) * 100) : x0b;
-      var top = m ? ((y0b - m.y0) / (m.y1 - m.y0) * 100) : y0b;
-      var wid = m ? ((x1b - x0b) / (m.x1 - m.x0) * 100) : (x1b - x0b);
-      var hei = m ? ((y1b - y0b) / (m.y1 - m.y0) * 100) : (y1b - y0b);
-      masks = '<button class="mask blk" style="left:' + left + '%;top:' + top + '%;width:' + wid + '%;height:' + hei + '%" data-mask="0" aria-label="اخفاء الموضوع"></button>';
-    }
+    var masks = allHot.map(function (o2, i) {
+      var b = o2.b, m = pmeta;
+      var left = m ? ((b.x - m.x0) / (m.x1 - m.x0) * 100) : b.x;
+      var top = m ? ((b.y - m.y0) / (m.y1 - m.y0) * 100) : b.y;
+      var wid = m ? (b.w / (m.x1 - m.x0) * 100) : b.w;
+      var hei = m ? (b.h / (m.y1 - m.y0) * 100) : b.h;
+      return '<button class="mask' + (S.maskAll ? '' : ' rev') + '" style="left:' + left + '%;top:' + top + '%;width:' + wid + '%;height:max(11px,' + hei + '%)" data-mask="' + i + '">؟</button>';
+    }).join('');
     html += '<div class="pdfbox" id="pdfbox"><canvas id="pdfcanvas"></canvas><div class="pdftext" id="pdftext"></div>' +
       '<div class="pdfov" id="pdfov">' + masks + hs + '</div><div class="pdfload" id="pdfload">بيحمّل الصفحة…</div></div>';
     var wl = wrongList(b.id + '|' + c.id);
@@ -301,7 +229,7 @@
     if (wcount) {
       html += '<button class="revbtn" id="btnReview">🔁 مراجعة الأخطاء (' + wcount + ' سؤال محتاج مراجعة)</button>';
     }
-    html += '<button class="maskbtn' + (S.maskAll ? ' on' : '') + '" id="btnMask">' + (S.maskAll ? '👁 أظهر الكلام' : '🙈 اخفِ الكلام') + '</button>';
+    html += '<button class="maskbtn' + (S.maskAll ? ' on' : '') + '" id="btnMask">' + (S.maskAll ? '👁 إظهار نص الأسئلة' : '🙈 إخفاء نص الأسئلة') + '</button>';
     html += '<div class="zoombar">' +
       '<button class="zbtn" data-zoom="out" aria-label="تصغير">−</button>' +
       '<button class="zbtn" data-zoom="in" aria-label="تكبير">+</button>' +
@@ -466,7 +394,7 @@
     var libRef = null;
     ensurePdf().then(function (lib) {
       libRef = lib;
-      return lib.getDocument({ url: url, disableRange: true, disableStream: true }).promise;
+      return lib.getDocument(url).promise;
     }).then(function (doc) {
       return doc.getPage(1);
     }).then(function (page) {
@@ -491,24 +419,8 @@
       });
     }).then(function () {
       if (ld) ld.classList.remove('on');
-      var ov = $('#pdfov'); if (ov) ov.style.display = '';
     }).catch(function (err) {
-      // never leave highlights floating over a page that did not render
-      var ov = $('#pdfov'); if (ov) ov.style.display = 'none';
-      if (ld) {
-        ld.classList.add('on');
-        ld.innerHTML = '<div style="text-align:center;padding:14px">' +
-          '<div style="margin-bottom:10px">تعذّر تحميل الصفحة</div>' +
-          '<button class="btn primary" id="pdfRetry">إعادة المحاولة</button></div>';
-        ld.dataset.err = String(err && err.message || err);
-        var rb = $('#pdfRetry');
-        if (rb) rb.addEventListener('click', function () {
-          ld.classList.remove('on');
-          ld.textContent = 'بيحمّل الصفحة…';
-          var ov2 = $('#pdfov'); if (ov2) ov2.style.display = '';
-          mountPdf(s);
-        });
-      }
+      if (ld) { ld.classList.add('on'); ld.textContent = 'تعذّر تحميل الصفحة — جرّب تحديث.'; ld.dataset.err = String(err && err.message || err); }
     });
   }
 
@@ -1138,6 +1050,3 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
-
-/* printed-question line boxes, built from the book OCR */
-window.QHOT = {"c17s1-innate-vs-acquired": [{"x": 18.513, "y": 15.76, "w": 4.294, "h": 1.128}, {"x": 38.395, "y": 16.152, "w": 46.555, "h": 1.128}, {"x": 3.462, "y": 17.114, "w": 10.412, "h": 1.128}], "c17s1-t-vs-b": [{"x": 38.395, "y": 31.128, "w": 17.983, "h": 1.128}, {"x": 14.454, "y": 32.031, "w": 75.714, "h": 1.128}], "c17s1-lymphoid-organs": [{"x": 38.395, "y": 38.254, "w": 38.168, "h": 1.128}, {"x": 38.395, "y": 39.798, "w": 54.546, "h": 1.128}, {"x": 13.706, "y": 40.202, "w": 14.798, "h": 1.128}], "c17s1-clonal-selection": [{"x": 38.395, "y": 51.164, "w": 25.529, "h": 1.128}, {"x": 4.891, "y": 51.698, "w": 82.958, "h": 1.128}], "c17s1-nk": [{"x": 37.21, "y": 13.42, "w": 5.798, "h": 1.128}, {"x": 21.0, "y": 14.157, "w": 8.496, "h": 1.128}], "c17s1-eos-baso": [{"x": 37.21, "y": 13.42, "w": 5.798, "h": 1.128}, {"x": 21.0, "y": 14.157, "w": 8.496, "h": 1.128}], "c17s1-phagocytes": [{"x": 37.21, "y": 13.42, "w": 5.798, "h": 1.128}, {"x": 21.0, "y": 14.157, "w": 8.496, "h": 1.128}], "c17s1-inflammation": [{"x": 14.454, "y": 32.031, "w": 75.714, "h": 1.128}, {"x": 38.395, "y": 32.672, "w": 10.882, "h": 1.128}], "c17s1-antigen": [{"x": 5.0, "y": 90.677, "w": 79.756, "h": 1.128}, {"x": 36.193, "y": 91.295, "w": 29.471, "h": 1.128}], "c17s1-epitopes": [{"x": 37.21, "y": 13.42, "w": 5.798, "h": 1.128}, {"x": 21.0, "y": 14.157, "w": 8.496, "h": 1.128}], "c17s1-immunogenicity": [{"x": 3.462, "y": 28.029, "w": 50.378, "h": 1.128}, {"x": 69.521, "y": 29.062, "w": 4.983, "h": 1.128}, {"x": 38.395, "y": 29.549, "w": 16.16, "h": 1.128}], "c17s1-barriers": [{"x": 69.521, "y": 76.496, "w": 5.933, "h": 1.128}, {"x": 4.891, "y": 77.613, "w": 73.832, "h": 1.128}], "c17s1-soluble": [{"x": 70.714, "y": 82.15, "w": 12.933, "h": 1.128}, {"x": 37.21, "y": 82.542, "w": 13.958, "h": 1.128}, {"x": 5.0, "y": 82.933, "w": 16.782, "h": 1.128}], "c17s1-tcell": [{"x": 4.891, "y": 66.128, "w": 18.933, "h": 1.128}, {"x": 69.521, "y": 66.603, "w": 8.403, "h": 1.128}], "c17s2-apc": [{"x": 4.891, "y": 13.076, "w": 59.765, "h": 1.128}, {"x": 69.109, "y": 13.599, "w": 10.765, "h": 1.128}], "c17s2-mhc": [{"x": 70.059, "y": 22.815, "w": 27.092, "h": 1.128}, {"x": 37.21, "y": 24.371, "w": 46.529, "h": 1.128}], "c17s2-presentation": [{"x": 38.882, "y": 35.107, "w": 58.471, "h": 1.128}, {"x": 38.882, "y": 36.544, "w": 44.513, "h": 1.128}, {"x": 70.059, "y": 38.076, "w": 23.79, "h": 1.128}], "c17s2-tactivation": [{"x": 36.807, "y": 51.152, "w": 43.563, "h": 1.128}], "c17s2-th1th2": [{"x": 37.21, "y": 84.347, "w": 8.916, "h": 1.128}, {"x": 5.0, "y": 85.202, "w": 73.378, "h": 1.128}, {"x": 37.21, "y": 85.891, "w": 17.958, "h": 1.128}], "c17s2-macrophage": [{"x": 4.891, "y": 13.076, "w": 59.765, "h": 1.128}], "c17s2-tc": [{"x": 37.21, "y": 24.371, "w": 46.529, "h": 1.128}, {"x": 4.891, "y": 25.439, "w": 22.824, "h": 1.128}, {"x": 70.059, "y": 25.903, "w": 16.538, "h": 1.128}], "c17s2-nk": [{"x": 10.311, "y": 39.762, "w": 20.849, "h": 1.128}, {"x": 19.983, "y": 40.843, "w": 77.983, "h": 1.128}, {"x": 37.21, "y": 42.209, "w": 47.328, "h": 1.128}], "c17s3-domains": [{"x": 3.824, "y": 12.993, "w": 8.58, "h": 1.128}, {"x": 3.824, "y": 14.287, "w": 69.059, "h": 1.128}, {"x": 3.824, "y": 16.081, "w": 85.546, "h": 1.128}], "c17s3-abfunctions": [{"x": 51.798, "y": 24.014, "w": 39.84, "h": 1.128}, {"x": 64.429, "y": 24.644, "w": 7.891, "h": 1.128}, {"x": 4.891, "y": 25.119, "w": 91.983, "h": 1.128}, {"x": 6.084, "y": 26.52, "w": 88.79, "h": 1.128}], "c17s3-switching": [{"x": 4.891, "y": 42.553, "w": 25.815, "h": 1.128}, {"x": 71.924, "y": 43.029, "w": 25.765, "h": 1.128}], "c17s3-primary-secondary": [{"x": 37.21, "y": 55.606, "w": 42.748, "h": 1.128}, {"x": 81.958, "y": 56.354, "w": 13.95, "h": 1.128}, {"x": 37.21, "y": 56.971, "w": 42.151, "h": 1.128}], "c17s3-mab": [{"x": 50.975, "y": 77.102, "w": 12.824, "h": 1.128}, {"x": 3.824, "y": 77.577, "w": 18.916, "h": 1.128}], "c17s3-complement": [{"x": 70.824, "y": 82.375, "w": 24.731, "h": 1.128}, {"x": 37.235, "y": 82.933, "w": 6.58, "h": 1.128}, {"x": 70.824, "y": 83.8, "w": 20.487, "h": 1.128}], "c17s3-passive": [{"x": 4.891, "y": 47.447, "w": 16.0, "h": 1.128}, {"x": 37.21, "y": 48.23, "w": 59.227, "h": 1.128}, {"x": 4.891, "y": 48.967, "w": 27.084, "h": 1.128}], "c17s3-vaccines": [{"x": 11.605, "y": 68.61, "w": 17.471, "h": 1.128}, {"x": 37.21, "y": 69.501, "w": 40.605, "h": 1.128}], "c813s1-th": [{"x": 39.588, "y": 14.513, "w": 52.496, "h": 1.128}, {"x": 5.756, "y": 15.344, "w": 6.311, "h": 1.128}, {"x": 39.235, "y": 16.39, "w": 16.622, "h": 1.128}], "c813s1-igg": [{"x": 3.462, "y": 25.119, "w": 8.597, "h": 1.128}], "c813s1-igm": [{"x": 3.462, "y": 25.119, "w": 8.597, "h": 1.128}], "c813s1-iga": [{"x": 3.462, "y": 25.119, "w": 8.597, "h": 1.128}], "c813s2-t4-about": [{"x": 70.353, "y": 69.786, "w": 26.571, "h": 1.128}, {"x": 38.042, "y": 70.819, "w": 7.958, "h": 1.128}, {"x": 38.042, "y": 72.304, "w": 37.748, "h": 1.128}, {"x": 5.723, "y": 72.732, "w": 25.664, "h": 1.128}], "c813s2-t4-examples": [{"x": 69.168, "y": 13.61, "w": 14.504, "h": 1.128}, {"x": 35.042, "y": 14.228, "w": 8.874, "h": 1.128}, {"x": 5.832, "y": 15.154, "w": 91.168, "h": 1.128}, {"x": 36.151, "y": 15.689, "w": 25.639, "h": 1.128}], "c813s2-tsa-taa": [{"x": 5.832, "y": 30.119, "w": 8.109, "h": 1.128}, {"x": 5.832, "y": 31.52, "w": 43.227, "h": 1.128}, {"x": 69.218, "y": 31.936, "w": 16.655, "h": 1.128}], "c813s2-tumour-effector": [{"x": 5.832, "y": 56.663, "w": 74.403, "h": 1.128}, {"x": 36.849, "y": 57.482, "w": 6.63, "h": 1.128}, {"x": 5.832, "y": 58.112, "w": 91.798, "h": 1.128}, {"x": 38.042, "y": 58.943, "w": 10.714, "h": 1.128}], "c813s2-evasion": [{"x": 69.168, "y": 13.61, "w": 14.504, "h": 1.128}, {"x": 35.042, "y": 14.228, "w": 8.874, "h": 1.128}, {"x": 5.832, "y": 15.154, "w": 91.168, "h": 1.128}], "c813s2-immunotherapy": [{"x": 5.832, "y": 32.969, "w": 53.613, "h": 1.128}, {"x": 69.218, "y": 33.504, "w": 8.966, "h": 1.128}, {"x": 69.218, "y": 35.048, "w": 16.395, "h": 1.128}, {"x": 38.042, "y": 35.938, "w": 20.445, "h": 1.128}], "c813s2-mhc-significance": [{"x": 38.042, "y": 66.366, "w": 16.319, "h": 1.128}, {"x": 70.353, "y": 66.817, "w": 21.353, "h": 1.128}, {"x": 70.353, "y": 68.302, "w": 27.218, "h": 1.128}], "c813s2-grafts": [{"x": 5.723, "y": 75.736, "w": 18.412, "h": 1.128}, {"x": 38.042, "y": 76.758, "w": 50.345, "h": 1.128}, {"x": 5.723, "y": 77.257, "w": 26.437, "h": 1.128}, {"x": 38.042, "y": 78.242, "w": 22.563, "h": 1.128}], "c813s2-rejection-ags": [{"x": 5.723, "y": 89.216, "w": 79.16, "h": 1.128}, {"x": 70.353, "y": 91.045, "w": 17.571, "h": 1.128}, {"x": 70.353, "y": 92.53, "w": 25.244, "h": 1.128}], "c813s3-rej-types": [{"x": 37.983, "y": 13.029, "w": 7.109, "h": 1.128}, {"x": 8.866, "y": 14.394, "w": 56.084, "h": 1.128}, {"x": 68.025, "y": 15.154, "w": 26.613, "h": 1.128}], "c813s3-hyperacute": [{"x": 68.025, "y": 15.154, "w": 26.613, "h": 1.128}, {"x": 7.815, "y": 16.235, "w": 24.697, "h": 1.128}, {"x": 68.261, "y": 16.841, "w": 26.891, "h": 1.128}], "c813s3-acute": [{"x": 68.025, "y": 15.154, "w": 26.613, "h": 1.128}, {"x": 7.815, "y": 16.235, "w": 24.697, "h": 1.128}, {"x": 68.261, "y": 16.841, "w": 26.891, "h": 1.128}], "c813s3-chronic": [{"x": 68.025, "y": 15.154, "w": 26.613, "h": 1.128}, {"x": 7.815, "y": 16.235, "w": 24.697, "h": 1.128}], "c813s3-gvhd": [{"x": 36.79, "y": 29.941, "w": 57.697, "h": 1.128}, {"x": 4.529, "y": 31.247, "w": 90.487, "h": 1.128}, {"x": 37.983, "y": 31.675, "w": 15.294, "h": 1.128}], "c813s3-prevention": [{"x": 37.983, "y": 37.613, "w": 13.622, "h": 1.128}, {"x": 68.109, "y": 38.207, "w": 18.353, "h": 1.128}], "c813s3-tolerance": [{"x": 5.664, "y": 53.563, "w": 47.538, "h": 1.128}, {"x": 68.109, "y": 54.394, "w": 25.353, "h": 1.128}, {"x": 5.664, "y": 55.048, "w": 53.882, "h": 1.128}], "c813s3-periph-acquired": [{"x": 5.664, "y": 71.912, "w": 21.899, "h": 1.128}, {"x": 68.025, "y": 72.969, "w": 24.244, "h": 1.128}, {"x": 5.664, "y": 73.361, "w": 44.277, "h": 1.128}], "c813s3-auto-mech": [{"x": 4.529, "y": 31.247, "w": 90.487, "h": 1.128}, {"x": 37.983, "y": 31.675, "w": 15.294, "h": 1.128}, {"x": 4.529, "y": 32.684, "w": 71.891, "h": 1.128}, {"x": 37.983, "y": 33.112, "w": 52.21, "h": 1.128}], "c813s3-primary-imm": [{"x": 37.151, "y": 46.746, "w": 15.017, "h": 1.128}, {"x": 68.261, "y": 47.173, "w": 15.462, "h": 1.128}, {"x": 37.151, "y": 48.088, "w": 10.899, "h": 1.128}, {"x": 4.471, "y": 48.907, "w": 78.126, "h": 1.128}], "c813s3-secondary-imm": [{"x": 6.613, "y": 61.295, "w": 25.193, "h": 1.128}, {"x": 75.084, "y": 61.698, "w": 12.798, "h": 1.128}, {"x": 6.613, "y": 62.648, "w": 54.429, "h": 1.128}, {"x": 68.025, "y": 64.05, "w": 26.504, "h": 1.128}], "c813s3-suspect": [{"x": 5.664, "y": 74.822, "w": 43.546, "h": 1.128}, {"x": 36.101, "y": 76.366, "w": 22.546, "h": 1.128}, {"x": 68.025, "y": 77.138, "w": 25.815, "h": 1.128}, {"x": 36.101, "y": 77.91, "w": 18.479, "h": 1.128}]};
