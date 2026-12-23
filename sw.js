@@ -1,5 +1,5 @@
 /* StudyDeck service worker: offline shell, cards included (app.js carries the deck). */
-var C = 'studydeck-v9';
+var C = 'studydeck-v10';
 var SHELL = ['./', './index.html', './app.js', './imn311.js', './styles.css', './manifest.json', './icon-192.png', './icon-512.png', './icon-180.png'];
 
 /* the page asks for app.js?v=NN to bust the CDN; offline we key on the bare path */
