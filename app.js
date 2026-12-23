@@ -622,7 +622,10 @@
     var opts = (s.opts && s.opts.length === 4) ? s.opts : null;
     var oi = (typeof s.oi === 'number') ? s.oi : -1;
     var qtext = s.qEn || s.q || s.title || '';
-    var h = '<div class="hotcard"><div class="hotq" dir="ltr">' + esc(qtext) + '</div>';
+    var cov = (s.hotspots && s.hotspots.length) || 1;
+    var h = '<div class="hotcard">' +
+      (cov > 1 ? '<div class="hotcov">السؤال ده بيغطي ' + cov + ' سطور معلّمة في الجزئية دي</div>' : '') +
+      '<div class="hotq" dir="ltr">' + esc(qtext) + '</div>';
     if (opts && oi >= 0) {
       h += '<div class="opts">' + opts.map(function (t, i) {
         return '<button class="opt" data-opt="' + i + '"><b>' + 'ABCD'[i] + '</b><span>' + esc(t) + '</span></button>';
