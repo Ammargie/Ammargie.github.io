@@ -266,7 +266,9 @@
         return true;
       });
     })();
-    var markSrc = hotLines.length ? hotLines.map(function (l) { return { b: l, s: s }; }) : allHot;
+    var qhot = (window.QHOT || {})[s.id] || null;
+    var markSrc = qhot ? qhot.map(function (b6) { return { b: b6, s: s }; })
+      : (hotLines.length ? hotLines.map(function (l) { return { b: l, s: s }; }) : allHot);
     var hs = markSrc.map(function (o2, i) {
       var b = o2.b, m = pmeta;
       var left = m ? ((b.x - m.x0) / (m.x1 - m.x0) * 100) : b.x;
