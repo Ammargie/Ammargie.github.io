@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>StudyDeck — Immunity 311</title>
-<link rel="stylesheet" href="styles.css?v=sd27">
+<link rel="stylesheet" href="styles.css?v=sd28">
 </head>
 <body>
 <div class="shell">
@@ -30,6 +30,9 @@
   </div>
 </footer>
 </div>
-<script src="app.js?v=sd27"></script>
+<script src="app.js?v=sd28"></script>
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {}); }); }
+</script>
 </body>
 </html>
