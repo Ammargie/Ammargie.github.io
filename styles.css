@@ -35,25 +35,22 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI
 .deckbar .qno{font-variant-numeric:tabular-nums;font-weight:700;color:var(--tx)}
 .mini{background:none;border:0;color:#3f6c96;font-size:14px;font-family:inherit;padding:4px}
 .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
-.stage{perspective:1400px;perspective-origin:50% 45%}
+.stage{perspective:1200px;perspective-origin:50% 45%}
 .card{
   position:relative;width:100%;max-width:520px;min-height:320px;max-height:60vh;
   background:#fff;border:1px solid var(--line);border-radius:20px;
-  padding:0;overflow:visible;touch-action:pan-y;user-select:none;
-  transform-style:preserve-3d;transition:transform .42s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
+  padding:0;touch-action:pan-y;user-select:none;
+  transition:transform .18s ease, box-shadow .22s ease;
   box-shadow:0 16px 34px -20px rgba(23,42,70,.55), 0 1px 0 #e6eef7 inset;
   display:block;
 }
-.card.flipped{transform:rotateY(180deg) scale(1.015);box-shadow:0 26px 50px -22px rgba(23,42,70,.6)}
-.card.flipped .front{transform:rotateY(180deg)}
-.card .face{width:100%;height:100%;backface-visibility:hidden;transition:transform .42s cubic-bezier(.34,1.56,.64,1);padding:22px 18px;overflow:auto;display:flex;align-items:center;justify-content:center}
-.card .back{transform:rotateY(180deg);position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.card:not(.flipped) .back{pointer-events:none}
-.card.flipped{background:#fff}
-.card.flipped .front{position:absolute;inset:0}
-.card.grab{cursor:grabbing}
-.card .face{width:100%}
-
+.card.flip-out{transform:perspective(1200px) rotateY(78deg) scale(.965);box-shadow:0 8px 18px -14px rgba(23,42,70,.5);transition:transform .16s cubic-bezier(.4,0,.7,.2)}
+.card.flip-in{transform:perspective(1200px) rotateY(-62deg) scale(.965);transition:none}
+.card.flipped{box-shadow:0 20px 44px -22px rgba(23,42,70,.6)}
+.card .face{width:100%;height:100%;padding:22px 18px;overflow:auto;display:flex;align-items:center;justify-content:center}
+.card .back{position:absolute;inset:0}
+.card:not(.flipped) .back{display:none}
+.card.flipped .front{display:none}
 .card .lbl{font-size:19px;line-height:1.5;font-weight:700;text-align:center}
 .card .hint{margin-top:14px;font-size:11px;color:#7a8ea6;text-align:center}
 .card .tag{position:absolute;top:12px;padding:5px 10px;border-radius:10px;font-weight:800;font-size:12px;opacity:0;transition:opacity .12s}
@@ -130,3 +127,11 @@ table.cmp tbody th{background:#f1f6fb;font-weight:600}
 
 .foot{display:flex;flex-direction:column;align-items:center;gap:5px;line-height:1.7}
 .foot .contact a{color:#1f6fb2;text-decoration:none;font-weight:700}
+
+.cd{margin-top:10px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #b9d4ea;border-radius:12px;padding:8px 12px;font-size:12px;color:#12406e;font-weight:700}
+.cd .big{font-size:15px;color:#c8372d}
+.contactrow{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.cbtn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:8px 12px;font-family:inherit;font-size:11px;font-weight:800;text-decoration:none}
+.cbtn.wa{background:#25d366;color:#04310f}
+.cbtn.ig{background:#e1306c;color:#fff}
+.footimg{display:flex;align-items:center;gap:8px;justify-content:center}
