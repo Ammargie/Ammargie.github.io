@@ -144,3 +144,27 @@ table.cmp tbody th{background:#f1f6fb;font-weight:600}
 .made{font-size:11px;color:#12406e;font-weight:700;margin-top:2px}
 .made b{color:#0b6fa4}
 .foot{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px 10px;text-align:center}
+
+.cdn{font-weight:800;color:#12406e;margin-inline-end:4px}
+.cdnote{display:block;font-weight:600;font-size:11px;color:#5b6b7f;margin-top:2px}
+.cd{flex-direction:column;align-items:flex-start;gap:2px}
+.badge{background:#1f6fb2;color:#fff;border-radius:999px;padding:1px 8px;font-size:10px;font-weight:800}
+.who{display:flex;align-items:center;gap:6px;font-size:11px;color:#5b6b7f;margin:-4px 0 10px}
+.who b{color:#12406e}
+.sync{color:#0e8f8f;font-weight:700}
+.guestbar{display:flex;align-items:center;gap:8px;justify-content:space-between;background:#fff7e6;border:1px solid #f0d9a8;color:#6b5320;border-radius:12px;padding:10px 12px;font-size:12px;margin-bottom:12px;line-height:1.6}
+.guestbar button{background:#1f6fb2;border:0;color:#fff;font-family:inherit;font-weight:800;border-radius:9px;padding:8px 12px;font-size:12px;white-space:nowrap}
+.auth{background:#fff;border:1px solid #cfe1f2;border-radius:16px;padding:16px;max-width:420px;margin:0 auto}
+.auth input{width:100%;background:#f4f8fc;border:1px solid #cfe1f2;color:#12406e;border-radius:12px;padding:12px;font-family:inherit;font-size:15px;margin-bottom:9px;box-sizing:border-box}
+.auth .row2{display:flex;gap:8px;margin-top:6px}
+.auth .row2 button{flex:1;border:0;border-radius:12px;padding:13px;font-family:inherit;font-weight:800;font-size:15px}
+.auth .in{background:#1f6fb2;color:#fff}
+.auth .up{background:#eef5fb;color:#12406e;border:1px solid #cfe1f2}
+.auth .note{font-size:11px;color:#5b6b7f;margin-top:10px;line-height:1.7}
+.auth .msg{font-size:12px;margin-top:8px;color:#c8372d;min-height:16px;font-weight:600}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{flex:1;background:#eef5fb;border:1px solid #cfe1f2;color:#5b6b7f;border-radius:10px;padding:9px;font-family:inherit;font-weight:700;font-size:13px}
+.tab.on{background:#1f6fb2;border-color:#1f6fb2;color:#fff}
+.acchead{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.accname{font-size:18px;font-weight:800;color:#12406e}
+.accemail{font-size:12px;color:#5b6b7f;margin-bottom:8px}
