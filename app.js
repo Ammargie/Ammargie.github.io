@@ -1,1052 +1,219 @@
-/* MARO — Exam Crunch. Vanilla JS, no dependencies. */
+window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immunity Module 311", "source": "Dr. Hesham Esmat — Zatoona, Module 311 (Immunity): booklets Ch 1–7, Ch 8–13, and the Practical booklet.", "wording": "Every question and answer below is Dr. Hesham's own wording from those booklets. Nothing is invented.", "counts": {"written": 78, "practical": 40}, "text_format": {"answer_markup": "answer strings use a light markup: \"- \" starts a bullet, \"## \" starts a subheading, **text** is bold, \\n is a line break. Strip or render the markers; the words themselves are final.", "table_cells": "table rows are arrays of cell strings using the same markup; an empty string means an empty cell."}, "generated": "2026-12-23"}, "written": [{"id": "w1", "index": 1, "section": "Ch 1–7 · Define", "kind": "define", "question": "Naïve Lymphocytes", "question_label": "Define: Naïve Lymphocytes", "answer": "Small B and T lymphocytes that have matured, but have not yet met antigen.", "table": null}, {"id": "w2", "index": 2, "section": "Ch 1–7 · Define", "kind": "define", "question": "The Clonal Selection Theory", "question_label": "Define: The Clonal Selection Theory", "answer": "- Every naïve lymphocyte has on its surface a single type of receptor of certain specificity.\n- Only lymphocytes recognizing a specific antigen are selected to proliferate, forming clones of identical effector cells that respond to the same antigen.", "table": null}, {"id": "w3", "index": 3, "section": "Ch 1–7 · Define", "kind": "define", "question": "Humoral Immunity", "question_label": "Define: Humoral Immunity", "answer": "Immunity mediated by antibodies is called humoral immunity.", "table": null}, {"id": "w4", "index": 4, "section": "Ch 1–7 · Define", "kind": "define", "question": "Cell-Mediated Immunity (CMI)", "question_label": "Define: Cell-Mediated Immunity (CMI)", "answer": "The destruction of these invaders (viruses or intracellular bacteria) is the function of the T lymphocytes.", "table": null}, {"id": "w5", "index": 5, "section": "Ch 1–7 · Define", "kind": "define", "question": "Immunogen and Antigen", "question_label": "Define: Immunogen and Antigen", "answer": "- **Immunogen:** Substance that can stimulate immune system to produce specific immune response & can react specifically with product of this response.\n- **Antigen:** May or may not be able to stimulate immune system → But it can still specifically react with the product of immune response.", "table": null}, {"id": "w6", "index": 6, "section": "Ch 1–7 · Define", "kind": "define", "question": "Antigenic Determinants or Epitopes", "question_label": "Define: Antigenic Determinants or Epitopes", "answer": "- **Limited parts of the antigen molecule** called epitopes.\n- They are very small, and they determine the specificity of the antigen.\n- One antigen may contain multiple epitopes.\n- Antigens sharing common epitopes → **cross reactive (heterophil) antigens**.", "table": null}, {"id": "w7", "index": 7, "section": "Ch 1–7 · Define", "kind": "define", "question": "Cross-reactive (Heterophil) Antigens", "question_label": "Define: Cross-reactive (Heterophil) Antigens", "answer": "Antigens that share one or more epitopes are known as cross-reactive (heterophil) antigens.", "table": null}, {"id": "w8", "index": 8, "section": "Ch 1–7 · Define", "kind": "define", "question": "Hapten", "question_label": "Define: Hapten", "answer": "- Low molecular weight substance → Incapable of inducing IR alone → But when coupled with carrier molecule (Protein) → Act as immunogen\n- e.g. Drugs → e.g. penicillin", "table": null}, {"id": "w9", "index": 9, "section": "Ch 1–7 · Define", "kind": "define", "question": "CD4 T cells (Helper T cells)", "question_label": "Define: CD4 T cells (Helper T cells)", "answer": "- Called helper T (Th) cells.\n- Help other immune cells by secreting cytokines.", "table": null}, {"id": "w10", "index": 10, "section": "Ch 1–7 · Define", "kind": "define", "question": "CD8 T cells (Cytotoxic T cells)", "question_label": "Define: CD8 T cells (Cytotoxic T cells)", "answer": "- Called cytotoxic T (Tc) cells.\n- Kill virus infected cells & tumour cells.", "table": null}, {"id": "w11", "index": 11, "section": "Ch 1–7 · Define", "kind": "define", "question": "B Cell Receptor (BCR)", "question_label": "Define: B Cell Receptor (BCR)", "answer": "This is a membrane-bound antibody molecule that acts as an antigen receptor.", "table": null}, {"id": "w12", "index": 12, "section": "Ch 1–7 · Define", "kind": "define", "question": "Immunoglobulin Class Switching", "question_label": "Define: Immunoglobulin Class Switching", "answer": "- B cells switch from producing IgM to producing IgG or other immunoglobulin classes.\n- Class switching is mediated by a change in the constant domains of Heavy chain (CH).", "table": null}, {"id": "w13", "index": 13, "section": "Ch 1–7 · Enumerate", "kind": "enumerate", "question": "The main characteristics of Epitopes", "question_label": "Enumerate: The main characteristics of Epitopes", "answer": "- They are very small.\n- They determine the specificity of the antigen.\n- One antigen may possess different epitopes.\n- Antigens sharing common epitopes → Cross-reactive (Heterophil) antigens.", "table": null}, {"id": "w14", "index": 14, "section": "Ch 1–7 · Enumerate", "kind": "enumerate", "question": "Mechanical Barriers and Surface Secretions of Innate Immunity", "question_label": "Enumerate: Mechanical Barriers and Surface Secretions of Innate Immunity", "answer": "- Intact skin and mucous membranes.\n- The sticky mucus covering mucous membranes.\n- Cilia of the respiratory tract.\n- Blinking, sneezing, and coughing reflexes.\n- The flushing action of saliva, tears, and urine.\n- Sweat & sebaceous secretions containing inhibiting substances (lactic acid & ammonia).\n- Saliva, tears, and mucous secretions containing lysozyme.\n- Gastric and vaginal acidity.", "table": null}, {"id": "w15", "index": 15, "section": "Ch 1–7 · Enumerate", "kind": "enumerate", "question": "Soluble Defense Mechanisms", "question_label": "Enumerate: Soluble Defense Mechanisms", "answer": "- Lysozyme.\n- Complement.\n- Acute Phase Proteins.\n- Interferons.", "table": null}, {"id": "w16", "index": 16, "section": "Ch 1–7 · Enumerate", "kind": "enumerate", "question": "Phagocytic Cells", "question_label": "Enumerate: Phagocytic Cells", "answer": "- Neutrophils.\n- Monocytes/Macrophages.\n- Dendritic cells.\n- B cells.", "table": null}, {"id": "w17", "index": 17, "section": "Ch 1–7 · Enumerate", "kind": "enumerate", "question": "Steps of Phagocytosis", "question_label": "Enumerate: Steps of Phagocytosis", "answer": "- **Migration (Chemotaxis)**\n- **Attachment** (often requiring opsonization by antibodies or complement components)\n- **Engulfment** (formation of a phagosome, which fuses with a lysosome to form a phagolysosome)\n- **Killing**", "table": null}, {"id": "w18", "index": 18, "section": "Ch 1–7 · Enumerate", "kind": "enumerate", "question": "Mechanisms of Killing by Phagocytes", "question_label": "Enumerate: Mechanisms of Killing by Phagocytes", "answer": "- **O₂ dependent mechanism:** Reactive oxygen species (Respiratory burst) like H₂O₂\n- **O₂ independent mechanism:** Killing occurs by lysosomal enzymes (e.g., lysozyme)", "table": null}, {"id": "w19", "index": 19, "section": "Ch 1–7 · Enumerate", "kind": "enumerate", "question": "Functions of Eosinophils", "question_label": "Enumerate: Functions of Eosinophils", "answer": "- **Defense** against helminths (Too large to be phagocytosed) → By releasing toxic contents of their granules onto them.\n- Play important role in **allergic reactions**.", "table": null}, {"id": "w20", "index": 20, "section": "Ch 1–7 · Enumerate", "kind": "enumerate", "question": "The functions of Basophils and Mast Cells", "question_label": "Enumerate: The functions of Basophils and Mast Cells", "answer": "- Contributes to inflammation.\n- Plays an important role in allergy.", "table": null}, {"id": "w21", "index": 21, "section": "Ch 1–7 · Enumerate", "kind": "enumerate", "question": "The events that occur during an Inflammatory Response", "question_label": "Enumerate: The events that occur during an Inflammatory Response", "answer": "- **Vasodilatation.**\n- **Increased vascular permeability.**\n- **Migration of leucocytes** from the blood stream across the vascular endothelium into the inflamed tissues to combat the invading microbe.", "table": null}, {"id": "w22", "index": 22, "section": "Ch 1–7 · Enumerate", "kind": "enumerate", "question": "The functions/roles of the following T cell surface molecules: TCR, CD3, CD28, CD40 Ligand, and Fas Ligand", "question_label": "Enumerate: The functions/roles of the following T cell surface molecules: TCR, CD3, CD28, CD40 Ligand, and Fas Ligand", "answer": "- **T Cell Receptor (TCR):** Recognizes a certain antigen.\n- **CD3 Molecule:** Involved in transmitting signals from the TCR to the inside of the cell.\n- **CD28 Molecule:** Binds to the B7 molecule on the APC (for co-stimulation).\n- **CD40 Ligand (CD40L):** Present on activated Th cells → involved in activation of B cells and macrophages (by binding to CD40).\n- **Fas Ligand (FasL):** Present on activated Tc cells → binds to Fas molecule on target cells, giving a signal for apoptosis.", "table": null}, {"id": "w23", "index": 23, "section": "Ch 1–7 · Enumerate", "kind": "enumerate", "question": "The receptors expressed on the surface of B cells that are essential for activation", "question_label": "Enumerate: The receptors expressed on the surface of B cells that are essential for activation", "answer": "- B cell receptor (BCR).\n- CD40.\n- MHC II.", "table": null}, {"id": "w24", "index": 24, "section": "Ch 1–7 · Enumerate", "kind": "enumerate", "question": "The main biological activities of IgM", "question_label": "Enumerate: The main biological activities of IgM", "answer": "- Neutralization.\n- Opsonization.\n- Complement activation.\n- ADCC.\n- Agglutination.", "table": null}, {"id": "w25", "index": 25, "section": "Ch 1–7 · Enumerate", "kind": "enumerate", "question": "The main biological activities and function of IgA", "question_label": "Enumerate: The main biological activities and function of IgA", "answer": "- Provides local immunity at mucosal surfaces.\n- **Its main function is neutralization** as it prevents attachment of organisms to mucosal surfaces.", "table": null}, {"id": "w26", "index": 26, "section": "Ch 1–7 · Enumerate", "kind": "enumerate", "question": "The main function and clinical role of IgE", "question_label": "Enumerate: The main function and clinical role of IgE", "answer": "- Plays an important role in type I hypersensitivity reactions.\n- IgE binding to Fc receptors on eosinophils is important in immunity to parasitic worms.", "table": null}, {"id": "w27", "index": 27, "section": "Ch 1–7 · Enumerate", "kind": "enumerate", "question": "Functions of Complement", "question_label": "Enumerate: Functions of Complement", "answer": "- **Direct cytolysis:** By MAC → killing through **osmotic lysis**.\n- **Opsonization:** C3b.\n- **Inflammatory response:**\n  - C3a & C5a known as **anaphylatoxins**\n  - **Degranulation** of mast cells & basophils → Release histamine.\n  - **Chemotaxis** & stimulation of phagocytic power & intracellular killing of phagocytes.", "table": null}, {"id": "w28", "index": 28, "section": "Ch 1–7 · Give short account about", "kind": "short-account", "question": "The role of normal flora in defense against invading organisms", "question_label": "Give a short account about: The role of normal flora in defense against invading organisms", "answer": "- **Compete** with pathogens for nutrients.\n- Produce **bacteriocins** & acids → Destroy microorganisms.", "table": null}, {"id": "w29", "index": 29, "section": "Ch 1–7 · Give short account about", "kind": "short-account", "question": "Acute Phase Proteins", "question_label": "Give a short account about: Acute Phase Proteins", "answer": "- Liver proteins that increase during inflammation.\n- Fibrinogen & C-reactive protein «CRP».\n- Enhance host defense", "table": null}, {"id": "w30", "index": 30, "section": "Ch 1–7 · Give short account about", "kind": "short-account", "question": "Interferons (IFNs)", "question_label": "Give a short account about: Interferons (IFNs)", "answer": "- **Type I Interferon (IFN-α and IFN-β):** Produced by virus-infected cells → It's considered part of innate immunity.\n- **Type II (γ) Interferon:** Secreted mainly by T cells and NK cells and activates macrophages → It is considered part of the acquired immune response.", "table": null}, {"id": "w31", "index": 31, "section": "Ch 1–7 · Give short account about", "kind": "short-account", "question": "Natural Killer (NK) Cells", "question_label": "Give a short account about: Natural Killer (NK) Cells", "answer": "- **Large granular lymphocytes** → 15% of peripheral blood lymphocytes\n- **Functions:**\n  - Non-specific killing of tumour cells & virus-infected cells.\n  - Secrete cytokines as interferon-γ.", "table": null}, {"id": "w32", "index": 32, "section": "Ch 1–7 · Give short account about", "kind": "short-account", "question": "Why superantigens cause systemic toxicity?", "question_label": "Give a short account about: Why superantigens cause systemic toxicity?", "answer": "- As large number of Th cells are activated by a superantigen, releasing huge amounts of cytokines, causing systemic toxicity", "table": null}, {"id": "w33", "index": 33, "section": "Ch 1–7 · Give short account about", "kind": "short-account", "question": "The action and significance of Opsonin in phagocytosis", "question_label": "Give a short account about: The action and significance of Opsonin in phagocytosis", "answer": "- Attachment may occur if these microorganisms become coated with molecules which the phagocytes can recognize.\n- These may be an antibody, a complement component or other molecules (e.g. CRP) → In this case, the process is called **opsonization** and the substance helped phagocytosis is called **opsonin**.\n- Facilitates the attachment and subsequent uptake and killing of the pathogen.", "table": null}, {"id": "w34", "index": 34, "section": "Ch 1–7 · Give short account about", "kind": "short-account", "question": "Factors affecting Immunogenicity", "question_label": "Give a short account about: Factors affecting Immunogenicity", "answer": "- **Foreignness.**\n- **Molecular Size:** the larger the molecule, the stronger the antigenicity.\n- **Chemical Nature:** more complex molecules are more immunogenic; **proteins** are the most potent.\n- **Route of Administration:** subcutaneous and intramuscular routes are the best.\n- **Dosage:** There is an optimum dose → very low or very high doses may result in tolerance (unresponsiveness).\n- **Adjuvants:** Non-specific potentiators (e.g., aluminum hydroxide) added to vaccines to enhance the immune response.", "table": null}, {"id": "w35", "index": 35, "section": "Ch 1–7 · Give short account about", "kind": "short-account", "question": "Antigen Presenting Cells (APCs)", "question_label": "Give a short account about: Antigen Presenting Cells (APCs)", "answer": "- The only cells capable of activating naïve T cells.\n- Concentrated in the peripheral lymphoid tissues.\n- **Dendritic cells** (the most important and most efficient APCs).\n- **Macrophages** (an important link between innate and acquired immunity).\n- **B cells** (in addition to their action in humoral immunity).", "table": null}, {"id": "w36", "index": 36, "section": "Ch 1–7 · Give short account about", "kind": "short-account", "question": "Mechanisms of killing by T cytotoxic (Tc) cells", "question_label": "Give a short account about: Mechanisms of killing by T cytotoxic (Tc) cells", "answer": "**TC cells kill target cells by induction of apoptosis through:**\n- **Perforin-granzyme pathway:**\n  - Tc cells release perforin → forms pores in cytoplasmic membrane of the target cell.\n  - Granzyme then enter → Activate intra-cellular enzyme → Trigger NA degradation & cell death.\n- **Fas-FasL Pathway:**\n  - Fas ligand on Tc cells binds to Fas receptors on target cells.\n  - Activating signaling pathways → programmed cell death (Apoptosis).", "table": null}, {"id": "w37", "index": 37, "section": "Ch 1–7 · Give short account about", "kind": "short-account", "question": "The mechanism of activation of macrophages by Th1 cells", "question_label": "Give a short account about: The mechanism of activation of macrophages by Th1 cells", "answer": "- An infected macrophage displays a peptide-MHC II complex to an effector Th1 cell.\n- If the Th1 cell is specific, **CD40-CD40L** binding occurs.\n- The T cell secretes cytokines, most important of which is **IFN-γ that activates the macrophage**.\n- Thus, the macrophage is more capable of killing the bacteria it harbors.", "table": null}, {"id": "w38", "index": 38, "section": "Ch 1–7 · Give short account about", "kind": "short-account", "question": "The mechanism of activation of B cells by Th2 cells", "question_label": "Give a short account about: The mechanism of activation of B cells by Th2 cells", "answer": "- A B cell that has bound its specific antigen displays a peptide-MHC II complex to an effector Th2 cell.\n- If the Th2 cell is specific, CD40-CD40L binding occurs, and the T cell secretes cytokines (IL-4, IL-5 and IL-6).\n- This causes activation of the B cell, making it capable of producing antibodies.", "table": null}, {"id": "w39", "index": 39, "section": "Ch 1–7 · Give short account about", "kind": "short-account", "question": "Functions of Antibodies", "question_label": "Give a short account about: Functions of Antibodies", "answer": "- **Complement activation.**\n- **Agglutination:** Binding to a particulate antigen of the pathogen, preventing its dissemination & stimulating removal by phagocytosis.\n- **Opsonization:** Phagocytic cells bind the Fc portion of antibody molecules coating a pathogen, facilitating engulfment and subsequent intracellular killing.\n- **Neutralization:** Antibodies bind to pathogens or toxins, preventing their attachment to their specific receptors on target cells.\n- **Antibody-Dependent Cell-mediated Cytotoxicity (ADCC):** The destruction of antibody-coated cells by natural killer (NK) cells.", "table": null}, {"id": "w40", "index": 40, "section": "Ch 1–7 · Give short account about", "kind": "short-account", "question": "The significance of the cellular distribution of MHC molecules (MHC I on all nucleated cells VS MHC II in only APCs)", "question_label": "Give a short account about: The significance of the cellular distribution of MHC molecules (MHC I on all nucleated cells VS MHC II in only APCs)", "answer": "- Any cell of the body is liable to be infected by a virus, so **all cells must possess MHC I molecules** to 'show' viral peptides to the Tc cell so that it can kill that infected cell.\n- The presence of MHC II molecules on all cells would lead to **over-stimulation** of Th cells and dangerous over-production of cytokines.", "table": null}, {"id": "w41", "index": 41, "section": "Ch 1–7 · Give short account about", "kind": "short-account", "question": "The mechanism of Complement Activation Cascade", "question_label": "Give a short account about: The mechanism of Complement Activation Cascade", "answer": "- **3 pathways** for complement activation.\n- The 3 pathways differ in how they are initiated (Early steps).\n- They share late steps & also perform same effector functions.\n- In late steps → **MAC** is formed.\n- This complex (C5b6789) forms hollow cylinder → Inserted into target cell membrane → Leads to cell death (Osmotic lysis).", "table": null}, {"id": "w42", "index": 42, "section": "Ch 1–7 · Compare between", "kind": "compare", "question": "Innate Immunity and Acquired (Adaptive) Immunity", "question_label": "Compare between: Innate Immunity and Acquired (Adaptive) Immunity", "answer": null, "table": {"head": ["", "Innate Immunity", "Acquired Immunity"], "rows": [["Onset of action", "Immediate", "Delayed"], ["Main cells", "Granulocytes, monocytes, Macrophages, NK cells", "B and T lymphocytes"], ["Memory", "Absent", "Present"], ["Efficiency", "Less efficient", "More efficient"], ["Specificity", "Non-specific present in all individuals against all microorganisms", "Specific occurs in a given persons against specific organism"], ["Time of development", "Since birth", "During life time after infection"]]}}, {"id": "w43", "index": 43, "section": "Ch 1–7 · Compare between", "kind": "compare", "question": "T Lymphocytes and B Lymphocytes", "question_label": "Compare between: T Lymphocytes and B Lymphocytes", "answer": null, "table": {"head": ["", "T lymphocytes", "B lymphocytes"], "rows": [["Production", "Produced in bone marrow", "Produced in bone marrow"], ["Maturation", "Thymus", "Bone marrow"], ["Count", "Comprise 75% of peripheral blood", "Comprise %10 of PBLs"], ["Functions", "• Helper T cells (Th): secrete cytokines which help other cells.\n• Cytotoxic T Cells (Tc): kill abnormal cells (infected cells and tumor cells).\n• (The ratio of Th/Tc is 2:1)", "• Production of immunoglobulins (antibodies): When B cells become active, they change into plasma cells which secrete antibodies.\n• Antibodies circulate in blood and have very important rules."], ["Receptor", "• The T Cell receptor: Has 1 antigen binding site\n• Can't seen antigen directly (Antigen presenting cells present antigen to T lymphocytes)\n• Always cell surface molecule.\n• Can detect antigens generated inside cells.", "• The B cell receptor: Surface immunoglobulin with two antigen binding sites.\n• Can see antigen directly.\n• Can be secreted.\n• Detect antigen outside cells."]]}}, {"id": "w44", "index": 44, "section": "Ch 1–7 · Compare between", "kind": "compare", "question": "Primary (Central) and Secondary (Peripheral) Lymphoid Organs", "question_label": "Compare between: Primary (Central) and Secondary (Peripheral) Lymphoid Organs", "answer": null, "table": {"head": ["", "Primary (Central)", "Secondary (Peripheral)"], "rows": [["Site", "• Site of lymphocyte maturation", "• Sites where B and T lymphocytes meet antigens, leading to lymphocyte activation"], ["Includes", "• Bone Marrow (B cell maturation)\n• Thymus (T cell maturation)", "• Lymph nodes\n• The spleen\n• Various mucosal associated lymphoid tissue (MALT)"]]}}, {"id": "w45", "index": 45, "section": "Ch 1–7 · Compare between", "kind": "compare", "question": "Cytosolic (Endogenous) and Vesicular (Exogenous) Antigens", "question_label": "Compare between: Cytosolic (Endogenous) and Vesicular (Exogenous) Antigens", "answer": null, "table": {"head": ["", "Cytosolic «Endogenous»", "Vesicular «Exogenous» (Includes phagosomes, lysosomes & other intracellular vesicles)"], "rows": [["Examples", "• All viruses and some bacteria", "• Intracellular bacteria (as T.B.)\n• Extracellular bacteria & their prouts when internalized"], ["Degraded in", "• Cytoplasm", "• Vesicles"], ["Peptide bind to", "• MHC-I molecules", "• MHC-II molecules"], ["Presentened to", "• CD8 T cells", "• CD4 T cells"], ["Result", "• Cytotoxic killing of presenting cell by CD8 T cell", "• Secretion of cytokines by CD4 T cells, giving help to macrophages, B cells & others"]]}}, {"id": "w46", "index": 46, "section": "Ch 1–7 · Compare between", "kind": "compare", "question": "Serum IgA and Secretory IgA", "question_label": "Compare between: Serum IgA and Secretory IgA", "answer": null, "table": {"head": ["", "Serum IgA", "Secretory IgA"], "rows": [["Structure", "• Monomer", "• Dimer"], ["Site", "• Found in serum", "• Found in mucosal secretions (saliva, tears, colostrum, etc.)"], ["Function", "• Function is uncertain", "• Provides local immunity (neutralization): as it prevents attachment of organisms to mucosal surfaces"]]}}, {"id": "w47", "index": 47, "section": "Ch 1–7 · Compare between", "kind": "compare", "question": "The different functions of T cells", "question_label": "Compare between: The different functions of T cells", "answer": null, "table": {"head": ["", "Cytotoxic T (Tc) cells", "Helper T (Th) cells"], "rows": [["Function", "• These kill viral-infected body cells before viral replication is complete & new viruses are released to infect other cells.\n• They also kill tumour cells.", "• The function of these cells is mainly the production of cytokines.\n• There are two main kinds of helper T cells (Th1 and Th2), grouped according to the type of cytokines they produce & the main cells they help."]]}}, {"id": "w48", "index": 48, "section": "Ch 1–7 · Compare between", "kind": "compare", "question": "Ordinary Antigen and Superantigen", "question_label": "Compare between: Ordinary Antigen and Superantigen", "answer": null, "table": {"head": ["", "Ordinary Antigen", "Superantigen"], "rows": [["Processing inside APCs", "Yes", "No"], ["Presentation by MHC Molecules", "Yes", "No"], ["Site of binding to MHC", "Peptide-binding cleft", "Outside peptide-binding cleft"], ["Specificity of TCR to it", "Very specific", "Not very specific"], ["Aquired immune response", "Stimulated", "Suppressed"], ["Development of memory", "Yes", "No"], ["Result of T cell stimulation", "Usually beneficial to host", "Usually harmful to host"]]}}, {"id": "w49", "index": 49, "section": "Ch 1–7 · Compare between", "kind": "compare", "question": "Primary and Secondary Antibody Responses", "question_label": "Compare between: Primary and Secondary Antibody Responses", "answer": null, "table": {"head": ["", "Primary response", "Secondary response"], "rows": [["Occurs when", "• Antigen is introduced for first time", "• Subsequent exposure to same antigen"], ["Induction (lag) period", "• Long (10-7 days)", "• Short (few hours to few days)"], ["Antibody level", "• Low", "• High (10 times greater)"], ["Duration", "• Short (Abs decline rapidly to undetectable levels)", "• Long (Months) → Falling slowly over period of months"], ["Ig class", "• Predominantly IgM\n• Develop at the end", "• Predominantly IgG\n• Present from the start"], ["Memory cells", "—", "• Response can be boosted to higher levels by further exposures → So, most vaccines are given in more than one dose (Booster doses)"]]}}, {"id": "w50", "index": 50, "section": "Ch 1–7 · Compare between", "kind": "compare", "question": "Th1 cells and Th2 cells based on cytokines produced and immunity promoted", "question_label": "Compare between: Th1 cells and Th2 cells based on cytokines produced and immunity promoted", "answer": null, "table": {"head": ["", "Th1 cells", "Th2 cells"], "rows": [["Cytokines produced", "IL-2, IFN-γ, TNF", "IL-4, IL-5, IL-6"], ["Development promted by", "IFN-γ", "IL-4"], ["Development inhibited by", "IL-4", "IFN-γ"], ["Promote", "Cell-mediated immunity", "Humoral immunity"], ["Activates", "Macrophages", "B cells"]]}}, {"id": "w51", "index": 51, "section": "Ch 1–7 · Compare between", "kind": "compare", "question": "Different Classes of Immunoglobulins (IgG, IgM, IgA, IgE, IgD) according to Structure and Functions", "question_label": "Compare between: Different Classes of Immunoglobulins (IgG, IgM, IgA, IgE, IgD) according to Structure and Functions", "answer": null, "table": {"head": ["", "IgG", "IgM", "IgA", "IgE", "IgD"], "rows": [["Percentage", "%75", "10%", "15%", "Very trace amount", "< 1%"], ["Structure", "Monomer", "Pentamer", "Monomer (Blood IgA)\nDimer (Secretory IgA)", "Monomer", "Monomer"], ["Main role", "Major antibody of the secondary immune response", "Major antibody of the primary immune response", "Mucosal surfaces protection", "Important role in Type I hypersensitivity (allergy)", "Acts as an antigen receptor (BCR)"], ["More", "Crosses placenta", "Most efficient agglutinating & complement fixing antibody", "Neutralization (prevents attachment of organisms)", "Has a role aganist parasite infections", "—"], ["", "Fix complement", "B cell receptor", "—", "—", "—"], ["", "Opsonin", "—", "—", "—", "—"], ["", "Anti-Rh", "Anti-ABO", "—", "—", "—"]]}}, {"id": "w52", "index": 52, "section": "Ch 1–7 · Compare between", "kind": "compare", "question": "T-Dependent (TD) and T-Independent (TI) Antigens", "question_label": "Compare between: T-Dependent (TD) and T-Independent (TI) Antigens", "answer": null, "table": {"head": ["", "T-Dependent (TD)", "T-Independent (TI)"], "rows": [["T-helper cell role", "Vital role", "No role"], ["Antigen Nature", "Protein", "Capsular polysaccharide"], ["Class Switching", "Present", "Absent"], ["Memory Cells", "Produced", "Not produced"], ["Ig produced", "Produce All types", "Produce IgM only"]]}}, {"id": "w53", "index": 53, "section": "Ch 1–7 · Compare between", "kind": "compare", "question": "NK Cells and Cytotoxic T Cells (Tc)", "question_label": "Compare between: NK Cells and Cytotoxic T Cells (Tc)", "answer": null, "table": {"head": ["", "NK cells", "Cytotoxic T cells (Tc)"], "rows": [["Type of immunity", "Innate immune cell", "Acquired immune cell"], ["The ability to recognize and kill abnormal cells without need for antigen-specific-MHC activation", "Present", "Absent"], ["Specificity to cells bearing a certain antigen", "Absent", "Present"], ["The ability to recognize abnormal cells (ADCC) by the help of antibodies", "Present", "Absent"]]}}, {"id": "w54", "index": 54, "section": "Ch 1–7 · Compare between", "kind": "compare", "question": "Pathways of the Complement System", "question_label": "Compare between: Pathways of the Complement System", "answer": null, "table": {"head": ["", "Classical pathway", "Lectin pathway", "Alternative pathway"], "rows": [["Type of immunity", "Acquired (Specific)", "Innate (Non-specific)", "Innate (Non-specific)"], ["Initiation", "Antigen-antibody complex", "Lectin binding to pathogen surface", "Deposition of C3b on microbial surface"], ["Role of antibody", "Needed for initiation (Activation of C1)", "Have no role", "Have no role"]]}}, {"id": "w55", "index": 55, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "The main protective immune response against Extracellular Bacteria, focusing on the role of antibodies", "question_label": "Give an account about: The main protective immune response against Extracellular Bacteria, focusing on the role of antibodies", "answer": "- The **Humoral immune response** is the main protective specific response.\n- Antibodies eliminate extracellular bacteria through:\n  - Opsonization\n  - Agglutination (preventing spread)\n  - Neutralization of bacteria/toxins\n  - Complement activation by the classical pathway.\n- T helper cells enhance response by stimulating antibody production ⟶ local inflammation.", "table": null}, {"id": "w56", "index": 56, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "The main protective immune response against Intracellular Bacteria, including the clinical implications shown in leprosy", "question_label": "Give an account about: The main protective immune response against Intracellular Bacteria, including the clinical implications shown in leprosy", "answer": "- **Cell-mediated immunity (CMI)** is the major defense mechanism, achieved through the activation of macrophages by IFN-γ secreted by Th1 cells.\n- In **Leprosy**:\n  - If Th1 cells are dominant (Tuberculoid leprosy), there is intracellular killing and controlled disease.\n  - If Th2 cells are dominant (Lepromatous leprosy), the useless humoral response ⟶ abundant organism growth and eventual destruction.", "table": null}, {"id": "w57", "index": 57, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "The mechanisms of innate immunity against Viruses, focusing on NK cells and Type I Interferon (IFN)", "question_label": "Give an account about: The mechanisms of innate immunity against Viruses, focusing on NK cells and Type I Interferon (IFN)", "answer": "- **NK cells:** Provide early defense by cytotoxic killing of virally infected cells.\n- **Type I Interferon (IFN-α and IFN-β):** Secreted by infected cells & limit viral replication & spread", "table": null}, {"id": "w58", "index": 58, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "The acquired immune response against Viruses, detailing the roles of Abs & Tc cells", "question_label": "Give an account about: The acquired immune response against Viruses, detailing the roles of Abs & Tc cells", "answer": "- Mainly against free viruses before entering cells\n- **Antibody functions:** Neutralization, Opsonization\n- **Important antibody types:**\n  - IgA: Protects mucosal surfaces\n  - IgM & IgG: In blood against circulating viruses\n- **Cytotoxic T cells (TC):**\n  - Main defense against virus-infected cells\n  - Kill infected cells before new virions released\n- **Helper T cells (TH1):** Secretes IL-2 and IFN-γ", "table": null}, {"id": "w59", "index": 59, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "Immunity to Fungi", "question_label": "Give an account about: Immunity to Fungi", "answer": "- **Neutrophils:**\n  - Most important cells against fungal infections\n  - Kill fungi by phagocytosis & release fungicidals\n  - Neutropenia → ↑ risk to fungal infections\n- **Macrophages**\n- **Antibodies** are produced against fungi → Have limited or no major protective role\n- **T cell response:** Main protective mechanism", "table": null}, {"id": "w60", "index": 60, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "The Effector Mechanisms Involved in Tumour Immunology, detailing the role of both innate and acquired immunity", "question_label": "Give an account about: The Effector Mechanisms Involved in Tumour Immunology, detailing the role of both innate and acquired immunity", "answer": "- **Innate Immunity:**\n  - Monocytes/Macrophages ⟶ Ag presentation, Cytokine secretion (e.g., TNF-α), & Direct cytotoxicity.\n  - NK cells recognize and kill tumor cells directly or through ADCC\n- **Acquired Immunity:**\n  - Cytotoxic T cells (Tc): Recognize antigens presented with MHC I and kill the cells.\n  - Humoral immune response: Tumor-specific antibodies cause tumour cell lysis by Complement activation or ADCC.", "table": null}, {"id": "w61", "index": 61, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "The modern Monoclonal Antibody approach to Tumour Immunotherapy, including an example", "question_label": "Give an account about: The modern Monoclonal Antibody approach to Tumour Immunotherapy, including an example", "answer": "- Monoclonal antibodies (mAbs) directed against tumour antigens may be used alone or coupled (conjugated) to radioisotopes or cytotoxic drugs → This process, known as **magic bullet therapy**", "table": null}, {"id": "w62", "index": 62, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "Type II hypersensitivity → mechanism and examples", "question_label": "Give an account about: Type II hypersensitivity → mechanism and examples", "answer": "- **Mechanism:**\n  - Mediated by IgG or IgM antibodies reacting with cell-bound antigen.\n  - Antigen may be: Naturally present on cell surface; Attached to the cell as haptens\n  - Destruction occurs via: Lysis (by complement or ADCC); Opsonization; Functional alteration (antibody attaches to a receptor, causing stimulation or blocking).\n- **Examples:** Blood group (ABO or Rh) incompatibility; Autoimmune diseases; Drug reaction; Graft rejection.", "table": null}, {"id": "w63", "index": 63, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "Type IV hypersensitivity → mechanism and examples", "question_label": "Give an account about: Type IV hypersensitivity → mechanism and examples", "answer": "- **Mechanism:**\n  - Mediated by activated T lymphocytes (mainly Th1)\n  - Th1 cells recognize antigens and release pro-inflammatory cytokines → which attract and activate monocytes/macrophages, leading to local tissue damage.\n  - Tc cells may also play a role\n- **Examples:** The tuberculin skin test; Contact dermatitis (due to sensitization with chemicals, plant materials, topically applied drugs or cosmetics); Granuloma formation; Autoimmune diseases; Graft rejection.", "table": null}, {"id": "w64", "index": 64, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "Type I Hypersensitivity → mechanism – clinical types – diagnosis – treatment", "question_label": "Give an account about: Type I Hypersensitivity → mechanism – clinical types – diagnosis – treatment", "answer": "## A. Mechanism\n1 Sensitization phase (First exposure):\n- In normal individuals, Ag stimulation → Low levels of IgE\n- Certain individuals → respond to certain Ags (Allergens) by forming large amounts of IgE\n- TH2 cells produce IL-4 → Class switching from IgM to IgE → High levels of allergen-specific IgE\n- IgE binds to Fc receptors on mast cells & basophils, sensitizing them\n2 Effector phase (Re-exposure to the same allergen):\n- Allergen binds & cross-links IgE on sensitized mast cells\n- This triggers mast cell degranulation and release of mediators:\n- Early phase (15-20 min of exposure) → Preformed Histamine & PAF\n- Late phase (5-6 hrs after exposure) → Newly synthesized mediators as LTs & PGs\n## B. Clinical Forms\n1 **Systemic anaphylaxis:**\n- The most severe form of type I HSR → Severe bronchoconstriction & hypotension (shock)\n- May occur due to previous sensitization by foreign antigens as: Antitoxic serum prepared in animals; Drugs as penicillin\n2 **Localized anaphylaxis (Atopy):**\n- Symptoms are localized in one organ or system\n- Allergens → Widely distributed in nature → Inhalants → Pollens, house dust, moulds; Contactants → Wool, animal fur, nylon; Ingestants → Many food stuffs\n- Symptoms: Bronchial asthma, urticaria, conjunctivitis, GI symptoms or allergic rhinitis\n## C. Diagnosis\n- Skin test: Positive cases → Wheal & flare reaction within 15-25 minutes\n- Measurement of levels of total IgE & IgE specific for a particular allergen\n## D. Therapeutic Measures\n1 Management of anaphylactic shock:\n- Emergency → Must be dealt with immediately by administration of: Adrenaline, Corticosteroids, Oxygen inhalation\n2 Management of Atopy:\n- Avoidance of allergen\n- Specific immunotherapy (Desensitization): Administration of gradually increasing doses of allergen over time → Shifting I.R. from TH2 to Th1 → Down-regulation of IgE\n- Drugs: Antihistaminics, corticosteroids and anti-leukotrienes; Monoclonal anti-IgE antibodies", "table": null}, {"id": "w65", "index": 65, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "Type III hypersensitivity → mechanism and examples", "question_label": "Give an account about: Type III hypersensitivity → mechanism and examples", "answer": "- **Mechanism:**\n  - Soluble immune complexes (Ag + IgG/IgM) are formed and deposited on vascular basement membrane.\n  - Complement activation releases C3a and C5a, recruiting neutrophils whose enzymes destroy the basement membrane.\n  - Platelet aggregation forms microthrombi, causing local ischemia.\n- **Examples:** Serum sickness, Arthus reaction, Post-streptococcal glomerulonephritis, SLE", "table": null}, {"id": "w66", "index": 66, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "The role of the MHC in transplantation, and its overall significance", "question_label": "Give an account about: The role of the MHC in transplantation, and its overall significance", "answer": "- Graft rejection is a consequence of mismatching donor and recipient MHC molecules.\n- The MHC's overall significance is:\n  - MHC I and II molecules present peptides to naive T cells, leading to their activation.\n  - They enable effector Tc and Th cells to recognize their targets.\n  - Certain MHC alleles affect the susceptibility of an individual to some inflammatory or autoimmune diseases", "table": null}, {"id": "w67", "index": 67, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "Graft-Versus-Host Disease (GVHD)", "question_label": "Give an account about: Graft-Versus-Host Disease (GVHD)", "answer": "- Graft reacts against recipient's tissues, instead of recipient reacting against the graft\n- Follow bone-marrow transplantation → Immunologically competent T cells are transplanted into genetically non-matching immunosuppressed recipient\n- Risk of GVHD can be reduced by:\n  - Proper selection of the donor\n  - Use of immunosuppressive drugs\n  - Removal of mature T cells from donor stem cells", "table": null}, {"id": "w68", "index": 68, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "The Etiology (causes) of autoimmune diseases (Why tolerance breaks down)", "question_label": "Give an account about: The Etiology (causes) of autoimmune diseases (Why tolerance breaks down)", "answer": "- Exposure of the immune system to antigens normally sequestered within organs (e.g., eye lens and sperms).\n- Structural modification or alteration of tissue proteins by drugs, chemicals, or viruses (antigens no longer recognized as self).\n- Cross reactivity: Pathogen antigens (e.g., S. pyogenes) share determinants with self-tissue (e.g., heart tissue).", "table": null}, {"id": "w69", "index": 69, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "Primary Immunodeficiency", "question_label": "Give an account about: Primary Immunodeficiency", "answer": "1 Defects of the Innate Immune System:\n- Phagocytic cell defects\n- Complement deficiencies → Deficiency of terminal complement components (C5-C9/MAC) → Increased susceptibility to Neisseria infections\n2 Defects of the Acquired Immune System:\n- B cell immunodeficiency (Antibody immunodeficiency)\n- T cell immunodeficiency\n- Combined T and B cell deficiency", "table": null}, {"id": "w70", "index": 70, "section": "Ch 8–13 · Give an account about", "kind": "account", "question": "Explain why testicular trauma may lead to autoimmune orchitis", "question_label": "Give an account about: Explain why testicular trauma may lead to autoimmune orchitis", "answer": "- As some Ags are normally hidden from immune system\n- When these antigens become exposed following injury or infection → they can trigger an immune response", "table": null}, {"id": "w71", "index": 71, "section": "Ch 8–13 · Define", "kind": "define", "question": "Active Acquired Immunity", "question_label": "Define: Active Acquired Immunity", "answer": "- Contact between antigens of the microorganism and cells of the immune system, resulting in specific stimulation of B and/or T cells.\n- It is associated with **immunological memory**.", "table": null}, {"id": "w72", "index": 72, "section": "Ch 8–13 · Define", "kind": "define", "question": "Passive Acquired Immunity", "question_label": "Define: Passive Acquired Immunity", "answer": "- The transfer of ready-made antibodies and/or lymphocytes to an individual\n- The immune system has no active role.\n- The resulting immunity is immediate but temporary", "table": null}, {"id": "w73", "index": 73, "section": "Ch 8–13 · Define", "kind": "define", "question": "Immuno-surveillance", "question_label": "Define: Immuno-surveillance", "answer": "The ability of the immune system to prevent the development of Tumours through early recognition and destruction of tumour cells.", "table": null}, {"id": "w74", "index": 74, "section": "Ch 8–13 · Define", "kind": "define", "question": "Autografts", "question_label": "Define: Autografts", "answer": "Grafts from one part of the body to another → which are not foreign and do not elicit rejection.", "table": null}, {"id": "w75", "index": 75, "section": "Ch 8–13 · Compare between", "kind": "compare", "question": "Live and non-living vaccines", "question_label": "Compare between: Live and non-living vaccines", "answer": null, "table": {"head": ["", "Live vaccines", "Non-living vaccines"], "rows": [["Composition", "• Contain organisms in a weakened form", "• Contain killed organisms or parts/products"], ["Immunity", "• Can enter the cytosol and induce both cytotoxic (MHC I) and helper (MHC II) T cells\n• They are more effective as they mimic natural disease.", "• They cannot enter the MHC I pathway and thus cannot induce cytotoxic T cells.\n• Less effective"], ["Storage", "• Needs refrigeration", "• Doesn't need refrigeration"], ["Safety", "• Can not be given to pregnant female and immunocompromised host\n• Carry the risk of reversion to virulence state", "• Can be given\n• No risk of reversion to virulence state"]]}}, {"id": "w76", "index": 76, "section": "Ch 8–13 · Compare between", "kind": "compare", "question": "Central and peripheral auto-tolerance", "question_label": "Compare between: Central and peripheral auto-tolerance", "answer": null, "table": {"head": ["", "Central tolerance", "Peripheral tolerance"], "rows": [["Site", "• Primary lymphoid organs (Bone marrow/Thymus).", "• Secondary lymphoid organs."], ["Mechanism", "• Negative selection/ clonal deletion of immature self-reactive lymphocytes", "• Controls self-reactive cells that escape deletion (e.g., self-reactive B cells controlled by lack of T cell help)"]]}}, {"id": "w77", "index": 77, "section": "Ch 8–13 · Compare between", "kind": "compare", "question": "Active and Passive immunity", "question_label": "Compare between: Active and Passive immunity", "answer": null, "table": {"head": ["", "Active immunity", "Passive immunity"], "rows": [["Mechanism", "• Antigens → Stimulation of B / T cells", "• Transfer of ready-made Abs/lymphocytes"], ["Onset of protection", "• Delayed", "• Immediate"], ["Duration of protection", "• Longer", "• Shorter"], ["Development of memory", "• Yes", "• No"], ["Examples", "• Natural active immunity: Natural infections (Clinical or sub-clinical).\n• Artificial active Immunity: Active immunization with vaccines.", "• Natural passive immunity: Maternally-acquired antibodies — IgG across the placenta to foetus, Secretory IgA to newborn in colostrum.\n• Artificial passive Immunity: Passive immunization with antitoxic serum."]]}}, {"id": "w78", "index": 78, "section": "Ch 8–13 · Case", "kind": "case", "question": "A 23-year-old woman presents to the emergency department with shortness of breath, wheezing, and chest tightness that started after cleaning her house. She reports that she has had similar attacks in spring when exposed to dust or pollens. A skin prick test shows a positive \"wheal & flare\" reaction to dust mite extract.\n\nA. Name the type of reaction responsible for this patient's condition.\nB. Describe immunopathogenic mechanism responsible for this patient's condition.\nC. Mention two strategies for immunotherapy that can be used in managing this patient's condition.", "question_label": "A 23-year-old woman presents to the emergency department with shortness of breath, wheezing, and chest tightness that started after cleaning her house. She reports that she has had similar attacks in spring when exposed to dust or pollens. A skin prick test shows a positive \"wheal & flare\" reaction to dust mite extract.\n\nA. Name the type of reaction responsible for this patient's condition.\nB. Describe immunopathogenic mechanism responsible for this patient's condition.\nC. Mention two strategies for immunotherapy that can be used in managing this patient's condition.", "answer": "## A. Type of reaction\n- Type I HSR (IgE mediated)\n## B. Immunopathogenic mechanism\n**Sensitization phase (first exposure):**\n- In certain individuals have a genetic predisposition to allergy\n- They respond to certain antigens (allergens) by forming large amounts of IgE.\n- TH2 cells produce IL-4, which induces class switching from IgM to IgE → high levels of allergen-specific IgE.\n- IgE binds to Fc receptors on mast cells and basophils, sensitizing them\n**Effector phase (re-exposure to the same allergen):**\n- Allergen binds & cross-links IgE on sensitized mast cells.\n- This triggers mast cell degranulation and release of mediators:\n  1 Early phase (within 15-20 minutes of exposure): Preformed mediators such as histamine and platelet-activating factor\n  2 Late phase (5-6 hours after allergen exposure): Newly synthesized mediators such as leukotrienes and prostaglandins\n## C. Two immunotherapy strategies\n- Avoidance of the responsible allergen\n- Specific immunotherapy (Desensitization): Administration of gradually increasing doses of the responsible allergen over time\n- Drugs: e.g. antihistaminics, corticosteroids and anti-leukotrienes\n- Monoclonal anti-IgE antibodies", "table": null}], "practical": [{"id": "p1", "index": 1, "section": "Antigen–antibody reactions", "question": "What is the primary requirement for an agglutination reaction?", "options": ["The antigen must be soluble", "The antigen must be cellular or particulate", "The antibody must be IgE", "Complement must be present"], "correct_index": 1, "correct_option": "The antigen must be cellular or particulate", "explanation": "Agglutination is an antigen–antibody reaction detected by the clumping of the antigen. The primary requirement is that the antigen must be cellular or particulate."}, {"id": "p2", "index": 2, "section": "Antigen–antibody reactions", "question": "Antibodies against pneumococcal capsule produce precipitation with the purified capsular antigen, but agglutination with encapsulated pneumococci. Why?", "options": ["The purified antigen is soluble, the whole organism is particulate", "The capsule destroys antibodies", "Agglutination needs complement", "Precipitation needs IgE"], "correct_index": 0, "correct_option": "The purified antigen is soluble, the whole organism is particulate", "explanation": "The physical state of the antigen determines the type of reaction: soluble antigens → precipitation, particulate antigens (e.g. bacterial cells) → agglutination."}, {"id": "p3", "index": 3, "section": "Antigen–antibody reactions", "question": "Which of the following is a reaction accompanied by visible phenomena?", "options": ["ELISA", "Western blot", "Coombs' test", "Indirect immunofluorescence"], "correct_index": 2, "correct_option": "Coombs' test", "explanation": "Reactions accompanied by visible phenomena: precipitation, agglutination, passive agglutination, Coombs' (antiglobulin) test, flocculation. The others are serological tests using labelled reagents."}, {"id": "p4", "index": 4, "section": "Precipitation", "question": "Elek's test is used to demonstrate:", "options": ["Toxin production by Corynebacterium diphtheriae", "Syphilis", "Pregnancy", "CRP"], "correct_index": 0, "correct_option": "Toxin production by Corynebacterium diphtheriae", "explanation": "Elek's test is an example of double immunodiffusion used to demonstrate toxin production by C. diphtheriae."}, {"id": "p5", "index": 5, "section": "Precipitation", "question": "Elek's test is an example of:", "options": ["Single radial immunodiffusion", "Double immunodiffusion", "Slide agglutination", "Flocculation"], "correct_index": 1, "correct_option": "Double immunodiffusion", "explanation": "Agar gel diffusion is performed in two ways: double immunodiffusion (Elek's test) and single radial immunodiffusion."}, {"id": "p6", "index": 6, "section": "Precipitation", "question": "In Elek's test, a positive result is indicated by:", "options": ["A colour change", "Precipitation lines where toxin and antitoxin meet in optimal proportions", "A wheal and flare", "Clumping of latex particles"], "correct_index": 1, "correct_option": "Precipitation lines where toxin and antitoxin meet in optimal proportions", "explanation": "A positive test is indicated by the appearance of precipitation lines where the bacterial toxin and specific antitoxin meet in optimal proportions."}, {"id": "p7", "index": 7, "section": "Precipitation", "question": "Single radial immunodiffusion is used for:", "options": ["Detection of toxin production", "Quantitation of soluble antigens", "Blood grouping", "Confirmation of HIV"], "correct_index": 1, "correct_option": "Quantitation of soluble antigens", "explanation": "It is used for the quantitation of soluble antigens; example: quantitation of serum immunoglobulins."}, {"id": "p8", "index": 8, "section": "Precipitation", "question": "In single radial immunodiffusion, the diameter of the precipitation ring is related to:", "options": ["The antibody titer", "The concentration of antigen in the sample", "The complement level", "The number of RBCs"], "correct_index": 1, "correct_option": "The concentration of antigen in the sample", "explanation": "Ag diffuses radially through agar containing its specific antibody producing a precipitation ring around the well. The diameter of the ring is related to the concentration of antigen in the sample."}, {"id": "p9", "index": 9, "section": "Agglutination", "question": "Slide agglutination is a:", "options": ["Qualitative test", "Quantitative test", "Confirmatory test for HIV", "Test for toxin production"], "correct_index": 0, "correct_option": "Qualitative test", "explanation": "Slide agglutination is the qualitative test: a known antibody (antiserum) is mixed with an unknown particulate antigen; visible clumping = positive reaction."}, {"id": "p10", "index": 10, "section": "Agglutination", "question": "Tube agglutination is used to:", "options": ["Detect and quantify unknown antibodies in a patient's serum using a known particulate antigen", "Detect unknown antigen using a known antibody", "Quantitate immunoglobulins", "Confirm HIV infection"], "correct_index": 0, "correct_option": "Detect and quantify unknown antibodies in a patient's serum using a known particulate antigen", "explanation": "Tube agglutination is the quantitative test: it is used to detect & quantify unknown Abs in a patient's serum using a known particulate antigen, by testing serial dilutions."}, {"id": "p11", "index": 11, "section": "Agglutination", "question": "The antibody titer is:", "options": ["The lowest serum dilution showing agglutination", "The highest serum dilution showing visible agglutination", "The amount of antigen in the sample", "The number of antibody binding sites"], "correct_index": 1, "correct_option": "The highest serum dilution showing visible agglutination", "explanation": "Antibody titer: the highest serum dilution (lowest concentration) showing a positive reaction (agglutination)."}, {"id": "p12", "index": 12, "section": "Agglutination", "question": "A 4-fold or greater rise in antibody titer between two serum samples collected 7–10 days apart indicates:", "options": ["A past infection", "A recent or active infection", "A false positive result", "Antibody excess"], "correct_index": 1, "correct_option": "A recent or active infection", "explanation": "A 4-fold or greater rise in antibody titer between paired serum samples collected 7–10 days apart provides stronger evidence of a recent or active infection."}, {"id": "p13", "index": 13, "section": "Agglutination", "question": "The zone phenomenon means that visible agglutination occurs only when:", "options": ["Antibody is in excess", "Antigen is in excess", "Antigen and antibody are in optimal proportions (zone of equivalence)", "Complement is added"], "correct_index": 2, "correct_option": "Antigen and antibody are in optimal proportions (zone of equivalence)", "explanation": "Visible agglutination occurs only when antigen and antibody are present in optimal proportions (zone of equivalence)."}, {"id": "p14", "index": 14, "section": "Agglutination", "question": "No visible agglutination in the prozone is due to:", "options": ["Antibody excess", "Antigen excess", "Too little antigen", "Absence of complement"], "correct_index": 0, "correct_option": "Antibody excess", "explanation": "Antibody excess (prozone): no visible agglutination. Antigen excess (postzone): no visible agglutination."}, {"id": "p15", "index": 15, "section": "Agglutination", "question": "A high-titer specimen can give a false negative result if tested undiluted. What must be done?", "options": ["Add complement", "Perform serial dilutions to bypass the prozone", "Heat the serum", "Use a different antigen"], "correct_index": 1, "correct_option": "Perform serial dilutions to bypass the prozone", "explanation": "Clinical importance of the zone phenomenon: high-titer specimens can yield a false -ve result if tested undiluted → serial dilutions must be performed to bypass the prozone & reveal true positivity."}, {"id": "p16", "index": 16, "section": "Passive agglutination", "question": "Passive agglutination converts a precipitation reaction into an agglutination reaction by:", "options": ["Coating a known soluble antigen or antibody onto latex particles", "Adding complement to the mixture", "Using RBCs that already carry antibodies", "Heating the antigen"], "correct_index": 0, "correct_option": "Coating a known soluble antigen or antibody onto latex particles", "explanation": "Passive agglutination converts a precipitation reaction into an agglutination reaction by coating a known soluble antigen or antibody onto latex particles, converting the soluble reactant into a particulate form."}, {"id": "p17", "index": 17, "section": "Passive agglutination", "question": "In the latex CRP test, the latex particles are coated with:", "options": ["CRP antigen", "Anti-CRP antibody", "Streptolysin O antigen", "Anti-HCG antibody"], "correct_index": 1, "correct_option": "Anti-CRP antibody", "explanation": "CRP test: detects CRP antigen — latex particle coated with anti-CRP antibody."}, {"id": "p18", "index": 18, "section": "Passive agglutination", "question": "The latex pregnancy test detects:", "options": ["hCG antigen", "Anti-hCG antibody", "CRP", "ASO antibodies"], "correct_index": 0, "correct_option": "hCG antigen", "explanation": "Pregnancy test: detects hCG antigen — latex particle coated with anti-HCG antibody."}, {"id": "p19", "index": 19, "section": "Passive agglutination", "question": "The ASO test detects:", "options": ["Streptolysin O antigen", "Anti-streptolysin O antibodies", "CRP antigen", "hCG antigen"], "correct_index": 1, "correct_option": "Anti-streptolysin O antibodies", "explanation": "ASO test: detects ASO antibodies — latex particle coated with streptolysin O antigen. It may also be performed quantitatively to determine the ASO antibody titer."}, {"id": "p20", "index": 20, "section": "Coombs' test", "question": "Direct Coombs' test detects:", "options": ["Free antibodies in the serum", "Non-agglutinating antibodies already attached to the patient's RBCs", "Unknown antigens in tissue", "Immune complexes in the kidney"], "correct_index": 1, "correct_option": "Non-agglutinating antibodies already attached to the patient's RBCs", "explanation": "Direct Coombs' test detects non-agglutinating Abs already attached to patient's RBCs."}, {"id": "p21", "index": 21, "section": "Coombs' test", "question": "Direct Coombs' test is used in:", "options": ["Anti-Rh antibody detection in mothers", "Pre-transfusion antibody screening", "Haemolytic disease of the newborn and autoimmune haemolytic anaemia", "Confirmation of HIV"], "correct_index": 2, "correct_option": "Haemolytic disease of the newborn and autoimmune haemolytic anaemia", "explanation": "Clinical use of the direct Coombs' test: 1 Haemolytic disease of the newborn, 2 Autoimmune haemolytic anaemia."}, {"id": "p22", "index": 22, "section": "Coombs' test", "question": "Indirect Coombs' test detects:", "options": ["Antibodies attached to RBCs", "Free (circulating) non-agglutinating antibodies in patient's serum", "Antigens on the RBC surface", "Complement components"], "correct_index": 1, "correct_option": "Free (circulating) non-agglutinating antibodies in patient's serum", "explanation": "Indirect Coombs' test detects free (circulating) non-agglutinating antibodies in patient's serum."}, {"id": "p23", "index": 23, "section": "Coombs' test", "question": "Indirect Coombs' test is used for:", "options": ["Detection of anti-Rh antibodies in Rh-negative mothers and pre-transfusion antibody screening", "Diagnosis of infectious mononucleosis", "Diagnosis of diphtheria", "Quantitation of immunoglobulins"], "correct_index": 0, "correct_option": "Detection of anti-Rh antibodies in Rh-negative mothers and pre-transfusion antibody screening", "explanation": "Clinical use of the indirect Coombs' test: 1 Anti-Rh antibody detection, 2 Pre-transfusion antibody screening."}, {"id": "p24", "index": 24, "section": "Coombs' test", "question": "Coombs' test uses anti-human globulin (AHG) because:", "options": ["AHG bridges the antibodies attached to RBCs, producing visible agglutination", "AHG digests the RBC membrane", "AHG activates the classical pathway", "AHG labels the antibody with an enzyme"], "correct_index": 0, "correct_option": "AHG bridges the antibodies attached to RBCs, producing visible agglutination", "explanation": "Coombs' (antiglobulin) test detects non-agglutinating antibodies by adding anti-human globulin (AHG), which bridges the antibodies attached to the RBCs, producing visible agglutination."}, {"id": "p25", "index": 25, "section": "Flocculation", "question": "VDRL and RPR are classified as:", "options": ["Agglutination tests", "Flocculation tests", "Precipitation tests", "Labelled-reagent tests"], "correct_index": 1, "correct_option": "Flocculation tests", "explanation": "Both VDRL and RPR are flocculation tests used for syphilis screening."}, {"id": "p26", "index": 26, "section": "Flocculation", "question": "The antigen used in the VDRL test is:", "options": ["Water-soluble cardiolipin", "Water-insoluble cardiolipin", "Streptolysin O", "hCG"], "correct_index": 1, "correct_option": "Water-insoluble cardiolipin", "explanation": "VDRL is a slide flocculation test; the antigen used is water-insoluble cardiolipin. A positive reaction is indicated by the appearance of microscopic aggregates."}, {"id": "p27", "index": 27, "section": "Flocculation", "question": "What makes the RPR test visible to the naked eye?", "options": ["Fluorescent labelling", "Carbon particles added to the reaction", "An enzyme substrate", "Anti-human globulin"], "correct_index": 1, "correct_option": "Carbon particles added to the reaction", "explanation": "RPR is a modification of the VDRL test: carbon particles are added to make the reaction visible to the naked eye."}, {"id": "p28", "index": 28, "section": "Flocculation", "question": "Flocculation occurs when:", "options": ["The antigen is a soluble protein", "The antigen is present as a small insoluble particulate antigen", "RBCs are coated with antibody", "Complement is activated"], "correct_index": 1, "correct_option": "The antigen is present as a small insoluble particulate antigen", "explanation": "Flocculation is an antigen-antibody reaction that occurs when the antigen is present as a small insoluble particulate antigen, resulting in the formation of visible aggregates."}, {"id": "p29", "index": 29, "section": "Immunofluorescence", "question": "Direct immunofluorescence is used to detect:", "options": ["Unknown antigen using a specific fluorescent-labelled antibody", "Unknown antibody using a known antigen", "Antibody attached to RBCs", "Immune complexes"], "correct_index": 0, "correct_option": "Unknown antigen using a specific fluorescent-labelled antibody", "explanation": "Direct IF detects an unknown antigen using a specific fluorescent-labelled antibody; example: detection of rabies virus antigen."}, {"id": "p30", "index": 30, "section": "Immunofluorescence", "question": "Indirect immunofluorescence is used to detect:", "options": ["Unknown antigen in tissue", "Unknown antibodies in the patient's serum using a known antigen", "Toxin production", "CRP"], "correct_index": 1, "correct_option": "Unknown antibodies in the patient's serum using a known antigen", "explanation": "Indirect IF detects unknown antibodies in the patient's serum using a known antigen; a fluorescent-labelled anti-human globulin then binds to these antibodies. Example: detection of antibodies against Treponema pallidum."}, {"id": "p31", "index": 31, "section": "Immunofluorescence", "question": "In indirect immunofluorescence the fluorescent label is on:", "options": ["The specific antibody", "Anti-human globulin", "The antigen", "Complement C3"], "correct_index": 1, "correct_option": "Anti-human globulin", "explanation": "Indirect IF: a fluorescent-labelled anti-human globulin binds to the patient's antibodies, resulting in fluorescence."}, {"id": "p32", "index": 32, "section": "ELISA", "question": "Direct (sandwich) ELISA is used to detect:", "options": ["Unknown antigen", "Unknown antibody", "Toxin production", "Non-agglutinating antibodies"], "correct_index": 0, "correct_option": "Unknown antigen", "explanation": "Direct (sandwich) ELISA detects unknown antigen; example: detection of hepatitis B surface antigen (HBsAg)."}, {"id": "p33", "index": 33, "section": "ELISA", "question": "Indirect ELISA is used to detect:", "options": ["Unknown antigen", "Unknown antibody", "Complement", "RBC antigens"], "correct_index": 1, "correct_option": "Unknown antibody", "explanation": "Indirect ELISA detects unknown antibody; example: detection of antibodies against HIV."}, {"id": "p34", "index": 34, "section": "ELISA", "question": "In ELISA, the intensity of the colour is:", "options": ["Inversely related to the antigen amount", "Proportional to the amount of antigen or antibody present", "Independent of the reaction", "Always the same"], "correct_index": 1, "correct_option": "Proportional to the amount of antigen or antibody present", "explanation": "The intensity of the colour is proportional to the amount of antigen or antibody present in the sample, making the test quantitative (measured by spectrophotometer)."}, {"id": "p35", "index": 35, "section": "ELISA", "question": "In ELISA, the enzyme acts on:", "options": ["A colourless substrate to produce a coloured product", "The antigen directly", "The antibody heavy chain", "Complement C1"], "correct_index": 0, "correct_option": "A colourless substrate to produce a coloured product", "explanation": "The label used is an enzyme (e.g., alkaline phosphatase) conjugated to the Ag or Ab; the enzyme acts on a colourless substrate to produce a coloured product."}, {"id": "p36", "index": 36, "section": "Western blot", "question": "Western blot is commonly used to:", "options": ["Screen blood donors", "Confirm HIV infection in patients who have a positive ELISA test", "Diagnose syphilis", "Quantitate immunoglobulins"], "correct_index": 1, "correct_option": "Confirm HIV infection in patients who have a positive ELISA test", "explanation": "Western blot is a highly specific technique used to detect specific antibodies against individual proteins; it is commonly used to confirm HIV infection in patients who have a positive ELISA test."}, {"id": "p37", "index": 37, "section": "Western blot", "question": "A positive Western blot result is indicated by:", "options": ["A wheal and flare reaction", "Coloured bands on the membrane", "Clumping of latex particles", "A precipitation ring"], "correct_index": 1, "correct_option": "Coloured bands on the membrane", "explanation": "Following addition of the substrate, coloured bands appear, indicating the presence of antibodies against specific HIV proteins."}, {"id": "p38", "index": 38, "section": "Practical table", "question": "Which test is an example of double immunodiffusion?", "options": ["Elek's test", "Single radial immunodiffusion", "Widal test", "VDRL"], "correct_index": 0, "correct_option": "Elek's test", "explanation": "Elek's test → precipitation (double diffusion) → detection of toxin production by C. diphtheriae."}, {"id": "p39", "index": 39, "section": "Practical table", "question": "Which of the following is a slide agglutination test?", "options": ["Widal test", "Blood grouping", "VDRL", "Elek's test"], "correct_index": 1, "correct_option": "Blood grouping", "explanation": "Slide agglutination: 1 Blood grouping, 2 Serotyping, 3 Monospot test. Tube agglutination: 1 Widal test, 2 Brucella agglutination test."}, {"id": "p40", "index": 40, "section": "Practical table", "question": "The Widal test is an example of:", "options": ["Slide agglutination", "Tube agglutination", "Flocculation", "Precipitation"], "correct_index": 1, "correct_option": "Tube agglutination", "explanation": "Widal test is a tube agglutination test; a single high antibody titer may support the diagnosis of certain infectious diseases, particularly in endemic areas."}]};
+
+/* MARO — Exam Crunch flashcards (Dr. Hesham, Immunity 311).
+   Vanilla JS. No build step. Deck is embedded at the top of this file. */
 (function () {
   'use strict';
 
-  var DATA = window.CRUNCH || { books: [], practical: { categories: [], cards: [] } };
-  var KEY = 'maro.crunch.v1';
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var esc = function (s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  };
+  var DECK = window.DECK || { written: [], practical: [] };
+  var LS = 'maro-fc-v1';
+  var S = load();
 
-  /* ---------------- state ---------------- */
-  var S = {
-    theme: 'dark', tab: 'written',
-    book: null, chap: null, sec: 0,
-    done: {}, quiz: {}, open: {}, known: {}, mn: {}, cat: 'all'
-  };
-  try {
-    var raw = localStorage.getItem(KEY);
-    if (raw) Object.assign(S, JSON.parse(raw));
-  } catch (e) {}
-  var saveT = 0;
-  function save() {
-    clearTimeout(saveT);
-    saveT = setTimeout(function () {
-      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
-      if (window.CRUNCH_ONSAVE) { try { window.CRUNCH_ONSAVE(); } catch (e) {} }
-    }, 120);
-  }
-  window.CRUNCH_SNAPSHOT = function () {
-    var done = [];
-    allSections().forEach(function (x) { if (S.done[x.key]) done.push(x.key); });
-    return { done: done, total: allSections().length, known: Object.keys(S.known || {}).length };
-  };
-
-  /* ---------------- data helpers ---------------- */
-  function books() { return (DATA.books || []).filter(Boolean); }
-  function book(id) { return books().filter(function (b) { return b.id === id; })[0]; }
-  function chapters(b) { return (b && b.chapters) || []; }
-  function chap(b, id) { return chapters(b).filter(function (c) { return c.id === id; })[0]; }
-  function sections(c) { return (c && c.sections) || []; }
-  function secKey(bi, ci, si) { return bi + '/' + ci + '/' + si; }
-  function currentBook() { return book(S.book) || books()[0]; }
-  function currentChap() { var b = currentBook(); return chap(b, S.chap); }
-
-  function allSections() {
-    var out = [];
-    books().forEach(function (b) {
-      chapters(b).forEach(function (c) {
-        sections(c).forEach(function (s, i) {
-          out.push({ book: b, chap: c, sec: s, idx: i, key: secKey(b.id, c.id, i) });
-        });
-      });
-    });
-    return out;
-  }
-  function progress() {
-    var all = allSections(), done = 0;
-    all.forEach(function (x) { if (S.done[x.key]) done++; });
-    return { done: done, total: all.length };
-  }
-  function chapProgress(b, c) {
-    var ss = sections(c), d = 0;
-    ss.forEach(function (s, i) { if (S.done[secKey(b.id, c.id, i)]) d++; });
-    return { done: d, total: ss.length };
-  }
-
-  /* ---------------- chrome ---------------- */
-  function applyTheme() {
-    document.documentElement.setAttribute('data-theme', S.theme);
-    $('#btnTheme').textContent = S.theme === 'dark' ? '☀' : '☾';
-    var m = document.querySelector('meta[name=theme-color]');
-    if (m) m.setAttribute('content', S.theme === 'dark' ? '#08080a' : '#f6f2e9');
-  }
-  function renderProgress() {
-    var p = progress(), pct = p.total ? Math.round(p.done / p.total * 100) : 0;
-    $('#progFill').style.width = pct + '%';
-    $('#progTxt').textContent = p.total ? pct + '%' : '—';
-    $('#prog').title = p.total ? p.done + ' من ' + p.total + ' جزئية' : 'مفيش محتوى بعد';
-  }
-  function setHash() {
-    var h = '#';
-    if (S.tab === 'practical') h = '#/practical';
-    else if (S.chap) h = '#/' + S.book + '/' + S.chap + '/' + S.sec;
-    try { history.replaceState(null, '', h); } catch (e) {}
-  }
-  function readHash() {
-    var h = (location.hash || '').replace(/^#\/?/, '');
-    if (!h) return;
-    var p = h.split('/');
-    if (p[0] === 'practical') { S.tab = 'practical'; return; }
-    if (p.length >= 3 && book(p[0]) && chap(book(p[0]), p[1])) {
-      S.tab = 'written'; S.book = p[0]; S.chap = p[1]; S.sec = Math.max(0, parseInt(p[2], 10) || 0);
-    }
-  }
-
-  function switchTab(t) {
-    S.tab = t; save(); setHash();
-    $$('.tab').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === t); });
-    $('#view-written').hidden = t !== 'written';
-    $('#view-practical').hidden = t !== 'practical';
-    document.body.classList.toggle('practical', t === 'practical');
-    if (t === 'practical') renderPractical();
-  }
-
-  /* ---------------- written: books + chapters ---------------- */
-  function renderBooks() {
-    var bs = books();
-    var bar = $('#bookBar');
-    if (!bs.length) { bar.innerHTML = ''; return; }
-    if (!S.book || !book(S.book)) S.book = bs[0].id;
-    bar.innerHTML = bs.map(function (b) {
-      var n = 0;
-      chapters(b).forEach(function (c) { n += sections(c).length; });
-      return '<button class="bookchip' + (b.id === S.book ? ' on' : '') + '" data-book="' + esc(b.id) + '">' +
-        esc(b.title || b.id) + '<span class="n">' + n + '</span></button>';
-    }).join('');
-    $$('.bookchip', bar).forEach(function (el) {
-      el.addEventListener('click', function () {
-        S.book = el.dataset.book; S.chap = null; save(); renderBooks(); renderChapters();
-        $('#chapterView').hidden = true; $('#chapterList').hidden = false;
-      });
-    });
-  }
-
-  function renderChapters() {
-    var b = currentBook();
-    var q = ($('#chapSearch').value || '').trim().toLowerCase();
-    var grid = $('#chapGrid');
-    var cs = chapters(b).filter(function (c) {
-      return !q || (c.title || '').toLowerCase().indexOf(q) >= 0;
-    });
-    if (!b || !chapters(b).length) {
-      grid.innerHTML = '<div class="empty"><b>المحتوى لسه ما وصلش</b>' +
-        'الملفات (ميكرو · مناعة · عملي) لسه ما اتبعتتش. أول ما توصل، كل فصل هنا هيبقى صفحات + صناديق أسئلة.</div>';
-      return;
-    }
-    if (!cs.length) { grid.innerHTML = '<div class="empty">مفيش فصل بالاسم ده.</div>'; return; }
-    grid.innerHTML = cs.map(function (c) {
-      var p = chapProgress(b, c), pct = p.total ? Math.round(p.done / p.total * 100) : 0;
-      return '<button class="chapcard" data-chap="' + esc(c.id) + '">' +
-        '<span class="ring" style="--p:' + pct + '"><span>' + (p.total ? pct + '%' : '—') + '</span></span>' +
-        '<span class="ct"><h3 dir="auto">' + esc(c.title || 'فصل') + '</h3>' +
-        '<span class="cs">' + (p.total ? p.done + '/' + p.total + ' جزئية' : 'فاضي') + '</span></span>' +
-        '<span class="go">›</span></button>';
-    }).join('');
-    $$('.chapcard', grid).forEach(function (el) {
-      el.addEventListener('click', function () { openChapter(el.dataset.chap); });
-    });
-  }
-
-  function openChapter(cid) {
-    S.chap = cid; S.sec = 0; save(); setHash();
-    $('#chapterList').hidden = true;
-    $('#chapterView').hidden = false;
-    renderSection();
-    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
-  }
-
-  function closeChapter() {
-    S.chap = null; save();
-    $('#chapterView').hidden = true;
-    $('#chapterList').hidden = false;
-    renderChapters();
-  }
-
-  /* ---------------- written: a section ---------------- */
-  function renderSection() {
-    var b = currentBook(), c = currentChap();
-    if (!b || !c) { closeChapter(); return; }
-    var ss = sections(c);
-    if (!ss.length) {
-      $('#chTitle').textContent = c.title || '—';
-    $('#chTitle').setAttribute('dir','auto');
-      $('#chMeta').textContent = 'مفيش جزئيات في الفصل ده';
-      $('#paneContent').innerHTML = '<div class="empty"><b>الفصل فاضي</b>لسه ما اتحولش لصفحات وأسئلة.</div>';
-      $('#paneBox').innerHTML = '';
-      return;
-    }
-    if (S.sec >= ss.length) S.sec = 0;
-    if (S.sec < 0) S.sec = ss.length - 1;
-    var s = ss[S.sec], key = secKey(b.id, c.id, S.sec);
-
-    $('#chTitle').textContent = c.title || '—';
-    $('#chTitle').setAttribute('dir','auto');
-    $('#chMeta').textContent = (S.sec + 1) + '/' + ss.length +
-      (s.page ? ' · ص ' + s.page : '') + (S.done[key] ? ' · ✓' : '');
-    setHash();
-
-    /* content pane — a page reader, like a PDF */
-    var sid0 = s.id || key;
-    var hidden = !!(S.hide && S.hide[sid0]);
-    var pageSecs = ss;
-    var html = '';
-    html += '<div class="reader">';
-    html += '<div class="pagewrap' + (hidden ? ' covered' : '') + '" id="pagewrap">';
-    var allHot = [];
-    pageSecs.forEach(function (x) { (x.hotspots || []).forEach(function (b) { allHot.push({ b: b, s: x }); }); });
-    var pmeta = (window.PANELS || {})[(s.pageImg || '').replace(/^pages\/(\w+)\/p(\d+)\.webp$/, '$1/p$2') + '/' + (S.panel || 1)] || null;
-    var panel = (S.panel || 1);
-    if (pmeta) {
-      allHot = allHot.filter(function (o2) {
-        return o2.b.x >= pmeta.x0 - 1 && o2.b.x < pmeta.x1 + 1;
-      });
-    }
-    var hs = allHot.map(function (o2, i) {
-      var b = o2.b, m = pmeta;
-      var left = m ? ((b.x - m.x0) / (m.x1 - m.x0) * 100) : b.x;
-      var top = m ? ((b.y - m.y0) / (m.y1 - m.y0) * 100) : b.y;
-      var wid = m ? (b.w / (m.x1 - m.x0) * 100) : b.w;
-      var hei = m ? (b.h / (m.y1 - m.y0) * 100) : b.h;
-      return '<button class="hot" style="left:calc(' + left + '% - 10px);top:calc(' + top + '% - 13px);width:calc(' + wid + '% + 20px);height:max(30px,calc(' + hei + '% + 26px))" data-hot="' + i + '" aria-label="سؤال"></button>';
-    }).join('');
-    var masks = allHot.map(function (o2, i) {
-      var b = o2.b, m = pmeta;
-      var left = m ? ((b.x - m.x0) / (m.x1 - m.x0) * 100) : b.x;
-      var top = m ? ((b.y - m.y0) / (m.y1 - m.y0) * 100) : b.y;
-      var wid = m ? (b.w / (m.x1 - m.x0) * 100) : b.w;
-      var hei = m ? (b.h / (m.y1 - m.y0) * 100) : b.h;
-      return '<button class="mask' + (S.maskAll ? '' : ' rev') + '" style="left:' + left + '%;top:' + top + '%;width:' + wid + '%;height:max(11px,' + hei + '%)" data-mask="' + i + '">؟</button>';
-    }).join('');
-    html += '<div class="pdfbox" id="pdfbox"><canvas id="pdfcanvas"></canvas><div class="pdftext" id="pdftext"></div>' +
-      '<div class="pdfov" id="pdfov">' + masks + hs + '</div><div class="pdfload" id="pdfload">بيحمّل الصفحة…</div></div>';
-    var wl = wrongList(b.id + '|' + c.id);
-    var wcount = Object.keys(wl).length;
-    if (wcount) {
-      html += '<button class="revbtn" id="btnReview">🔁 مراجعة الأخطاء (' + wcount + ' سؤال محتاج مراجعة)</button>';
-    }
-    html += '<button class="maskbtn' + (S.maskAll ? ' on' : '') + '" id="btnMask">' + (S.maskAll ? '👁 إظهار نص الأسئلة' : '🙈 إخفاء نص الأسئلة') + '</button>';
-    html += '<div class="zoombar">' +
-      '<button class="zbtn" data-zoom="out" aria-label="تصغير">−</button>' +
-      '<button class="zbtn" data-zoom="in" aria-label="تكبير">+</button>' +
-      '<button class="zbtn" data-zoom="fit" aria-label="ملء العرض">⤢</button>' +
-      '</div>';
-    html += '<div class="parts">' + [1, 2, 3].map(function (n) {
-      return '<button class="part' + (panel === n ? ' on' : '') + '" data-panel="' + n + '">الجزء ' + n + '</button>';
-    }).join('') + '</div>';
-    html += '</div>';
-    var nhot = (allHot || []).length;
-    if (nhot) html += '<div class="hothint">🟡 السطور الملوّلة فيها أسئلة — دوس على أي سطر ملوّن (' + nhot + ' على الصفحة دي)</div>';
-    html += '<div class="pagebar"><span>صفحة ' + (s.page || '—') + '</span>' +
-      '<span class="meta">' + (S.sec + 1) + ' / ' + pageSecs.length + ' جزئية في الصفحة</span></div>';
-    html += '<div class="secchips">' + pageSecs.map(function (x, i) {
-      var sidc = x.id || secKey(b.id, c.id, i);
-      return '<button class="secchip' + (i === S.sec ? ' on' : '') + (S.done[sidc] ? ' done' : '') + '" data-sec="' + i + '">' +
-        esc((x.title || ('جزئية ' + (i + 1))).slice(0, 42)) + '</button>';
-    }).join('') + '</div>';
-    html += '<button class="btn primary openbox" id="openBox">🛠 أدوات الجزئية — «' +
-      esc((s.title || '').slice(0, 38)) + '»</button>';
-    html += '<div class="credits">' +
-      '<img src="icons/hesham.jpg" alt="Dr. Hesham Esmat">' +
-      '<div><b>Dr. Hesham Esmat · Zatoona — Module 311</b>' +
-      '<span>المحتوى منقول من كتاب د. هشام عصمت، والحقوق محفوظة له. الموقع أداة مذاكرة شخصية وليس بديلًا عن الكتاب.</span></div>' +
-      '</div>';
-    html += '</div>';
-    $('#paneContent').innerHTML = html;
-    $$('#paneContent [data-hot]').forEach(function (el) {
-      var sx = 0, sy = 0, moved = false;
-      el.addEventListener('pointerdown', function (e) {
-        sx = e.clientX; sy = e.clientY; moved = false;
-        el.classList.add('tap'); setTimeout(function () { el.classList.remove('tap'); }, 220);
-      }, { passive: true });
-      el.addEventListener('pointermove', function (e) {
-        if (Math.abs(e.clientX - sx) > 9 || Math.abs(e.clientY - sy) > 9) moved = true;
-      }, { passive: true });
-      el.addEventListener('click', function (e) {
-        e.preventDefault(); e.stopPropagation();
-        if (moved) { moved = false; return; }
-        var o3 = (allHot || [])[+el.dataset.hot];
-        if (o3 && o3.s) showHot(o3.s, b.id + '|' + c.id);
-      });
-    });
-    $$('#paneContent [data-mask]').forEach(function (el) {
-      el.addEventListener('click', function (e) {
-        e.preventDefault(); e.stopPropagation();
-        el.classList.add('rev');
-      });
-    });
-    $$('#paneContent [data-panel]').forEach(function (el) {
-      el.addEventListener('click', function () {
-        S.panel = +el.dataset.panel; save(); renderSection();
-      });
-    });
-    var br = $('#btnReview');
-    if (br) br.addEventListener('click', function () {
-      var wl2 = wrongList(b.id + '|' + c.id);
-      var ids = Object.keys(wl2);
-      if (!ids.length) return;
-      var target = null;
-      pageSecs.forEach(function (x) { if (x.id === ids[0]) target = x; });
-      if (target) showHot(target, b.id + '|' + c.id);
-    });
-    var bm = $('#btnMask');
-    if (bm) bm.addEventListener('click', function () {
-      S.maskAll = !S.maskAll; save(); renderSection();
-    });
-    mountPdf(s);
-    $$('#paneContent [data-sec]').forEach(function (el) {
-      el.addEventListener('click', function () {
-        S.sec = +el.dataset.sec; save(); renderSection(); openSheet();
-      });
-    });
-    var ob = $('#openBox');
-    if (ob) ob.addEventListener('click', openSheet);
-    var zl = (S.zoom && S.zoom > 0) ? S.zoom : 1;
-    function applyZoom() {
-      var img = $('#pimgbox'), pb = $('#pdfbox'), wrap = $('#pagewrap');
-      var target = img || pb;
-      if (!target) return;
-      target.style.width = (zl * 100) + '%';
-      if (wrap) wrap.style.overflow = zl > 1.02 ? 'auto' : 'auto';
-      var lbl = $('#zoomlbl'); if (lbl) lbl.textContent = Math.round(zl * 100) + '%';
-    }
-    $$('#paneContent [data-zoom]').forEach(function (el) {
-      el.addEventListener('click', function () {
-        var mode = el.dataset.zoom;
-        if (mode === 'in') zl = Math.min(4, zl + 0.35);
-        else if (mode === 'out') zl = Math.max(1, zl - 0.35);
-        else zl = 1;
-        S.zoom = zl; save(); applyZoom();
-      });
-    });
-    applyZoom();
-
-    /* pinch to zoom + one-finger pan inside the fixed PDF frame */
-    (function () {
-      var wrap = $('#pagewrap');
-      if (!wrap || wrap.dataset.pz) return;
-      wrap.dataset.pz = '1';
-      var st = null;
-      function dist(t) {
-        var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
-        return Math.sqrt(dx * dx + dy * dy) || 1;
-      }
-      wrap.addEventListener('touchstart', function (e) {
-        if (e.touches.length === 2) {
-          st = { d: dist(e.touches), z: zl, cx: (e.touches[0].clientX + e.touches[1].clientX) / 2, cy: (e.touches[0].clientY + e.touches[1].clientY) / 2 };
-        }
-      }, { passive: true });
-      wrap.addEventListener('touchmove', function (e) {
-        if (!st || e.touches.length !== 2) return;
-        e.preventDefault();
-        var k = dist(e.touches) / st.d;
-        zl = Math.max(1, Math.min(4, st.z * k));
-        var img = $('#pimgbox'), pb = $('#pdfbox'), target = img || pb;
-        if (target) target.style.width = (zl * 100) + '%';
-        var lbl = $('#zoomlbl'); if (lbl) lbl.textContent = Math.round(zl * 100) + '%';
-      }, { passive: false });
-      wrap.addEventListener('touchend', function () {
-        if (!st) return;
-        st = null; S.zoom = zl; save();
-      }, { passive: true });
-    })();
-
-    /* box pane */
-    var box = renderBox(b, c, s, key);
-    $('#sheetBody').innerHTML = box;
-    $('#sheetTitle').textContent = s.title || 'الصندوق';
-    $('#sheetTitle').setAttribute('dir','auto');
-    wireBox($('#sheetBody'), b, c, s, key);
-    renderProgress();
-  }
-
-  /* ---------------- PDF.js reader ---------------- */
-  var pdfReady = null;
-  function ensurePdf() {
-    if (pdfReady) return pdfReady;
-    pdfReady = new Promise(function (res, rej) {
-      if (window.pdfjsLib) { res(window.pdfjsLib); return; }
-      var sc = document.createElement('script');
-      sc.src = 'vendor/pdf.min.js';
-      sc.onload = function () {
-        try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js'; } catch (e) {}
-        res(window.pdfjsLib);
-      };
-      sc.onerror = function () { rej(new Error('pdfjs')); };
-      document.head.appendChild(sc);
-    });
-    return pdfReady;
-  }
-
-  function mountPdf(s) {
-    var m = (s.pageImg || '').match(/pages\/(\w+)\/p(\d+)\.webp/);
-    if (!m) return;
-    var tag = m[1], pno = +m[2], panel = S.panel || 1;
-    var url = 'pdf/' + tag + '-p' + pno + '-' + panel + '.pdf';
-    var box = $('#pdfbox'), cv = $('#pdfcanvas'), ld = $('#pdfload');
-    if (!box || !cv) return;
-    if (ld) ld.classList.add('on');
-    var cw = box.clientWidth || 340;
-    var libRef = null;
-    ensurePdf().then(function (lib) {
-      libRef = lib;
-      return lib.getDocument(url).promise;
-    }).then(function (doc) {
-      return doc.getPage(1);
-    }).then(function (page) {
-      var vp1 = page.getViewport({ scale: 1 });
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var scale = (cw / vp1.width) * dpr;
-      var vp = page.getViewport({ scale: scale });
-      cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
-      cv.style.width = '100%'; cv.style.height = 'auto';
-      var ctx = cv.getContext('2d');
-      ctx.save(); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore();
-      return page.render({ canvasContext: ctx, viewport: vp, background: '#ffffff' }).promise.then(function () {
-        var tl = $('#pdftext');
-        if (!tl || !libRef || !libRef.renderTextLayer) return;
-        tl.innerHTML = '';
-        var vpc = page.getViewport({ scale: cw / vp1.width });
-        return page.getTextContent().then(function (tc) {
-          try {
-            libRef.renderTextLayer({ textContent: tc, container: tl, viewport: vpc, textDivs: [] });
-          } catch (e) {}
-        });
-      });
-    }).then(function () {
-      if (ld) ld.classList.remove('on');
-    }).catch(function (err) {
-      if (ld) { ld.classList.add('on'); ld.textContent = 'تعذّر تحميل الصفحة — جرّب تحديث.'; ld.dataset.err = String(err && err.message || err); }
-    });
-  }
-
-  function renderBlocks(s) {
-    var out = '';
-    (s.blocks || []).forEach(function (bl) {
-      var txt = esc(bl.x || '');
-      if (bl.hl && bl.hl.length) {
-        bl.hl.forEach(function (w) {
-          if (!w) return;
-          var re = new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-          txt = txt.replace(re, '<mark>$1</mark>');
-        });
-      }
-      if (bl.t === 'h') out += '<h4>' + esc(bl.x || '') + '</h4>';
-      else if (bl.t === 'li') out += '<li>' + txt + '</li>';
-      else out += '<p>' + txt + '</p>';
-    });
-    if (s.text && !(s.blocks || []).length) out = '<p>' + esc(s.text) + '</p>';
-    return out;
-  }
-
-  function renderBox(b, c, s, key) {
-    var done = !!S.done[key];
-    var picked = S.quiz[key];
-    var sid = s.id || key;
-    var hidden = !!(S.hide && S.hide[sid]);
-    var h = '<h3>صندوق المذاكرة</h3>';
-    var mnVal = (S.mn && S.mn[sid] != null) ? S.mn[sid] : (s.mn || '');
-    h += '<div class="mnbox"><label>البصمجة / الكلمة المفتاحية</label>' +
-      '<input class="search mninput" data-mn="' + esc(sid) + '" value="' + esc(mnVal) + '" placeholder="اكتب بصمجتك هنا…">' +
-      (s.mn ? '<span class="mnhint">مقترحة من عندنا — عدّلها زي ما تحب</span>' : '') + '</div>';
-
-    if (s.points && s.points.length) {
-      h += '<ul class="points">' + s.points.map(function (p) { return '<li dir="auto">' + esc(p) + '</li>'; }).join('') + '</ul>';
-    }
-    h += '<div class="hidebar">' +
-      '<button class="btn ghost" data-act="hide">' + (hidden ? '👁 أظهر الكلام' : '🙈 اخفِ الكلام') + '</button>' +
-      (hidden ? '<button class="btn ghost" data-act="say">🎤 سمّعني وقارن</button>' : '') + '</div>';
-    h += '<button class="btn ' + (done ? 'ghost' : 'primary') + ' donebtn" data-act="done">' +
-      (done ? '✓ خلصتها — عيد السؤال' : 'أنهيت هذه الجزئية') + '</button>';
-
-    if (done) {
-      if (s.q) {
-        h += '<div class="quiz"><div class="qtext" dir="auto">' + esc(s.q) + '</div>';
-        h += '<div class="model"><h4>الإجابة النموذجية (نص الكتاب)</h4><div class="ans">' + esc(s.ans || '') + '</div></div>';
-        h += '</div>';
-      }
-      if (s.mcq) {
-        h += '<div class="quiz"><div class="qtext">' + esc(s.mcq.q) + '</div><div class="opts">' +
-          (s.mcq.opts || []).map(function (o, i) {
-            var cls = 'opt';
-            if (picked != null) {
-              if (i === s.mcq.ans) cls += ' right';
-              else if (i === picked) cls += ' wrong';
-            }
-            return '<button class="' + cls + '" data-act="opt" data-i="' + i + '">' +
-              '<span class="k">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span></button>';
-          }).join('') + '</div>';
-        if (picked != null) {
-          var ok = picked === s.mcq.ans;
-          h += '<div class="why"><b>' + (ok ? 'صح ✓' : 'غلط ✕ — الصح: ' + 'ABCD'[s.mcq.ans]) + '</b>' +
-            (s.mcq.why ? '<br>' + esc(s.mcq.why) : '') + '</div>';
-        }
-        h += '</div>';
-      }
-      if (s.written && !s.q) {
-        h += '<div class="model"><h4>الإجابة النموذجية (ريتن)</h4><div class="ans">' + esc(s.written) + '</div></div>';
-      }
-      h += '<div class="audiobar">' +
-        '<button class="btn ghost" data-act="audio">🔊 اختبار صوتي</button>' +
-        '<button class="btn ghost" data-act="next">الجزئية اللي بعدها ›</button>' +
-        '</div><div class="transcript" data-tr hidden></div>';
-    }
-    return h;
-  }
-
-  function wireBox(root, b, c, s, key) {
-    if (!root) return;
-    var doneBtn = $('[data-act=done]', root);
-    if (doneBtn) doneBtn.addEventListener('click', function () {
-      if (S.done[key]) { delete S.done[key]; delete S.quiz[key]; }
-      else { S.done[key] = 1; if (window.innerWidth < 860) openSheet(); }
-      save(); renderSection();
-    });
-    $$('[data-act=opt]', root).forEach(function (el) {
-      el.addEventListener('click', function () {
-        if (S.quiz[key] != null) return;
-        S.quiz[key] = +el.dataset.i; save(); renderSection();
-      });
-    });
-    var hb = $('[data-act=hide]', root);
-    if (hb) hb.addEventListener('click', function () {
-      if (!S.hide) S.hide = {};
-      if (S.hide[sid]) delete S.hide[sid]; else S.hide[sid] = 1;
-      save(); renderSection();
-    });
-    var sayb = $('[data-act=say]', root);
-    if (sayb) sayb.addEventListener('click', function () { speakCompare(root, s); });
-    $$('[data-mn]', root).forEach(function (inp) {
-      inp.addEventListener('input', function () {
-        if (!S.mn) S.mn = {};
-        S.mn[inp.dataset.mn] = inp.value; save();
-      });
-    });
-    var nxt = $('[data-act=next]', root);
-    if (nxt) nxt.addEventListener('click', function () { step(1); });
-    var aud = $('[data-act=audio]', root);
-    if (aud) aud.addEventListener('click', function () { audioQuiz(root, s, key); });
-  }
-
-  function step(d) {
-    var c = currentChap();
-    if (!c) return;
-    var n = sections(c).length;
-    S.sec = Math.min(n - 1, Math.max(0, S.sec + d));
-    save(); renderSection(); setHash();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-
-  /* ---------------- karaoke alignment ---------------- */
-  var WID = 0;
-  function words(text) {
-    return String(text).split(/(\s+)/).map(function (piece) {
-      if (!piece.trim()) return esc(piece);
-      return '<span class="w" data-w="' + (WID++) + '">' + esc(piece) + '</span>';
-    }).join('');
-  }
-  function norm(w) {
-    return String(w || '').toLowerCase()
-      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
-      .replace(/[^\p{L}\p{N}]+/gu, '')
-      .replace(/^(the|a|an)$/, '');
-  }
-  function stem(w) {
-    return w.replace(/(ies)$/, 'y').replace(/(es|s)$/, '').replace(/(ing|ed)$/, '');
-  }
-  function near(a, b) {
-    if (!a || !b) return false;
-    if (a === b) return true;
-    if (stem(a) === stem(b)) return true;
-    if (a.length > 3 && b.length > 3 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)) return true;
-    // cheap edit distance for short words
-    if (Math.abs(a.length - b.length) > 2) return false;
-    var d = [];
-    for (var i = 0; i <= a.length; i++) { d[i] = [i]; }
-    for (var j = 0; j <= b.length; j++) { d[0][j] = j; }
-    for (i = 1; i <= a.length; i++) {
-      for (j = 1; j <= b.length; j++) {
-        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      }
-    }
-    return d[a.length][b.length] <= Math.max(1, Math.floor(b.length / 5));
-  }
-  function align(said, tokens, ptr) {
-    var spoken = said.split(/\s+/).map(norm).filter(Boolean);
-    var i = ptr;
-    for (var k = 0; k < spoken.length; k++) {
-      var hit = -1;
-      for (var j = i; j < Math.min(tokens.length, i + 4); j++) {
-        if (near(spoken[k], tokens[j])) { hit = j; break; }
-      }
-      if (hit >= 0) { i = hit + 1; }
-    }
-    return i;
-  }
-
-  /* ---------------- hotspot popup ---------------- */
-  function hotPop() {
-    var o = $('#hotPop');
-    if (!o) {
-      o = document.createElement('div');
-      o.className = 'hotpop';
-      o.id = 'hotPop';
-      document.body.appendChild(o);
-      o.addEventListener('click', function (e) { if (e.target === o) o.hidden = true; });
-    }
-    return o;
-  }
-
-  function wrongKey(b, c) { return (b && b.id) + '|' + (c && c.id); }
-  function wrongList(bk) {
-    S.wrong = S.wrong || {};
-    return S.wrong[bk] || {};
-  }
-  function markWrong(bk, sid) {
-    S.wrong = S.wrong || {};
-    S.wrong[bk] = S.wrong[bk] || {};
-    S.wrong[bk][sid] = (S.wrong[bk][sid] || 0) + 1;
-    save();
-  }
-  function markRight(bk, sid) {
-    if (S.wrong && S.wrong[bk] && S.wrong[bk][sid] != null) { delete S.wrong[bk][sid]; save(); }
-  }
-
-  function showHot(s, bk) {
-    var o = hotPop();
-    var opts = (s.opts && s.opts.length === 4) ? s.opts : null;
-    var oi = (typeof s.oi === 'number') ? s.oi : -1;
-    var qtext = s.qEn || s.q || s.title || '';
-    var cov = (s.hotspots && s.hotspots.length) || 1;
-    var h = '<div class="hotcard">' +
-      (cov > 1 ? '<div class="hotcov">السؤال ده بيغطي ' + cov + ' سطور معلّمة في الجزئية دي</div>' : '') +
-      '<div class="hotq" dir="ltr">' + esc(qtext) + '</div>';
-    if (opts && oi >= 0) {
-      h += '<div class="opts">' + opts.map(function (t, i) {
-        return '<button class="opt" data-opt="' + i + '"><b>' + 'ABCD'[i] + '</b><span>' + esc(t) + '</span></button>';
-      }).join('') + '</div>';
-    } else {
-      h += '<button class="btn primary reveal" id="revealAns">أظهر الإجابة</button>';
-    }
-    h += '<div class="ansblock" id="ansBlock" hidden>' +
-      '<div class="model"><h4>الإجابة (نص الكتاب)</h4><div class="ans" dir="ltr">' + esc(s.ans || '') + '</div></div>' +
-      '<div class="selfcheck"><span>عرفت؟</span>' +
-      '<button class="btn ghost" id="ckRight">✓ عرفتها</button>' +
-      '<button class="btn ghost" id="ckWrong">✗ غلطت</button></div>' +
-      '</div>';
-    h += '<button class="btn ghost hotclose">اقفل</button></div>';
-    o.innerHTML = h;
-    o.hidden = false;
-    var sid = s.id || '';
-    var key = bk || '';
-    var revealed = function () {
-      var ab = $('#ansBlock', o); if (ab) ab.hidden = false;
-      var ob = $('#revealAns', o); if (ob) ob.style.display = 'none';
-    };
-    var optsEls = $$('.opt', o);
-    optsEls.forEach(function (el) {
-      el.addEventListener('click', function (e) {
-        e.preventDefault(); e.stopPropagation();
-        if (o.dataset.done === '1') return;
-        o.dataset.done = '1';
-        var pick = +el.dataset.opt;
-        optsEls.forEach(function (x, i) {
-          x.classList.add('locked');
-          if (i === oi) x.classList.add('right');
-          else if (i === pick) x.classList.add('wrong');
-        });
-        if (pick === oi) markRight(key, sid); else markWrong(key, sid);
-        revealed();
-        if (key) renderProgress();
-      });
-    });
-    var rv = $('#revealAns', o);
-    if (rv) rv.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); revealed(); });
-    var cr = $('#ckRight', o), cw = $('#ckWrong', o);
-    if (cr) cr.addEventListener('click', function (e) { e.stopPropagation(); markRight(key, sid); cr.textContent = '✓ مسجّل'; });
-    if (cw) cw.addEventListener('click', function (e) { e.stopPropagation(); markWrong(key, sid); cw.textContent = '✗ هترجعلك'; });
-    $('.hotclose', o).addEventListener('click', function () { o.hidden = true; o.dataset.done = ''; });
-  }
-
-  /* ---------------- say it and compare ---------------- */
-  function speakCompare(root, s) {
-    var kara = $('#kara') || root;
-    var spans = Array.prototype.slice.call(kara.querySelectorAll('.w'));
-    var tokens = spans.map(function (el) { return norm(el.textContent); });
-    var total = tokens.filter(Boolean).length;
-    var isArabic = /[\u0600-\u06FF]/.test((s.src || []).join(' ') || s.ar || '');
-
-    var meter = $('#karaMeter');
-    if (!meter) {
-      meter = document.createElement('div');
-      meter.id = 'karaMeter';
-      meter.className = 'karameter';
-      kara.parentNode.insertBefore(meter, kara);
-    }
-    meter.hidden = false;
-    meter.innerHTML = '<span>التغطية: 0%</span><span class="karabar"><i></i></span>';
-
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { meter.innerHTML = '<span>المتصفح مش بيدعم الميكروفون — قارن بعينك.</span>'; return; }
-
-    var said = '';
-    var ptr = 0;
-    function paint() {
-      spans.forEach(function (el, i) { el.className = 'w' + (i < ptr ? ' on' : (i === ptr ? ' next' : '')); });
-      var pct = total ? Math.round(ptr / total * 100) : 0;
-      var bar = meter.querySelector('.karabar i');
-      if (bar) bar.style.width = pct + '%';
-      meter.firstChild.textContent = 'التغطية: ' + pct + '%';
-    }
-    paint();
-
+  function load() {
     try {
-      rec = new SR();
-      rec.lang = isArabic ? 'ar-EG' : 'en-US';
-      rec.continuous = true;
-      rec.interimResults = true;
-      rec.onresult = function (ev) {
-        var interim = '';
-        for (var i = ev.resultIndex; i < ev.results.length; i++) {
-          var r = ev.results[i];
-          if (r.isFinal) said += r[0].transcript + ' ';
-          else interim += r[0].transcript;
-        }
-        ptr = align(said + ' ' + interim, tokens, 0);
-        paint();
-      };
-      rec.onerror = function (ev) {
-        meter.firstChild.textContent = 'الميكروفون: ' + ev.error;
-      };
-      rec.onend = function () { recOn = false; };
-      rec.start(); recOn = true;
-    } catch (e) {
-      meter.firstChild.textContent = 'مش قادر أفتح الميكروفون: ' + e.message;
-      return;
-    }
+      var raw = localStorage.getItem(LS);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && o.tabs) return o;
+      }
+    } catch (e) {}
+    return { tab: 'written', tabs: { written: { known: [], order: null, pos: 0, shown: false }, practical: { known: [], order: null, pos: 0, shown: false, pick: null } } };
+  }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
 
-    var box = $('[data-tr]', $('#paneBox') || root);
-    if (!box) {
-      box = document.createElement('div');
-      box.className = 'transcript';
-      box.setAttribute('data-tr', '');
-      ($('#paneBox') || root).appendChild(box);
+  var T = {
+    written: DECK.written || [],
+    practical: DECK.practical || []
+  };
+  function tab() { return S.tabs[S.tab]; }
+  function cards() { return T[S.tab]; }
+  function byId(id) { var a = cards(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+
+  function ensureOrder() {
+    var t = tab();
+    if (!t.order) {
+      t.order = cards().map(function (c) { return c.id; });
+      t.pos = 0;
     }
-    box.hidden = false;
-    box.innerHTML = '<b>بيسمعك… اتكلم</b><div data-live></div>' +
-      '<div class="audiobar"><button class="btn primary" data-stop>خلصت ⏹</button></div><div data-cmp></div>';
-    var live = $('[data-live]', box);
-    var iv = setInterval(function () { if (live) live.textContent = said.trim() || '…'; }, 400);
-    $('[data-stop]', box).addEventListener('click', function () {
-      clearInterval(iv);
-      if (rec && recOn) { try { rec.stop(); } catch (e) {} }
-      var missing = [];
-      spans.forEach(function (el, i) { if (i >= ptr && tokens[i]) missing.push(el.textContent); });
-      $('[data-cmp]', box).innerHTML =
-        '<div class="score">غطّيت ' + Math.round(ptr / (total || 1) * 100) + '% من نص الجزئية</div>' +
-        (missing.length ? '<div class="transcript"><b>ناقص:</b><br>' + esc(missing.slice(0, 20).join(' · ')) + '</div>' : '<div class="score">كمّل كله ✓</div>');
+    // drop anything already known
+    t.order = t.order.filter(function (id) { return t.known.indexOf(id) < 0; });
+    if (t.pos >= t.order.length) t.pos = 0;
+  }
+
+  function current() {
+    ensureOrder();
+    var t = tab();
+    if (!t.order.length) return null;
+    return byId(t.order[t.pos]);
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
   }
 
-  /* ---------------- audio quiz ---------------- */
-  var rec = null, recOn = false;
-
-  function pickVoice() {
-    if (!('speechSynthesis' in window)) return null;
-    var vs = speechSynthesis.getVoices() || [];
-    return vs.filter(function (v) { return /^en[-_](US|GB|AU)/i.test(v.lang); })[0] ||
-           vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
-  }
-  function speak(text, onend) {
-    if (!('speechSynthesis' in window)) return false;
-    speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    var v = pickVoice();
-    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
-    u.rate = 0.94; u.pitch = 1;
-    if (onend) u.onend = onend;
-    speechSynthesis.speak(u);
-    return true;
-  }
-  function stopSpeak() { try { speechSynthesis.cancel(); } catch (e) {} }
-
-  function normWords(t) {
-    return String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(function (w) {
-      return w.length > 3;
-    });
-  }
-  function overlap(a, b) {
-    var A = normWords(a), B = normWords(b);
-    if (!A.length || !B.length) return 0;
-    var set = {}; B.forEach(function (w) { set[w] = 1; });
-    var hit = 0, used = {};
-    A.forEach(function (w) { if (set[w] && !used[w]) { hit++; used[w] = 1; } });
-    return Math.round(hit / B.length * 100);
-  }
-
-  function audioQuiz(root, s, key) {
-    var tr = $('[data-tr]', root);
-    if (!tr) return;
-    tr.hidden = false;
-    var model = (s.ans || s.written || (s.mcq && s.mcq.opts && s.mcq.opts[s.mcq.ans]) || '');
-    var qtext = s.q ? s.q : (s.mcq ? (s.mcq.q + '. ' + (s.mcq.opts || []).map(function (o, i) {
-      return 'ABCD'[i] + ': ' + o;
-    }).join('. ')) : (s.title || ''));
-
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      tr.innerHTML = '<b>المتصفح ده مش بيدعم الميكروفون.</b> هقرا السؤال بصوت، واكتب إجابتك هنا للمقارنة:' +
-        '<textarea class="search" style="margin-top:8px;min-height:80px" data-typed placeholder="اكتب إجابتك…"></textarea>' +
-        '<div class="audiobar"><button class="btn ghost" data-act="cmp">قارن</button></div>' +
-        '<div data-cmp></div>';
-      speak(qtext);
-      $('[data-act=cmp]', tr).addEventListener('click', function () {
-        var mine = $('[data-typed]', tr).value;
-        showCompare($('[data-cmp]', tr), mine, model);
-      });
-      return;
+  /* answers use light markup: "## " subheading, "- " bullet, **bold**, newlines */
+  function fmt(s) {
+    var lines = String(s == null ? '' : s).split('\n');
+    var out = '', list = false;
+    function inline(x) {
+      return esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
     }
-
-    tr.innerHTML = '<b>بيقرا السؤال…</b><div data-live style="margin-top:6px;color:var(--ink)"></div>' +
-      '<div class="audiobar"><button class="btn primary" data-act="stop">خلصت كلامي ⏹</button>' +
-      '<button class="btn ghost" data-act="again">🔊 عيد السؤال</button></div><div data-cmp></div>';
-
-    var live = $('[data-live]', tr);
-    var finalTxt = '';
-
-    function begin() {
-      try {
-        rec = new SR();
-        rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
-        rec.onresult = function (ev) {
-          var interim = '';
-          for (var i = ev.resultIndex; i < ev.results.length; i++) {
-            var r = ev.results[i];
-            if (r.isFinal) finalTxt += r[0].transcript + ' ';
-            else interim += r[0].transcript;
-          }
-          live.textContent = (finalTxt + interim).trim() || '…';
-        };
-        rec.onerror = function (ev) {
-          live.textContent = (finalTxt || '') + ' [' + ev.error + ']';
-        };
-        rec.onend = function () { recOn = false; };
-        rec.start(); recOn = true;
-      } catch (e) {
-        live.textContent = 'مش قادر أفتح الميكروفون: ' + e.message;
+    for (var i = 0; i < lines.length; i++) {
+      var L = lines[i].replace(/\s+$/, '');
+      if (/^##\s+/.test(L)) {
+        if (list) { out += '</ul>'; list = false; }
+        out += '<h4>' + inline(L.replace(/^##\s+/, '')) + '</h4>';
+      } else if (/^[-•]\s+/.test(L)) {
+        if (!list) { out += '<ul>'; list = true; }
+        out += '<li>' + inline(L.replace(/^[-•]\s+/, '')) + '</li>';
+      } else if (!L) {
+        if (list) { out += '</ul>'; list = false; }
+      } else {
+        if (list) { out += '</ul>'; list = false; }
+        out += '<p>' + inline(L) + '</p>';
       }
     }
-
-    speak(qtext, begin);
-
-    $('[data-act=stop]', tr).addEventListener('click', function () {
-      stopSpeak();
-      if (rec && recOn) { try { rec.stop(); } catch (e) {} }
-      var mine = (finalTxt || live.textContent || '').trim();
-      showCompare($('[data-cmp]', tr), mine, model);
-    });
-    $('[data-act=again]', tr).addEventListener('click', function () {
-      finalTxt = ''; live.textContent = ''; $('[data-cmp]', tr).innerHTML = '';
-      speak(qtext);
-    });
-  }
-
-  function showCompare(box, mine, model) {
-    if (!box) return;
-    var pct = overlap(mine, model);
-    box.innerHTML =
-      '<div class="transcript"><b>اللي قلته:</b><br>' + (esc(mine) || '—') + '</div>' +
-      '<div class="model"><h4>الإجابة النموذجية</h4><div class="ans">' + esc(model) + '</div></div>' +
-      '<div class="score">التطابق التقريبي: ' + pct + '%</div>';
-  }
-
-  /* ---------------- practical ---------------- */
-  function pracCards() {
-    var p = DATA.practical || {};
-    return (p.cards || []).filter(function (c) { return c && c.front; });
-  }
-  function pracCats() {
-    var p = DATA.practical || {};
-    if (p.categories && p.categories.length) return p.categories;
-    var seen = {}, out = [];
-    pracCards().forEach(function (c) { if (c.cat && !seen[c.cat]) { seen[c.cat] = 1; out.push(c.cat); } });
+    if (list) out += '</ul>';
     return out;
   }
 
-  function renderPractical() {
-    var cats = pracCats();
-    var chips = $('#pracCats');
-    chips.innerHTML = ['all'].concat(cats).map(function (c) {
-      return '<button class="chip' + (S.cat === c ? ' on' : '') + '" data-cat="' + esc(c) + '">' +
-        (c === 'all' ? 'الكل' : esc(c)) + '</button>';
-    }).join('');
-    $$('.chip', chips).forEach(function (el) {
-      el.addEventListener('click', function () { S.cat = el.dataset.cat; save(); renderPractical(); });
+  function tableHtml(tb) {
+    if (!tb) return '';
+    var h = '<div class="tblwrap"><table class="cmp"><thead><tr>';
+    (tb.head || []).forEach(function (c) { h += '<th>' + fmtCell(c) + '</th>'; });
+    h += '</tr></thead><tbody>';
+    (tb.rows || []).forEach(function (r) {
+      h += '<tr>';
+      r.forEach(function (c, i) { h += (i === 0 ? '<th scope="row">' : '<td>') + fmtCell(c) + (i === 0 ? '</th>' : '</td>'); });
+      h += '</tr>';
     });
-
-    var cards = pracCards().filter(function (c) { return S.cat === 'all' || c.cat === S.cat; });
-    var grid = $('#pracGrid');
-    if (!cards.length) {
-      grid.innerHTML = '<div class="empty"><b>العملي لسه ما وصلش</b>' +
-        'ابعت كتاب العملي (العينات · الصبغات · الـ Media · الأدوات) وهو هنا: بطاقة لكل عنصر، والإجابة مغطّاة لحد ما تدوس.</div>';
-      return;
-    }
-    grid.innerHTML = cards.map(function (c) {
-      var open = !!S.open[c.id], known = !!S.known[c.id];
-      return '<div class="pcard' + (open ? ' open' : '') + '" data-card="' + esc(c.id) + '">' +
-        '<button class="know' + (known ? ' on' : '') + '" data-know="' + esc(c.id) + '" aria-label="أعرفها">✓</button>' +
-        '<div class="cat">' + esc(c.cat || '') + '</div>' +
-        '<div class="front">' + esc(c.front) + '</div>' +
-        '<div class="back">' + esc(c.back || '') + '</div>' +
-        '<div class="hint">' + (open ? 'دوس تغطي' : 'دوس تكشف') + '</div></div>';
-    }).join('');
-
-    $$('.pcard', grid).forEach(function (el) {
-      el.addEventListener('click', function (ev) {
-        if (ev.target.closest('[data-know]')) return;
-        var id = el.dataset.card;
-        if (S.open[id]) delete S.open[id]; else S.open[id] = 1;
-        save(); el.classList.toggle('open');
-        $('.hint', el).textContent = el.classList.contains('open') ? 'دوس تغطي' : 'دوس تكشف';
-      });
-    });
-    $$('[data-know]', grid).forEach(function (el) {
-      el.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        var id = el.dataset.know;
-        if (S.known[id]) delete S.known[id]; else S.known[id] = 1;
-        save(); el.classList.toggle('on');
-      });
-    });
+    return h + '</tbody></table></div>';
+  }
+  function fmtCell(c) {
+    return String(c == null ? '' : c).split('\n').map(function (x) {
+      return esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    }).join('<br>');
   }
 
-  /* ---------------- high yield ---------------- */
-  function renderHY() {
-    var groups = [];
-    books().forEach(function (b) {
-      var items = [];
-      chapters(b).forEach(function (c) {
-        sections(c).forEach(function (s, i) {
-          if (!s.hy) return;
-          var body = (s.points && s.points.length) ? s.points.join(' · ') : (s.written || '');
-          items.push({ text: s.title || ('جزئية ' + (i + 1)), body: body, book: b.id, chap: c.id, sec: i });
-        });
-      });
-      if (items.length) groups.push({ title: b.title || b.id, items: items });
-    });
-    var pc = pracCards().filter(function (c) { return c.hy; });
-    if (pc.length) groups.push({
-      title: 'العملي',
-      items: pc.map(function (c) { return { text: c.front, body: c.back || '', prac: c.id }; })
-    });
+  function knownCount() { return tab().known.length; }
 
-    var body = $('#hyBody');
-    if (!groups.length) {
-      body.innerHTML = '<div class="empty"><b>مفيش نقاط عالية العائد بعد</b>' +
-        'هتتجمع تلقائيًا من الجزئيات المعلّمة ⚡ في الملفات.</div>';
-      return;
-    }
-    body.innerHTML = groups.map(function (g) {
-      return '<div class="hygroup"><h3>' + esc(g.title) + '</h3>' + g.items.map(function (it) {
-        return '<button class="hyitem" data-jump="' + esc(JSON.stringify([it.book, it.chap, it.sec])) + '">' +
-          '<b>' + esc(it.text) + '</b>' + (it.body ? '<span class="from">' + esc(it.body) + '</span>' : '') +
-          '</button>';
-      }).join('') + '</div>';
-    }).join('');
-    $$('[data-jump]', body).forEach(function (el) {
-      el.addEventListener('click', function () {
-        var j = JSON.parse(el.dataset.jump);
-        if (j[0]) {
-          S.book = j[0]; S.chap = j[1]; S.sec = j[2]; save();
-          switchTab('written'); renderBooks(); $('#chapterList').hidden = true;
-          $('#chapterView').hidden = false; renderSection();
-        }
-        $('#hyOverlay').hidden = true;
-      });
-    });
+  function renderTop() {
+    var total = cards().length, k = knownCount();
+    document.getElementById('count').textContent = k + ' / ' + total;
+    var pct = total ? Math.round(k / total * 100) : 0;
+    document.getElementById('bar').style.width = pct + '%';
+    var left = tab().order ? tab().order.length - knownCount() : total - knownCount();
+    document.getElementById('left').textContent = (left > 0 ? left : 0) + ' فاضل';
+    document.getElementById('tab-written').classList.toggle('on', S.tab === 'written');
+    document.getElementById('tab-practical').classList.toggle('on', S.tab === 'practical');
   }
 
-  /* ---------------- sheet ---------------- */
-  function openSheet() { $('#sheetWrap').hidden = false; }
-  function closeSheet() { $('#sheetWrap').hidden = true; }
+  function render() {
+    renderTop();
+    var host = document.getElementById('card');
+    var c = current();
+    if (!c) {
+      host.innerHTML = '<div class="done"><div class="big">خلصت كل الكروت 🎉</div>' +
+        '<p>عرفت ' + knownCount() + ' من ' + cards().length + '.</p>' +
+        '<button class="btn ghost" id="again">ابدأ من الأول</button></div>';
+      var g = document.getElementById('again');
+      if (g) g.onclick = function () { S.tabs[S.tab] = { known: [], order: null, pos: 0, shown: false, pick: null }; save(); render(); };
+      document.getElementById('actions').style.display = 'none';
+      return;
+    }
+    document.getElementById('actions').style.display = 'flex';
 
-  /* ---------------- wiring ---------------- */
-  function boot() {
-    applyTheme();
-    $$('.tab').forEach(function (b) {
-      b.addEventListener('click', function () { switchTab(b.dataset.tab); });
-    });
-    $('#btnTheme').addEventListener('click', function () {
-      S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); applyTheme();
-    });
-    $('#btnHY').addEventListener('click', function () { renderHY(); $('#hyOverlay').hidden = false; });
-    $('#hyClose').addEventListener('click', function () { $('#hyOverlay').hidden = true; });
-    $('#hyPrint').addEventListener('click', function () { window.print(); });
-    $('#btnReset').addEventListener('click', function () {
-      if (!confirm('تصفير كل التقدم (الجزئيات اللي خلصتها + العملي)؟')) return;
-      S.done = {}; S.quiz = {}; S.known = {}; S.open = {}; save();
-      renderProgress(); renderChapters(); renderSection(); $('#hyOverlay').hidden = true;
-    });
-    $('#backChaps').addEventListener('click', closeChapter);
-    $('#prevSec').addEventListener('click', function () { step(-1); });
-    $('#nextSec').addEventListener('click', function () { step(1); });
-    var mcEl = $('#mContent'); if (mcEl) mcEl.addEventListener('click', function () { closeSheet(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    $('#mBox').addEventListener('click', openSheet);
-    $('#sheetClose').addEventListener('click', closeSheet);
-    $('#sheetWrap').addEventListener('click', function (e) { if (e.target.id === 'sheetWrap') closeSheet(); });
-    $('#chapSearch').addEventListener('input', renderChapters);
-    $('#pracHide').addEventListener('click', function () { S.open = {}; save(); renderPractical(); });
-    $('#pracShuffle').addEventListener('click', function () {
-      var cs = pracCards().filter(function (c) { return S.cat === 'all' || c.cat === S.cat; });
-      if (!cs.length) return;
-      S.open = {}; save();
-      renderPractical();
-      var grid = $('#pracGrid');
-      var kids = Array.prototype.slice.call(grid.children);
-      kids.sort(function () { return Math.random() - .5; });
-      kids.forEach(function (k) { grid.appendChild(k); });
-    });
-    document.addEventListener('keydown', function (e) {
-      if (/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
-      if (S.tab !== 'written' || $('#chapterView').hidden) return;
-      if (e.key === 'ArrowLeft') step(1);
-      if (e.key === 'ArrowRight') step(-1);
-    });
-    window.addEventListener('hashchange', function () {
-      readHash();
-      renderBooks(); renderChapters();
-      if (S.tab === 'practical') { switchTab('practical'); return; }
-      if (S.chap && currentChap()) {
-        document.getElementById('chapterList').hidden = true;
-        document.getElementById('chapterView').hidden = false;
-        renderSection();
+    if (S.tab === 'written') {
+      var t = tab();
+      var body = '';
+      body += '<div class="sec">' + esc(c.section || '') + '</div>';
+      body += '<div class="q">' + esc(c.question_label || c.question || '') + '</div>';
+      if (t.shown) {
+        body += '<div class="ans">' + (c.table ? tableHtml(c.table) : fmt(c.answer)) + '</div>';
       } else {
-        document.getElementById('chapterView').hidden = true;
-        document.getElementById('chapterList').hidden = false;
+        body += '<button class="btn show" id="show">اعرض الإجابة</button>';
       }
-    });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) stopSpeak(); });
-
-    readHash();
-    renderBooks();
-    renderChapters();
-    renderProgress();
-    switchTab(S.tab || 'written');
-    if (S.chap && currentChap()) {
-      $('#chapterList').hidden = true; $('#chapterView').hidden = false; renderSection();
-    }
-    if ('speechSynthesis' in window) speechSynthesis.getVoices();
-
-    if ('serviceWorker' in navigator && location.protocol === 'https:') {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
+      host.innerHTML = body;
+      var s = document.getElementById('show');
+      if (s) s.onclick = function () { tab().shown = true; save(); render(); };
+    } else {
+      var t2 = tab();
+      var b = '';
+      b += '<div class="sec">' + esc(c.section || '') + '</div>';
+      b += '<div class="q">' + esc(c.question || '') + '</div>';
+      b += '<div class="opts">';
+      (c.options || []).forEach(function (o, i) {
+        var cls = 'opt';
+        if (t2.pick != null) {
+          if (i === c.correct_index) cls += ' right';
+          else if (i === t2.pick) cls += ' wrong';
+          else cls += ' dim';
+        }
+        b += '<button class="' + cls + '" data-i="' + i + '">' + esc(o) + '</button>';
+      });
+      b += '</div>';
+      if (t2.pick != null) {
+        var ok = t2.pick === c.correct_index;
+        b += '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + (ok ? 'صح ✓' : 'الإجابة الصح: ' + esc(c.correct_option || '')) + '</div>';
+        if (c.explanation) b += '<div class="ans small">' + fmt(c.explanation) + '</div>';
+      }
+      host.innerHTML = b;
+      Array.prototype.forEach.call(host.querySelectorAll('.opt'), function (el) {
+        el.onclick = function () {
+          if (tab().pick != null) return;
+          tab().pick = +el.getAttribute('data-i');
+          save(); render();
+        };
+      });
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  /* known: leaves the deck for good. unknown: goes back at a random spot,
+     half the time mid-deck, half the time near the end. */
+  function markKnown() {
+    var t = tab();
+    var id = t.order[t.pos];
+    if (!id) return;
+    if (t.known.indexOf(id) < 0) t.known.push(id);
+    t.order.splice(t.pos, 1);
+    if (t.pos >= t.order.length) t.pos = 0;
+    t.shown = false; t.pick = null;
+    save(); render();
+  }
+
+  function markUnknown() {
+    var t = tab();
+    var id = t.order[t.pos];
+    if (!id) return;
+    t.order.splice(t.pos, 1);
+    var mid = t.pos + 1;
+    var n = t.order.length;
+    var spot;
+    if (Math.random() < 0.5) {
+      spot = Math.floor(Math.random() * Math.max(1, n - 1)) + Math.min(mid, 1);
+      spot = Math.max(mid, Math.min(spot, n));
+    } else {
+      var tail = Math.max(1, Math.round(n * 0.2));
+      spot = n - Math.floor(Math.random() * tail);
+      spot = Math.max(mid, Math.min(spot, n));
+    }
+    t.order.splice(spot, 0, id);
+    if (t.pos >= t.order.length) t.pos = 0;
+    t.shown = false; t.pick = null;
+    save(); render();
+  }
+
+  function switchTab(which) {
+    S.tab = which; save(); render();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('tab-written').onclick = function () { switchTab('written'); };
+    document.getElementById('tab-practical').onclick = function () { switchTab('practical'); };
+    document.getElementById('known').onclick = markKnown;
+    document.getElementById('unknown').onclick = markUnknown;
+    render();
+  });
 })();
