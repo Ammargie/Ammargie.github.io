@@ -173,6 +173,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
 
   function render() {
     tickCd();
+    syncDownloads();
     if (S.view === 'settings') return renderSettings();
     if (S.view === 'acc') return renderAcc();
     if (S.view === 'admin') return renderAdmin();
@@ -835,6 +836,24 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   }
 
 
+
+
+  /* ---------- downloads (signed-in only) ---------- */
+  function syncDownloads() {
+    var d = document.getElementById('dl');
+    if (!d) return;
+    if (!A) { d.hidden = true; return; }
+    d.hidden = false;
+    if (!d.dataset.built) {
+      d.innerHTML = '<h3>Downloads</h3>' +
+        '<div class="dlnote">Dr. Hesham Esmat\'s booklets, as PDF.</div>' +
+        '<div class="dlrow">' +
+        '<a class="dlbtn" href="books/immunity-ch1-7.pdf" download>Immunity 311 — Ch 1–7 <span>PDF</span></a>' +
+        '<a class="dlbtn" href="books/immunity-ch8-13.pdf" download>Immunity 311 — Ch 8–13 <span>PDF</span></a>' +
+        '</div>';
+      d.dataset.built = '1';
+    }
+  }
 
   /* ---------- install (small inline box, not a banner) ---------- */
   var deferredPrompt = null;
