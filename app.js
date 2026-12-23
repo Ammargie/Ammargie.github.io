@@ -211,11 +211,18 @@
       var pk = (s.pageImg || '').replace(/^pages\/(\w+)\/p(\d+)\.webp$/, '$1/p$2');
       var arr = ((window.HOT || {})[pk] || []).slice();
       if (pmeta) arr = arr.filter(function (l) { return l.x >= pmeta.x0 - 0.5 && l.x < pmeta.x1 + 0.5; });
-      var ys2 = (s.hotspots || []).map(function (b6) { return [b6.y, b6.y + b6.h]; });
-      if (ys2.length) {
-        var y0h = Math.min.apply(null, ys2.map(function (v) { return v[0]; })) - 1.5;
-        var y1h = Math.max.apply(null, ys2.map(function (v) { return v[1]; })) + 1.5;
-        arr = arr.filter(function (l) { return (l.y + l.h) > y0h && l.y < y1h; });
+      var hs0 = (s.hotspots || []);
+      if (hs0.length) {
+        var ys2 = hs0.map(function (b6) { return [b6.y, b6.y + b6.h]; });
+        var xs2 = hs0.map(function (b6) { return [b6.x, b6.x + b6.w]; });
+        var y0h = Math.min.apply(null, ys2.map(function (v) { return v[0]; })) - 0.4;
+        var y1h = Math.max.apply(null, ys2.map(function (v) { return v[1]; })) + 0.8;
+        var x0h = Math.min.apply(null, xs2.map(function (v) { return v[0]; })) - 1.5;
+        var x1h = Math.max.apply(null, xs2.map(function (v) { return v[1]; })) + 1.5;
+        arr = arr.filter(function (l) {
+          var cx = l.x + l.w / 2;
+          return (l.y + l.h) > y0h && l.y < y1h && cx > x0h && cx < x1h;
+        });
       }
       var ttl2 = String(s.title || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
       arr = arr.filter(function (l) {
