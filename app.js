@@ -81,8 +81,8 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   var EXAMS = [
     { c: 'pat310-eom',   n: 'PAT 310 · End of module',              t: '2026-12-19T10:00:00+02:00' },
     { c: 'pat310-fin',   n: 'PAT 310 · Final',                    t: '2026-12-22T13:00:00+02:00' },
-    { c: 'immn311-prac', n: 'IMMN 311 · Final practical',       t: '2026-12-24T13:00:00+02:00', note: 'Be in the departments at 7:30 AM' },
-    { c: 'ntr319-prac',  n: 'NTR 319 · Practical (2021 bylaws)',   t: '2026-12-24T13:00:00+02:00', note: 'Be in the departments at 7:30 AM' },
+    { c: 'immn311-prac', n: 'IMMN 311 · Final practical',       t: '2026-12-24T13:00:00+02:00' },
+    { c: 'ntr319-prac',  n: 'NTR 319 · Practical (2021 bylaws)',   t: '2026-12-24T13:00:00+02:00' },
     { c: 'inf309-eom',   n: 'INF 309 · End of module',               t: '2026-12-30T13:00:00+02:00' },
     { c: 'inf309-fin',   n: 'INF 309 · Final',                    t: '2027-01-02T10:00:00+02:00' },
     { c: 'inv314-prac',  n: 'INV 314 · Final practical',        t: '2027-01-03T10:00:00+02:00' },
