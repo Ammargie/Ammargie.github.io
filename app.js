@@ -226,12 +226,13 @@
         for (var i = 0; i < rows.length; i++) {
           if (Math.abs(rows[i].cy - cy) < b6.h * 0.6) { row = rows[i]; break; }
         }
-        if (!row) { row = { cy: cy, x0: b6.x, x1: b6.x + b6.w, y0: b6.y, y1: b6.y + b6.h }; rows.push(row); }
+        if (!row) { row = { cy: cy, x0: b6.x, x1: b6.x + b6.w, y0: b6.y, y1: b6.y + b6.h, segs: [[b6.x, b6.x + b6.w]] }; rows.push(row); }
         else {
           row.x0 = Math.min(row.x0, b6.x);
           row.x1 = Math.max(row.x1, b6.x + b6.w);
           row.y0 = Math.min(row.y0, b6.y);
           row.y1 = Math.max(row.y1, b6.y + b6.h);
+          row.segs.push([b6.x, b6.x + b6.w]);
         }
       });
       // role check from the data: a heading row or a table-cell row is not a question line
@@ -245,7 +246,17 @@
         });
         return out.join(' ').replace(/\s+/g, ' ').trim();
       }
-      return rows.map(function (r) {
+      // a printed row can hold two separate columns: never bridge a wide gap
+      var boxes = [];
+      rows.forEach(function (r) {
+        var segs = r.segs.slice().sort(function (p, q) { return p[0] - q[0]; });
+        var cur = null;
+        segs.forEach(function (sg) {
+          if (cur && (sg[0] - cur[1]) < 6) { cur[1] = Math.max(cur[1], sg[1]); }
+          else { cur = [sg[0], sg[1]]; boxes.push({ x0: sg[0], x1: sg[1], y0: r.y0, y1: r.y1, cy: r.cy }); }
+        });
+      });
+      return boxes.map(function (r) {
         return { x: r.x0, y: r.y0, w: r.x1 - r.x0, h: r.y1 - r.y0, t: textOf(r) };
       }).filter(function (r) {
         var tl = String(r.t || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
