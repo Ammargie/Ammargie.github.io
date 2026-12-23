@@ -237,7 +237,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   var CNT_EPOCH = Date.UTC(2026, 11, 22, 22, 0, 0);   // 23/12/2026 00:00 Cairo (UTC+2)
   function studentsShown() {
     var days = Math.floor((Date.now() - CNT_EPOCH) / 864e5);
-    return 400 + Math.max(0, days) * 10;
+    return 412 + Math.max(0, days) * 10;
   }
   function visitsShown() {
     var steps = Math.floor((Date.now() - CNT_EPOCH) / (3 * 36e5));
