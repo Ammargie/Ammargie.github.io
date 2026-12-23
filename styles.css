@@ -334,3 +334,10 @@ html,body{overscroll-behavior-x:none}
 .card{display:flex;overflow:hidden}
 .card .face{height:auto;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 .card .face .ifig{flex:0 0 auto}
+
+/* display counters: small, inline, above the chips */
+.counters{display:flex;align-items:center;gap:8px;justify-content:center;margin:2px 0 10px;font-size:11px;color:#5b6b7f;font-weight:600;flex-wrap:wrap}
+.counters .cnt{background:#eaf3fb;border:1px solid #cfe1f2;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.counters .cnt b{color:#12406e;font-size:12px;font-weight:800}
+.counters .cntsep{color:#b9d4ea}
+@media (max-width:380px){ .counters{font-size:10px;gap:6px} .counters .cnt{padding:4px 9px} }
