@@ -190,7 +190,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     var i = S.cursor[S.filter] || 0;
     if (i >= list.length) i = 0;
     if (!list.length) {
-      root.innerHTML = '<div class="done"><div class="big">مفيش كروت هنا</div><button class="btn ghost" id="back">رجوع</button></div>';
+      root.innerHTML = '<div class="done" dir="auto"><div class="big">مفيش كروت هنا</div><button class="btn ghost" id="back">رجوع</button></div>';
       var b = document.getElementById('back'); if (b) b.onclick = function () { go('dash'); };
       return;
     }
@@ -198,15 +198,15 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     var isExam = !!S.exam;
     var h = '<div class="deckbar"><button class="mini" id="back">‹ رجوع</button><span class="secname">' + esc(item.ch + ' · ' + item.cat) + '</span><span class="qno" dir="ltr">' + (i + 1) + ' / ' + list.length + '</span></div>';
     h += '<div class="stage"><div class="card" id="card" data-id="' + item.id + '">' +
-      '<div class="face front"><div class="lbl">' + esc(item.label || item.q) + '</div>' +
+      '<div class="face front" dir="auto"><div class="lbl">' + esc(item.label || item.q) + '</div>' +
       (isExam ? '' : '<div class="hint">دوس على الكارت تشوف الإجابة</div>') +
       '</div>' +
-      '<div class="face back">' + (item.table ? tableHtml(item.table) : fmt(item.answer || (item.kind === 'mcq' ? item.correctText : ''))) + '</div>' +
+      '<div class="face back" dir="auto">' + (item.table ? tableHtml(item.table) : fmt(item.answer || (item.kind === 'mcq' ? item.correctText : ''))) + '</div>' +
       '<div class="tag know">KNOW</div><div class="tag forgot">FORGOT</div>' +
       '</div></div>';
     if (item.kind === 'mcq' && !isExam) {
       h += '<div class="opts">';
-      (item.options || []).forEach(function (o, k) { h += '<button class="opt" data-k="' + k + '">' + esc(o) + '</button>'; });
+      (item.options || []).forEach(function (o, k) { h += '<button class="opt" dir="auto" data-k="' + k + '">' + esc(o) + '</button>'; });
       h += '</div>';
     }
     h += '<div class="under"><button class="arrow" id="prev" aria-label="السابق">‹</button>' +
@@ -263,12 +263,12 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     if (S.exam) {
       var k = 0;
       list.forEach(function (x) { if (statusOf(x.id) === 'know') k++; });
-      root.innerHTML = '<div class="done"><div class="big">خلصت الامتحان</div><p>عرفت ' + k + ' من ' + list.length + '</p><button class="btn ghost" id="back">رجوع</button></div>';
+      root.innerHTML = '<div class="done" dir="auto"><div class="big">خلصت الامتحان</div><p>عرفت ' + k + ' من ' + list.length + '</p><button class="btn ghost" id="back">رجوع</button></div>';
       var b = document.getElementById('back'); if (b) b.onclick = function () { S.exam = null; go('dash'); };
       S.exam = null; save();
       return;
     }
-    root.innerHTML = '<div class="done"><div class="big">خلصت الكروت في القسم ده</div><button class="btn ghost" id="back">رجوع للداشبورد</button></div>';
+    root.innerHTML = '<div class="done" dir="auto"><div class="big">خلصت الكروت في القسم ده</div><button class="btn ghost" id="back">رجوع للداشبورد</button></div>';
     var b2 = document.getElementById('back'); if (b2) b2.onclick = function () { go('dash'); };
   }
 
