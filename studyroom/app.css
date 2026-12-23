@@ -333,3 +333,7 @@ b{font-weight:700}
   border-radius:14px;background:linear-gradient(145deg,rgba(245,196,81,.16),rgba(245,196,81,.05));
   border:1px solid rgba(245,196,81,.35);color:var(--gold);font-weight:700;font-size:14px}
 .addbook span{font-size:17px;line-height:1}
+.stage{touch-action:pan-x pan-y}
+.pages{transition:none}
+.doc.shelf{border-color:rgba(245,196,81,.28);background:linear-gradient(160deg,rgba(245,196,81,.07),var(--card))}
+.doc.shelf .dname{color:var(--gold)}
