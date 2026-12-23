@@ -839,6 +839,23 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
 
 
   /* ---------- downloads (signed-in only) ---------- */
+  var DL = {
+    book: [
+      { t: 'Dr. Hesham Esmat — Module 311 Immunity, Ch 1–13', f: 'dr-hesham-immunity-ch1-13 (3).pdf' },
+      { t: 'Practical 311 — Dr. Hesham Esmat', f: 'practical-311 (2).pdf' }
+    ],
+    years: [
+      { t: 'IMN 197 — With answers', f: 'imn197-with-answers (2).pdf' },
+      { t: 'IMN 197 — Without answers', f: 'imn197-without-answers (2).pdf' }
+    ]
+  };
+  function dlHref(f) { return 'books/' + encodeURIComponent(f); }
+  function dlRow(list) {
+    return list.map(function (x) {
+      return '<a class="dlbtn" href="' + dlHref(x.f) + '" download="' + esc(x.f.replace(/\s*\(\d+\)/, '')) + '">' +
+        esc(x.t) + '<span>PDF</span></a>';
+    }).join('');
+  }
   function syncDownloads() {
     var d = document.getElementById('dl');
     if (!d) return;
@@ -846,11 +863,11 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     d.hidden = false;
     if (!d.dataset.built) {
       d.innerHTML = '<h3>Downloads</h3>' +
-        '<div class="dlnote">Dr. Hesham Esmat\'s booklets, as PDF.</div>' +
-        '<div class="dlrow">' +
-        '<a class="dlbtn" href="books/immunity-ch1-7.pdf" download>Immunity 311 — Ch 1–7 <span>PDF</span></a>' +
-        '<a class="dlbtn" href="books/immunity-ch8-13.pdf" download>Immunity 311 — Ch 8–13 <span>PDF</span></a>' +
-        '</div>';
+        '<div class="dlnote">Signed-in students only.</div>' +
+        '<div class="dlsub">Booklets</div>' +
+        '<div class="dlrow">' + dlRow(DL.book) + '</div>' +
+        '<div class="dlsub">Previous years</div>' +
+        '<div class="dlrow">' + dlRow(DL.years) + '</div>';
       d.dataset.built = '1';
     }
   }
