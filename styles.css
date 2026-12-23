@@ -214,7 +214,7 @@ mark{background:var(--goldsoft);color:var(--gold2);padding:0 3px;border-radius:4
 .pcard .front{font-size:15px;font-weight:700;margin:4px 0 8px;direction:ltr;text-align:left}
 .pcard .back{
   font-size:14px;color:var(--ink2);direction:ltr;text-align:left;white-space:pre-wrap;
-  filter:blur(5px);transition:filter .18s ease;user-select:none;
+  filter:blur(5px);transition:filter .18s ease;user-select:none;padding-bottom:16px;
 }
 .pcard.open .back{filter:none;user-select:text}
 .pcard .hint{
