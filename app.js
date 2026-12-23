@@ -201,15 +201,24 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   /* ---------- views ---------- */
   var root, elCard, elMeta, elCounter;
 
-  function go(view, filter) { S.view = view; if (filter !== undefined) S.filter = filter; save(); render(); }
+  function go(view, filter) {
+    S.view = view; if (filter !== undefined) S.filter = filter; save();
+    try {
+      if (view === 'imn') { if (location.hash !== '#imn') history.replaceState(null, '', '#imn'); }
+      else if (location.hash === '#imn') history.replaceState(null, '', location.pathname + location.search);
+    } catch (e) {}
+    render();
+  }
 
   function render() {
     try {
       tickCd();
+      try { document.title = S.view === 'imn' ? 'اختبر نفسك — امتحان 197' : 'StudyDeck — Immunity 311'; } catch (et) {}
       if (S.view === 'settings') return renderSettings();
       if (S.view === 'acc') return renderAcc();
       if (S.view === 'admin') return renderAdmin();
       if (S.view === 'dash') return renderDash();
+      if (S.view === 'imn') return renderImn();
       return renderDeck();
     } catch (e) {
       // never leave a blank screen: fall back to a small recoverable panel
@@ -269,7 +278,16 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     h += tile('Random Review', 'random', 'Random review');
     h += tile('Exam Mode', 'exam', 'answers hidden');
     h += tile('All Questions', 'all', c.total + ' cards');
+    h += tile('Previous years — IMN 311', 'imn', 'Exam 197 · ' + ((window.IMN && window.IMN.mcq) ? window.IMN.mcq.length : 18) + ' MCQs');
     h += '</div>';
+    h += '<div class="dz">' +
+      '<button class="dzbtn" id="reset">إعادة التقدم</button>' +
+      '<div class="dzn">Clears every card state, the review log and the exam answers — on this device and in your account.</div>' +
+      '<div class="dzc" id="dzc" hidden>' +
+        '<div class="dzq">متأكد إنك عايز تعيد من الأول؟</div>' +
+        '<div class="dzrow"><button class="dzno" id="dzno">إلغاء</button><button class="dzyes" id="dzyes">تأكيد</button></div>' +
+      '</div>' +
+    '</div>';
     root.innerHTML = h;
     Array.prototype.forEach.call(root.querySelectorAll('[data-ch]'), function (b) {
       b.onclick = function () { S.ch = b.getAttribute('data-ch'); save(); render(); };
@@ -283,11 +301,18 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     if (rs) rs.onclick = function () { SYNC = 'Syncing...'; retryCount = 0; pushNow(); };
     var ac = document.getElementById('acc');
     if (ac) ac.onclick = function () { go('acc'); };
+    var rb = document.getElementById('reset'), dzc = document.getElementById('dzc');
+    if (rb && dzc) rb.onclick = function () { dzc.hidden = false; rb.hidden = true; };
+    var dzno = document.getElementById('dzno');
+    if (dzno && dzc && rb) dzno.onclick = function () { dzc.hidden = true; rb.hidden = false; };
+    var dzyes = document.getElementById('dzyes');
+    if (dzyes) dzyes.onclick = resetAll;
     var ga = document.getElementById('goacc');
     if (ga) ga.onclick = function () { go('acc'); };
     Array.prototype.forEach.call(root.querySelectorAll('[data-sec]'), function (b) {
       b.onclick = function () {
         var sec = b.getAttribute('data-sec');
+        if (sec === 'imn') { go('imn'); return; }
         S.exam = sec === 'exam' ? { done: 0, right: 0, answers: {} } : null;
         S.cursor[sec] = 0;
         go('deck', sec);
@@ -953,11 +978,188 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     };
   }
 
+  /* ================= Previous years — IMN 311 (exam 197) ================= */
+  var IM = window.IMN || { mcq: [], written: [], practical: [] };
+  var IKEY = /\b(IgG|IgM|IgA|IgE|IgD|MHC(?:\s*(?:I|II))?|HLA(?:\s*typing)?|CD[0-9]+[A-Z]?|Th1|Th2|Treg|NK(?:\s*cells?)?|T\s*cells?|B\s*cells?|plasma\s*cells?|memory\s*cells?|macrophages?|neutrophils?|eosinophils?|basophils?|mast\s*cells?|dendritic\s*cells?|complement|antibod(?:y|ies)|antigens?|epitope[s]?|paratope|hapten[s]?|isotype|cytokines?|interleukins?|interferon\w*|opsoni[sz]ation|opsonin|apoptosis|phagocyt\w+|hypersensitivity|autoimmun\w*|tolerance|lysozyme|peptidoglycan|perforin[s]?|granzymes?|ADCC|GVHD|SLE|C3b|B7|CD28|CD40L?|Type\s+(?:I|II|III|IV)|oncofetal|α-fetoprotein|titer|agglutination|precipitation|immunodiffusion|immunofluorescence|Coombs|latex|Elek|ASO|streptolysin|desensitiz\w+|superantigens?|respiratory\s+burst|APCs?|antitoxic\s+serum|secondary\s+immunodeficiency|Corynebacterium\s+diphtheriae|rheumatic\s+fever|rabies|fluorescence\s+microscope|ABO|cross-?matching|ring|donor\s+selection|graft)/gi;
+  var ILET = 'ABCD';
+
+  function ih(s) { return esc(s == null ? '' : s).replace(IKEY, '<mark class="hl">$1</mark>'); }
+  function ians(s) {
+    var lines = String(s == null ? '' : s).split('\n'), out = '', run = [];
+    function flush() { if (run.length) { out += '<div class="iatx" dir="auto">' + run.join('\n') + '</div>'; run = []; } }
+    for (var i = 0; i < lines.length; i++) {
+      var L = lines[i];
+      if (/^\s*(ليه|سبب)\s*:/.test(L)) { flush(); out += '<div class="whybox" dir="rtl">' + ih(L.replace(/^\s+/, '')) + '</div>'; }
+      else if (!L.trim()) flush();
+      else run.push(ih(L));
+    }
+    flush();
+    return out;
+  }
+
+  function imnState() {
+    if (!S.imn) S.imn = { mode: 'home', i: 0, ans: {}, open: {} };
+    if (!S.imn.ans) S.imn.ans = {};
+    if (!S.imn.open) S.imn.open = {};
+    if (S.imn.i == null) S.imn.i = 0;
+    if (!S.imn.mode) S.imn.mode = 'home';
+    return S.imn;
+  }
+  function imnScore() {
+    var mc = IM.mcq || [], right = 0, wrong = 0, blank = 0;
+    var a = imnState().ans;
+    mc.forEach(function (q, i) {
+      var v = a[i];
+      if (v == null) blank++; else if (v === q.a - 1) right++; else wrong++;
+    });
+    return { right: right, wrong: wrong, blank: blank, total: mc.length };
+  }
+
+  function renderImn() {
+    var m = imnState();
+    if (m.mode === 'mcq') return imnMcq();
+    if (m.mode === 'res') return imnResults();
+    if (m.mode === 'written' || m.mode === 'practical') return imnSection(m.mode);
+    return imnHome();
+  }
+
+  function imnHome() {
+    var m = imnState(), mc = IM.mcq || [], wr = IM.written || [], pr = IM.practical || [];
+    var started = Object.keys(m.ans || {}).length, sc = imnScore();
+    var h = '<div class="deckbar"><button class="mini" id="back">‹ Back</button><span class="secname">Previous years</span><span class="qno" dir="ltr">' + mc.length + ' MCQ</span></div>';
+    h += '<div class="ihero"><div class="ih1">اختبر نفسك — امتحان 197</div><div class="ih2">IMN 311 · the questions that came in the exam, with the answer and why.</div></div>';
+    h += '<button class="itile" data-imn="mcq"><span class="it1">MCQs</span><span class="it2">' + mc.length + ' questions · pick one answer each, get scored at the end' + (started ? ' · ' + started + ' answered, ' + sc.right + ' right so far' : '') + '</span></button>';
+    h += '<button class="itile" data-imn="written"><span class="it1">End of year — written</span><span class="it2">' + wr.length + ' questions · Mention, Explain why, Case</span></button>';
+    h += '<button class="itile" data-imn="practical"><span class="it1">Practical stations</span><span class="it2">' + pr.length + ' stations · the station photo, then show the answer</span></button>';
+    root.innerHTML = h;
+    document.getElementById('back').onclick = function () { go('dash'); };
+    Array.prototype.forEach.call(root.querySelectorAll('[data-imn]'), function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute('data-imn');
+        m.mode = k;
+        if (k === 'mcq') { m.i = 0; }
+        save(); renderImn();
+      };
+    });
+  }
+
+  function imnMcq() {
+    var m = imnState(), mc = IM.mcq || [], n = mc.length;
+    if (!n) { root.innerHTML = '<div class="done"><div class="big">No questions</div></div>'; return; }
+    var i = Math.max(0, Math.min(m.i || 0, n - 1)); m.i = i;
+    var q = mc[i], picked = (m.ans[i] == null ? null : m.ans[i]);
+    var correct = q.a - 1, answered = picked !== null, isRight = picked === correct;
+    var h = '<div class="deckbar"><button class="mini" id="back">‹ Back</button><span class="secname">MCQs · ' + (i + 1) + ' / ' + n + '</span><span class="qno" dir="ltr">' + imnScore().right + ' ✓</span></div>';
+    h += '<div class="iprog"><div class="ifill" style="width:' + Math.round(((i + (answered ? 1 : 0)) / n) * 100) + '%"></div></div>';
+    h += '<div class="iq"><div class="iqn">Question ' + (i + 1) + '</div><div class="iqt" dir="auto">' + ih(q.q) + '</div></div>';
+    h += '<div class="iopts">';
+    (q.o || []).forEach(function (o, k) {
+      var cls = 'iopt';
+      if (answered) cls += k === correct ? ' ok' : (k === picked ? ' no' : ' dim');
+      h += '<button class="' + cls + '" data-k="' + k + '"' + (answered ? ' disabled' : '') + '>' +
+        '<span class="ilett">' + ILET.charAt(k) + '</span>' +
+        '<span class="ioptx" dir="auto">' + ih(o) + '</span>' +
+        (answered && k === correct ? '<span class="imk">✓</span>' : '') +
+        (answered && k === picked && k !== correct ? '<span class="imk x">✕</span>' : '') +
+        '</button>';
+    });
+    h += '</div>';
+    if (answered) {
+      h += '<div class="ifb ' + (isRight ? 'ok' : 'no') + '">' + (isRight ? 'Correct.' : 'Not right. The answer is <b>' + ILET.charAt(correct) + '. ' + ih(q.o[correct]) + '</b>') + '</div>';
+      h += '<div class="iwhy"><div class="iwh">Why</div><div class="iwt" dir="rtl">' + ih(q.why) + '</div></div>';
+    }
+    h += '<div class="inav">';
+    h += '<button class="ibtn2" id="prev"' + (i === 0 ? ' disabled' : '') + '>‹ Previous</button>';
+    h += '<button class="ibtn2 go" id="next"' + (answered ? '' : ' disabled') + '>' + (i === n - 1 ? 'See results' : 'Next ›') + '</button>';
+    h += '</div>';
+    if (!answered) h += '<div class="ihint">Pick an answer to move on.</div>';
+    root.innerHTML = h;
+    document.getElementById('back').onclick = function () { m.mode = 'home'; save(); renderImn(); };
+    var prev = document.getElementById('prev'), next = document.getElementById('next');
+    if (prev) prev.onclick = function () { if (i > 0) { m.i = i - 1; save(); renderImn(); } };
+    if (next) next.onclick = function () {
+      if (m.ans[i] == null) return;
+      if (i < n - 1) { m.i = i + 1; save(); renderImn(); }
+      else { m.mode = 'res'; save(); renderImn(); }
+    };
+    Array.prototype.forEach.call(root.querySelectorAll('.iopt'), function (b) {
+      b.onclick = function () {
+        if (m.ans[i] != null) return;
+        m.ans[i] = +b.getAttribute('data-k');
+        save(); renderImn();
+      };
+    });
+  }
+
+  function imnResults() {
+    var m = imnState(), mc = IM.mcq || [], sc = imnScore();
+    var pct = sc.total ? Math.round((sc.right / sc.total) * 100) : 0;
+    var msg = pct >= 85 ? 'Strong. Skim the misses and you are done.' : pct >= 65 ? 'Good. Go through the misses below.' : 'Read the why box for every miss.';
+    var h = '<div class="deckbar"><button class="mini" id="back">‹ Back</button><span class="secname">Result</span><span class="qno" dir="ltr">' + sc.right + '/' + sc.total + '</span></div>';
+    h += '<div class="iscore"><div class="isn" dir="ltr">' + sc.right + '<span class="isd">/' + sc.total + '</span></div><div class="isl">correct · ' + pct + '%</div><div class="ism">' + msg + '</div></div>';
+    h += '<div class="inav"><button class="ibtn2" id="retake">Retake</button><button class="ibtn2 go" id="home">Back to IMN</button></div>';
+    h += '<div class="irev-h">Review</div>';
+    mc.forEach(function (q, i) {
+      var a = m.ans[i], correct = q.a - 1, ok = a === correct;
+      h += '<div class="irev">';
+      h += '<div class="irevh"><span class="irevn">' + (i + 1) + '</span><span class="irevq" dir="auto">' + ih(q.q) + '</span></div>';
+      if (a == null) h += '<div class="irow bad">Not answered · correct: <b>' + ILET.charAt(correct) + '. ' + ih(q.o[correct]) + '</b></div>';
+      else if (ok) h += '<div class="irow good">Your answer: <b>' + ILET.charAt(a) + '. ' + ih(q.o[a]) + '</b> ✓</div>';
+      else {
+        h += '<div class="irow bad">Your answer: <b>' + ILET.charAt(a) + '. ' + ih(q.o[a]) + '</b> ✕</div>';
+        h += '<div class="irow good">Correct: <b>' + ILET.charAt(correct) + '. ' + ih(q.o[correct]) + '</b></div>';
+      }
+      h += '<div class="iwhy"><div class="iwh">Why</div><div class="iwt" dir="rtl">' + ih(q.why) + '</div></div>';
+      h += '</div>';
+    });
+    root.innerHTML = h;
+    document.getElementById('back').onclick = function () { m.mode = 'home'; save(); renderImn(); };
+    document.getElementById('home').onclick = function () { m.mode = 'home'; save(); renderImn(); };
+    document.getElementById('retake').onclick = function () { m.ans = {}; m.i = 0; m.mode = 'mcq'; save(); renderImn(); };
+  }
+
+  function imnSection(kind) {
+    var m = imnState();
+    var list = (kind === 'written' ? (IM.written || []) : (IM.practical || []));
+    var title = kind === 'written' ? 'End of year — written' : 'Practical stations';
+    var n = list.length;
+    if (!n) { root.innerHTML = '<div class="done"><div class="big">Nothing here yet</div><button class="btn ghost" id="back">Back</button></div>'; var bb = document.getElementById('back'); if (bb) bb.onclick = function () { m.mode = 'home'; save(); renderImn(); }; return; }
+    if (!m.si) m.si = {};
+    var i = Math.max(0, Math.min(m.si[kind] || 0, n - 1));
+    m.si[kind] = i;
+    var it = list[i], key = kind + i, flipped = !!m.open[key];
+    var h = '<div class="deckbar"><button class="mini" id="back">‹ Back</button><span class="secname">' + title + '</span><span class="qno" dir="ltr">' + (i + 1) + ' / ' + n + '</span></div>';
+    h += '<div class="stage"><div class="card' + (flipped ? ' flipped' : '') + '" id="icard">';
+    h += '<div class="face front">';
+    h += '<div class="icardtop"><span class="itype">' + esc(it.type || '') + '</span><span class="imk2">' + esc(it.marks || '') + (String(it.marks) === '1' ? ' mark' : ' marks') + '</span></div>';
+    if (kind === 'practical' && it.img) h += '<div class="ifig"><img src="' + esc(it.img) + '" alt="Station ' + (i + 1) + '" loading="lazy"></div>';
+    h += '<div class="iqt icq" dir="auto">' + ih(it.q) + '</div>';
+    h += '<div class="hint">Tap the card to see the answer</div>';
+    h += '</div>';
+    h += '<div class="face back"><div class="ians" dir="auto">' + ians(it.a) + '</div></div>';
+    h += '</div></div>';
+    h += '<div class="under"><button class="arrow" id="prev" aria-label="Previous"' + (i === 0 ? ' disabled' : '') + '>‹</button>' +
+         '<button class="skip" id="show">' + (flipped ? 'HIDE ANSWER' : 'SHOW ANSWER') + '</button>' +
+         '<button class="arrow" id="next" aria-label="Next"' + (i === n - 1 ? ' disabled' : '') + '>›</button></div>';
+    root.innerHTML = h;
+    document.getElementById('back').onclick = function () { m.mode = 'home'; save(); renderImn(); };
+    var prev = document.getElementById('prev'), next = document.getElementById('next'), show = document.getElementById('show'), card = document.getElementById('icard');
+    function flip() { m.open[key] = !m.open[key]; save(); renderImn(); }
+    if (show) show.onclick = flip;
+    if (card) card.onclick = flip;
+    if (prev) prev.onclick = function (e) { e.stopPropagation(); if (i > 0) { m.si[kind] = i - 1; save(); renderImn(); } };
+    if (next) next.onclick = function (e) { e.stopPropagation(); if (i < n - 1) { m.si[kind] = i + 1; save(); renderImn(); } };
+  }
+
   /* ---------- boot ---------- */
   document.addEventListener('DOMContentLoaded', function () {
     root = document.getElementById('app');
+    if (location.hash === '#imn') S.view = 'imn';
     render();
     initAcc();
+    window.addEventListener('hashchange', function () {
+      if (location.hash === '#imn' && S.view !== 'imn') { S.view = 'imn'; save(); render(); }
+    });
   });
   window.SD = { state: function () { return S; }, counts: counts, owner: function (v) { A.owner = !!v; render(); }, reset: function () { S = { q: {}, view: 'dash', filter: null, cursor: {}, exam: null, log: [], iv: [10, 1440, 4320, 10080], ch: 'all' }; save(); render(); } };
 })();
