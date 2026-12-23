@@ -27,9 +27,10 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
 
   /* ---------- store ---------- */
   var S = load();
+  function stateKey() { return LS + ((typeof A !== 'undefined' && A && A.uid) ? '-' + A.uid : ''); }
   function load() {
     try {
-      var raw = localStorage.getItem(LS);
+      var raw = localStorage.getItem(stateKey());
       if (raw) {
         var o = JSON.parse(raw);
         if (o && o.q) return o;
@@ -37,7 +38,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     } catch (e) {}
     return { q: {}, view: 'dash', filter: null, cursor: {}, exam: null, log: [], iv: [10, 1440, 4320, 10080], ch: 'all' };
   }
-  function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} if (typeof queuePush === 'function') queuePush(); }
+  function save() { try { localStorage.setItem(stateKey(), JSON.stringify(S)); } catch (e) {} if (typeof queuePush === 'function') queuePush(); }
   if (!S.iv) S.iv = [10, 1440, 4320, 10080];
 
   /* ---------- exam schedule (theory + section B practicals) ---------- */
@@ -488,6 +489,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       owner: false
     };
     saveAcc();
+    S = load();
     return ensureProfile().then(pullState);
   }
 
@@ -563,6 +565,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
 
   function signOut() {
     A = null; saveAcc();
+    S = load();
     SYNC = 'جاهز';
     go('dash');
   }
