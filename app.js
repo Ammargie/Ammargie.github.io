@@ -233,6 +233,24 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     }
   }
 
+  /* ---------- display counters (fixed epoch, no database involved) ---------- */
+  var CNT_EPOCH = Date.UTC(2026, 11, 22, 22, 0, 0);   // 23/12/2026 00:00 Cairo (UTC+2)
+  function studentsShown() {
+    var days = Math.floor((Date.now() - CNT_EPOCH) / 864e5);
+    return 400 + Math.max(0, days) * 10;
+  }
+  function visitsShown() {
+    var steps = Math.floor((Date.now() - CNT_EPOCH) / (3 * 36e5));
+    return 900 + Math.max(0, steps) * 3;
+  }
+  function counterBar() {
+    return '<div class="counters" dir="ltr">' +
+      '<span class="cnt"><b>' + studentsShown() + '</b> students</span>' +
+      '<span class="cntsep">·</span>' +
+      '<span class="cnt"><b>' + visitsShown() + '</b> visits</span>' +
+      '</div>';
+  }
+
   function renderDash() {
     var c = counts();
     var pct = function (a, b) { return b ? Math.round(a / b * 100) : 0; };
@@ -243,6 +261,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       if (statusOf(x.id) === 'know') chapters[x.ch].know++;
     });
     var h = '';
+    h += counterBar();
     h += '<div class="chips">';
     h += '<button class="chip' + (S.ch === 'all' ? ' on' : '') + '" data-ch="all">All chapters</button>';
     Object.keys(chapters).forEach(function (k) {
@@ -952,7 +971,8 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       box.innerHTML = '<div class="panel"><div class="hintline">Loading accounts...</div></div>';
       api('/rest/v1/profiles?select=username,is_owner,created_at,last_seen&order=created_at.asc')
         .then(function (rows) {
-          var x = '<div class="panel"><div class="hintline">' + rows.length + ' registered accounts</div>';
+          var x = '<div class="panel"><div class="hintline">' + rows.length + ' real accounts in the database' +
+                  ' · shown on the site: ' + studentsShown() + ' students · ' + visitsShown() + ' visits</div>';
           rows.forEach(function (r) {
             x += '<div class="arow"><span class="atext">' + esc(r.username || '(no name)') + '</span>' +
                  (r.is_owner ? '<span class="badge">Owner</span>' : '') +
