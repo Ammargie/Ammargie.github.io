@@ -173,7 +173,6 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
 
   function render() {
     tickCd();
-    syncDownloads();
     if (S.view === 'settings') return renderSettings();
     if (S.view === 'acc') return renderAcc();
     if (S.view === 'admin') return renderAdmin();
@@ -837,40 +836,6 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
 
 
 
-
-  /* ---------- downloads (signed-in only) ---------- */
-  var DL = {
-    book: [
-      { t: 'Dr. Hesham Esmat — Module 311 Immunity, Ch 1–13', f: 'dr-hesham-immunity-ch1-13 (3).pdf' },
-      { t: 'Practical 311 — Dr. Hesham Esmat', f: 'practical-311 (2).pdf' }
-    ],
-    years: [
-      { t: 'IMN 197 — With answers', f: 'imn197-with-answers (2).pdf' },
-      { t: 'IMN 197 — Without answers', f: 'imn197-without-answers (2).pdf' }
-    ]
-  };
-  function dlHref(f) { return 'books/' + encodeURIComponent(f); }
-  function dlRow(list) {
-    return list.map(function (x) {
-      return '<a class="dlbtn" href="' + dlHref(x.f) + '" download="' + esc(x.f.replace(/\s*\(\d+\)/, '')) + '">' +
-        esc(x.t) + '<span>PDF</span></a>';
-    }).join('');
-  }
-  function syncDownloads() {
-    var d = document.getElementById('dl');
-    if (!d) return;
-    if (!A) { d.hidden = true; return; }
-    d.hidden = false;
-    if (!d.dataset.built) {
-      d.innerHTML = '<h3>Downloads</h3>' +
-        '<div class="dlnote">Signed-in students only.</div>' +
-        '<div class="dlsub">Booklets</div>' +
-        '<div class="dlrow">' + dlRow(DL.book) + '</div>' +
-        '<div class="dlsub">Previous years</div>' +
-        '<div class="dlrow">' + dlRow(DL.years) + '</div>';
-      d.dataset.built = '1';
-    }
-  }
 
   /* ---------- install (small inline box, not a banner) ---------- */
   var deferredPrompt = null;
