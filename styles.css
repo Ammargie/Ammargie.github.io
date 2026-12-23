@@ -30,7 +30,7 @@ body{
 .fill{height:100%; width:0; background:linear-gradient(90deg,var(--green),#5be0a9); transition:width .25s}
 
 .card{
-  flex:1; margin:14px 16px; padding:18px; border-radius:18px;
+  flex:1; min-height:0; margin:14px 16px; padding:18px; border-radius:18px;
   background:var(--panel); border:1px solid var(--line);
   overflow:auto;
 }
@@ -64,7 +64,7 @@ table.cmp tbody th{background:#161f2a; font-weight:600}
   font-family:inherit; color:#08120c; flex:1;
 }
 .btn.show{background:var(--blue); color:#04121f; margin-top:18px; width:100%; padding:14px}
-.actions{display:flex; gap:10px; padding:0 16px 18px}
+.actions{display:flex; gap:10px; padding:10px 16px calc(14px + env(safe-area-inset-bottom)); background:linear-gradient(180deg,rgba(11,15,20,0),var(--bg) 28%); position:sticky; bottom:0}
 .btn.known{background:var(--green)}
 .btn.unknown{background:var(--amber); color:#1d1400}
 .btn.ghost{background:var(--panel2); color:var(--tx); border:1px solid var(--line); flex:none; padding:12px 18px}
