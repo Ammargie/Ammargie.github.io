@@ -168,3 +168,18 @@ table.cmp tbody th{background:#f1f6fb;font-weight:600}
 .acchead{display:flex;align-items:center;gap:8px;margin-bottom:2px}
 .accname{font-size:18px;font-weight:800;color:#12406e}
 .accemail{font-size:12px;color:#5b6b7f;margin-bottom:8px}
+
+.adminchip{background:#12406e;color:#fff;border-color:#12406e}
+.arow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #eef3f8}
+.arow:last-child{border-bottom:0}
+.ain{flex:1;background:#f4f8fc;border:1px solid #cfe1f2;color:#12406e;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:13px}
+.acount{font-size:11px;color:#5b6b7f;white-space:nowrap}
+.anum{width:26px;text-align:center;font-size:11px;font-weight:800;color:#1f6fb2;background:#eef5fb;border-radius:6px;padding:3px 0;flex:0 0 auto}
+.atext{flex:1;font-size:13px;color:#12406e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-row{gap:6px}
+.mini{background:#eef5fb;border:1px solid #cfe1f2;color:#12406e;border-radius:9px;padding:7px 10px;font-family:inherit;font-size:12px;font-weight:700}
+.mini.del{background:#fdeceb;border-color:#f6c9c4;color:#c8372d}
+select{background:#f4f8fc;border:1px solid #cfe1f2;color:#12406e;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:13px}
+.auth textarea{width:100%;background:#f4f8fc;border:1px solid #cfe1f2;color:#12406e;border-radius:12px;padding:10px;font-family:inherit;font-size:14px;box-sizing:border-box}
+.auth .fld{display:block}
+.auth .fld span{display:block;margin-bottom:5px;font-size:12px;color:#5b6b7f}
