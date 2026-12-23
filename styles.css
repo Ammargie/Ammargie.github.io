@@ -39,17 +39,18 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI
 .card{
   position:relative;width:100%;max-width:520px;min-height:320px;max-height:60vh;
   background:#fff;border:1px solid var(--line);border-radius:20px;
-  padding:22px 18px;overflow:auto;touch-action:pan-y;user-select:none;
+  padding:0;overflow:visible;touch-action:pan-y;user-select:none;
   transform-style:preserve-3d;transition:transform .42s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
   box-shadow:0 16px 34px -20px rgba(23,42,70,.55), 0 1px 0 #e6eef7 inset;
-  display:flex;align-items:center;justify-content:center;backface-visibility:hidden;
+  display:block;
 }
 .card.flipped{transform:rotateY(180deg) scale(1.015);box-shadow:0 26px 50px -22px rgba(23,42,70,.6)}
 .card.flipped .front{transform:rotateY(180deg)}
-.card .face{width:100%;backface-visibility:hidden;transition:transform .42s cubic-bezier(.34,1.56,.64,1)}
-.card .back{transform:rotateY(180deg);display:block;position:absolute;inset:22px 18px;overflow:auto}
+.card .face{width:100%;height:100%;backface-visibility:hidden;transition:transform .42s cubic-bezier(.34,1.56,.64,1);padding:22px 18px;overflow:auto;display:flex;align-items:center;justify-content:center}
+.card .back{transform:rotateY(180deg);position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .card:not(.flipped) .back{pointer-events:none}
-.card.flipped .front{position:absolute;inset:22px 18px;display:flex;align-items:center;justify-content:center}
+.card.flipped{background:#fff}
+.card.flipped .front{position:absolute;inset:0}
 .card.grab{cursor:grabbing}
 .card .face{width:100%}
 
