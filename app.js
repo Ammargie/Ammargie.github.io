@@ -230,22 +230,17 @@
     })();
     // merge fragments that sit on the same printed row so one mark = one line
     hotLines = (function (arr) {
-      var rows = {};
-      arr.forEach(function (l) {
-        var k = Math.round((l.y + (l.h || 8) / 2) / 3);
-        (rows[k] = rows[k] || []).push(l);
-      });
+      var ls = arr.slice().sort(function (p, q) { return (p.y - q.y) || (p.x - q.x); });
       var out = [];
-      Object.keys(rows).forEach(function (k) {
-        var ls = rows[k].sort(function (p, q) { return p.x - q.x; });
-        var curL = null;
-        ls.forEach(function (l) {
-          if (curL && (l.x - (curL.x + curL.w)) < 8) {
-            curL.w = Math.max(curL.x + curL.w, l.x + l.w) - curL.x;
-            curL.h = Math.max(curL.h || 0, l.h || 0);
-            curL.t = (curL.t || '') + ' ' + (l.t || '');
-          } else { curL = { x: l.x, y: l.y, w: l.w, h: l.h, t: l.t }; out.push(curL); }
-        });
+      ls.forEach(function (l) {
+        var h = l.h || 2;
+        var cur = out[out.length - 1];
+        if (cur && Math.abs((l.y + h / 2) - (cur.y + cur.h / 2)) < h * 0.45 && l.x >= cur.x - 1 && l.x <= cur.x + cur.w + 2.5) {
+          cur.w = Math.max(cur.x + cur.w, l.x + l.w) - cur.x;
+          cur.h = Math.max(cur.h, h);
+          return;
+        }
+        out.push({ x: l.x, y: l.y, w: l.w, h: h, t: l.t });
       });
       return out;
     })(hotLines);
