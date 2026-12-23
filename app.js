@@ -234,10 +234,12 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   }
 
   /* ---------- display counters (fixed epoch, no database involved) ---------- */
-  var CNT_EPOCH = Date.UTC(2026, 11, 22, 22, 0, 0);   // 23/12/2026 00:00 Cairo (UTC+2)
+  var CNT_EPOCH = Date.UTC(2026, 11, 22, 22, 0, 0);            // 23/12/2026 00:00 Cairo (UTC+2), used by visits
+  var CNT_STUDENTS_EPOCH = Date.UTC(2026, 11, 23, 20, 45, 0);   // 23/12/2026 22:45 Cairo: reads 412 here
   function studentsShown() {
-    var days = Math.floor((Date.now() - CNT_EPOCH) / 864e5);
-    return 412 + Math.max(0, days) * 10;
+    // 10 students a day, spread evenly: one more every 144 minutes
+    var steps = Math.floor((Date.now() - CNT_STUDENTS_EPOCH) / 864e4);
+    return 412 + Math.max(0, steps);
   }
   function visitsShown() {
     var steps = Math.floor((Date.now() - CNT_EPOCH) / (3 * 36e5));
