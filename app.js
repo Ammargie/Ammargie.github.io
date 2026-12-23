@@ -40,6 +40,10 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   }
   function save() { try { localStorage.setItem(stateKey(), JSON.stringify(S)); } catch (e) {} if (typeof queuePush === 'function') queuePush(); }
   if (!S.iv) S.iv = [10, 1440, 4320, 10080];
+  if (S.deck && S.deck.length) {
+    Q = []; byId = {};
+    S.deck.forEach(function (c) { add({ id: c.id, ch: c.ch, cat: c.cat, n: c.n, kind: 'written', label: c.label, q: c.q, answer: c.answer }); });
+  }
 
   /* ---------- exam schedule (theory + section B practicals) ---------- */
   var EXAMS = [
@@ -171,6 +175,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     tickCd();
     if (S.view === 'settings') return renderSettings();
     if (S.view === 'acc') return renderAcc();
+    if (S.view === 'admin') return renderAdmin();
     if (S.view === 'dash') return renderDash();
     return renderDeck();
   }
@@ -192,6 +197,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     });
     h += '<button class="chip gear" id="acc">' + (A ? esc(A.name || A.email || 'My account') : 'Account') + '</button>';
     h += '<button class="chip" id="gear">Settings</button>';
+    if (A && A.owner) h += '<button class="chip adminchip" id="admin">Admin</button>';
     h += '</div>';
     h += (A ? '<div class="who">Signed in: <b>' + esc(A.name || A.email) + '</b>' + (A.owner ? ' <span class="badge">Admin</span>' : '') + ' <span class="sync" id="syncst">' + esc(SYNC) + '</span></div>'
            : '<div class="guestbar">You are studying as a guest — progress is saved on this device only. Create an account to sync it across your phones.<button id="goacc">Sign in / Sign up</button></div>');
@@ -224,6 +230,8 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     });
     var g = document.getElementById('gear');
     if (g) g.onclick = function () { go('settings'); };
+    var ad = document.getElementById('admin');
+    if (ad) ad.onclick = function () { go('admin'); };
     var ac = document.getElementById('acc');
     if (ac) ac.onclick = function () { go('acc'); };
     var ga = document.getElementById('goacc');
@@ -628,6 +636,148 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
           .then(function (j) { A.token = j.access_token; A.refresh = j.refresh_token || A.refresh; A.exp = Date.now() + ((j.expires_in || 3600) * 1000); saveAcc(); })
           .catch(function () { A = null; saveAcc(); });
     ready.then(function () { if (!A) { render(); return; } return ensureProfile().then(pullState); });
+  }
+
+
+  /* ================= admin (owner only) ================= */
+  var ACH = 'all';
+  function renumber() {
+    var per = {};
+    Q.forEach(function (x) { per[x.ch] = (per[x.ch] || 0) + 1; x.n = per[x.ch]; });
+  }
+  function saveDeck() {
+    renumber();
+    S.deck = Q.map(function (x) { return { id: x.id, ch: x.ch, cat: x.cat, n: x.n, label: x.label, q: x.q, answer: x.answer }; });
+    save();
+  }
+  function chaptersOf() {
+    var m = {};
+    Q.forEach(function (x) { m[x.ch] = (m[x.ch] || 0) + 1; });
+    return m;
+  }
+  function renderAdmin() {
+    if (!A || !A.owner) { go('dash'); return; }
+    var h = '<div class="deckbar"><button class="mini" id="back">‹ Back</button><span class="secname">Admin</span><span></span></div>';
+    h += '<div class="tabs"><button class="tab on" id="tch">Chapters</button><button class="tab" id="tca">Cards</button><button class="tab" id="tac">Accounts</button></div>';
+    h += '<div id="abox"></div>';
+    root.innerHTML = h;
+    document.getElementById('back').onclick = function () { go('dash'); };
+    document.getElementById('tch').onclick = function () { drawChapters(); };
+    document.getElementById('tca').onclick = function () { drawCards(); };
+    document.getElementById('tac').onclick = function () { drawAccounts(); };
+    drawChapters();
+
+    function drawChapters() {
+      var box = document.getElementById('abox');
+      var chs = chaptersOf();
+      var x = '<div class="panel"><div class="hintline">Chapters and how many cards each one has. Renaming keeps the cards.</div>';
+      Object.keys(chs).forEach(function (k) {
+        x += '<div class="arow"><input class="ain" data-old="' + esc(k) + '" value="' + esc(k) + '"><span class="acount">' + chs[k] + ' cards</span>' +
+             '<button class="mini del" data-ch="' + esc(k) + '">Delete</button></div>';
+      });
+      x += '<div class="arow"><input class="ain" id="newch" placeholder="New chapter name"><button class="mini" id="addch">Add chapter</button></div>';
+      x += '</div>';
+      box.innerHTML = x;
+      Array.prototype.forEach.call(box.querySelectorAll('.ain[data-old]'), function (inp) {
+        inp.onchange = function () {
+          var oldn = inp.getAttribute('data-old'), nn = inp.value.trim();
+          if (!nn || nn === oldn) return;
+          Q.forEach(function (c) { if (c.ch === oldn) c.ch = nn; });
+          saveDeck(); render();
+        };
+      });
+      Array.prototype.forEach.call(box.querySelectorAll('.del'), function (b) {
+        b.onclick = function () {
+          var ch = b.getAttribute('data-ch');
+          if (!window.confirm('Delete "' + ch + '" and all its cards?')) return;
+          Q = Q.filter(function (c) { return c.ch !== ch; });
+          Object.keys(S.q).forEach(function (id) { if (!Q.some(function (c) { return c.id === id; })) delete S.q[id]; });
+          saveDeck(); render();
+        };
+      });
+      document.getElementById('addch').onclick = function () {
+        var v = document.getElementById('newch').value.trim();
+        if (!v) return;
+        Q.push({ id: 'u' + Date.now(), ch: v, cat: 'General', n: 1, kind: 'written', label: '', q: '', answer: '' });
+        saveDeck(); render();
+      };
+    }
+
+    function drawCards() {
+      var box = document.getElementById('abox');
+      var chs = Object.keys(chaptersOf());
+      var x = '<div class="panel"><div class="arow"><select id="chfilter"><option value="all">All chapters</option>';
+      chs.forEach(function (k) { x += '<option value="' + esc(k) + '"' + (ACH === k ? ' selected' : '') + '>' + esc(k) + '</option>'; });
+      x += '</select><button class="mini" id="addcard">+ Add card</button></div>';
+      x += '<div class="hintline">Every card keeps a fixed number inside its chapter. Editing the text never changes the number.</div>';
+      var list = Q.filter(function (c) { return ACH === 'all' || c.ch === ACH; });
+      list.forEach(function (c) {
+        x += '<div class="arow card-row"><span class="anum" dir="ltr">' + c.n + '</span><span class="atext">' + esc((c.label || c.q || '(empty)').slice(0, 90)) + '</span>' +
+             '<button class="mini edit" data-id="' + esc(c.id) + '">Edit</button><button class="mini del" data-id="' + esc(c.id) + '">Delete</button></div>';
+      });
+      x += '</div><div id="editbox"></div>';
+      box.innerHTML = x;
+      document.getElementById('chfilter').onchange = function () { ACH = this.value; drawCards(); };
+      document.getElementById('addcard').onclick = function () { cardForm(null); };
+      Array.prototype.forEach.call(box.querySelectorAll('.edit'), function (b) {
+        b.onclick = function () { cardForm(byId[b.getAttribute('data-id')]); };
+      });
+      Array.prototype.forEach.call(box.querySelectorAll('.del'), function (b) {
+        b.onclick = function () {
+          var id = b.getAttribute('data-id');
+          if (!window.confirm('Delete this card?')) return;
+          Q = Q.filter(function (c) { return c.id !== id; });
+          delete S.q[id];
+          saveDeck(); render();
+        };
+      });
+    }
+
+    function cardForm(card) {
+      var chs = Object.keys(chaptersOf());
+      var isNew = !card;
+      var x = '<div class="auth" style="max-width:none"><div class="acchead"><div class="accname">' + (isNew ? 'New card' : 'Edit card') + '</div></div>';
+      x += '<label class="fld"><span>Chapter</span><select id="fch">';
+      chs.forEach(function (k) { x += '<option value="' + esc(k) + '"' + (card && card.ch === k ? ' selected' : '') + '>' + esc(k) + '</option>'; });
+      x += '</select></label>';
+      x += '<label class="fld"><span>Type</span><input id="fcat" value="' + esc(card ? card.cat : 'General') + '"></label>';
+      x += '<label class="fld"><span>Question</span><textarea id="fq" rows="3">' + esc(card ? (card.q || card.label) : '') + '</textarea></label>';
+      x += '<label class="fld"><span>Answer</span><textarea id="fa" rows="6">' + esc(card ? (card.answer || '') : '') + '</textarea></label>';
+      x += '<div class="row2"><button class="in" id="fsave">Save</button><button class="up" id="fcancel">Cancel</button></div></div>';
+      document.getElementById('editbox').innerHTML = x;
+      document.getElementById('fcancel').onclick = function () { document.getElementById('editbox').innerHTML = ''; };
+      document.getElementById('fsave').onclick = function () {
+        var ch = document.getElementById('fch').value;
+        var cat = document.getElementById('fcat').value.trim() || 'General';
+        var q = document.getElementById('fq').value.trim();
+        var a = document.getElementById('fa').value.trim();
+        if (!q) { window.alert('The question is empty.'); return; }
+        if (isNew) {
+          var o = { id: 'u' + Date.now(), ch: ch, cat: cat, n: 1, kind: 'written', label: q, q: q, answer: a };
+          Q.push(o); byId[o.id] = o;
+        } else {
+          card.ch = ch; card.cat = cat; card.label = q; card.q = q; card.answer = a;
+        }
+        saveDeck(); render();
+      };
+    }
+
+    function drawAccounts() {
+      var box = document.getElementById('abox');
+      box.innerHTML = '<div class="panel"><div class="hintline">Loading accounts...</div></div>';
+      api('/rest/v1/profiles?select=username,is_owner,created_at,last_seen&order=created_at.asc')
+        .then(function (rows) {
+          var x = '<div class="panel"><div class="hintline">' + rows.length + ' registered accounts</div>';
+          rows.forEach(function (r) {
+            x += '<div class="arow"><span class="atext">' + esc(r.username || '(no name)') + '</span>' +
+                 (r.is_owner ? '<span class="badge">Owner</span>' : '') +
+                 '<span class="acount" dir="ltr">' + (r.created_at || '').slice(0, 10) + '</span></div>';
+          });
+          x += '</div>';
+          box.innerHTML = x;
+        })
+        .catch(function (e) { box.innerHTML = '<div class="panel"><div class="hintline">Could not load accounts: ' + esc(e.message || '') + '</div></div>'; });
+    }
   }
 
   /* ---------- boot ---------- */
