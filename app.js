@@ -36,9 +36,12 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
         if (o && o.q) return o;
       }
     } catch (e) {}
-    return { q: {}, view: 'dash', filter: null, cursor: {}, exam: null, log: [] };
+    return { q: {}, view: 'dash', filter: null, cursor: {}, exam: null, log: [], iv: [10, 1440, 4320, 10080], ch: 'all' };
   }
   function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+  if (!S.iv) S.iv = [10, 1440, 4320, 10080];
+  if (!S.ch) S.ch = 'all';
+  function ivMs(i) { return (S.iv[i] || 10) * 60e3; }
   function st(id) { return S.q[id] || (S.q[id] = { s: null, due: 0, iv: 0, reps: 0, hist: [] }); }
 
   function record(id, action) {
@@ -48,11 +51,11 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     r.reps = (r.reps || 0) + 1;
     r.hist = (r.hist || []).concat([{ a: action, t: now }]).slice(-40);
     if (action === 'know') {
-      r.iv = Math.min((r.iv || 0) + 1, IV.length - 1);
-      r.due = now + IV[r.iv];
+      r.iv = Math.min((r.iv || 0) + 1, S.iv.length - 1);
+      r.due = now + ivMs(r.iv);
     } else if (action === 'forgot') {
       r.iv = 0;
-      r.due = now + IV[0];
+      r.due = now + ivMs(0);
     } else { // skip
       r.due = 0;
     }
@@ -72,12 +75,14 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       return r.s !== 'know' || (r.due && r.due <= now);
     });
   }
+  function inCh(x) { return S.ch === 'all' || x.ch === S.ch; }
   function listOf(kind) {
-    if (kind === 'due') return dueList();
-    if (kind === 'forgot') return Q.filter(function (x) { return statusOf(x.id) === 'forgot'; });
-    if (kind === 'skipped') return Q.filter(function (x) { return statusOf(x.id) === 'skip'; });
-    if (kind === 'random') return shuffle(Q.slice());
-    return Q.slice();
+    var base = function (arr) { return arr.filter(inCh); };
+    if (kind === 'due') return base(dueList());
+    if (kind === 'forgot') return base(Q.filter(function (x) { return statusOf(x.id) === 'forgot'; }));
+    if (kind === 'skipped') return base(Q.filter(function (x) { return statusOf(x.id) === 'skip'; }));
+    if (kind === 'random') return shuffle(base(Q.slice()));
+    return base(Q.slice());
   }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
@@ -129,6 +134,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   function go(view, filter) { S.view = view; if (filter !== undefined) S.filter = filter; save(); render(); }
 
   function render() {
+    if (S.view === 'settings') return renderSettings();
     if (S.view === 'dash') return renderDash();
     return renderDeck();
   }
@@ -143,6 +149,13 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       if (statusOf(x.id) === 'know') chapters[x.ch].know++;
     });
     var h = '';
+    h += '<div class="chips">';
+    h += '<button class="chip' + (S.ch === 'all' ? ' on' : '') + '" data-ch="all">كل الشباتر</button>';
+    Object.keys(chapters).forEach(function (k) {
+      h += '<button class="chip' + (S.ch === k ? ' on' : '') + '" data-ch="' + esc(k) + '">' + esc(k) + '</button>';
+    });
+    h += '<button class="chip gear" id="gear">الإعدادات</button>';
+    h += '</div>';
     h += '<div class="stats">';
     h += stat('الكل', c.total, '');
     h += stat('عرفتها', c.know, 'green');
@@ -167,6 +180,11 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     h += tile('All Questions', 'all', c.total + ' كارت');
     h += '</div>';
     root.innerHTML = h;
+    Array.prototype.forEach.call(root.querySelectorAll('[data-ch]'), function (b) {
+      b.onclick = function () { S.ch = b.getAttribute('data-ch'); save(); render(); };
+    });
+    var g = document.getElementById('gear');
+    if (g) g.onclick = function () { go('settings'); };
     Array.prototype.forEach.call(root.querySelectorAll('[data-sec]'), function (b) {
       b.onclick = function () {
         var sec = b.getAttribute('data-sec');
@@ -178,6 +196,27 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   }
   function stat(l, v, cls) { return '<div class="st ' + cls + '"><div class="v" dir="ltr">' + v + '</div><div class="l">' + l + '</div></div>'; }
   function tile(t, sec, sub) { return '<button class="tile" data-sec="' + sec + '"><span class="tt">' + t + '</span><span class="ts">' + sub + '</span></button>'; }
+
+  function renderSettings() {
+    var labels = ['أول مراجعة بعد ما أنساها (دقايق)', 'بعد أول تذكّر (دقايق)', 'بعد تاني تذكّر (دقايق)', 'بعد تالت تذكّر (دقايق)'];
+    var h = '<div class="deckbar"><button class="mini" id="back">‹ رجوع</button><span class="secname">إعدادات المراجعة</span><span></span></div>';
+    h += '<div class="panel">';
+    for (var i = 0; i < 4; i++) {
+      h += '<label class="fld"><span>' + labels[i] + '</span><input type="number" min="1" step="1" dir="ltr" id="iv' + i + '" value="' + (S.iv[i] || 10) + '"></label>';
+    }
+    h += '<div class="hintline">مثال: 10 دقايق → 1440 (يوم) → 4320 (3 أيام) → 10080 (أسبوع).</div>';
+    h += '<button class="btn primary" id="sav">حفظ</button>';
+    h += '</div>';
+    root.innerHTML = h;
+    document.getElementById('back').onclick = function () { go('dash'); };
+    document.getElementById('sav').onclick = function () {
+      for (var k = 0; k < 4; k++) {
+        var v = parseInt(document.getElementById('iv' + k).value, 10);
+        if (v && v > 0) S.iv[k] = v;
+      }
+      save(); go('dash');
+    };
+  }
 
   function queue() {
     var f = S.filter || 'all';
