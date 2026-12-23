@@ -85,7 +85,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
-  function inCh(x) { return S.ch === 'all' || x.ch === S.ch; }
+  function inCh(x) { return !S.ch || S.ch === 'all' || x.ch === S.ch; }
   function counts() {
     var k = 0, f = 0, s = 0, d = 0, now = Date.now();
     Q.forEach(function (x) {
@@ -366,5 +366,5 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     root = document.getElementById('app');
     render();
   });
-  window.SD = { state: function () { return S; }, counts: counts, reset: function () { S = { q: {}, view: 'dash', filter: null, cursor: {}, exam: null, log: [] }; save(); render(); } };
+  window.SD = { state: function () { return S; }, counts: counts, reset: function () { S = { q: {}, view: 'dash', filter: null, cursor: {}, exam: null, log: [], iv: [10, 1440, 4320, 10080], ch: 'all' }; save(); render(); } };
 })();
