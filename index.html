@@ -41,9 +41,22 @@
       <a class="dlbtn" href="books/imn197-with-answers%20(2).pdf" download="IMN-197-With-answers.pdf">IMN 197 — With answers<span>PDF</span></a>
       <a class="dlbtn" href="books/imn197-without-answers%20(2).pdf" download="IMN-197-Without-answers.pdf">IMN 197 — Without answers<span>PDF</span></a>
     </div>
+    <div class="dlsub">Practice</div>
+    <div class="dlrow">
+      <a class="dlbtn" href="#imn">اختبر نفسك — امتحان 197<span>EXAM</span></a>
+    </div>
   </div>
 </div>
+<script src="imn311.js"></script>
 <script src="app.js?v=sd33"></script>
+<script>
+setTimeout(function () {
+  var a = document.getElementById('app');
+  if (a && !a.children.length) {
+    a.innerHTML = '<div class="done"><div class="big">StudyDeck could not load</div><p>Check your connection, then reload.</p><button class="btn ghost" onclick="location.reload()">Reload</button></div>';
+  }
+}, 6000);
+</script>
 <script>
 if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {}); }); }
 </script>
