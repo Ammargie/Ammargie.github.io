@@ -213,7 +213,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   function render() {
     try {
       tickCd();
-      try { document.title = S.view === 'imn' ? 'اختبر نفسك — امتحان 197' : 'StudyDeck — Immunity 311'; } catch (et) {}
+      try { document.title = S.view === 'imn' ? 'Test yourself — Exam 197' : 'StudyDeck — Immunity 311'; } catch (et) {}
       if (S.view === 'settings') return renderSettings();
       if (S.view === 'acc') return renderAcc();
       if (S.view === 'admin') return renderAdmin();
@@ -281,11 +281,11 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     h += tile('Previous years — IMN 311', 'imn', 'Exam 197 · ' + ((window.IMN && window.IMN.mcq) ? window.IMN.mcq.length : 18) + ' MCQs');
     h += '</div>';
     h += '<div class="dz">' +
-      '<button class="dzbtn" id="reset">إعادة التقدم</button>' +
+      '<button class="dzbtn" id="reset">Reset progress</button>' +
       '<div class="dzn">Clears every card state, the review log and the exam answers — on this device and in your account.</div>' +
       '<div class="dzc" id="dzc" hidden>' +
-        '<div class="dzq">متأكد إنك عايز تعيد من الأول؟</div>' +
-        '<div class="dzrow"><button class="dzno" id="dzno">إلغاء</button><button class="dzyes" id="dzyes">تأكيد</button></div>' +
+        '<div class="dzq">Are you sure you want to start over?</div>' +
+        '<div class="dzrow"><button class="dzno" id="dzno">Cancel</button><button class="dzyes" id="dzyes">Confirm</button></div>' +
       '</div>' +
     '</div>';
     root.innerHTML = h;
@@ -1030,7 +1030,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     function flush() { if (run.length) { out += '<div class="iatx" dir="auto">' + run.join('\n') + '</div>'; run = []; } }
     for (var i = 0; i < lines.length; i++) {
       var L = lines[i];
-      if (/^\s*(ليه|سبب)\s*:/.test(L)) { flush(); out += '<div class="whybox" dir="rtl">' + ih(L.replace(/^\s+/, '')) + '</div>'; }
+      if (/^\s*(Why|Reason)\s*:/i.test(L)) { flush(); out += '<div class="whybox" dir="auto">' + ih(L.replace(/^\s+/, '')) + '</div>'; }
       else if (!L.trim()) flush();
       else run.push(ih(L));
     }
@@ -1068,7 +1068,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     var m = imnState(), mc = IM.mcq || [], wr = IM.written || [], pr = IM.practical || [];
     var started = Object.keys(m.ans || {}).length, sc = imnScore();
     var h = '<div class="deckbar"><button class="mini" id="back">‹ Back</button><span class="secname">Previous years</span><span class="qno" dir="ltr">' + mc.length + ' MCQ</span></div>';
-    h += '<div class="ihero"><div class="ih1">اختبر نفسك — امتحان 197</div><div class="ih2">IMN 311 · the questions that came in the exam, with the answer and why.</div></div>';
+    h += '<div class="ihero"><div class="ih1">Test yourself — Exam 197</div><div class="ih2">IMN 311 · the questions that came in the exam, with the answer and why.</div></div>';
     h += '<button class="itile" data-imn="mcq"><span class="it1">MCQs</span><span class="it2">' + mc.length + ' questions · pick one answer each, get scored at the end' + (started ? ' · ' + started + ' answered, ' + sc.right + ' right so far' : '') + '</span></button>';
     h += '<button class="itile" data-imn="written"><span class="it1">End of year — written</span><span class="it2">' + wr.length + ' questions · Mention, Explain why, Case</span></button>';
     h += '<button class="itile" data-imn="practical"><span class="it1">Practical stations</span><span class="it2">' + pr.length + ' stations · the station photo, then show the answer</span></button>';
