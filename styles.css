@@ -183,3 +183,11 @@ select{background:#f4f8fc;border:1px solid #cfe1f2;color:#12406e;border-radius:9
 .auth textarea{width:100%;background:#f4f8fc;border:1px solid #cfe1f2;color:#12406e;border-radius:12px;padding:10px;font-family:inherit;font-size:14px;box-sizing:border-box}
 .auth .fld{display:block}
 .auth .fld span{display:block;margin-bottom:5px;font-size:12px;color:#5b6b7f}
+
+.examrow{display:flex;gap:10px;justify-content:center;margin:10px 0 2px}
+.exbtn{flex:1;border:0;border-radius:12px;padding:13px;font-family:inherit;font-weight:800;font-size:14px}
+.exbtn.got{background:#1f8a4c;color:#fff}
+.exbtn.miss{background:#c8372d;color:#fff}
+.examhide{font-size:14px;color:#5b6b7f;font-weight:700;text-align:center}
+.forgot{margin-top:8px;text-align:center}
+.linkbtn{background:none;border:0;color:#1f6fb2;font-family:inherit;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer}
