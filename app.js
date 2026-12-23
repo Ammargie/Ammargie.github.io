@@ -206,13 +206,36 @@
         return o2.b.x >= pmeta.x0 - 1 && o2.b.x < pmeta.x1 + 1;
       });
     }
-    var hs = allHot.map(function (o2, i) {
+    // yellow marks sit exactly on question LINES (from the OCR line boxes of this page)
+    var hotLines = (function () {
+      var pk = (s.pageImg || '').replace(/^pages\/(\w+)\/p(\d+)\.webp$/, '$1/p$2');
+      var arr = ((window.HOT || {})[pk] || []).slice();
+      if (pmeta) arr = arr.filter(function (l) { return l.x >= pmeta.x0 - 0.5 && l.x < pmeta.x1 + 0.5; });
+      var ys2 = (s.hotspots || []).map(function (b6) { return [b6.y, b6.y + b6.h]; });
+      if (ys2.length) {
+        var y0h = Math.min.apply(null, ys2.map(function (v) { return v[0]; })) - 1.5;
+        var y1h = Math.max.apply(null, ys2.map(function (v) { return v[1]; })) + 1.5;
+        arr = arr.filter(function (l) { return (l.y + l.h) > y0h && l.y < y1h; });
+      }
+      var ttl2 = String(s.title || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
+      arr = arr.filter(function (l) {
+        var t = String(l.t || '').trim();
+        if (t.length < 3) return false;
+        var tl = t.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
+        if (ttl2 && (tl === ttl2 || ttl2.indexOf(tl) === 0 || tl.indexOf(ttl2) === 0)) return false;   // topic heading
+        if (t.length <= 40 && /^[A-Z0-9 ()\-–:&.,'\/]+$/.test(t)) return false;                        // table labels / caps headings
+        return true;
+      });
+      return arr;
+    })();
+    var markSrc = hotLines.length ? hotLines.map(function (l) { return { b: l, s: s }; }) : allHot;
+    var hs = markSrc.map(function (o2, i) {
       var b = o2.b, m = pmeta;
       var left = m ? ((b.x - m.x0) / (m.x1 - m.x0) * 100) : b.x;
       var top = m ? ((b.y - m.y0) / (m.y1 - m.y0) * 100) : b.y;
       var wid = m ? (b.w / (m.x1 - m.x0) * 100) : b.w;
       var hei = m ? (b.h / (m.y1 - m.y0) * 100) : b.h;
-      return '<button class="hot" style="left:calc(' + left + '% - 10px);top:calc(' + top + '% - 13px);width:calc(' + wid + '% + 20px);height:max(30px,calc(' + hei + '% + 26px))" data-hot="' + i + '" aria-label="سؤال"></button>';
+      return '<button class="hot" style="left:' + left + '%;top:' + top + '%;width:' + wid + '%;height:' + hei + '%" data-hot="' + i + '" aria-label="سؤال"></button>';
     }).join('');
     // hide mode: one block covering the whole topic, heading band left readable
     var showMasks = !!S.maskAll;
