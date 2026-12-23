@@ -556,9 +556,10 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
         var sd = d.studydeck || (d.q && typeof d.q === 'object' ? { q: d.q, iv: d.iv, log: d.log, examTimes: d.examTimes, deck: d.deck } : null);
         if (sd && sd.q && Object.keys(sd.q).length) {
           adopt(sd);
-          lastPush = JSON.stringify(cloudPayload());
           try { localStorage.setItem(stateKey(), JSON.stringify(S)); } catch (e) {}
         }
+        // whatever we just read is the baseline: nothing is written until the user changes something
+        lastPush = JSON.stringify(cloudPayload());
         SYNC = 'Synced';
         render();
       })
