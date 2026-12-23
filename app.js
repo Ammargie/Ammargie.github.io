@@ -142,6 +142,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   function go(view, filter) { S.view = view; if (filter !== undefined) S.filter = filter; save(); render(); }
 
   function render() {
+    tickCd();
     if (S.view === 'settings') return renderSettings();
     if (S.view === 'dash') return renderDash();
     return renderDeck();
@@ -213,6 +214,8 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       h += '<label class="fld"><span>' + labels[i] + '</span><input type="number" min="1" step="1" dir="ltr" id="iv' + i + '" value="' + (S.iv[i] || 10) + '"></label>';
     }
     h += '<div class="hintline">مثال: 10 دقايق → 1440 (يوم) → 4320 (3 أيام) → 10080 (أسبوع).</div>';
+    var ex = S.examAt ? new Date(S.examAt - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+    h += '<label class="fld"><span>موعد الامتحان (العداد)</span><input type="datetime-local" id="examat" value="' + ex + '"></label>';
     h += '<button class="btn primary" id="sav">حفظ</button>';
     h += '</div>';
     root.innerHTML = h;
@@ -222,6 +225,8 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
         var v = parseInt(document.getElementById('iv' + k).value, 10);
         if (v && v > 0) S.iv[k] = v;
       }
+      var exv = document.getElementById('examat').value;
+      S.examAt = exv ? new Date(exv).getTime() : null;
       save(); go('dash');
     };
   }
@@ -319,6 +324,36 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     var b2 = document.getElementById('back'); if (b2) b2.onclick = function () { go('dash'); };
   }
 
+  function doFlip(card) {
+    if (card.dataset.busy) return;
+    card.dataset.busy = '1';
+    card.classList.add('flip-out');
+    setTimeout(function () {
+      card.classList.remove('flip-out');
+      card.classList.toggle('flipped');
+      card.classList.add('flip-in');
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          card.classList.remove('flip-in');
+          delete card.dataset.busy;
+        });
+      });
+    }, 150);
+  }
+
+  /* ---------- exam countdown ---------- */
+  function tickCd() {
+    var el = document.getElementById('cd');
+    if (!el) return;
+    if (!S.examAt) { el.hidden = true; return; }
+    var ms = S.examAt - Date.now();
+    if (ms <= 0) { el.hidden = false; el.innerHTML = '<span class="big">وصل الامتحان — بالتوفيق يا دكتور</span>'; return; }
+    var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    el.hidden = false;
+    el.innerHTML = 'باقي على الامتحان <span class="big">' + d + ' يوم</span> و <span class="big">' + h + ' ساعة</span>' + (d ? '' : ' و ' + m + ' دقيقة');
+  }
+  setInterval(tickCd, 30000);
+
   /* ---------- card: flip + swipe ---------- */
   function bindCard(item, list) {
     var card = elCard, startX = 0, startY = 0, dx = 0, dragging = false, moved = false;
@@ -360,7 +395,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       card.classList.remove('sw-right', 'sw-left');
       card.style.setProperty('--tint', 0);
       setTimeout(function () { card.style.transition = ''; }, 240);
-      if (!moved && !S.exam) card.classList.toggle('flipped');
+      if (!moved && !S.exam) doFlip(card);
     }
     card.addEventListener('pointerup', end);
     card.addEventListener('pointercancel', end);
