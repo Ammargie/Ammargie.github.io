@@ -474,6 +474,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   var A = loadAcc();
   var SYNC = 'Ready';
   var pushTimer = null;
+  var lastPush = null;
 
   function loadAcc() { try { var r = localStorage.getItem(SESS); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
   function saveAcc() { try { if (A) localStorage.setItem(SESS, JSON.stringify(A)); else localStorage.removeItem(SESS); } catch (e) {} }
@@ -532,42 +533,69 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     return { q: S.q, iv: S.iv, log: S.log, ch: S.ch, examTimes: S.examTimes || {}, deck: S.deck || [] };
   }
 
+  /* StudyDeck keeps its progress under data.studydeck and never touches the other
+     keys in the row, so data written by the older site stays intact. */
+  function adopt(sd) {
+    if (!sd) return;
+    if (sd.q) S.q = sd.q;
+    if (sd.iv) S.iv = sd.iv;
+    if (sd.log) S.log = sd.log;
+    if (sd.examTimes) S.examTimes = sd.examTimes;
+    if (sd.deck && sd.deck.length) {
+      S.deck = sd.deck; Q = []; byId = {};
+      S.deck.forEach(function (c) { add({ id: c.id, ch: c.ch, cat: c.cat, n: c.n, kind: 'written', label: c.label, q: c.q, answer: c.answer }); });
+    }
+  }
+
   function pullState() {
     if (!A) return Promise.resolve();
     SYNC = 'Syncing...';
     return api('/rest/v1/study_state?select=data&user_id=eq.' + A.uid)
       .then(function (rows) {
-        var d = rows && rows[0] && rows[0].data;
-        var has = d && d.q && Object.keys(d.q).length;
-        if (has) {
-          S.q = d.q; S.iv = d.iv || S.iv; S.log = d.log || []; S.examTimes = d.examTimes || {};
-          if (d.deck && d.deck.length) { S.deck = d.deck; Q = []; byId = {}; S.deck.forEach(function (c) { add({ id: c.id, ch: c.ch, cat: c.cat, n: c.n, kind: 'written', label: c.label, q: c.q, answer: c.answer }); }); }
-          SYNC = 'Synced';
-          try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
-          render();
-        } else {
-          SYNC = 'Synced';
-          return pushNow();
+        var d = (rows && rows[0] && rows[0].data) || {};
+        var sd = d.studydeck || (d.q && typeof d.q === 'object' ? { q: d.q, iv: d.iv, log: d.log, examTimes: d.examTimes, deck: d.deck } : null);
+        if (sd && sd.q && Object.keys(sd.q).length) {
+          adopt(sd);
+          lastPush = JSON.stringify(cloudPayload());
+          try { localStorage.setItem(stateKey(), JSON.stringify(S)); } catch (e) {}
         }
+        SYNC = 'Synced';
+        render();
       })
-      .catch(function (e) { SYNC = 'Sync paused'; render(); });
+      .catch(function () { SYNC = 'Sync paused'; render(); });
   }
 
   function pushNow() {
     if (!A) return Promise.resolve();
+    var payload = cloudPayload();
     SYNC = 'Syncing...';
-    return api('/rest/v1/study_state', {
-      method: 'POST',
-      prefer: 'resolution=merge-duplicates,return=minimal',
-      body: { user_id: A.uid, data: cloudPayload(), updated_at: new Date().toISOString() }
-    }).then(function () { SYNC = 'Synced'; var e = document.getElementById('syncst'); if (e) e.textContent = SYNC; })
-      .catch(function (e) { SYNC = 'Sync paused'; var s = document.getElementById('syncst'); if (s) s.textContent = SYNC; });
+    return api('/rest/v1/study_state?select=data&user_id=eq.' + A.uid)
+      .then(function (rows) {
+        var cur = (rows && rows[0] && rows[0].data && typeof rows[0].data === 'object') ? rows[0].data : {};
+        var merged = {};
+        Object.keys(cur).forEach(function (k) { merged[k] = cur[k]; });
+        merged.studydeck = payload;
+        return api('/rest/v1/study_state', {
+          method: 'POST',
+          prefer: 'resolution=merge-duplicates,return=minimal',
+          body: { user_id: A.uid, data: merged, updated_at: new Date().toISOString() }
+        });
+      })
+      .then(function () {
+        lastPush = JSON.stringify(payload);
+        SYNC = 'Synced';
+        var e = document.getElementById('syncst'); if (e) e.textContent = SYNC;
+      })
+      .catch(function () { SYNC = 'Sync paused'; var s = document.getElementById('syncst'); if (s) s.textContent = SYNC; });
   }
 
   function queuePush() {
     if (!A) return;
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(pushNow, 1200);
+    pushTimer = setTimeout(function () {
+      if (JSON.stringify(cloudPayload()) === lastPush) return;
+      pushNow();
+    }, 1500);
   }
 
   function signIn(email, pass) {
