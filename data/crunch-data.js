@@ -4298,21 +4298,21 @@ window.CRUNCH = {
     "id": "prac-2",
     "cat": "Practical",
     "front": "1. Specificity:",
-    "back": "' Unknown antigen can be identified using a known antibody » Unknown antibody can be identified using a known antigen",
+    "back": "Unknown antigen can be identified using a known antibody\nUnknown antibody can be identified using a known antigen",
     "hy": false
    },
    {
     "id": "prac-3",
     "cat": "Practical",
     "front": "2. Physical State of Antigen:",
-    "back": "Determines the Type of Reaction:\ne Soluble antigens react with their specific antibodies to produce precipitation.\ne Particulate antigens (e.g., bacterial cells) react with their specific antibodies to produce agglutination.\nExample:\n° Antibodies against pneumococcal capsule produce precipitation when reacting with the purified soluble capsular\nantigen (soluble antigen) but produce agglutination when reacting with encapsulated pneumococci (particulate antigen).",
+    "back": "Determines the Type of Reaction:\nSoluble antigens react with their specific antibodies to produce precipitation.\nParticulate antigens (e.g., bacterial cells) react with their specific antibodies to produce agglutination.\nExample:\nAntibodies against pneumococcal capsule produce precipitation when reacting with the purified soluble capsular\nantigen (soluble antigen) but produce agglutination when reacting with encapsulated pneumococci (particulate antigen).",
     "hy": false
    },
    {
     "id": "prac-5",
     "cat": "Practical",
     "front": "Precipitation",
-    "back": "Occurs when a soluble antigen reacts with its specific antibody\nApplications (Agar gel diffusion):\nSoluble antigen & antibody diffuse through agar and form\nvisible precipitates (line or ring) where they meet in optimal\nproportions.\n° Agar gel diffusion can be performed in two ways:\nDouble immunodiffusion\nElek's Test:\nElek's test is an example of double immunodiffusion\nused to demonstrate toxin production by\ncorynebacterium diphtheriae\noA positive test is indicated by the appearance of",
+    "back": "Occurs when a soluble antigen reacts with its specific antibody\nApplications (Agar gel diffusion):\nSoluble antigen & antibody diffuse through agar and form\nvisible precipitates (line or ring) where they meet in optimal\nproportions.\nAgar gel diffusion can be performed in two ways:\nDouble immunodiffusion\nElek's Test:\nElek's test is an example of double immunodiffusion\nused to demonstrate toxin production by\ncorynebacterium diphtheriae\noA positive test is indicated by the appearance of",
     "hy": false
    },
    {
@@ -4326,7 +4326,7 @@ window.CRUNCH = {
     "id": "prac-9",
     "cat": "Practical",
     "front": "Reactions Accompanied by Visible Phenomena",
-    "back": "Passive agglutination converts a precipitation reaction into an\nagglutination reaction by coating a known soluble antigen or\nantibody onto latex particles.\nThis converts soluble reactant into a particulate form, allowing\nthe reaction to be detected as visible agglutination.\nApplications:\n. Passive agglutination can be used to detect either unknown\nantigens or unknown antibodies\n© Detection of Unknown Antigens\n© C-reactive protein (CRP)\n@ Human chorionic gonadotropin (HCG)\n(Pregnancy test)",
+    "back": "Passive agglutination converts a precipitation reaction into an\nagglutination reaction by coating a known soluble antigen or\nantibody onto latex particles.\nThis converts soluble reactant into a particulate form, allowing\nthe reaction to be detected as visible agglutination.\nApplications:\nPassive agglutination can be used to detect either unknown\nantigens or unknown antibodies\nDetection of Unknown Antigens\nC-reactive protein (CRP)\nHuman chorionic gonadotropin (HCG)\n(Pregnancy test)",
     "hy": false
    },
    {
@@ -4347,7 +4347,7 @@ window.CRUNCH = {
     "id": "prac-14",
     "cat": "Practical",
     "front": "2. Serological Tests Using Labelled Reagents:",
-    "back": ". Examples:\nImmunofluorescent Techniques",
+    "back": "Examples:\nImmunofluorescent Techniques",
     "hy": false
    },
    {
@@ -4361,28 +4361,28 @@ window.CRUNCH = {
     "id": "prac-17",
     "cat": "Practical",
     "front": "Direct Coombs' Test",
-    "back": "Detects:\ne Non-agglutinating Abs already attached to patient's RBCs\n. Applications:\n. Haemolytic disease of newborn (erythroblastosis fetalis)\n. Autoimmune haemolytic anaemia\nPrinciple:\n° The patient's RBCs are washed & mixed with anti-human\nglobulin (AHG).\n. If RBCs are coated with Abs, visible agglutination occurs",
+    "back": "Detects:\nNon-agglutinating Abs already attached to patient's RBCs\nApplications:\nHaemolytic disease of newborn (erythroblastosis fetalis)\nAutoimmune haemolytic anaemia\nPrinciple:\nThe patient's RBCs are washed & mixed with anti-human\nglobulin (AHG).\nIf RBCs are coated with Abs, visible agglutination occurs",
     "hy": false
    },
    {
     "id": "prac-18",
     "cat": "Practical",
     "front": "Indirect Coombs' Test",
-    "back": ". Detects:\ne Free (circulating) non-agglutinating antibodies in\npatient's serum.\n+ Applications:\n. Detection of anti-Rh antibodies in Rh-negative mothers\ne Pre-transfusion antibody screening\n. Principle:\n. Patient's serum is incubated with Group O Rh +ve RBCs\nIf anti-Rh antibodies are present, they bind to Rh+ve RBCs\ne After washing, anti-human globulin (AHG) is added.\ne Visible agglutination indicates presence of circulating Abs\nAgglutination",
+    "back": "Detects:\nFree (circulating) non-agglutinating antibodies in\npatient's serum.\nApplications:\nDetection of anti-Rh antibodies in Rh-negative mothers\nPre-transfusion antibody screening\nPrinciple:\nPatient's serum is incubated with Group O Rh +ve RBCs\nIf anti-Rh antibodies are present, they bind to Rh+ve RBCs\nAfter washing, anti-human globulin (AHG) is added.\nVisible agglutination indicates presence of circulating Abs\nAgglutination",
     "hy": false
    },
    {
     "id": "prac-20",
     "cat": "Practical",
     "front": "Flocculation",
-    "back": "Flocculation is an antigen-antibody reaction that occurs when\nthe antigen is present as a small insoluble particulate antigen,\nresulting in the formation of visible aggregates.\n. Applications:\n° The serological diagnosis of syphilis\nVenereal Disease Research Laboratory (VDRL) test\nAslide flocculation test\nThe antigen used is water-insoluble cardiolipin\naA positive reaction is indicated by the appearance of\nmicroscopic aggregates\nRapid Plasma Reagin (RPR) test\n. A modification of the VDRL test.",
+    "back": "Flocculation is an antigen-antibody reaction that occurs when\nthe antigen is present as a small insoluble particulate antigen,\nresulting in the formation of visible aggregates.\nApplications:\nThe serological diagnosis of syphilis\nVenereal Disease Research Laboratory (VDRL) test\nAslide flocculation test\nThe antigen used is water-insoluble cardiolipin\naA positive reaction is indicated by the appearance of\nmicroscopic aggregates\nRapid Plasma Reagin (RPR) test\nA modification of the VDRL test.",
     "hy": false
    },
    {
     "id": "prac-27",
     "cat": "Practical",
     "front": "VDRL",
-    "back": "RPR\nImmunofluorescence uses fluorescent-labelled antibodies to detect antigens or antibodies.\nA positive reaction is visualized as fluorescence using a fluorescence microscope.\n. Two techniques are used:\nDirect Immunofluorescence\nIndirect Immunofluorescence\nDirect Immunofiuorescence\nUsed to detect an unknown antigen using a specific fluorescent-labelled antibody\nIf the antigen is present, the labelled antibody binds directly to it and fluorescence is observed\n. Example: Detection of rabies virus antigen\nIndirect Immunofiuorescence\nUsed to detect unknown antibodies in the patient's serum using a known antigen.",
+    "back": "RPR\nImmunofluorescence uses fluorescent-labelled antibodies to detect antigens or antibodies.\nA positive reaction is visualized as fluorescence using a fluorescence microscope.\nTwo techniques are used:\nDirect Immunofluorescence\nIndirect Immunofluorescence\nDirect Immunofiuorescence\nUsed to detect an unknown antigen using a specific fluorescent-labelled antibody\nIf the antigen is present, the labelled antibody binds directly to it and fluorescence is observed\nExample: Detection of rabies virus antigen\nIndirect Immunofiuorescence\nUsed to detect unknown antibodies in the patient's serum using a known antigen.",
     "hy": false
    },
    {
@@ -4396,7 +4396,7 @@ window.CRUNCH = {
     "id": "prac-32",
     "cat": "Practical",
     "front": "Enzyme-Linked Immunosorbent Assay (ELISA)",
-    "back": "ELISA is a highly sensitive and specific immunological technique used for the detection & quantitation of\nantigens or antibodies.\nln ELISA, an enzyme-labelled antibody (or enzyme-labelled anti-human globulin) is used to detect the\nantigen-antibody reaction.\n. Addition ofa colourless substrate produces a coloured product in the presence of the enzyme.\nThe intensity of the colour is proportional to the amount of antigen or antibody present in the sample\nELISA plate showing positive and\nnegative reactions.\nThe intensity of colour is proportional\nto the concentration of antigen or\nantibody in the sample.\nTwo common ELISA methods are used:",
+    "back": "ELISA is a highly sensitive and specific immunological technique used for the detection & quantitation of\nantigens or antibodies.\nln ELISA, an enzyme-labelled antibody (or enzyme-labelled anti-human globulin) is used to detect the\nantigen-antibody reaction.\nAddition ofa colourless substrate produces a coloured product in the presence of the enzyme.\nThe intensity of the colour is proportional to the amount of antigen or antibody present in the sample\nELISA plate showing positive and\nnegative reactions.\nThe intensity of colour is proportional\nto the concentration of antigen or\nantibody in the sample.\nTwo common ELISA methods are used:",
     "hy": false
    },
    {
@@ -4417,7 +4417,7 @@ window.CRUNCH = {
     "id": "prac-40",
     "cat": "Practical",
     "front": "Western Blot (Immunoblot)",
-    "back": "It is a highly specific immunological technique used to detect specific antibodies against individual proteins.\nItis commonly used to confirm human immunodeficiency virus (HIV) infection in patients who have a\npositive ELISA test.\n. Principle:\n° Viral proteins are immobilized on a membrane.\ne If anti-HIV antibodies are present in the patient's serum, they bind to their corresponding viral proteins.\ne An enzyme-labelled anti-human globulin is then added.\n° Following addition of the substrate, coloured bands appear, indicating the presence of antibodies\nagainst specific HIV proteins\n. Positive Result:\ne Appearance of coloured bands on the membrane\n. Example:",
+    "back": "It is a highly specific immunological technique used to detect specific antibodies against individual proteins.\nItis commonly used to confirm human immunodeficiency virus (HIV) infection in patients who have a\npositive ELISA test.\nPrinciple:\nViral proteins are immobilized on a membrane.\nIf anti-HIV antibodies are present in the patient's serum, they bind to their corresponding viral proteins.\nAn enzyme-labelled anti-human globulin is then added.\nFollowing addition of the substrate, coloured bands appear, indicating the presence of antibodies\nagainst specific HIV proteins\nPositive Result:\nAppearance of coloured bands on the membrane\nExample:",
     "hy": false
    },
    {
@@ -4431,14 +4431,14 @@ window.CRUNCH = {
     "id": "prac-47",
     "cat": "Practical",
     "front": "Slide agglutination",
-    "back": "Qualitative test\n. Used to detect the presence of an\nunknown cellular or particulate\nPurpose/\nuse\nantigen using known antibodies\n. e.g., Serotyping or Blood\ngrouping",
+    "back": "Qualitative test\nUsed to detect the presence of an\nunknown cellular or particulate\nPurpose/\nuse\nantigen using known antibodies\ne.g., Serotyping or Blood\ngrouping",
     "hy": false
    },
    {
     "id": "prac-49",
     "cat": "Practical",
     "front": "diagnosing active infection.",
-    "back": "The Tube Agglutination: is used to measure the level of antibodies to particulate anti-\ngens (serological diagnosis) by testing serial dilutions of the patient's serum.\n+The antibody titer: is the highest serum dilution (lowest concentration) showing a\npositive reaction (agglutination).\nRising Ab Titer is confirmed by testing two serum samples separated by a 7-10 day in-\nterval; a rising antibody titer of four folds or more indicates that the antibody response\nis increasing (active infection).",
+    "back": "The Tube Agglutination: is used to measure the level of antibodies to particulate anti-\ngens (serological diagnosis) by testing serial dilutions of the patient's serum.\nThe antibody titer: is the highest serum dilution (lowest concentration) showing a\npositive reaction (agglutination).\nRising Ab Titer is confirmed by testing two serum samples separated by a 7-10 day in-\nterval; a rising antibody titer of four folds or more indicates that the antibody response\nis increasing (active infection).",
     "hy": false
    },
    {
@@ -4473,14 +4473,14 @@ window.CRUNCH = {
     "id": "prac-58",
     "cat": "Practical",
     "front": "Tube agglutination",
-    "back": "Quantitative test\n+ Used to measure the level of unknown\nantibodies (e.g., Widal test) in serum\nusing known cellular or particulate\nantigen, leading to the determination\nof the antibody titer.\nIMMONITY PRACTICAL",
+    "back": "Quantitative test\nUsed to measure the level of unknown\nantibodies (e.g., Widal test) in serum\nusing known cellular or particulate\nantigen, leading to the determination\nof the antibody titer.\nIMMONITY PRACTICAL",
     "hy": false
    },
    {
     "id": "prac-60",
     "cat": "Practical",
     "front": "their principle and specific use.",
-    "back": "Elek''s Test (Double Immunodiffusion):\n+ This test detects the toxigenicity of C. diphtheriae.\ne Itis a double diffusion precipitation test where soluble antigen reacts with antibody.\nSingle Radial Immunodiffusion (SRID):\n+ The principle is that soluble antigen reacts with antibody.\ne The interpretation is based on the diameter of the precipitation ring, which is\nproportional to the concentration of the antigen (Ag) in the sample.\nIt is used for the quantitation of immunoglobulins.",
+    "back": "Elek''s Test (Double Immunodiffusion):\nThis test detects the toxigenicity of C. diphtheriae.\nItis a double diffusion precipitation test where soluble antigen reacts with antibody.\nSingle Radial Immunodiffusion (SRID):\nThe principle is that soluble antigen reacts with antibody.\nThe interpretation is based on the diameter of the precipitation ring, which is\nproportional to the concentration of the antigen (Ag) in the sample.\nIt is used for the quantitation of immunoglobulins.",
     "hy": false
    },
    {
@@ -4493,7 +4493,7 @@ window.CRUNCH = {
    {
     "id": "prac-63",
     "cat": "Practical",
-    "front": "• Seen by a fluorescence microscope using UV light, where fluorescence → positive",
+    "front": "Seen by a fluorescence microscope using UV light, where fluorescence → positive",
     "back": "reaction.\nDirect IF detects an unknown antigen (Ag) (e.g., in tissue) by adding a labeled known\nantibody. It is used for the detection of unknown antigens, such as viruses,",
     "hy": false
    },
@@ -4508,7 +4508,7 @@ window.CRUNCH = {
     "id": "prac-66",
     "cat": "Practical",
     "front": "of the Indirect ELISA method.",
-    "back": "ELISA (Enzyme-Linked Immunosorbent Assay) is a very sensitive and very specific\ntest used to detect Ag or Ab.\n+ The label used is an enzyme (e.g., alkaline phosphatase), which is conjugated to\nthe Ag or Ab. The enzyme acts on a colourless substrate to produce a colored\nproduct.\n. The color intensity (measured by spectrophotometer) is proportional to the\namount of Ag or Ab, making the test quantitative.\n¢ The overall goal of the Indirect ELISA method is the detection and quantitation of\nunknown antibodies in serum.",
+    "back": "ELISA (Enzyme-Linked Immunosorbent Assay) is a very sensitive and very specific\ntest used to detect Ag or Ab.\nThe label used is an enzyme (e.g., alkaline phosphatase), which is conjugated to\nthe Ag or Ab. The enzyme acts on a colourless substrate to produce a colored\nproduct.\nThe color intensity (measured by spectrophotometer) is proportional to the\namount of Ag or Ab, making the test quantitative.\nThe overall goal of the Indirect ELISA method is the detection and quantitation of\nunknown antibodies in serum.",
     "hy": false
    }
   ]
