@@ -214,26 +214,23 @@
       var hei = m ? (b.h / (m.y1 - m.y0) * 100) : b.h;
       return '<button class="hot" style="left:calc(' + left + '% - 10px);top:calc(' + top + '% - 13px);width:calc(' + wid + '% + 20px);height:max(30px,calc(' + hei + '% + 26px))" data-hot="' + i + '" aria-label="سؤال"></button>';
     }).join('');
-    // hide mode masks whole topics as one block, but never the topic heading
-    var blockSrc = (s.hotspots || []).slice();
-    if (blockSrc.length > 1) {
-      var ttl = String(s.title || '').toLowerCase().slice(0, 10);
-      var headIdx = 0;
-      blockSrc.forEach(function (b3, i3) {
-        var ht = String((b3 && b3.t) || '').toLowerCase();
-        if (ttl && ht && ht.indexOf(ttl.slice(0, 6)) === 0) headIdx = i3;
-      });
-      blockSrc = blockSrc.filter(function (b4, i4) { return i4 !== headIdx; });
-    }
+    // hide mode: one block covering the whole topic, heading band left readable
     var showMasks = !!S.maskAll;
-    var masks = blockSrc.map(function (b, i) {
+    var masks = '';
+    if (showMasks && (s.hotspots || []).length) {
+      var hs2 = s.hotspots.slice().sort(function (p, q) { return p.y - q.y; });
+      var headH = hs2[0].h || 3;
+      var x0b = Math.min.apply(null, hs2.map(function (b5) { return b5.x; }));
+      var x1b = Math.max.apply(null, hs2.map(function (b5) { return b5.x + b5.w; }));
+      var y0b = Math.min.apply(null, hs2.map(function (b5) { return b5.y; })) + headH + 0.4;
+      var y1b = Math.max.apply(null, hs2.map(function (b5) { return b5.y + b5.h; }));
       var m = pmeta;
-      var left = m ? ((b.x - m.x0) / (m.x1 - m.x0) * 100) : b.x;
-      var top = m ? ((b.y - m.y0) / (m.y1 - m.y0) * 100) : b.y;
-      var wid = m ? (b.w / (m.x1 - m.x0) * 100) : b.w;
-      var hei = m ? (b.h / (m.y1 - m.y0) * 100) : b.h;
-      return '<button class="mask blk' + (showMasks ? '' : ' rev') + '" style="left:' + left + '%;top:' + top + '%;width:' + wid + '%;height:' + hei + '%" data-mask="' + i + '" aria-label="اخفاء الموضوع"></button>';
-    }).join('');
+      var left = m ? ((x0b - m.x0) / (m.x1 - m.x0) * 100) : x0b;
+      var top = m ? ((y0b - m.y0) / (m.y1 - m.y0) * 100) : y0b;
+      var wid = m ? ((x1b - x0b) / (m.x1 - m.x0) * 100) : (x1b - x0b);
+      var hei = m ? ((y1b - y0b) / (m.y1 - m.y0) * 100) : (y1b - y0b);
+      masks = '<button class="mask blk" style="left:' + left + '%;top:' + top + '%;width:' + wid + '%;height:' + hei + '%" data-mask="0" aria-label="اخفاء الموضوع"></button>';
+    }
     html += '<div class="pdfbox" id="pdfbox"><canvas id="pdfcanvas"></canvas><div class="pdftext" id="pdftext"></div>' +
       '<div class="pdfov" id="pdfov">' + masks + hs + '</div><div class="pdfload" id="pdfload">بيحمّل الصفحة…</div></div>';
     var wl = wrongList(b.id + '|' + c.id);
