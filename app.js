@@ -978,6 +978,13 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     };
   }
 
+  function resetAll() {
+    S.q = {}; S.log = []; S.cursor = {}; S.filter = null; S.exam = null;
+    S.imn = { mode: 'home', i: 0, ans: {}, open: {}, si: {} };
+    save(); go('dash');
+    notify('Progress cleared — starting from the top.', 'warn');
+  }
+
   /* ================= Previous years — IMN 311 (exam 197) ================= */
   var IM = window.IMN || { mcq: [], written: [], practical: [] };
   var IKEY = /\b(IgG|IgM|IgA|IgE|IgD|MHC(?:\s*(?:I|II))?|HLA(?:\s*typing)?|CD[0-9]+[A-Z]?|Th1|Th2|Treg|NK(?:\s*cells?)?|T\s*cells?|B\s*cells?|plasma\s*cells?|memory\s*cells?|macrophages?|neutrophils?|eosinophils?|basophils?|mast\s*cells?|dendritic\s*cells?|complement|antibod(?:y|ies)|antigens?|epitope[s]?|paratope|hapten[s]?|isotype|cytokines?|interleukins?|interferon\w*|opsoni[sz]ation|opsonin|apoptosis|phagocyt\w+|hypersensitivity|autoimmun\w*|tolerance|lysozyme|peptidoglycan|perforin[s]?|granzymes?|ADCC|GVHD|SLE|C3b|B7|CD28|CD40L?|Type\s+(?:I|II|III|IV)|oncofetal|α-fetoprotein|titer|agglutination|precipitation|immunodiffusion|immunofluorescence|Coombs|latex|Elek|ASO|streptolysin|desensitiz\w+|superantigens?|respiratory\s+burst|APCs?|antitoxic\s+serum|secondary\s+immunodeficiency|Corynebacterium\s+diphtheriae|rheumatic\s+fever|rabies|fluorescence\s+microscope|ABO|cross-?matching|ring|donor\s+selection|graft)/gi;
