@@ -217,7 +217,16 @@
     // masks are built from the OCR text LINES of this page (line by line), not from section blocks,
     // so table frames, headings and column labels stay visible
     var pk = (s.pageImg || '').replace(/^pages\/(\w+)\/p(\d+)\.webp$/, '$1/p$2');
+    if (!window.HOT && !window.__hotLoading) {
+      window.__hotLoading = 1;
+      var hs = document.createElement('script');
+      hs.src = 'data/hotspots.js';
+      hs.onload = function () { window.__hotLoading = 0; renderSection(); };
+      hs.onerror = function () { window.__hotLoading = 0; };
+      document.head.appendChild(hs);
+    }
     var lineSrc = ((window.HOT || {})[pk] || []).slice();
+    if (!lineSrc.length) lineSrc = allHot.map(function (o4) { return o4.b; });
     if (pmeta) lineSrc = lineSrc.filter(function (l) { return l.x >= pmeta.x0 - 1 && l.x < pmeta.x1 + 1; });
     var ys = (s.hotspots || []).map(function (b2) { return [b2.y, b2.y + b2.h]; });
     if (ys.length) {
