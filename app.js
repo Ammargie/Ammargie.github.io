@@ -518,7 +518,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   }
 
   function cloudPayload() {
-    return { q: S.q, iv: S.iv, log: S.log, ch: S.ch, examTimes: S.examTimes || {} };
+    return { q: S.q, iv: S.iv, log: S.log, ch: S.ch, examTimes: S.examTimes || {}, deck: S.deck || [] };
   }
 
   function pullState() {
@@ -530,6 +530,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
         var has = d && d.q && Object.keys(d.q).length;
         if (has) {
           S.q = d.q; S.iv = d.iv || S.iv; S.log = d.log || []; S.examTimes = d.examTimes || {};
+          if (d.deck && d.deck.length) { S.deck = d.deck; Q = []; byId = {}; S.deck.forEach(function (c) { add({ id: c.id, ch: c.ch, cat: c.cat, n: c.n, kind: 'written', label: c.label, q: c.q, answer: c.answer }); }); }
           SYNC = 'Synced';
           try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
           render();
@@ -635,7 +636,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       : api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: A.refresh } })
           .then(function (j) { A.token = j.access_token; A.refresh = j.refresh_token || A.refresh; A.exp = Date.now() + ((j.expires_in || 3600) * 1000); saveAcc(); })
           .catch(function () { A = null; saveAcc(); });
-    ready.then(function () { if (!A) { render(); return; } return ensureProfile().then(pullState); });
+    ready.then(function () { if (!A) { render(); return; } S = load(); render(); return ensureProfile().then(pullState); });
   }
 
 
