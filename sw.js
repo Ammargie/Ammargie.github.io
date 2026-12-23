@@ -1,36 +1,45 @@
-/* MARO offline shell — cache the app, keep it light. */
-var V = 'maro-crunch-v11';
-var CORE = ['./', 'index.html', 'styles.css', 'app.js', 'data/crunch-data.js',
-  'manifest.webmanifest', 'avatars.js', 'friends.js', 'icons/maro-180.png', 'icons/maro-192.png', 'icons/maro-512.png',
-  'icons/maro-32.png', 'icons/favicon.ico'];
+/* StudyDeck service worker: offline shell, cards included (app.js carries the deck). */
+var C = 'studydeck-v3';
+var SHELL = ['./', './index.html', './styles.css', './manifest.json', './icon-192.png', './icon-512.png', './icon-180.png'];
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(V).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
+  self.skipWaiting();
+  e.waitUntil(caches.open(C).then(function (c) {
+    return Promise.all(SHELL.map(function (u) { return c.add(u).catch(function () {}); }));
+  }));
 });
+
 self.addEventListener('activate', function (e) {
-  e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.filter(function (k) { return k !== V; }).map(function (k) { return caches.delete(k); }));
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k !== C; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
+
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
-  var url = new URL(req.url);
-  if (url.origin !== location.origin) return;
-  var isDoc = req.mode === 'navigate' || /\.(html|js|css|json|webmanifest)$/.test(url.pathname);
-  if (isDoc) {
-    e.respondWith(fetch(req).then(function (r) {
-      var copy = r.clone();
-      caches.open(V).then(function (c) { c.put(req, copy); });
-      return r;
-    }).catch(function () { return caches.match(req).then(function (m) { return m || caches.match('index.html'); }); }));
-  } else {
-    e.respondWith(caches.match(req).then(function (m) {
-      return m || fetch(req).then(function (r) {
-        var copy = r.clone();
-        caches.open(V).then(function (c) { c.put(req, copy); });
-        return r;
-      });
-    }));
+  var u = new URL(req.url);
+  if (u.origin !== self.location.origin) return;   // Supabase and anything else stays live
+
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        var copy = res.clone();
+        caches.open(C).then(function (c) { c.put('./index.html', copy); });
+        return res;
+      }).catch(function () {
+        return caches.match('./index.html').then(function (m) { return m || caches.match('./'); });
+      })
+    );
+    return;
   }
+
+  e.respondWith(caches.match(req).then(function (hit) {
+    var net = fetch(req).then(function (res) {
+      var copy = res.clone();
+      caches.open(C).then(function (c) { c.put(req, copy); });
+      return res;
+    }).catch(function () { return hit; });
+    return hit || net;
+  }));
 });
