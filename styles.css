@@ -47,12 +47,12 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI
 .card.flip-out{transform:perspective(1200px) rotateY(78deg) scale(.965);box-shadow:0 8px 18px -14px rgba(23,42,70,.5);transition:transform .16s cubic-bezier(.4,0,.7,.2)}
 .card.flip-in{transform:perspective(1200px) rotateY(-62deg) scale(.965);transition:none}
 .card.flipped{box-shadow:0 20px 44px -22px rgba(23,42,70,.6)}
-.card .face{width:100%;height:100%;padding:22px 18px;overflow:auto;display:flex;align-items:center;justify-content:center}
+.card .face{width:100%;height:100%;padding:22px 18px;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .card .back{position:absolute;inset:0}
 .card:not(.flipped) .back{display:none}
 .card.flipped .front{display:none}
 .card .lbl{font-size:19px;line-height:1.5;font-weight:700;text-align:center}
-.card .hint{margin-top:14px;font-size:11px;color:#7a8ea6;text-align:center}
+.card .hint{margin-top:12px;font-size:11px;color:#7a8ea6;text-align:center}
 .card .tag{position:absolute;top:12px;padding:5px 10px;border-radius:10px;font-weight:800;font-size:12px;opacity:0;transition:opacity .12s}
 .card .tag.know{inset-inline-end:12px;color:var(--green);border:1px solid var(--green)}
 .card .tag.forgot{inset-inline-start:12px;color:var(--red);border:1px solid var(--red)}
