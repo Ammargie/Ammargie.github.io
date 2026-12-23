@@ -304,13 +304,16 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       '<div class="face front" dir="auto"><div class="lbl">' + esc(item.label || item.q) + '</div>' +
       (isExam ? '' : '<div class="hint">Tap the card to see the answer</div>') +
       '</div>' +
-      '<div class="face back" dir="auto">' + (item.table ? tableHtml(item.table) : fmt(item.answer || (item.kind === 'mcq' ? item.correctText : ''))) + '</div>' +
+      '<div class="face back" dir="auto">' + (isExam ? '<div class="examhide">Answer hidden until the end</div>' : (item.table ? tableHtml(item.table) : fmt(item.answer || (item.kind === 'mcq' ? item.correctText : '')))) + '</div>' +
       '<div class="tag know">KNOW</div><div class="tag forgot">FORGOT</div>' +
       '</div></div>';
     if (item.kind === 'mcq' && !isExam) {
       h += '<div class="opts">';
       (item.options || []).forEach(function (o, k) { h += '<button class="opt" dir="auto" data-k="' + k + '">' + esc(o) + '</button>'; });
       h += '</div>';
+    }
+    if (isExam) {
+      h += '<div class="examrow"><button class="exbtn got" id="got">Got it</button><button class="exbtn miss" id="miss">Missed it</button></div>';
     }
     h += '<div class="under"><button class="arrow" id="prev" aria-label="Previous">‹</button>' +
       '<button class="skip" id="skip">SKIP</button>' +
@@ -322,7 +325,15 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     document.getElementById('prev').onclick = function () { step(-1, list); };
     document.getElementById('next').onclick = function () { step(1, list); };
     document.getElementById('skip').onclick = function () { act(item.id, 'skip', list); };
-    bindCard(item, list);
+    if (isExam) {
+      document.getElementById('got').onclick = function () { act(item.id, 'know', list); };
+      document.getElementById('miss').onclick = function () { act(item.id, 'forgot', list); };
+      var cardEl = document.getElementById('card');
+      cardEl.onclick = null;
+      cardEl.style.cursor = 'default';
+    } else {
+      bindCard(item, list);
+    }
 
     if (item.kind === 'mcq' && !isExam) {
       Array.prototype.forEach.call(root.querySelectorAll('.opt'), function (el) {
@@ -610,7 +621,18 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       if (mode === 'up') f += '<input type="text" id="fname" placeholder="Display name (optional)">';
       f += '<input type="password" id="fpass" dir="ltr" placeholder="Password" autocomplete="' + (mode === 'up' ? 'new-password' : 'current-password') + '">';
       f += '<div class="row2"><button class="in" id="fgo">' + (mode === 'up' ? 'Create account' : 'Sign in') + '</button></div>';
+      if (mode === 'in') f += '<div class="forgot"><button class="linkbtn" id="fgt">Forgot password?</button></div>';
       document.getElementById('formbox').innerHTML = f;
+      var fg = document.getElementById('fgt');
+      if (fg) fg.onclick = function () {
+        var em = document.getElementById('femail').value.trim();
+        var msg = document.getElementById('amsg');
+        if (!em) { msg.textContent = 'Enter your email first'; return; }
+        msg.textContent = 'Sending the reset link...';
+        api('/auth/v1/recover', { method: 'POST', body: { email: em } })
+          .then(function () { msg.textContent = 'Reset link sent to ' + em + ' — check your inbox.'; })
+          .catch(function (e) { msg.textContent = (e && e.message) ? e.message : 'Could not send the reset link.'; });
+      };
       document.getElementById('fgo').onclick = function () {
         var em = document.getElementById('femail').value.trim();
         var pw = document.getElementById('fpass').value;
