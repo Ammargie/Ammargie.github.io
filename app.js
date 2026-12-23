@@ -241,13 +241,14 @@
       if (s.title && t.toLowerCase().indexOf(String(s.title).toLowerCase().slice(0, 12)) === 0) return false;
       return true;
     });
+    var showMasks = !!S.maskAll;
     var masks = lineSrc.map(function (b, i) {
       var m = pmeta;
       var left = m ? ((b.x - m.x0) / (m.x1 - m.x0) * 100) : b.x;
       var top = m ? ((b.y - m.y0) / (m.y1 - m.y0) * 100) : b.y;
       var wid = m ? (b.w / (m.x1 - m.x0) * 100) : b.w;
       var hei = m ? (b.h / (m.y1 - m.y0) * 100) : b.h;
-      return '<button class="mask' + (S.maskAll ? '' : ' rev') + '" style="left:' + left + '%;top:' + top + '%;width:' + wid + '%;height:' + hei + '%" data-mask="' + i + '" aria-label="اخفاء السطر"></button>';
+      return '<button class="mask' + (showMasks ? '' : ' rev') + '" style="left:' + left + '%;top:' + top + '%;width:' + wid + '%;height:' + hei + '%" data-mask="' + i + '" aria-label="اخفاء السطر"></button>';
     }).join('');
     html += '<div class="pdfbox" id="pdfbox"><canvas id="pdfcanvas"></canvas><div class="pdftext" id="pdftext"></div>' +
       '<div class="pdfov" id="pdfov">' + masks + hs + '</div><div class="pdfload" id="pdfload">بيحمّل الصفحة…</div></div>';
@@ -256,7 +257,7 @@
     if (wcount) {
       html += '<button class="revbtn" id="btnReview">🔁 مراجعة الأخطاء (' + wcount + ' سؤال محتاج مراجعة)</button>';
     }
-    html += '<button class="maskbtn' + (S.maskAll ? ' on' : '') + '" id="btnMask">' + (S.maskAll ? '👁 إظهار نص الأسئلة' : '🙈 إخفاء نص الأسئلة') + '</button>';
+    html += '<button class="maskbtn' + (S.maskAll ? ' on' : '') + '" id="btnMask">' + (S.maskAll ? '👁 أظهر الكلام' : '🙈 اخفِ الكلام') + '</button>';
     html += '<div class="zoombar">' +
       '<button class="zbtn" data-zoom="out" aria-label="تصغير">−</button>' +
       '<button class="zbtn" data-zoom="in" aria-label="تكبير">+</button>' +
