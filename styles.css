@@ -320,3 +320,12 @@ html,body{overscroll-behavior-x:none}
 .cd .cdn{display:block;font-weight:800;color:#12406e;margin-bottom:2px}
 .cd .big{display:inline;font-size:15px;color:#c8372d;font-weight:800}
 .cd .cdnote{display:block;font-weight:600;font-size:11px;color:#5b6b7f;margin-top:3px}
+
+/* station photos must stay inside the card at any phone width */
+.card .face .ifig{width:100%;margin:8px 0;overflow:hidden;display:flex;justify-content:center}
+.card .face .ifig img{width:auto;max-width:100%;max-height:42vh;object-fit:contain;border-radius:10px;display:block}
+.ifig{width:100%;overflow:hidden}
+.ifig img{max-width:100%;max-height:60vh;object-fit:contain}
+@media (max-width:430px){
+  .card .face .ifig img{max-height:36vh}
+}
