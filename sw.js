@@ -1,6 +1,13 @@
 /* StudyDeck service worker: offline shell, cards included (app.js carries the deck). */
-var C = 'studydeck-v3';
-var SHELL = ['./', './index.html', './styles.css', './manifest.json', './icon-192.png', './icon-512.png', './icon-180.png'];
+var C = 'studydeck-v4';
+var SHELL = ['./', './index.html', './app.js', './styles.css', './manifest.json', './icon-192.png', './icon-512.png', './icon-180.png'];
+
+/* the page asks for app.js?v=NN to bust the CDN; offline we key on the bare path */
+function keyFor(req) {
+  var u = new URL(req.url);
+  if (/\/(app\.js|styles\.css)$/.test(u.pathname)) return u.origin + u.pathname;
+  return req;
+}
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -34,10 +41,13 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  e.respondWith(caches.match(req).then(function (hit) {
+  var key = keyFor(req);
+  e.respondWith(caches.match(key).then(function (hit) {
     var net = fetch(req).then(function (res) {
-      var copy = res.clone();
-      caches.open(C).then(function (c) { c.put(req, copy); });
+      if (res && res.ok) {
+        var copy = res.clone();
+        caches.open(C).then(function (c) { c.put(key, copy); });
+      }
       return res;
     }).catch(function () { return hit; });
     return hit || net;
