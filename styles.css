@@ -207,3 +207,8 @@ select{background:#f4f8fc;border:1px solid #cfe1f2;color:#12406e;border-radius:9
 .dlbtn span{font-size:10px;font-weight:800;color:#fff;background:#1f6fb2;border-radius:6px;padding:3px 6px}
 
 .dlsub{margin:12px 0 6px;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#5b6b7f}
+
+.notice{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;display:none;align-items:center;gap:10px;background:#12406e;color:#fff;border-radius:12px;padding:11px 13px;font-size:12px;line-height:1.5;box-shadow:0 6px 22px rgba(18,64,110,.28)}
+.notice.warn{background:#8a5a12}
+.notice span{flex:1}
+.notice .nx{background:none;border:0;color:#fff;font-size:18px;line-height:1;padding:0 2px;cursor:pointer;opacity:.8}
