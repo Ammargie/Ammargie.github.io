@@ -101,3 +101,9 @@ table.cmp tbody th{background:#161f2a;font-weight:600}
 .fld input{width:110px;background:var(--panel2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:9px 10px;font-family:inherit;font-size:14px;text-align:center}
 .hintline{font-size:11px;color:#5b6b7f;margin:10px 0 14px;line-height:1.6}
 .btn.primary{width:100%;background:var(--green);color:#08120c;border:0;border-radius:14px;padding:14px;font-family:inherit;font-weight:800;font-size:15px}
+
+.ans b.kw, table.cmp b.kw{color:#ffd166;font-weight:800}
+.ans .kt, table.cmp .kt{color:#7fd1ff}
+.foot{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.foot img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.foot .cr{color:#7d8ea3;font-size:11px}
