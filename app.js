@@ -43,18 +43,18 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
 
   /* ---------- exam schedule (theory + section B practicals) ---------- */
   var EXAMS = [
-    { c: 'pat310-eom',   n: 'PAT 310 · نهاية المادة',              t: '2026-12-19T10:00:00+02:00' },
-    { c: 'pat310-fin',   n: 'PAT 310 · الفاينل',                    t: '2026-12-22T13:00:00+02:00' },
-    { c: 'immn311-prac', n: 'IMMN 311 · الفاينل البراكتيكال',       t: '2026-12-24T13:00:00+02:00', note: 'التواجد في الأقسام 7:30 الصبح' },
-    { c: 'ntr319-prac',  n: 'NTR 319 · البراكتيكال (لائحة 2021)',   t: '2026-12-24T13:00:00+02:00', note: 'التواجد في الأقسام 7:30 الصبح' },
-    { c: 'inf309-eom',   n: 'INF 309 · نهاية المادة',               t: '2026-12-30T13:00:00+02:00' },
-    { c: 'inf309-fin',   n: 'INF 309 · الفاينل',                    t: '2027-01-02T10:00:00+02:00' },
-    { c: 'inv314-prac',  n: 'INV 314 · الفاينل البراكتيكال',        t: '2027-01-03T10:00:00+02:00' },
-    { c: 'prac-para',    n: 'براكتيكال Para · سكشن B',              t: '2027-01-05T07:30:00+02:00', note: 'التواجد في الأقسام 7:30 الصبح' },
-    { c: 'prac-micro',   n: 'براكتيكال Micro · سكشن B',             t: '2027-01-09T07:30:00+02:00', note: 'التواجد في الأقسام 7:30 الصبح' },
-    { c: 'prac-path',    n: 'براكتيكال Path · سكشن B',              t: '2027-01-11T07:30:00+02:00', note: 'التواجد في الأقسام 7:30 الصبح' },
-    { c: 'path-hall',    n: 'Path · امتحان In hall',                t: '2027-01-14T10:00:00+02:00', note: 'من 10:00 لـ 11:00' },
-    { c: 'pharma-hall',  n: 'Pharma · امتحان In hall',              t: '2027-01-16T10:00:00+02:00', note: 'من 10:00 لـ 12:00 · التواجد في القاعة 9:30' }
+    { c: 'pat310-eom',   n: 'PAT 310 · End of module',              t: '2026-12-19T10:00:00+02:00' },
+    { c: 'pat310-fin',   n: 'PAT 310 · Final',                    t: '2026-12-22T13:00:00+02:00' },
+    { c: 'immn311-prac', n: 'IMMN 311 · Final practical',       t: '2026-12-24T13:00:00+02:00', note: 'Be in the departments at 7:30 AM' },
+    { c: 'ntr319-prac',  n: 'NTR 319 · Practical (2021 bylaws)',   t: '2026-12-24T13:00:00+02:00', note: 'Be in the departments at 7:30 AM' },
+    { c: 'inf309-eom',   n: 'INF 309 · End of module',               t: '2026-12-30T13:00:00+02:00' },
+    { c: 'inf309-fin',   n: 'INF 309 · Final',                    t: '2027-01-02T10:00:00+02:00' },
+    { c: 'inv314-prac',  n: 'INV 314 · Final practical',        t: '2027-01-03T10:00:00+02:00' },
+    { c: 'prac-para',    n: 'Para practical · Section B',              t: '2027-01-05T07:30:00+02:00', note: 'Be in the departments at 7:30 AM' },
+    { c: 'prac-micro',   n: 'Micro practical · Section B',             t: '2027-01-09T07:30:00+02:00', note: 'Be in the departments at 7:30 AM' },
+    { c: 'prac-path',    n: 'Path practical · Section B',              t: '2027-01-11T07:30:00+02:00', note: 'Be in the departments at 7:30 AM' },
+    { c: 'path-hall',    n: 'Path · In-hall exam',                t: '2027-01-14T10:00:00+02:00', note: '10:00-11:00' },
+    { c: 'pharma-hall',  n: 'Pharma · In-hall exam',              t: '2027-01-16T10:00:00+02:00', note: '10:00-12:00 · be in the hall at 9:30' }
   ];
   function examAt(e) {
     var o = (S.examTimes || {})[e.c];
@@ -186,21 +186,21 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     });
     var h = '';
     h += '<div class="chips">';
-    h += '<button class="chip' + (S.ch === 'all' ? ' on' : '') + '" data-ch="all">كل الشباتر</button>';
+    h += '<button class="chip' + (S.ch === 'all' ? ' on' : '') + '" data-ch="all">All chapters</button>';
     Object.keys(chapters).forEach(function (k) {
       h += '<button class="chip' + (S.ch === k ? ' on' : '') + '" data-ch="' + esc(k) + '">' + esc(k) + '</button>';
     });
-    h += '<button class="chip gear" id="acc">' + (A ? esc(A.name || A.email || 'حسابي') : 'حساب') + '</button>';
-    h += '<button class="chip" id="gear">الإعدادات</button>';
+    h += '<button class="chip gear" id="acc">' + (A ? esc(A.name || A.email || 'My account') : 'Account') + '</button>';
+    h += '<button class="chip" id="gear">Settings</button>';
     h += '</div>';
-    h += (A ? '<div class="who">مسجّل دخول: <b>' + esc(A.name || A.email) + '</b>' + (A.owner ? ' <span class="badge">أدمن</span>' : '') + ' <span class="sync" id="syncst">' + esc(SYNC) + '</span></div>'
-           : '<div class="guestbar">انت بتذاكر كزائر — التقدم محفوظ على الجهاز ده بس. اعمل حساب عشان يتزامن معاك على أي موبايل.<button id="goacc">تسجيل / حساب جديد</button></div>');
+    h += (A ? '<div class="who">Signed in: <b>' + esc(A.name || A.email) + '</b>' + (A.owner ? ' <span class="badge">Admin</span>' : '') + ' <span class="sync" id="syncst">' + esc(SYNC) + '</span></div>'
+           : '<div class="guestbar">You are studying as a guest — progress is saved on this device only. Create an account to sync it across your phones.<button id="goacc">Sign in / Sign up</button></div>');
     h += '<div class="stats">';
-    h += stat('الكل', c.total, '');
-    h += stat('عرفتها', c.know, 'green');
-    h += stat('نسيتها', c.forgot, 'red');
-    h += stat('متخطية', c.skipped, 'amber');
-    h += stat('مستحقة النهاردة', c.due, 'blue');
+    h += stat('All', c.total, '');
+    h += stat('Known', c.know, 'green');
+    h += stat('Forgotten', c.forgot, 'red');
+    h += stat('Skipped', c.skipped, 'amber');
+    h += stat('Due today', c.due, 'blue');
     h += '</div>';
     h += '<div class="prog">';
     Object.keys(chapters).forEach(function (k) {
@@ -210,13 +210,13 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     });
     h += '</div>';
     h += '<div class="grid">';
-    h += tile('كمّل مذاكرة', 'due', 'المستحق والجديد');
-    h += tile('Due Today', 'due', c.due + ' كارت');
-    h += tile('Forgotten', 'forgot', c.forgot + ' كارت');
-    h += tile('Skipped', 'skipped', c.skipped + ' كارت');
-    h += tile('Random Review', 'random', 'خلط عشوائي');
-    h += tile('Exam Mode', 'exam', 'بدون إظهار الإجابة');
-    h += tile('All Questions', 'all', c.total + ' كارت');
+    h += tile('Continue studying', 'due', 'Due and new');
+    h += tile('Due Today', 'due', c.due + ' cards');
+    h += tile('Forgotten', 'forgot', c.forgot + ' cards');
+    h += tile('Skipped', 'skipped', c.skipped + ' cards');
+    h += tile('Random Review', 'random', 'Random review');
+    h += tile('Exam Mode', 'exam', 'answers hidden');
+    h += tile('All Questions', 'all', c.total + ' cards');
     h += '</div>';
     root.innerHTML = h;
     Array.prototype.forEach.call(root.querySelectorAll('[data-ch]'), function (b) {
@@ -241,20 +241,20 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   function tile(t, sec, sub) { return '<button class="tile" data-sec="' + sec + '"><span class="tt">' + t + '</span><span class="ts">' + sub + '</span></button>'; }
 
   function renderSettings() {
-    var labels = ['أول مراجعة بعد ما أنساها (دقايق)', 'بعد أول تذكّر (دقايق)', 'بعد تاني تذكّر (دقايق)', 'بعد تالت تذكّر (دقايق)'];
-    var h = '<div class="deckbar"><button class="mini" id="back">‹ رجوع</button><span class="secname">إعدادات المراجعة</span><span></span></div>';
+    var labels = ['First review after I forget it (minutes)', 'After the 1st recall (minutes)', 'After the 2nd recall (minutes)', 'After the 3rd recall (minutes)'];
+    var h = '<div class="deckbar"><button class="mini" id="back">‹ Back</button><span class="secname">Review settings</span><span></span></div>';
     h += '<div class="panel">';
     for (var i = 0; i < 4; i++) {
       h += '<label class="fld"><span>' + labels[i] + '</span><input type="number" min="1" step="1" dir="ltr" id="iv' + i + '" value="' + (S.iv[i] || 10) + '"></label>';
     }
-    h += '<div class="hintline">مثال: 10 دقايق → 1440 (يوم) → 4320 (3 أيام) → 10080 (أسبوع).</div>';
-    h += '<div class="hintline" style="margin-top:14px"><b>مواعيد الامتحانات (العداد بياخد اللي جاي لوحده)</b></div>';
+    h += '<div class="hintline">Example: 10 min → 1440 (a day) → 4320 (3 days) → 10080 (a week).</div>';
+    h += '<div class="hintline" style="margin-top:14px"><b>Exam dates (the countdown picks the next one automatically)</b></div>';
     EXAMS.forEach(function (e, i) {
       var t = examAt(e);
       var v = new Date(t - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
       h += '<label class="fld"><span>' + esc(e.n) + '</span><input type="datetime-local" dir="ltr" id="ex' + i + '" value="' + v + '"></label>';
     });
-    h += '<button class="btn primary" id="sav">حفظ</button>';
+    h += '<button class="btn primary" id="sav">Save</button>';
     h += '</div>';
     root.innerHTML = h;
     document.getElementById('back').onclick = function () { go('dash'); };
@@ -285,16 +285,16 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     var i = S.cursor[S.filter] || 0;
     if (i >= list.length) i = 0;
     if (!list.length) {
-      root.innerHTML = '<div class="done" dir="auto"><div class="big">مفيش كروت هنا</div><button class="btn ghost" id="back">رجوع</button></div>';
+      root.innerHTML = '<div class="done" dir="auto"><div class="big">No cards here</div><button class="btn ghost" id="back">Back</button></div>';
       var b = document.getElementById('back'); if (b) b.onclick = function () { go('dash'); };
       return;
     }
     var item = list[i];
     var isExam = !!S.exam;
-    var h = '<div class="deckbar"><button class="mini" id="back">‹ رجوع</button><span class="secname">' + esc(item.ch + ' · ' + item.cat) + '</span><span class="qno" dir="ltr">' + (i + 1) + ' / ' + list.length + '</span></div>';
+    var h = '<div class="deckbar"><button class="mini" id="back">‹ Back</button><span class="secname">' + esc(item.ch + ' · ' + item.cat) + '</span><span class="qno" dir="ltr">' + (i + 1) + ' / ' + list.length + '</span></div>';
     h += '<div class="stage"><div class="card" id="card" data-id="' + item.id + '">' +
       '<div class="face front" dir="auto"><div class="lbl">' + esc(item.label || item.q) + '</div>' +
-      (isExam ? '' : '<div class="hint">دوس على الكارت تشوف الإجابة</div>') +
+      (isExam ? '' : '<div class="hint">Tap the card to see the answer</div>') +
       '</div>' +
       '<div class="face back" dir="auto">' + (item.table ? tableHtml(item.table) : fmt(item.answer || (item.kind === 'mcq' ? item.correctText : ''))) + '</div>' +
       '<div class="tag know">KNOW</div><div class="tag forgot">FORGOT</div>' +
@@ -304,9 +304,9 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       (item.options || []).forEach(function (o, k) { h += '<button class="opt" dir="auto" data-k="' + k + '">' + esc(o) + '</button>'; });
       h += '</div>';
     }
-    h += '<div class="under"><button class="arrow" id="prev" aria-label="السابق">‹</button>' +
-      '<button class="skip" id="skip">تخطي SKIP</button>' +
-      '<button class="arrow" id="next" aria-label="التالي">›</button></div>';
+    h += '<div class="under"><button class="arrow" id="prev" aria-label="Previous">‹</button>' +
+      '<button class="skip" id="skip">SKIP</button>' +
+      '<button class="arrow" id="next" aria-label="Next">›</button></div>';
     root.innerHTML = h;
 
     elCard = document.getElementById('card');
@@ -358,12 +358,12 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     if (S.exam) {
       var k = 0;
       list.forEach(function (x) { if (statusOf(x.id) === 'know') k++; });
-      root.innerHTML = '<div class="done" dir="auto"><div class="big">خلصت الامتحان</div><p>عرفت ' + k + ' من ' + list.length + '</p><button class="btn ghost" id="back">رجوع</button></div>';
+      root.innerHTML = '<div class="done" dir="auto"><div class="big">Exam finished</div><p>You got ' + k + ' of ' + list.length + '</p><button class="btn ghost" id="back">Back</button></div>';
       var b = document.getElementById('back'); if (b) b.onclick = function () { S.exam = null; go('dash'); };
       S.exam = null; save();
       return;
     }
-    root.innerHTML = '<div class="done" dir="auto"><div class="big">خلصت الكروت في القسم ده</div><button class="btn ghost" id="back">رجوع للداشبورد</button></div>';
+    root.innerHTML = '<div class="done" dir="auto"><div class="big">You finished the cards in this section</div><button class="btn ghost" id="back">Back to dashboard</button></div>';
     var b2 = document.getElementById('back'); if (b2) b2.onclick = function () { go('dash'); };
   }
 
@@ -393,8 +393,8 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     var ms = nx.t - Date.now();
     var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
     el.hidden = false;
-    el.innerHTML = '<span class="cdn">' + esc(nx.e.n) + '</span> باقي <span class="big">' + d + ' يوم</span> و <span class="big">' + h + ' ساعة</span>' +
-      (d ? '' : ' و <span class="big">' + m + ' دقيقة</span>') +
+    el.innerHTML = '<span class="cdn">' + esc(nx.e.n) + '</span> left: <span class="big">' + d + 'd</span> <span class="big">' + h + 'h</span>' +
+      (d ? '' : ' <span class="big">' + m + 'm</span>') +
       (nx.e.note ? '<span class="cdnote">' + esc(nx.e.note) + '</span>' : '');
   }
   setInterval(tickCd, 30000);
@@ -453,7 +453,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   var SBK = 'sb_publishable_4lHicdJjea7wbKH4CaLA5w_xa3BOiOd';
   var SESS = 'studydeck-session';
   var A = loadAcc();
-  var SYNC = 'جاهز';
+  var SYNC = 'Ready';
   var pushTimer = null;
 
   function loadAcc() { try { var r = localStorage.getItem(SESS); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
@@ -515,33 +515,33 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
 
   function pullState() {
     if (!A) return Promise.resolve();
-    SYNC = 'بزامن...';
+    SYNC = 'Syncing...';
     return api('/rest/v1/study_state?select=data&user_id=eq.' + A.uid)
       .then(function (rows) {
         var d = rows && rows[0] && rows[0].data;
         var has = d && d.q && Object.keys(d.q).length;
         if (has) {
           S.q = d.q; S.iv = d.iv || S.iv; S.log = d.log || []; S.examTimes = d.examTimes || {};
-          SYNC = 'متزامن';
+          SYNC = 'Synced';
           try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
           render();
         } else {
-          SYNC = 'متزامن';
+          SYNC = 'Synced';
           return pushNow();
         }
       })
-      .catch(function (e) { SYNC = 'المزامنة واقفة'; render(); });
+      .catch(function (e) { SYNC = 'Sync paused'; render(); });
   }
 
   function pushNow() {
     if (!A) return Promise.resolve();
-    SYNC = 'بزامن...';
+    SYNC = 'Syncing...';
     return api('/rest/v1/study_state', {
       method: 'POST',
       prefer: 'resolution=merge-duplicates,return=minimal',
       body: { user_id: A.uid, data: cloudPayload(), updated_at: new Date().toISOString() }
-    }).then(function () { SYNC = 'متزامن'; var e = document.getElementById('syncst'); if (e) e.textContent = SYNC; })
-      .catch(function (e) { SYNC = 'المزامنة واقفة'; var s = document.getElementById('syncst'); if (s) s.textContent = SYNC; });
+    }).then(function () { SYNC = 'Synced'; var e = document.getElementById('syncst'); if (e) e.textContent = SYNC; })
+      .catch(function (e) { SYNC = 'Sync paused'; var s = document.getElementById('syncst'); if (s) s.textContent = SYNC; });
   }
 
   function queuePush() {
@@ -558,7 +558,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   function signUp(email, pass, name) {
     return api('/auth/v1/signup', { method: 'POST', body: { email: email, password: pass, data: { username: name || null } } })
       .then(function (j) {
-        if (!j || !j.access_token) throw new Error('الحساب اتعمل — بس محتاج تأكيد الإيميل الأول. بص على بريدك وادخل تاني.');
+        if (!j || !j.access_token) throw new Error('Account created — confirm your email first, then sign in.');
         return afterAuth(j);
       });
   }
@@ -566,53 +566,53 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   function signOut() {
     A = null; saveAcc();
     S = load();
-    SYNC = 'جاهز';
+    SYNC = 'Ready';
     go('dash');
   }
 
   function renderAcc() {
-    var h = '<div class="deckbar"><button class="mini" id="back">‹ رجوع</button><span class="secname">الحساب والمزامنة</span><span></span></div>';
+    var h = '<div class="deckbar"><button class="mini" id="back">‹ Back</button><span class="secname">Account & sync</span><span></span></div>';
     if (A) {
       h += '<div class="auth">';
-      h += '<div class="acchead"><div class="accname">' + esc(A.name || A.email) + '</div>' + (A.owner ? '<span class="badge">أدمن</span>' : '') + '</div>';
+      h += '<div class="acchead"><div class="accname">' + esc(A.name || A.email) + '</div>' + (A.owner ? '<span class="badge">Admin</span>' : '') + '</div>';
       h += '<div class="accemail" dir="ltr">' + esc(A.email || '') + '</div>';
-      h += '<div class="note">تقدمك متزامن على السحابة. لو دخلت من موبايل تاني بنفس الحساب هتلاقي نفس الكروت والحالات.</div>';
-      h += '<div class="row2"><button class="in" id="sync">مزامنة دلوقتي</button><button class="up" id="out">خروج</button></div>';
+      h += '<div class="note">Your progress is synced to the cloud. Sign in on another phone with the same account and you get the same cards and states.</div>';
+      h += '<div class="row2"><button class="in" id="sync">Sync now</button><button class="up" id="out">Sign out</button></div>';
       h += '<div class="msg" id="amsg">' + esc(SYNC) + '</div>';
       h += '</div>';
     } else {
       h += '<div class="auth">';
-      h += '<div class="tabs"><button class="tab on" id="tabin">تسجيل الدخول</button><button class="tab" id="tabup">حساب جديد</button></div>';
+      h += '<div class="tabs"><button class="tab on" id="tabin">Sign in</button><button class="tab" id="tabup">Sign up</button></div>';
       h += '<div id="formbox"></div>';
-      h += '<div class="note">الجلسة بتفضل مفتوحة على الجهاز ده. الباسورد مش بيتخزن عندنا.</div>';
+      h += '<div class="note">You stay signed in on this device. We never store your password.</div>';
       h += '<div class="msg" id="amsg"></div>';
       h += '</div>';
     }
     root.innerHTML = h;
     document.getElementById('back').onclick = function () { go('dash'); };
     if (A) {
-      document.getElementById('sync').onclick = function () { SYNC = 'بزامن...'; document.getElementById('amsg').textContent = SYNC; pushNow().then(function () { document.getElementById('amsg').textContent = SYNC; }); };
+      document.getElementById('sync').onclick = function () { SYNC = 'Syncing...'; document.getElementById('amsg').textContent = SYNC; pushNow().then(function () { document.getElementById('amsg').textContent = SYNC; }); };
       document.getElementById('out').onclick = signOut;
       return;
     }
     function drawForm(mode) {
       var f = '';
-      f += '<input type="email" id="femail" dir="ltr" placeholder="الإيميل" autocomplete="email">';
-      if (mode === 'up') f += '<input type="text" id="fname" placeholder="الاسم اللي يظهر (اختياري)">';
-      f += '<input type="password" id="fpass" dir="ltr" placeholder="الباسورد" autocomplete="' + (mode === 'up' ? 'new-password' : 'current-password') + '">';
-      f += '<div class="row2"><button class="in" id="fgo">' + (mode === 'up' ? 'إنشاء الحساب' : 'دخول') + '</button></div>';
+      f += '<input type="email" id="femail" dir="ltr" placeholder="Email" autocomplete="email">';
+      if (mode === 'up') f += '<input type="text" id="fname" placeholder="Display name (optional)">';
+      f += '<input type="password" id="fpass" dir="ltr" placeholder="Password" autocomplete="' + (mode === 'up' ? 'new-password' : 'current-password') + '">';
+      f += '<div class="row2"><button class="in" id="fgo">' + (mode === 'up' ? 'Create account' : 'Sign in') + '</button></div>';
       document.getElementById('formbox').innerHTML = f;
       document.getElementById('fgo').onclick = function () {
         var em = document.getElementById('femail').value.trim();
         var pw = document.getElementById('fpass').value;
         var nm = mode === 'up' ? (document.getElementById('fname').value.trim() || null) : null;
         var msg = document.getElementById('amsg');
-        if (!em || !pw) { msg.textContent = 'اكتب الإيميل والباسورد'; return; }
-        if (mode === 'up' && pw.length < 6) { msg.textContent = 'الباسورد 6 حروف على الأقل'; return; }
-        msg.textContent = mode === 'up' ? 'بنعمل الحساب...' : 'بندخل...';
+        if (!em || !pw) { msg.textContent = 'Enter your email and password'; return; }
+        if (mode === 'up' && pw.length < 6) { msg.textContent = 'Password must be at least 6 characters'; return; }
+        msg.textContent = mode === 'up' ? 'Creating your account...' : 'Signing in...';
         var p = mode === 'up' ? signUp(em, pw, nm) : signIn(em, pw);
         p.then(function () { go('dash'); })
-         .catch(function (e) { msg.textContent = (e && e.message) ? e.message : 'حصلت مشكلة، حاول تاني'; });
+         .catch(function (e) { msg.textContent = (e && e.message) ? e.message : 'Something went wrong, try again'; });
       };
     }
     drawForm('in');
