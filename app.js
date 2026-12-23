@@ -1090,7 +1090,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     var i = Math.max(0, Math.min(m.i || 0, n - 1)); m.i = i;
     var q = mc[i], picked = (m.ans[i] == null ? null : m.ans[i]);
     var correct = q.a - 1, answered = picked !== null, isRight = picked === correct;
-    var h = '<div class="deckbar"><button class="mini" id="back">‹ Back</button><span class="secname">MCQs · ' + (i + 1) + ' / ' + n + '</span><span class="qno" dir="ltr">' + imnScore().right + ' ✓</span></div>';
+    var h = '<div class="deckbar"><button class="mini" id="back">‹ Back</button><span class="secname">MCQs · ' + (i + 1) + ' / ' + n + '</span><span class="qno" dir="ltr">' + imnScore().right + '</span></div>';
     h += '<div class="iprog"><div class="ifill" style="width:' + Math.round(((i + (answered ? 1 : 0)) / n) * 100) + '%"></div></div>';
     h += '<div class="iq"><div class="iqn">Question ' + (i + 1) + '</div><div class="iqt" dir="auto">' + ih(q.q) + '</div></div>';
     h += '<div class="iopts">';
@@ -1100,8 +1100,6 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       h += '<button class="' + cls + '" data-k="' + k + '"' + (answered ? ' disabled' : '') + '>' +
         '<span class="ilett">' + ILET.charAt(k) + '</span>' +
         '<span class="ioptx" dir="auto">' + ih(o) + '</span>' +
-        (answered && k === correct ? '<span class="imk">✓</span>' : '') +
-        (answered && k === picked && k !== correct ? '<span class="imk x">✕</span>' : '') +
         '</button>';
     });
     h += '</div>';
@@ -1145,9 +1143,9 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       h += '<div class="irev">';
       h += '<div class="irevh"><span class="irevn">' + (i + 1) + '</span><span class="irevq" dir="auto">' + ih(q.q) + '</span></div>';
       if (a == null) h += '<div class="irow bad">Not answered · correct: <b>' + ILET.charAt(correct) + '. ' + ih(q.o[correct]) + '</b></div>';
-      else if (ok) h += '<div class="irow good">Your answer: <b>' + ILET.charAt(a) + '. ' + ih(q.o[a]) + '</b> ✓</div>';
+      else if (ok) h += '<div class="irow good">Your answer: <b>' + ILET.charAt(a) + '. ' + ih(q.o[a]) + '</b></div>';
       else {
-        h += '<div class="irow bad">Your answer: <b>' + ILET.charAt(a) + '. ' + ih(q.o[a]) + '</b> ✕</div>';
+        h += '<div class="irow bad">Your answer: <b>' + ILET.charAt(a) + '. ' + ih(q.o[a]) + '</b></div>';
         h += '<div class="irow good">Correct: <b>' + ILET.charAt(correct) + '. ' + ih(q.o[correct]) + '</b></div>';
       }
       h += '<div class="iwhy"><div class="iwh">Why</div><div class="iwt" dir="rtl">' + ih(q.why) + '</div></div>';
