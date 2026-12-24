@@ -341,3 +341,26 @@ html,body{overscroll-behavior-x:none}
 .counters .cnt b{color:#12406e;font-size:12px;font-weight:800}
 .counters .cntsep{color:#b9d4ea}
 @media (max-width:380px){ .counters{font-size:10px;gap:6px} .counters .cnt{padding:4px 9px} }
+
+/* ---------- celebration page (party) ---------- */
+.party{position:relative;background:linear-gradient(160deg,#0f2f52,#123a63 50%,#1b5488);border-radius:20px;padding:26px 18px 22px;text-align:center;color:#fff;overflow:hidden;margin-bottom:14px;box-shadow:0 8px 22px rgba(18,58,99,.18)}
+.party:before,.party:after{content:"";position:absolute;border-radius:50%;background:rgba(255,212,121,.16)}
+.party:before{width:150px;height:150px;top:-60px;right:-40px}
+.party:after{width:110px;height:110px;bottom:-50px;left:-30px}
+.pty1{position:relative;font-size:20px;font-weight:800;color:#ffd479}
+.pty2{position:relative;font-size:30px;font-weight:900;line-height:1.35;margin-top:4px}
+.pty3{position:relative;font-size:13px;color:#d7e6f7;margin-top:10px;line-height:1.8}
+.ptyhrt{position:relative;margin-top:12px;font-size:15px;letter-spacing:5px}
+.hrt{font-size:1em}
+.adh{background:#fff;border:1px solid #cfe1f2;border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.adht{font-weight:800;color:#12406e;font-size:14px;margin-bottom:8px}
+.adhl{display:flex;flex-direction:column;gap:7px}
+.adhl span{background:#f2f8fd;border-inline-start:3px solid #d4a017;border-radius:10px;padding:8px 10px;font-size:13px;color:#20415f;line-height:1.8}
+.nextcard{background:#fff7e6;border:1px solid #f0dca8;border-radius:18px;padding:14px 16px;margin-bottom:14px;text-align:center}
+.nt1{font-size:15px;font-weight:800;color:#8a5a00;line-height:1.8}
+.nt2{font-size:12px;color:#7a6a45;margin-top:6px}
+.archcard{background:#fff;border:1px dashed #c9d9ea;border-radius:18px;padding:14px 16px;text-align:center}
+.archbtn{width:100%;background:#eaf3fb;border:1px solid #cfe1f2;color:#12406e;font-family:inherit;font-size:14px;font-weight:800;border-radius:12px;padding:12px}
+.archsub{font-size:11.5px;color:#5b6b7f;margin-top:8px;line-height:1.8}
+.archnote{background:#eef6ff;border:1px solid #cfe1f2;border-radius:12px;padding:10px 12px;font-size:12px;color:#20415f;margin-bottom:12px;line-height:1.8}
+@media (max-width:430px){ .pty2{font-size:26px} .pty1{font-size:18px} }
