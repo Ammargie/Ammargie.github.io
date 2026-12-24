@@ -549,12 +549,12 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   function tickCd() {
     var el = document.getElementById('cd');
     if (!el) return;
-    if (S.view === 'dash') { el.hidden = true; return; }
+    if (S.view === 'dash') { el.hidden = true; el.style.display = 'none'; return; }
     var nx = nextExam();
     if (!nx) { el.hidden = true; return; }
     var ms = nx.t - Date.now();
     var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
-    el.hidden = false;
+    el.hidden = false; el.style.display = '';
     el.innerHTML = '<span class="cdn">' + esc(nx.e.n) + '</span> left: <span class="big">' + d + 'd</span> <span class="big">' + h + 'h</span>' +
       (d ? '' : ' <span class="big">' + m + 'm</span>') +
       (nx.e.note ? '<span class="cdnote">' + esc(nx.e.note) + '</span>' : '');
