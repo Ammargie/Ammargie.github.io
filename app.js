@@ -205,7 +205,8 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     S.view = view; if (filter !== undefined) S.filter = filter; save();
     try {
       if (view === 'imn') { if (location.hash !== '#imn') history.replaceState(null, '', '#imn'); }
-      else if (location.hash === '#imn') history.replaceState(null, '', location.pathname + location.search);
+      else if (view === 'archive') { if (location.hash !== '#archive') history.replaceState(null, '', '#archive'); }
+      else if (location.hash === '#imn' || location.hash === '#archive') history.replaceState(null, '', location.pathname + location.search);
     } catch (e) {}
     render();
   }
@@ -218,6 +219,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       if (S.view === 'acc') return renderAcc();
       if (S.view === 'admin') return renderAdmin();
       if (S.view === 'dash') return renderDash();
+      if (S.view === 'archive') return renderArchive();
       if (S.view === 'imn') return renderImn();
       return renderDeck();
     } catch (e) {
@@ -253,7 +255,46 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       '</div>';
   }
 
+  /* ---------- celebration page (the face of the site after the exam) ---------- */
   function renderDash() {
+    var h = '';
+    h += counterBar();
+    h += '<div class="party" dir="rtl">' +
+      '<div class="pty1">انجزنا الامتحان</div>' +
+      '<div class="pty2">الحمد لله <span class="hrt">♥️</span></div>' +
+      '<div class="pty3">الحمد لله الذي بنعمته تتم الصالحات</div>' +
+      '<div class="ptyhrt">♥️ ♥️ ♥️</div>' +
+    '</div>';
+    h += '<div class="adh" dir="rtl"><div class="adht">اذكار شكر</div><div class="adhl">' +
+      '<span>الحمد لله رب العالمين</span>' +
+      '<span>الحمد لله الذي بنعمته تتم الصالحات</span>' +
+      '<span>اللهم لك الحمد حتى ترضى، ولك الحمد إذا رضيت، ولك الحمد بعد الرضا</span>' +
+      '<span>سبحان الله وبحمده، سبحان الله العظيم</span>' +
+      '<span>أستغفر الله وأتوب إليه</span>' +
+      '<span>اللهم صلِّ وسلم على نبينا محمد</span>' +
+    '</div></div>';
+    h += '<div class="nextcard" dir="rtl"><div class="nt1">بكرة هينزل ملفات جاهزة لـ <b>Para</b> و <b>Micro</b> <span class="hrt">♥️</span></div>' +
+      '<div class="nt2">استنوا البوست — هينزل هنا على الموقع.</div></div>';
+    h += '<div class="archcard" dir="rtl"><button class="archbtn" id="goarch">الأسئلة المؤرشفة</button>' +
+      '<div class="archsub">كل الأسئلة لسه محفوظة على الموقع زي ما هي — بس بقت في الأرشيف، مش على الواجهة.</div></div>';
+    h += '<div class="chips" style="margin-top:14px">';
+    h += '<button class="chip gear" id="acc">My account</button>';
+    h += '<button class="chip" id="gear">Settings</button>';
+    if (A && A.owner) h += '<button class="chip adminchip" id="admin">Admin</button>';
+    h += '</div>';
+    root.innerHTML = h;
+    var b = document.getElementById('goarch');
+    if (b) b.onclick = function () { go('archive'); };
+    var g = document.getElementById('gear');
+    if (g) g.onclick = function () { go('settings'); };
+    var ad = document.getElementById('admin');
+    if (ad) ad.onclick = function () { go('admin'); };
+    var ac = document.getElementById('acc');
+    if (ac) ac.onclick = function () { go('acc'); };
+  }
+
+  /* ---------- archive: every question deck, kept and reachable ---------- */
+  function renderArchive() {
     var c = counts();
     var pct = function (a, b) { return b ? Math.round(a / b * 100) : 0; };
     var chapters = {};
@@ -263,7 +304,8 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       if (statusOf(x.id) === 'know') chapters[x.ch].know++;
     });
     var h = '';
-    h += counterBar();
+    h += '<div class="deckbar"><button class="mini" id="arhome">‹ Home</button><span class="secname">Archive — all questions</span><span></span></div>';
+    h += '<div class="archnote" dir="rtl">الأسئلة كلها محفوظة هنا زي ما هي. الصفحة دي أرشيف، مفيش أي حاجة اتشالت.</div>';
     h += '<div class="chips">';
     h += '<button class="chip' + (S.ch === 'all' ? ' on' : '') + '" data-ch="all">All chapters</button>';
     Object.keys(chapters).forEach(function (k) {
@@ -313,6 +355,8 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     Array.prototype.forEach.call(root.querySelectorAll('[data-ch]'), function (b) {
       b.onclick = function () { S.ch = b.getAttribute('data-ch'); save(); render(); };
     });
+    var ah = document.getElementById('arhome');
+    if (ah) ah.onclick = function () { go('dash'); };
     var g = document.getElementById('gear');
     if (g) g.onclick = function () { go('settings'); };
     wireInstall();
@@ -505,6 +549,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   function tickCd() {
     var el = document.getElementById('cd');
     if (!el) return;
+    if (S.view === 'dash') { el.hidden = true; return; }
     var nx = nextExam();
     if (!nx) { el.hidden = true; return; }
     var ms = nx.t - Date.now();
