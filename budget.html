@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#0f2f52">
-<title>مصاريفي · StudyDeck</title>
+<title>مصاريف ابني</title>
 <style>
   :root{
     --navy:#0f2f52; --navy2:#123a63; --navy3:#1b5488;
@@ -198,7 +198,7 @@
   var DAYS_SHORT=['أحد','اثن','ثلا','أرب','خمي','جمع','سبت'];
   var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 
-  var A=null, DATA=null, FULL=null, WEEK=0, ADMIN=(sessionStorage.getItem('budget-admin')==='1');
+  var A=null, DATA=null, FULL=null, WEEK=0;
   var app=document.getElementById('app'), sheet=document.getElementById('sheet'), scrim=document.getElementById('scrim'),
       fab=document.getElementById('fab'), toastEl=document.getElementById('toast');
   var picked=null;
@@ -308,8 +308,8 @@
   function renderLogin(){
     app.innerHTML=
       '<div class="login"><div class="shell">'+
-        '<div class="brandbox"><div class="brandmark">💸</div>'+
-          '<h1>مصاريفي</h1><p>مصروف الأسبوع · ٧٠٠ جنيه</p></div>'+
+        '<div class="brandbox"><div class="brandmark">🧾</div>'+
+          '<h1>مصاريف ابني</h1><p>مصروف الأسبوع · ٧٠٠ جنيه</p></div>'+
         '<div class="card">'+
           '<div class="err" id="err"></div>'+
           '<div class="field"><label class="fl">اسم المستخدم</label>'+
@@ -318,7 +318,7 @@
             '<input class="fi" id="p" type="password" autocomplete="current-password" placeholder="••••••" dir="ltr"></div>'+
           '<button class="btn" id="go">دخول</button>'+
         '</div>'+
-        '<div class="hint">الصفحة دي خاصة — مصاريف عمار الأسبوعية بينه وبين بابا.</div>'+
+        '<div class="hint">الصفحة دي خاصة — مصاريف ابني الأسبوعية، بيني وبينه.</div>'+
       '</div></div>';
     document.getElementById('go').onclick=doLogin;
     document.getElementById('p').addEventListener('keydown',function(e){ if(e.key==='Enter') doLogin(); });
@@ -335,7 +335,7 @@
       });
   }
   function signOut(){
-    A=null; DATA=null; ADMIN=false; sessionStorage.removeItem('budget-admin');
+    A=null; DATA=null;
     try{ localStorage.removeItem(SESSKEY); }catch(e){}
     renderLogin();
   }
@@ -362,9 +362,8 @@
 
     var h='';
     h+='<div class="top"><div class="toprow">'+
-        '<div><div class="ttl">مصاريفي</div><div class="sub">مصروف الأسبوع '+money(DATA.allowance||ALLOWANCE)+' جنيه</div></div>'+
+        '<div><div class="ttl">مصاريف ابني</div><div class="sub">مصروف الأسبوع '+money(DATA.allowance||ALLOWANCE)+' جنيه</div></div>'+
         '<div style="display:flex;gap:8px">'+
-          '<div class="icobtn'+(ADMIN?' on':'')+'" id="lock" title="وضع الإضافة">'+(ADMIN?'🔓':'🔒')+'</div>'+
           '<div class="icobtn" id="out" title="خروج">⏻</div>'+
         '</div></div>'+
       '<div class="hero"><div class="hlab">فاضل من المصروف</div>'+
@@ -426,13 +425,12 @@
         '<div class="mrow"><button class="btn ghost" id="mc">لا</button><button class="btn" id="mo">خروج</button></div>',
         function(m){ m.querySelector('#mc').onclick=closeModal; m.querySelector('#mo').onclick=function(){ closeModal(); signOut(); }; });
     };
-    document.getElementById('lock').onclick=adminToggle;
     document.getElementById('prev').onclick=function(){ WEEK++; render(); };
     var nx=document.getElementById('next'); if(nx&&WEEK>0) nx.onclick=function(){ WEEK--; render(); };
     Array.prototype.forEach.call(app.querySelectorAll('[data-del]'),function(b){
       b.onclick=function(ev){ ev.stopPropagation(); delEntry(b.getAttribute('data-del')); };
     });
-    document.body.classList.toggle('admin',ADMIN);
+    document.body.classList.add('admin');
   }
 
   /* ---------- admin ---------- */
@@ -445,33 +443,6 @@
   var modalEl=document.getElementById('modal'), mbox=document.getElementById('mbox');
   function closeModal(){ modalEl.classList.remove('on'); }
   function openModal(html,after){ mbox.innerHTML=html; modalEl.classList.add('on'); if(after) after(mbox); }
-  function adminToggle(){
-    if(ADMIN){ ADMIN=false; sessionStorage.removeItem('budget-admin'); render(); return; }
-    var first=!DATA.pin;
-    openModal('<h3>'+(first?'اختار رقم سري':'وضع الإضافة')+'</h3>'+
-      '<p>'+(first?'الرقم ده بيتحفظ مشفّر، وبيه بس تقدر تضيف أو تشيل مصاريف.':'اكتب الرقم السري عشان تضيف مصاريف.')+'</p>'+
-      '<input class="pinin" id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••">'+
-      '<div class="mrow"><button class="btn ghost" id="mc">إلغاء</button><button class="btn" id="mo">'+(first?'حفظ':'دخول')+'</button></div>',
-      function(m){
-        var inp=m.querySelector('#pin'); setTimeout(function(){ inp.focus(); },60);
-        m.querySelector('#mc').onclick=closeModal;
-        var go=function(){
-          var v=inp.value.trim();
-          if(first){
-            if(v.length<4){ toast('٤ أرقام على الأقل'); return; }
-            sha(v).then(function(hh){ DATA.pin=hh; persist(); ADMIN=true; sessionStorage.setItem('budget-admin','1'); closeModal(); render(); toast('وضع الإضافة اتفعّل'); });
-          }else{
-            sha(v).then(function(hh){
-              if(hh===DATA.pin){ ADMIN=true; sessionStorage.setItem('budget-admin','1'); closeModal(); render(); toast('وضع الإضافة اتفعّل'); }
-              else { toast('الرقم السري غلط'); inp.value=''; inp.focus(); }
-            });
-          }
-        };
-        m.querySelector('#mo').onclick=go;
-        inp.addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
-      });
-  }
-
   /* ---------- add sheet ---------- */
   function openSheet(){
     picked=null;
@@ -525,7 +496,7 @@
   }
 
   /* ---------- boot ---------- */
-  fab.onclick=function(){ if(ADMIN) openSheet(); else adminToggle(); };
+  fab.onclick=openSheet;
   scrim.onclick=closeSheet;
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeSheet(); closeModal(); } });
   document.getElementById('modal').addEventListener('click',function(e){ if(e.target.id==='modal') closeModal(); });
