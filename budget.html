@@ -145,6 +145,19 @@
   .toast{position:fixed;bottom:96px;right:50%;transform:translateX(50%) translateY(20px);background:#0f2f52;color:#fff;
     padding:11px 18px;border-radius:14px;font-size:13px;font-weight:700;opacity:0;transition:.25s;z-index:60;pointer-events:none}
   .toast.on{opacity:1;transform:translateX(50%) translateY(0)}
+  .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;z-index:70;background:rgba(10,26,44,.5);backdrop-filter:blur(3px)}
+  .modal.on{display:flex}
+  .mbox{background:#fff;border-radius:22px;padding:22px 20px;width:100%;max-width:360px;text-align:center;
+    box-shadow:0 24px 60px rgba(9,25,44,.35);animation:pop .18s ease-out}
+  @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+  .mbox h3{margin:0 0 6px;font-size:17px;color:var(--navy)}
+  .mbox p{margin:0 0 14px;font-size:12.5px;color:var(--dim);line-height:1.8}
+  .pinin{width:100%;text-align:center;font-size:22px;font-weight:800;letter-spacing:6px;padding:12px;border-radius:14px;
+    border:1px solid var(--line);background:#f7fbff;font-family:inherit;color:var(--navy);outline:none;margin-bottom:14px}
+  .mrow{display:flex;gap:8px}
+  .mrow>*{flex:1}
+  .nodays{background:#f4f9fe;border:1px dashed #d6e4f1;border-radius:14px;padding:10px 13px;font-size:12px;
+    color:#7d8fa3;margin-bottom:12px;line-height:1.9}
   .foot{text-align:center;font-size:10.5px;color:#9fb0c2;margin:16px 0 0;line-height:1.9}
   @media(max-width:390px){ .hbig{font-size:38px} .cats{grid-template-columns:repeat(4,1fr)} }
 </style>
@@ -152,6 +165,7 @@
 <body>
 <div id="app"></div>
 <div class="scrim" id="scrim"></div>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="sheet" id="sheet"></div>
 <button class="fab" id="fab">+</button>
 <div class="toast" id="toast"></div>
@@ -380,32 +394,37 @@
         '<div class="sum"><div class="k">حالة المصروف</div><div class="v '+(left>0?'g':'r')+'">'+(left>0?'تمام':'خلص')+'</div></div>'+
       '</div>';
 
+    var emptyNames=[];
     perDay.forEach(function(p,i){
       var d=parseISO(p.iso);
+      if(!p.list.length){ emptyNames.push(DAYS[d.getDay()]); return; }
       var nm=DAYS[d.getDay()]+(p.iso===tISO?' · النهاردة':'');
       h+='<div class="day"><div class="dayhead"><div><span class="dname">'+nm+'</span>'+
          '<span class="ddate">'+d.getDate()+'/'+(d.getMonth()+1)+'</span></div>'+
-         '<div class="dtot num'+(p.total?'':' z')+'">'+(p.total?money(p.total):'—')+'</div></div>';
-      if(!p.list.length){ h+='<div class="empty">مفيش مصاريف اليوم ده</div>'; }
-      else{
-        p.list.forEach(function(x){
-          var c=CATS.filter(function(k){return k.id===x.cat;})[0]||CATS[CATS.length-1];
-          h+='<div class="row"><div class="cat" style="background:'+c.c+'1a;color:'+c.c+'">'+c.ic+'</div>'+
-             '<div class="rmid"><div class="rname">'+esc(c.n)+(x.note?' · '+esc(x.note):'')+'</div>'+
-             (x.t?'<div class="rnote">'+esc(x.t)+'</div>':'')+'</div>'+
-             '<div class="ramt num">'+money(x.amt)+'</div>'+
-             '<div class="del" data-del="'+x.id+'">✕</div></div>';
-        });
-      }
+         '<div class="dtot num">'+money(p.total)+'</div></div>';
+      p.list.forEach(function(x){
+        var c=CATS.filter(function(k){return k.id===x.cat;})[0]||CATS[CATS.length-1];
+        var t2='';
+        if(x.t){ try{ var dd=new Date(x.t); if(!isNaN(dd)) t2=String(dd.getHours()).padStart(2,'0')+':'+String(dd.getMinutes()).padStart(2,'0'); }catch(e){} }
+        h+='<div class="row"><div class="cat" style="background:'+c.c+'1a;color:'+c.c+'">'+c.ic+'</div>'+
+           '<div class="rmid"><div class="rname">'+esc(c.n)+(x.note?' · '+esc(x.note):'')+'</div>'+
+           (t2?'<div class="rnote num">'+t2+'</div>':'')+'</div>'+
+           '<div class="ramt num">'+money(x.amt)+'</div>'+
+           '<div class="del" data-del="'+x.id+'">✕</div></div>';
+      });
       h+='</div>';
     });
+    if(!spent){ h+='<div class="day"><div class="empty" style="text-align:center;padding:22px 15px">لسه مفيش مصاريف في الأسبوع ده</div></div>'; }
+    else if(emptyNames.length){ h+='<div class="nodays">من غير مصاريف: '+emptyNames.join(' · ')+'</div>'; }
 
     h+='<div class="foot">مصروف الأسبوع '+money(DATA.allowance||ALLOWANCE)+' جنيه · الأسبوع يبدأ السبت</div>';
     h+='</div>';
     app.innerHTML=h;
 
     document.getElementById('out').onclick=function(){
-      if(confirm('تخرج من الحساب؟')) signOut();
+      openModal('<h3>تخرج من الحساب؟</h3><p>هتحتاج تكتب اسم المستخدم وكلمة السر تاني.</p>'+
+        '<div class="mrow"><button class="btn ghost" id="mc">لا</button><button class="btn" id="mo">خروج</button></div>',
+        function(m){ m.querySelector('#mc').onclick=closeModal; m.querySelector('#mo').onclick=function(){ closeModal(); signOut(); }; });
     };
     document.getElementById('lock').onclick=adminToggle;
     document.getElementById('prev').onclick=function(){ WEEK++; render(); };
@@ -423,20 +442,34 @@
       return Array.prototype.map.call(new Uint8Array(d),function(b){return ('00'+b.toString(16)).slice(-2);}).join('');
     });
   }
+  var modalEl=document.getElementById('modal'), mbox=document.getElementById('mbox');
+  function closeModal(){ modalEl.classList.remove('on'); }
+  function openModal(html,after){ mbox.innerHTML=html; modalEl.classList.add('on'); if(after) after(mbox); }
   function adminToggle(){
     if(ADMIN){ ADMIN=false; sessionStorage.removeItem('budget-admin'); render(); return; }
-    if(!DATA.pin){
-      var p=prompt('اختار رقم سري للإضافة (٤ أرقام على الأقل)');
-      if(!p||p.length<4) return;
-      sha(p).then(function(h){ DATA.pin=h; persist(); ADMIN=true; sessionStorage.setItem('budget-admin','1'); render(); toast('اتفعّل وضع الإضافة'); });
-      return;
-    }
-    var t=prompt('اكتب الرقم السري');
-    if(!t) return;
-    sha(t).then(function(h){
-      if(h===DATA.pin){ ADMIN=true; sessionStorage.setItem('budget-admin','1'); render(); toast('وضع الإضافة اتفعّل'); }
-      else toast('الرقم السري غلط');
-    });
+    var first=!DATA.pin;
+    openModal('<h3>'+(first?'اختار رقم سري':'وضع الإضافة')+'</h3>'+
+      '<p>'+(first?'الرقم ده بيتحفظ مشفّر، وبيه بس تقدر تضيف أو تشيل مصاريف.':'اكتب الرقم السري عشان تضيف مصاريف.')+'</p>'+
+      '<input class="pinin" id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••">'+
+      '<div class="mrow"><button class="btn ghost" id="mc">إلغاء</button><button class="btn" id="mo">'+(first?'حفظ':'دخول')+'</button></div>',
+      function(m){
+        var inp=m.querySelector('#pin'); setTimeout(function(){ inp.focus(); },60);
+        m.querySelector('#mc').onclick=closeModal;
+        var go=function(){
+          var v=inp.value.trim();
+          if(first){
+            if(v.length<4){ toast('٤ أرقام على الأقل'); return; }
+            sha(v).then(function(hh){ DATA.pin=hh; persist(); ADMIN=true; sessionStorage.setItem('budget-admin','1'); closeModal(); render(); toast('وضع الإضافة اتفعّل'); });
+          }else{
+            sha(v).then(function(hh){
+              if(hh===DATA.pin){ ADMIN=true; sessionStorage.setItem('budget-admin','1'); closeModal(); render(); toast('وضع الإضافة اتفعّل'); }
+              else { toast('الرقم السري غلط'); inp.value=''; inp.focus(); }
+            });
+          }
+        };
+        m.querySelector('#mo').onclick=go;
+        inp.addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
+      });
   }
 
   /* ---------- add sheet ---------- */
@@ -480,15 +513,22 @@
     persist().then(function(){ render(); toast('اتسجل ✓'); }).catch(function(){ render(); toast('اتسجل محليًا — هيترفع لما النت يرجع'); });
   }
   function delEntry(id){
-    if(!confirm('أشيل المصروف ده؟')) return;
-    DATA.entries=DATA.entries.filter(function(e){return e.id!==id;});
-    render(); persist().catch(function(){});
+    openModal('<h3>أشيل المصروف ده؟</h3><p>هيتشال من كشف الأسبوع على طول.</p>'+
+      '<div class="mrow"><button class="btn ghost" id="mc">لا</button><button class="btn" id="mo" style="background:linear-gradient(135deg,#c0392b,#8e2418)">أيوة، شيله</button></div>',
+      function(m){
+        m.querySelector('#mc').onclick=closeModal;
+        m.querySelector('#mo').onclick=function(){
+          DATA.entries=DATA.entries.filter(function(e){return e.id!==id;});
+          closeModal(); render(); persist().catch(function(){});
+        };
+      });
   }
 
   /* ---------- boot ---------- */
   fab.onclick=function(){ if(ADMIN) openSheet(); else adminToggle(); };
   scrim.onclick=closeSheet;
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeSheet(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeSheet(); closeModal(); } });
+  document.getElementById('modal').addEventListener('click',function(e){ if(e.target.id==='modal') closeModal(); });
 
   var s=loadSess();
   if(s&&s.token&&s.uid){ A=s; loadData().then(function(){ render(); }).catch(function(){ signOut(); }); }
