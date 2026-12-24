@@ -287,7 +287,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     h += '<button class="chip gear" id="acc">My account</button>';
     h += '<button class="chip" id="gear">Settings</button>';
     if (A && A.owner) h += '<button class="chip adminchip" id="admin">Admin</button>';
-    if (A && A.owner) h += '<a class="chip moneychip" href="budget.html">المصاريف 💸</a>';
+    if (A && A.owner) h += '<a class="chip moneychip" href="budget.html">مصاريف ابني 🧾</a>';
     h += '</div>';
     root.innerHTML = h;
     var g = document.getElementById('gear');
