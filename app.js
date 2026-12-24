@@ -218,6 +218,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       if (S.view === 'settings') return renderSettings();
       if (S.view === 'acc') return renderAcc();
       if (S.view === 'admin') return renderAdmin();
+      if (S.view === 'archive' || S.view === 'imn' || S.view === 'deck') { S.view = 'dash'; try { save(); } catch (e0) {} }
       if (S.view === 'dash') return renderDash();
       if (S.view === 'archive') return renderArchive();
       if (S.view === 'imn') return renderImn();
@@ -265,6 +266,12 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       '<div class="pty3">الحمد لله الذي بنعمته تتم الصالحات</div>' +
       '<div class="ptyhrt">♥️ ♥️ ♥️</div>' +
     '</div>';
+    h += '<div class="farewell" dir="rtl">' +
+      '<div class="fw1">وداع الموديول</div>' +
+      '<div class="fw2">موديول 311 خلص خلاص — الحمد لله.</div>' +
+      '<div class="fw3">كان فيه تعب ومذاكرة وسهر وملازم، ودلوقتي بيخلص. ربنا يكتبلنا النجاح كله، ويوفّق كل واحد ذاكر وشد في الرحلة دي <span class="hrt">♥️</span></div>' +
+      '<div class="fw4">وداعًا يا موديول 311 👋</div>' +
+    '</div>';
     h += '<div class="adh" dir="rtl"><div class="adht">اذكار شكر</div><div class="adhl">' +
       '<span>الحمد لله رب العالمين</span>' +
       '<span>الحمد لله الذي بنعمته تتم الصالحات</span>' +
@@ -275,16 +282,12 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     '</div></div>';
     h += '<div class="nextcard" dir="rtl"><div class="nt1">بكرة هينزل ملفات جاهزة لـ <b>Para</b> و <b>Micro</b> <span class="hrt">♥️</span></div>' +
       '<div class="nt2">استنوا البوست — هينزل هنا على الموقع.</div></div>';
-    h += '<div class="archcard" dir="rtl"><button class="archbtn" id="goarch">الأسئلة المؤرشفة</button>' +
-      '<div class="archsub">كل الأسئلة لسه محفوظة على الموقع زي ما هي — بس بقت في الأرشيف، مش على الواجهة.</div></div>';
     h += '<div class="chips" style="margin-top:14px">';
     h += '<button class="chip gear" id="acc">My account</button>';
     h += '<button class="chip" id="gear">Settings</button>';
     if (A && A.owner) h += '<button class="chip adminchip" id="admin">Admin</button>';
     h += '</div>';
     root.innerHTML = h;
-    var b = document.getElementById('goarch');
-    if (b) b.onclick = function () { go('archive'); };
     var g = document.getElementById('gear');
     if (g) g.onclick = function () { go('settings'); };
     var ad = document.getElementById('admin');
@@ -1260,12 +1263,9 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   /* ---------- boot ---------- */
   document.addEventListener('DOMContentLoaded', function () {
     root = document.getElementById('app');
-    if (location.hash === '#imn') S.view = 'imn';
     render();
     initAcc();
-    window.addEventListener('hashchange', function () {
-      if (location.hash === '#imn' && S.view !== 'imn') { S.view = 'imn'; save(); render(); }
-    });
+    window.addEventListener('hashchange', function () { render(); });
   });
   window.SD = { state: function () { return S; }, counts: counts, owner: function (v) { A.owner = !!v; render(); }, reset: function () { S = { q: {}, view: 'dash', filter: null, cursor: {}, exam: null, log: [], iv: [10, 1440, 4320, 10080], ch: 'all' }; save(); render(); } };
 })();
