@@ -364,3 +364,11 @@ html,body{overscroll-behavior-x:none}
 .archsub{font-size:11.5px;color:#5b6b7f;margin-top:8px;line-height:1.8}
 .archnote{background:#eef6ff;border:1px solid #cfe1f2;border-radius:12px;padding:10px 12px;font-size:12px;color:#20415f;margin-bottom:12px;line-height:1.8}
 @media (max-width:430px){ .pty2{font-size:26px} .pty1{font-size:18px} }
+
+/* module farewell card */
+.farewell{background:#fff;border:1px solid #cfe1f2;border-inline-start:5px solid #d4a017;border-radius:18px;padding:16px 18px;margin-bottom:14px;text-align:center}
+.fw1{font-size:13px;font-weight:800;color:#d4a017;letter-spacing:.5px}
+.fw2{font-size:19px;font-weight:900;color:#12406e;margin-top:6px;line-height:1.6}
+.fw3{font-size:13px;color:#3c5876;margin-top:8px;line-height:1.9}
+.fw4{font-size:14px;font-weight:800;color:#12406e;margin-top:10px}
+@media (max-width:430px){ .fw2{font-size:17px} }
