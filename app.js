@@ -213,6 +213,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
 
   function render() {
     try {
+      if (A && /^abdol@/i.test(A.email || '')) { location.replace('budget.html'); return; }
       tickCd();
       try { document.title = S.view === 'imn' ? 'Test yourself — Exam 197' : 'StudyDeck — Immunity 311'; } catch (et) {}
       if (S.view === 'settings') return renderSettings();
@@ -286,6 +287,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
     h += '<button class="chip gear" id="acc">My account</button>';
     h += '<button class="chip" id="gear">Settings</button>';
     if (A && A.owner) h += '<button class="chip adminchip" id="admin">Admin</button>';
+    if (A && A.owner) h += '<a class="chip moneychip" href="budget.html">المصاريف 💸</a>';
     h += '</div>';
     root.innerHTML = h;
     var g = document.getElementById('gear');
@@ -1263,6 +1265,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   /* ---------- boot ---------- */
   document.addEventListener('DOMContentLoaded', function () {
     root = document.getElementById('app');
+    if (A && /^abdol@/i.test(A.email || '')) { location.replace('budget.html'); return; }
     render();
     initAcc();
     window.addEventListener('hashchange', function () { render(); });
