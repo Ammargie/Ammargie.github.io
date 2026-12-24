@@ -181,9 +181,10 @@
     {id:'other',    n:'أخرى',     ic:'🧾',c:'#7a8ea6'}
   ];
   var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var DAYS_SHORT=['أحد','اثن','ثلا','أرب','خمي','جمع','سبت'];
   var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 
-  var A=null, DATA=null, WEEK=0, ADMIN=(sessionStorage.getItem('budget-admin')==='1');
+  var A=null, DATA=null, FULL=null, WEEK=0, ADMIN=(sessionStorage.getItem('budget-admin')==='1');
   var app=document.getElementById('app'), sheet=document.getElementById('sheet'), scrim=document.getElementById('scrim'),
       fab=document.getElementById('fab'), toastEl=document.getElementById('toast');
   var picked=null;
@@ -242,28 +243,30 @@
   function loadData(){
     return authed(function(){
       return api('/rest/v1/study_state?select=data&user_id=eq.'+A.uid).then(function(rows){
-        var d=(rows&&rows[0]&&rows[0].data)||{};
-        DATA=d;
-        if(!DATA.budget) DATA.budget=blank();
-        if(!DATA.budget.entries) DATA.budget.entries=[];
-        if(!DATA.budget.allowance) DATA.budget.allowance=ALLOWANCE;
-        return DATA.budget;
+        FULL=(rows&&rows[0]&&rows[0].data)||{};
+        if(!FULL.budget) FULL.budget=blank();
+        var b=FULL.budget;
+        if(!b.entries) b.entries=[];
+        if(!b.allowance) b.allowance=ALLOWANCE;
+        DATA=b;
+        return b;
       });
     });
   }
   function persist(){
     return authed(function(){
-      var payload={data:DATA};
+      FULL.budget=DATA;
+      var payload={data:FULL};
       return api('/rest/v1/study_state?user_id=eq.'+A.uid,{method:'PATCH',body:payload,prefer:'return=minimal'})
         .then(function(res){ return res; })
         .catch(function(e){
           if(e&&e.status===404) return null;
-          return api('/rest/v1/study_state',{method:'POST',body:{user_id:A.uid,data:DATA},prefer:'resolution=merge-duplicates,return=minimal'});
+          return api('/rest/v1/study_state',{method:'POST',body:{user_id:A.uid,data:FULL},prefer:'resolution=merge-duplicates,return=minimal'});
         })
         .then(function(){
           return api('/rest/v1/study_state?select=user_id&user_id=eq.'+A.uid).then(function(rows){
             if(!rows||!rows.length){
-              return api('/rest/v1/study_state',{method:'POST',body:{user_id:A.uid,data:DATA},prefer:'resolution=merge-duplicates,return=minimal'});
+              return api('/rest/v1/study_state',{method:'POST',body:{user_id:A.uid,data:FULL},prefer:'resolution=merge-duplicates,return=minimal'});
             }
           });
         });
@@ -366,7 +369,7 @@
     perDay.forEach(function(p,i){
       var hp=Math.round(p.total/max*66);
       h+='<div class="col"><div class="bar'+(p.total?'':' zero')+(p.total===max&&p.total?' hot':'')+'" style="height:'+Math.max(4,hp)+'px"></div>'+
-         '<div class="cd">'+DAYS[parseISO(p.iso).getDay()].slice(0,3)+'</div></div>';
+         '<div class="cd">'+DAYS_SHORT[parseISO(p.iso).getDay()]+'</div></div>';
     });
     h+='</div>';
 
