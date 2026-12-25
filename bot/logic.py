@@ -871,6 +871,73 @@ def _send_voice(api, chat_id, text):
         return False
 
 
+
+def _calc(expr):
+    """حاسبة آمنة: أرقام وعمليات بس."""
+    import ast
+    import operator as op
+    e = (expr or "").replace("×", "*").replace("÷", "/").replace("^", "**").replace("٪", "%")
+    e = re.sub(r"[^0-9+\-*/().% ]", "", e)
+    if not e.strip():
+        return None
+    try:
+        node = ast.parse(e, mode="eval")
+    except Exception:
+        return None
+    allowed = {ast.Expression: 1, ast.BinOp: 1, ast.UnaryOp: 1, ast.Constant: 1,
+               ast.Add: 1, ast.Sub: 1, ast.Mult: 1, ast.Div: 1, ast.Pow: 1, ast.Mod: 1,
+               ast.USub: 1, ast.UAdd: 1, ast.Load: 1}
+    for n in ast.walk(node):
+        if type(n) not in allowed:
+            return None
+    try:
+        val = eval(compile(node, "<c>", "eval"), {"__builtins__": {}}, {})
+        return val
+    except Exception:
+        return None
+
+
+UNITS = {
+    "كيلو": ("kg", 1.0), "كجم": ("kg", 1.0), "kg": ("kg", 1.0),
+    "جرام": ("g", 0.001), "جم": ("g", 0.001), "g": ("g", 0.001),
+    "باوند": ("lb", 0.45359237), "lb": ("lb", 0.45359237), "pound": ("lb", 0.45359237),
+    "لتر": ("l", 1.0), "l": ("l", 1.0), "ملي": ("ml", 0.001), "مل": ("ml", 0.001), "ml": ("ml", 0.001),
+    "متر": ("m", 1.0), "سم": ("cm", 0.01), "cm": ("cm", 0.01), "mm": ("mm", 0.001),
+    "ساعة": ("h", 1.0), "دقيقة": ("min", 1/60.0), "ثانية": ("s", 1/3600.0),
+}
+
+
+def _convert(text):
+    m = re.search(r"(\d+(?:\.\d+)?)\s*([\u0600-\u06FFa-zA-Z]+)\s*(?:ل|الى|إلى|to)\s*([\u0600-\u06FFa-zA-Z]+)", text or "")
+    if not m:
+        return None
+    val, a, b = float(m.group(1)), m.group(2).strip(), m.group(3).strip()
+    if b not in UNITS and b.startswith("ل"):
+        b = b[1:]
+    if a not in UNITS or b not in UNITS:
+        return None
+    ua, fa = UNITS[a]
+    ub, fb = UNITS[b]
+    if ua[0] != ub[0] and not ({ua[0], ub[0]} <= {"kg", "lb", "g"}):
+        return None
+    return val * fa / fb, a, b
+
+
+def quick_exam(n=5):
+    import random
+    if not QUESTIONS:
+        return None
+    n = max(1, min(int(n), 20))
+    pick = random.sample(QUESTIONS, min(n, len(QUESTIONS)))
+    out = ["امتحان سريع — %d أسئلة:" % len(pick)]
+    for i, q in enumerate(pick, 1):
+        out.append("%d) %s" % (i, q.get("q")))
+        for j, o in enumerate(q.get("opts") or []):
+            out.append("   %s. %s" % ("ABCDE"[j], o))
+    out.append("\nاكتب إجاباتك (مثال: 1B 2A 3C) وأنا أصححها.")
+    return "\n".join(out)
+
+
 store_ref = [None]
 
 
@@ -1603,6 +1670,26 @@ def handle(update, api, store):
             pass
         _send(api, chat_id, "تمام — هرد عليك صوت من دلوقتي." if new == "on" else "تمام — هرجع أرد كتابة.")
         return
+    if text:
+        _t = text.strip()
+        _m = re.match(r"^(?:احسب|كام|كم|calculate|calc)?\s*([\d().+\-*/%\s^×÷]{3,})$", _t)
+        if _m and re.search(r"\d", _m.group(1)) and re.search(r"[+\-*/×÷^%]", _m.group(1)):
+            _v = _calc(_m.group(1))
+            if _v is not None:
+                _send(api, chat_id, "= %s" % (("%.6g" % _v) if isinstance(_v, float) else _v))
+                return
+        if re.search(r"حول|convert", re.sub(r"[\u064B-\u0652]", "", _t.lower())):
+            _c = _convert(_t)
+            if _c:
+                _num = re.search(r"(\d+(?:\.\d+)?)", _t)
+                _send(api, chat_id, "%s %s = %g %s" % (_num.group(1) if _num else "", _c[1], _c[0], _c[2]))
+                return
+        _ex = re.match(r"^(?:امتحان|اختبار|كويز)\s*(?:سريع)?\s*(\d+)?", _t)
+        if _ex and ("امتحان" in _t or "كويز" in _t or "اختبار" in _t):
+            _q = quick_exam(int(_ex.group(1) or 5))
+            if _q:
+                _send(api, chat_id, _q)
+                return
     if text and any(w in text.lower() for w in ADMIN_ASK):
         if staff_is(cid, store):
             _send(api, chat_id, ADMIN_CAPS)
