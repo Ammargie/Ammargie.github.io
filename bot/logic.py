@@ -323,7 +323,16 @@ def gemini_route(text, lang="ar", pref_note="", history="", memo=""):
     ctx = ""
     if _search is not None:
         try:
-            hits = _search.search(text, 4)
+            hits = _search.search(text, 6)
+            _seen_pg = set()
+            _ded = []
+            for _h in hits:
+                _k = (_h.get("src"), _h.get("page"))
+                if _k in _seen_pg:
+                    continue
+                _seen_pg.add(_k)
+                _ded.append(_h)
+            hits = _ded
             _LAST_HITS[0] = hits
         except Exception as e:
             print("search failed: %s" % e)
@@ -623,6 +632,59 @@ def _media_of(msg):
     return None, None, ""
 
 
+_UNCLEAR = ["مش واضح", "غير واضح", "مش قادر أقرأ", "مش قادر اقرأ", "لا أستطيع قراءة", "الصورة غير",
+            "unclear", "can't read", "cannot read", "not legible", "too blurry"]
+
+
+def _enhance_image(data):
+    """يحسّن صورة ضعيفة (تكبير + تباين + حدة) قبل محاولة قراءة تانية."""
+    try:
+        import io as _io
+        from PIL import Image, ImageOps, ImageEnhance
+        im = Image.open(_io.BytesIO(data)).convert("L")
+        w, h = im.size
+        if max(w, h) < 1400:
+            sc = 2
+            im = im.resize((w * sc, h * sc), Image.LANCZOS)
+        im = ImageOps.autocontrast(im, cutoff=1)
+        im = ImageEnhance.Sharpness(im).enhance(2.0)
+        out = _io.BytesIO()
+        im.save(out, format="PNG")
+        return out.getvalue()
+    except Exception as e:
+        print("enhance failed: %s" % e)
+        return None
+
+
+def _ocr_retry(data, ask):
+    """محاولة قراءة تانية على صورة محسّنة لما الأولى تطلع مش واضحة."""
+    try:
+        import base64 as _b
+        enh = _enhance_image(data)
+        if not enh:
+            return ""
+        body = json.dumps({
+            "contents": [{"parts": [
+                {"text": ("الصورة دي صفحة/سؤال من كتاب طب. اقرأ النص الموجود فيها حرفيًا وقدّمه، "
+                          "ولو فيه سؤال وجاوب عليه. متقولش إنها مش واضحة إلا لو فعلًا مفيش أي حروف. "
+                          "الطلب: " + (ask or "")[:200])},
+                {"inline_data": {"mime_type": "image/png", "data": _b.b64encode(enh).decode()}},
+            ]}],
+            "generationConfig": {"temperature": 0.1, "maxOutputTokens": 3000, "thinkingConfig": {"thinkingBudget": 0}},
+        }).encode("utf-8")
+        req = urllib.request.Request(GEMINI_URL % VOICE_MODEL, data=body,
+                                     headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+        with urllib.request.urlopen(req, timeout=75) as r:
+            out = json.loads(r.read().decode("utf-8"))
+        parts = out["candidates"][0]["content"].get("parts") or []
+        txt = "".join(pt.get("text", "") for pt in parts).strip()
+        print("ocr retry chars=%s" % len(txt))
+        return txt
+    except Exception as e:
+        print("ocr retry failed: %s" % e)
+        return ""
+
+
 def explain_media(api, chat_id, msg, mode="explain", extra=""):
     """يشرح صورة/ملف بعته المستخدم (مش أرشفة)."""
     token = os.environ.get("BOT_TOKEN", "").strip()
@@ -714,6 +776,10 @@ def explain_media(api, chat_id, msg, mode="explain", extra=""):
         except Exception as e:
             print("explain failed: %s" % e)
             break
+    if text and (mime.startswith("image/")) and any(k in text.lower() for k in _UNCLEAR):
+        _better = _ocr_retry(data, ask)
+        if _better and not any(k in _better.lower() for k in _UNCLEAR):
+            text = _better
     if not text:
         _send(api, chat_id, "السيرفر مشغول شوية — ابعت تاني بعد لحظة.")
         return
@@ -1081,6 +1147,7 @@ def _send_voice(api, chat_id, text):
                                      headers={"Content-Type": "multipart/form-data; boundary=%s" % boundary})
         with urllib.request.urlopen(req, timeout=60) as r:
             ok = json.loads(r.read().decode("utf-8")).get("ok")
+        print("sent voice reply chat=%s ok=%s chars=%s" % (chat_id, bool(ok), len(text or "")))
         try:
             os.unlink(path)
         except Exception:
@@ -1202,6 +1269,8 @@ def web_search_answer(query, lang="ar"):
                 return text, uniq[:4]
         except urllib.error.HTTPError as he:
             print("search http %s (%s)" % (he.code, model))
+            if he.code == 429:
+                print("web search 429 quota exhausted model=%s at %s" % (model, time.strftime("%Y-%m-%d %H:%M")))
             if he.code in (429, 500, 503):
                 time.sleep(2)
                 continue
