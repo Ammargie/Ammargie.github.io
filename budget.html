@@ -253,7 +253,7 @@
   }
 
   /* ---------- data ---------- */
-  function blank(){ return {v:1,allowance:ALLOWANCE,pin:null,entries:[]}; }
+  function blank(){ return {v:1,allowance:ALLOWANCE,entries:[],del:[]}; }
   function loadData(){
     return authed(function(){
       return api('/rest/v1/study_state?select=data&user_id=eq.'+A.uid).then(function(rows){
@@ -261,29 +261,47 @@
         if(!FULL.budget) FULL.budget=blank();
         var b=FULL.budget;
         if(!b.entries) b.entries=[];
+        if(!b.del) b.del=[];
         if(!b.allowance) b.allowance=ALLOWANCE;
         DATA=b;
         return b;
       });
     });
   }
+  /* merge two copies of the budget entry by entry, so two phones saving at once
+     cannot wipe each other's rows (and nothing outside the budget key is touched) */
+  function mergeBudget(server, local){
+    server=server||blank(); local=local||blank();
+    var dead={};
+    (server.del||[]).forEach(function(id){ dead[id]=1; });
+    (local.del||[]).forEach(function(id){ dead[id]=1; });
+    var byId={};
+    (server.entries||[]).forEach(function(e){ if(e&&e.id) byId[e.id]=e; });
+    (local.entries||[]).forEach(function(e){ if(e&&e.id) byId[e.id]=e; });
+    var entries=Object.keys(byId).filter(function(id){ return !dead[id]; }).map(function(id){ return byId[id]; });
+    return {v:1, allowance:(local.allowance||server.allowance||ALLOWANCE), entries:entries, del:Object.keys(dead)};
+  }
+
   function persist(){
     return authed(function(){
-      FULL.budget=DATA;
-      var payload={data:FULL};
-      return api('/rest/v1/study_state?user_id=eq.'+A.uid,{method:'PATCH',body:payload,prefer:'return=minimal'})
-        .then(function(res){ return res; })
-        .catch(function(e){
-          if(e&&e.status===404) return null;
-          return api('/rest/v1/study_state',{method:'POST',body:{user_id:A.uid,data:FULL},prefer:'resolution=merge-duplicates,return=minimal'});
-        })
-        .then(function(){
-          return api('/rest/v1/study_state?select=user_id&user_id=eq.'+A.uid).then(function(rows){
-            if(!rows||!rows.length){
-              return api('/rest/v1/study_state',{method:'POST',body:{user_id:A.uid,data:FULL},prefer:'resolution=merge-duplicates,return=minimal'});
-            }
+      return api('/rest/v1/study_state?select=data&user_id=eq.'+A.uid).then(function(rows){
+        var fresh=(rows&&rows[0]&&rows[0].data)||{};
+        var merged=mergeBudget(fresh.budget, DATA);
+        var out={};
+        Object.keys(fresh).forEach(function(k){ out[k]=fresh[k]; });   // keep every other key as it is on the server
+        out.budget=merged;
+        return api('/rest/v1/study_state?user_id=eq.'+A.uid,{method:'PATCH',body:{data:out},prefer:'return=minimal'})
+          .then(function(){ return true; })
+          .catch(function(e){
+            if(e&&e.status!==404&&e.status!==400) throw e;
+            return api('/rest/v1/study_state',{method:'POST',body:{user_id:A.uid,data:out},prefer:'resolution=merge-duplicates,return=minimal'}).then(function(){ return true; });
+          })
+          .then(function(){
+            FULL=out;
+            DATA.entries=merged.entries; DATA.del=merged.del; DATA.allowance=merged.allowance;
+            return true;
           });
-        });
+      });
     });
   }
 
@@ -490,6 +508,7 @@
         m.querySelector('#mc').onclick=closeModal;
         m.querySelector('#mo').onclick=function(){
           DATA.entries=DATA.entries.filter(function(e){return e.id!==id;});
+    DATA.del=DATA.del||[]; if(DATA.del.indexOf(id)<0) DATA.del.push(id);
           closeModal(); render(); persist().catch(function(){});
         };
       });
