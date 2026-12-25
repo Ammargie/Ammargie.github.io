@@ -21,6 +21,7 @@ import logic  # noqa: E402
 STATE_PATH = os.path.join(HERE, "state.json")
 SUBS_PATH = os.path.join(HERE, "subscribers.json")
 RECENT_PATH = os.path.join(HERE, "recent.json")
+CONFIG_PATH = os.path.join(HERE, "config.json")
 
 
 class Store(object):
@@ -34,6 +35,10 @@ class Store(object):
         elif isinstance(raw, dict):
             ids = [str(k) for k in raw.keys()]
         self.subs = sorted(set(ids), key=lambda x: (len(x), x))
+        self.config = load(CONFIG_PATH, {"admin_group_id": None})
+        if not isinstance(self.config, dict):
+            self.config = {"admin_group_id": None}
+        self._config_changed = False
         self.recent = load(RECENT_PATH, [])
         if not isinstance(self.recent, list):
             self.recent = []
@@ -54,6 +59,17 @@ class Store(object):
     def get(self, cid):
         return {}
 
+    def set_admin_group(self, gid):
+        gid = str(gid)
+        if self.config.get("admin_group_id") != gid:
+            self.config["admin_group_id"] = gid
+            self._config_changed = True
+            return True
+        return False
+
+    def admin_group(self):
+        return self.config.get("admin_group_id")
+
     def people(self):
         return list(self.subs)
 
@@ -69,6 +85,9 @@ class Store(object):
         if self._recent_changed:
             save(RECENT_PATH, self.recent)
             self._recent_changed = False
+        if self._config_changed:
+            save(CONFIG_PATH, self.config)
+            self._config_changed = False
 
 
 def load(path, default):
@@ -120,7 +139,7 @@ def git_commit():
     if os.environ.get("GIT_PUSH", "") != "1":
         return
     cmds = [
-        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json"],
+        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json", "bot/config.json"],
         ["git", "commit", "-m", "bot: update state"],
         ["git", "pull", "--rebase", "--autostash", "origin", "main"],
         ["git", "push"],
@@ -133,7 +152,7 @@ def git_commit():
 
 def one_pass(api, store, offset):
     res = api("getUpdates", {"offset": offset, "timeout": LONG_POLL,
-                             "allowed_updates": json.dumps(["message", "callback_query"])})
+                             "allowed_updates": json.dumps(["message", "callback_query", "my_chat_member", "channel_post"])})
     if not res.get("ok"):
         print("getUpdates failed: %s" % res.get("description"))
         return offset, 0

@@ -524,7 +524,23 @@ def handle_callback(update, api, store):
             _send(api, chat_id, "📥 آخر الرسائل:\n\n" + "\n\n".join(lines))
 
 
+def handle_my_chat_member(update, api, store):
+    mcm = update.get("my_chat_member") or {}
+    chat = mcm.get("chat") or {}
+    status = (mcm.get("new_chat_member") or {}).get("status")
+    if chat.get("type") in ("group", "supergroup") and status in ("member", "administrator"):
+        gid = str(chat.get("id"))
+        changed = store.set_admin_group(gid) if hasattr(store, "set_admin_group") else False
+        _send(api, OWNER_CHAT_ID, "✅ اتضاف لجروب الإدارة: %s\nchat id: %s%s" % (
+            chat.get("title") or "-", gid, "" if changed else " (نفس الرقم المسجل)"))
+    elif status in ("left", "kicked"):
+        _send(api, OWNER_CHAT_ID, "⚠️ البوت خرج من الجروب: %s (%s)" % (chat.get("title") or "-", chat.get("id")))
+
+
 def handle(update, api, store):
+    if update.get("my_chat_member"):
+        handle_my_chat_member(update, api, store)
+        return
     if update.get("callback_query"):
         handle_callback(update, api, store)
         return
@@ -535,6 +551,12 @@ def handle(update, api, store):
     if chat_id is None:
         return
     cid = str(chat_id)
+    if chat.get("type") in ("group", "supergroup") and cid != str(OWNER_CHAT_ID):
+        if hasattr(store, "admin_group") and not store.admin_group():
+            if hasattr(store, "set_admin_group"):
+                store.set_admin_group(cid)
+                _send(api, OWNER_CHAT_ID, "✅ جروب الإدارة اتسجل من رسالة فيه: %s\nchat id: %s" % (
+                    chat.get("title") or "-", cid))
     text = (msg.get("text") or "").strip()
     source = None
     if msg.get("voice") or msg.get("audio"):
