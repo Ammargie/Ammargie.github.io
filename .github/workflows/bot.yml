@@ -32,6 +32,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install render deps
+        run: pip install --quiet pillow
+
       - name: Poll Telegram (loop)
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
