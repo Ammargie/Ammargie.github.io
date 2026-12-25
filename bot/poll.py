@@ -6,7 +6,9 @@
 """
 import json
 import os
+import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -87,22 +89,33 @@ def make_api(token):
     return api
 
 
-def main():
-    token = os.environ.get("BOT_TOKEN", "").strip()
-    if not token:
-        print("BOT_TOKEN is missing (add it as a repository secret).")
-        return 1
+MAX_SECONDS = int(os.environ.get("MAX_SECONDS", "21000"))   # 5 ساعات و50 دقيقة
+COMMIT_EVERY = int(os.environ.get("COMMIT_EVERY", "900"))     # commit كل 15 دقيقة
+LONG_POLL = int(os.environ.get("LONG_POLL", "25"))
 
-    api = make_api(token)
-    store = Store()
-    state = load(STATE_PATH, {"offset": 0})
-    offset = int(state.get("offset") or 0)
 
-    res = api("getUpdates", {"offset": offset, "timeout": 0, "allowed_updates": json.dumps(["message", "callback_query"])})
+def git_commit():
+    """يحفظ الحالة في الريبو عشان الـ offset ما يضيعش لو الـ job اتقفل."""
+    if os.environ.get("GIT_PUSH", "") != "1":
+        return
+    cmds = [
+        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json"],
+        ["git", "commit", "-m", "bot: update state"],
+        ["git", "pull", "--rebase", "--autostash", "origin", "main"],
+        ["git", "push"],
+    ]
+    for c in cmds:
+        r = subprocess.run(c, capture_output=True, text=True)
+        if r.returncode != 0 and c[1] != "commit":
+            print("git %s: %s" % (" ".join(c[1:3]), (r.stderr or r.stdout).strip()[:300]))
+
+
+def one_pass(api, store, offset):
+    res = api("getUpdates", {"offset": offset, "timeout": LONG_POLL,
+                             "allowed_updates": json.dumps(["message", "callback_query"])})
     if not res.get("ok"):
         print("getUpdates failed: %s" % res.get("description"))
-        return 1
-
+        return offset, 0
     updates = res.get("result") or []
     for up in updates:
         uid = up.get("update_id")
@@ -110,12 +123,44 @@ def main():
             offset = uid + 1
         try:
             logic.handle(up, api, store)
-        except Exception as e:  # ما نوقفش كل التشغيل عشان رسالة واحدة
+        except Exception as e:
             print("handle failed on update %s: %s" % (uid, e))
+    return offset, len(updates)
 
-    store.flush()
+
+def main():
+    token = os.environ.get("BOT_TOKEN", "").strip()
+    if not token:
+        print("BOT_TOKEN is missing (add it as a repository secret).")
+        return 1
+
+    once = "--once" in sys.argv
+    api = make_api(token)
+    store = Store()
+    state = load(STATE_PATH, {"offset": 0})
+    offset = int(state.get("offset") or 0)
+
+    started = time.time()
+    last_commit = time.time()
+    total = 0
+
+    while True:
+        offset, n = one_pass(api, store, offset)
+        total += n
+        save(STATE_PATH, {"offset": offset})
+        store.flush()
+        if time.time() - last_commit > COMMIT_EVERY:
+            git_commit()
+            last_commit = time.time()
+        if once or (time.time() - started) > MAX_SECONDS:
+            break
+        if n == 0:
+            time.sleep(1)
+
     save(STATE_PATH, {"offset": offset})
-    print("updates: %d · subscribers: %d · offset: %d" % (len(updates), len(store.subs), offset))
+    store.flush()
+    git_commit()
+    print("updates: %d · subscribers: %d · offset: %d" % (total, len(store.subs), offset))
     return 0
 
 
