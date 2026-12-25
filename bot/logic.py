@@ -111,6 +111,9 @@ TYPE_WORDS = {
     "summary": ["ملخص", "ملخصات", "a3", "summary"],
     "book": ["ملف", "ملفات", "ملزمة", "كتاب", "book", "pdf", "مذكرة"],
 }
+ARCHIVE_WORDS = ["ضيف الملف", "ضيفه", "احفظه", "احفظ الملف", "خليه للناس", "للناس", "ارشف", "أرشف",
+                 "archive", "حطه في الأرشيف", "ضيفه للأرشيف"]
+
 FILE_REQUEST_WORDS = ["ابعتلي", "بعتلي", "ابعتلى", "هات", "نزل", "نزّل", "حمل", "حمّل", "send me",
                       "عايز ملف", "عايز الملف", "عايز الملزمة", "عايز الكويز", "عايز الملخص",
                       "فين الملف", "فين الكويز", "فين الملزمة", "لينك", "رابط", "pdf"]
@@ -353,7 +356,7 @@ def _btn(text, data):
     return {"text": text, "callback_data": data}
 
 
-VOICE_MODEL = "gemini-2.5-flash"
+VOICE_MODEL = os.environ.get("GEMINI_MEDIA_MODEL", "gemini-3-flash-preview").strip()
 
 
 def _download_tg_file(token, file_id):
@@ -371,6 +374,53 @@ def _download_tg_file(token, file_id):
     except Exception as e:
         print("voice download failed: %s" % e)
         return None, 0
+
+
+def explain_media(api, chat_id, msg):
+    """يشرح صورة/ملف بعته المستخدم (مش أرشفة)."""
+    token = os.environ.get("BOT_TOKEN", "").strip()
+    if not token or not GEMINI_KEY:
+        _send(api, chat_id, "مش قادر أفتح الملف دلوقتي — ابعت السؤال كتابة.")
+        return
+    doc = msg.get("document") or {}
+    if doc:
+        file_id, mime = doc.get("file_id"), (doc.get("mime_type") or "application/pdf")
+    else:
+        sizes = msg.get("photo") or []
+        file_id = sizes[-1].get("file_id") if sizes else None
+        mime = "image/jpeg"
+    if not file_id:
+        _send(api, chat_id, "مش لاقي الملف — ابعته تاني.")
+        return
+    data, size = _download_tg_file(token, file_id)
+    if not data:
+        _send(api, chat_id, "مش قادر أفتح الملف — ابعت السؤال كتابة.")
+        return
+    if size > 18 * 1024 * 1024:
+        _send(api, chat_id, "الملف كبير أوي — ابعت صفحة واحدة أو اسأل كتابة.")
+        return
+    import base64 as _b64
+    ask = (msg.get("caption") or "اشرح اللي في الملف ده").strip()
+    body = json.dumps({
+        "contents": [{"parts": [
+            {"text": ("أنت مساعد دراسي لطلبة طب. المستخدم بعتلك ملف/صورة وطلب: " + ask[:400] +
+                      "\nاشرح المحتوى: الإنجليزي بصياغة الكتاب، وتحته سطرين عربي مختصرين. "
+                      "لو الطلب بصمجة اعمل بصمجة من كلمات المصدر. لو الصورة مش واضحة قول كده بصراحة."),
+             },
+            {"inline_data": {"mime_type": mime, "data": _b64.b64encode(data).decode()}},
+        ]}],
+        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 900},
+    }).encode("utf-8")
+    req = urllib.request.Request(GEMINI_URL % VOICE_MODEL, data=body,
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+    try:
+        with urllib.request.urlopen(req, timeout=40) as r:
+            out = json.loads(r.read().decode("utf-8"))
+        text = out["candidates"][0]["content"]["parts"][0]["text"].strip()
+        _send(api, chat_id, text[:3800])
+    except Exception as e:
+        print("media explain failed: %s" % e)
+        _send(api, chat_id, "مش قادر أقرا الملف ده — ابعت السؤال كتابة وأنا أجاوب.")
 
 
 def handle_voice(api, chat_id, msg):
@@ -804,6 +854,26 @@ def handle(update, api, store):
                 _send(api, OWNER_CHAT_ID, "✅ جروب الإدارة اتسجل من رسالة فيه: %s\nchat id: %s" % (
                     chat.get("title") or "-", cid))
     source = None
+    if (msg.get("document") or msg.get("photo")) and chat.get("type") == "private":
+        cap = ((msg.get("caption") or "") + " " + (msg.get("text") or "")).lower()
+        if any(w in cap for w in ARCHIVE_WORDS) or owner_is(cid) and SESSIONS.get(cid, {}).get("await") == "file":
+            doc = msg.get("document") or {}
+            item = {"file_id": doc.get("file_id") or (msg.get("photo") or [{}])[-1].get("file_id"),
+                    "name": doc.get("file_name") or ("photo-%s" % msg.get("message_id")),
+                    "caption": msg.get("caption") or "",
+                    "mime": doc.get("mime_type") or "image/jpeg",
+                    "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            if hasattr(store, "add_archive"):
+                store.add_archive(item)
+            CATALOG.append({"id": "f%d" % (len(CATALOG) + 1), "subject": "Micro", "module": "",
+                            "type": "book", "title": item["name"], "desc": (item.get("caption") or "")[:120],
+                            "kind": "tgfile", "file_id": item["file_id"],
+                            "match": _kw(item.get("caption")) + _kw(item.get("name"))})
+            _send(api, chat_id, "✅ اتحفظ: %s" % item["name"])
+        else:
+            explain_media(api, chat_id, msg)
+        return
+
     if (msg.get("document") or msg.get("photo")) and owner_is(cid):
         doc = msg.get("document") or {}
         name = doc.get("file_name") or ("photo-%s.jpg" % (msg.get("message_id")))
