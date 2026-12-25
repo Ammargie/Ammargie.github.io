@@ -30,6 +30,9 @@ def _load(name, default):
 
 
 CATALOG = _load("catalog.json", {"entries": []}).get("entries", [])
+QUESTIONS = _load("questions.json", [])
+SESSIONS = {}
+RANDOM_WORDS = ["سؤال عشوائي", "اسألني", "امتحني", "اختبرني", "سؤال", "quiz", "امتحان سريع"]
 
 try:
     import search as _search
@@ -287,6 +290,55 @@ def _btn(text, data):
     return {"text": text, "callback_data": data}
 
 
+def random_button():
+    return {"inline_keyboard": [[_btn("🎲 سؤال عشوائي", "rnd")]]}
+
+
+def ask_random(api, chat_id):
+    import random
+    if not QUESTIONS:
+        _send(api, chat_id, "بنك الأسئلة مش متاح دلوقتي.")
+        return
+    q = random.choice(QUESTIONS)
+    prev = SESSIONS.get(str(chat_id), {})
+    SESSIONS[str(chat_id)] = {"q": q, "done": False, "score": prev.get("score", 0), "total": prev.get("total", 0)}
+    lines = ["🎲 سؤال من بنك الـ%s" % q.get("bank"), "", q["q"], ""]
+    for i, o in enumerate(q["opts"]):
+        lines.append("%s) %s" % ("ABCDE"[i], o))
+    lines.append("")
+    lines.append("ابعت الحرف (A/B/C/D) وأنا أصحح.")
+    _send(api, chat_id, "\n".join(lines))
+
+
+def grade_answer(api, chat_id, text):
+    cid = str(chat_id)
+    sess = SESSIONS.get(cid)
+    if not sess or sess.get("done"):
+        return False
+    q = sess["q"]
+    t = (text or "").strip().upper()
+    idx = None
+    if len(t) == 1 and t in "ABCDE":
+        idx = "ABCDE".index(t)
+    else:
+        for i, o in enumerate(q["opts"]):
+            if t and (t == o.strip().upper() or t in o.strip().upper()):
+                idx = i
+                break
+    if idx is None or idx >= len(q["opts"]):
+        return False
+    ok = (idx == q["a"])
+    sess["done"] = True
+    sess["total"] = sess.get("total", 0) + 1
+    if ok:
+        sess["score"] = sess.get("score", 0) + 1
+    head = "✔ صح" if ok else "✘ غلط"
+    msg = "%s — الإجابة الصح: %s · %s\n\n%s\n\nنتيجتك في الجلسة: %d من %d" % (
+        head, "ABCDE"[q["a"]], q["opts"][q["a"]], q.get("ar", ""), sess.get("score", 0), sess.get("total", 0))
+    _send(api, chat_id, msg + "\n\nتحب تختبر نفسك تاني؟", random_button())
+    return True
+
+
 def keyboard_for(chat_id):
     rows = [[_btn("📚 الملفات", "files"), _btn("🧠 الكويزات", "quizzes"), _btn("✍️ كلّم عمار", "contact")]]
     if str(chat_id) == OWNER_CHAT_ID:
@@ -379,6 +431,8 @@ def handle_callback(update, api, store):
         _send(api, chat_id, CONTACT_TEXT)
     elif data == "broadcast":
         _send(api, chat_id, "📣 للإذاعة: تبويب Actions في الريبو → Telegram broadcast → Run workflow واكتب الرسالة.")
+    elif data == "rnd":
+        ask_random(api, chat_id)
     elif data == "people":
         n = len(store.subs) if hasattr(store, "subs") else 0
         _send(api, chat_id, "👥 عدد المشتركين: %d" % n)
@@ -414,7 +468,7 @@ def handle(update, api, store):
     is_owner = cid == OWNER_CHAT_ID
 
     if text.startswith("/start"):
-        _send(api, chat_id, WELCOME, keyboard_for(cid))
+        _send(api, chat_id, WELCOME + "\n\nتحب تختبر نفسك؟ سؤال عشوائي من بنك الأسئلة 👇", random_button())
         return
 
     if is_owner and text.startswith("/people"):
@@ -430,6 +484,12 @@ def handle(update, api, store):
         if rep:
             _send(api, chat_id, rep)
             answered = True
+    if grade_answer(api, chat_id, text):
+        return
+    if any(w in text.lower() for w in RANDOM_WORDS) and len(text) < 40:
+        ask_random(api, chat_id)
+        return
+
     question = any(w in text.lower() for w in QUESTION_WORDS)
     if not answered and not question:
         e = match_catalog(text)
