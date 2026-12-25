@@ -303,7 +303,7 @@ SYSTEM_PROMPT = """# مين أنت
 """
 
 
-def gemini_route(text, lang="ar", pref_note=""):
+def gemini_route(text, lang="ar", pref_note="", history="", memo=""):
     """يفهم الطلب بالذكاء الاصطناعي لما الكتالوج ما يطابقش بثقة.
 
     بيرجع dict فيه item_id/intent/subject/reply أو None لو فشل أو المفتاح مش موجود.
@@ -328,6 +328,8 @@ def gemini_route(text, lang="ar", pref_note=""):
         ("LANGUAGE RULE: answer ONLY in English, no Arabic line at all.\n" if lang == "en" else "") +
         SYSTEM_PROMPT +
         (pref_note + "\n" if pref_note else "") +
+        (memo + "\n" if memo else "") +
+        (("سياق آخر رسائل في الشات:\n" + history + "\n") if history else "") +
         "\nالكتالوج:\n" + json.dumps(_catalog_brief(), ensure_ascii=False) +
         "\n\nالتكرارات:\n" + json.dumps(_repeats_brief(), ensure_ascii=False) +
         '\n\nرجّع JSON فقط: {"intent":"file|repeat|answer|clarify","subject":"Micro|Para|Pharma|Patho|null",'
@@ -735,6 +737,122 @@ def _transcribe(data, mime):
                 print("transcribe failed (%s): %s" % (model, e))
                 time.sleep(2)
     return ""
+
+
+
+def _history(store, cid, n=12):
+    """آخر n رسالة من الشات (المستخدم + البوت) كسياق."""
+    try:
+        msgs = ((getattr(store, "chats", {}) or {}).get(str(cid)) or {}).get("msgs") or []
+    except Exception:
+        return ""
+    msgs = msgs[-n:]
+    if not msgs:
+        return ""
+    lines = []
+    for m in msgs:
+        who = "المستخدم" if m.get("who") == "user" else "أنت"
+        t = (m.get("text") or "").strip()
+        if t:
+            lines.append("%s: %s" % (who, t[:300]))
+    return "\n".join(lines)
+
+
+def _memo(store, cid):
+    try:
+        return store.pref(cid, "memo") or []
+    except Exception:
+        return []
+
+
+def _add_memo(store, cid, fact):
+    try:
+        mem = list(store.pref(cid, "memo") or [])
+        fact = (fact or "").strip()[:200]
+        if fact and fact not in mem:
+            mem.append(fact)
+            store.set_pref(cid, "memo", mem[-20:])
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def _memo_note(store, cid):
+    mem = _memo(store, cid)
+    if not mem:
+        return ""
+    return "MEMORY (حاجات المستخدم قالها قبل كده):\n- " + "\n- ".join(mem[-8:])
+
+
+
+def _tts_ogg(text):
+    """يحوّل نص لملف ogg/opus (فويس تيليجرام)."""
+    import base64 as _b64
+    import subprocess
+    import tempfile
+    if not GEMINI_KEY or not (text or "").strip():
+        return None
+    body = json.dumps({
+        "contents": [{"parts": [{"text": text[:900]}]}],
+        "generationConfig": {"responseModalities": ["AUDIO"],
+                             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Kore"}}}},
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent",
+        data=body, headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            out = json.loads(r.read().decode("utf-8"))
+        part = out["candidates"][0]["content"]["parts"][0]
+        d = part.get("inlineData") or part.get("inline_data") or {}
+        pcm = _b64.b64decode(d.get("data") or "")
+        if not pcm:
+            return None
+        src = tempfile.NamedTemporaryFile(suffix=".pcm", delete=False)
+        src.write(pcm); src.close()
+        dst = src.name.replace(".pcm", ".ogg")
+        res = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000",
+                              "-ac", "1", "-i", src.name, "-c:a", "libopus", "-b:a", "32k", dst],
+                             capture_output=True, timeout=60)
+        os.unlink(src.name)
+        if res.returncode == 0 and os.path.exists(dst) and os.path.getsize(dst) > 500:
+            return dst
+    except Exception as e:
+        print("tts failed: %s" % e)
+    return None
+
+
+def _send_voice(api, chat_id, text):
+    token = os.environ.get("BOT_TOKEN", "").strip()
+    if not token:
+        return False
+    path = _tts_ogg(text)
+    if not path:
+        return False
+    try:
+        import uuid
+        boundary = "----sdv" + uuid.uuid4().hex
+        parts = [("--%s\r\nContent-Disposition: form-data; name=\"chat_id\"\r\n\r\n%s\r\n"
+                  % (boundary, str(chat_id))).encode("utf-8")]
+        with open(path, "rb") as f:
+            blob = f.read()
+        parts.append(("--%s\r\nContent-Disposition: form-data; name=\"voice\"; filename=\"voice.ogg\"\r\n"
+                      "Content-Type: audio/ogg\r\n\r\n" % boundary).encode("utf-8") + blob + b"\r\n")
+        parts.append(("--%s--\r\n" % boundary).encode("utf-8"))
+        body = b"".join(parts)
+        req = urllib.request.Request("https://api.telegram.org/bot%s/sendVoice" % token, data=body,
+                                     headers={"Content-Type": "multipart/form-data; boundary=%s" % boundary})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            ok = json.loads(r.read().decode("utf-8")).get("ok")
+        try:
+            os.unlink(path)
+        except Exception:
+            pass
+        return bool(ok)
+    except Exception as e:
+        print("sendVoice failed: %s" % e)
+        return False
 
 
 store_ref = [None]
@@ -1449,6 +1567,19 @@ def handle(update, api, store):
                     pass
                 _send(api, chat_id, ack)
                 return
+    if text and any(w in text.lower() for w in ["افتكر", "خد بالك", "معلومة عني", "أنا في سنة", "انا في سنة", "امتحاني", "مذاكرتي"]):
+        if _add_memo(store, cid, text):
+            _send(api, chat_id, "تمام، حفظتها. هفضل فاكرها في الردود الجاية.")
+            return
+    if text and any(w in text.lower() for w in ["رد صوت", "ردود صوت", "voice reply", "صوتي"]):
+        cur = (store.pref(cid, "voice") or "off") if hasattr(store, "pref") else "off"
+        new = "off" if cur == "on" else "on"
+        try:
+            store.set_pref(cid, "voice", new)
+        except Exception:
+            pass
+        _send(api, chat_id, "تمام — هرد عليك صوت من دلوقتي." if new == "on" else "تمام — هرجع أرد كتابة.")
+        return
     if text and any(w in text.lower() for w in ADMIN_ASK):
         if staff_is(cid, store):
             _send(api, chat_id, ADMIN_CAPS)
@@ -1540,7 +1671,7 @@ def handle(update, api, store):
             answered = True
     smart = None
     if not answered:
-        smart = gemini_route(text, lang, _pref_note(store, cid))
+        smart = gemini_route(text, lang, _pref_note(store, cid), _history(store, cid), _memo_note(store, cid))
         if smart:
             e2 = entry_by_id(smart.get("item_id") or "") if smart.get("intent") == "file" else None
             if e2:
@@ -1556,7 +1687,14 @@ def handle(update, api, store):
                 _send(api, chat_id, "أنا هنا أساعدك في المذاكرة والملفات 🙏 لو عندك حاجة شخصية كلّم عمار.", subjects_keyboard())
                 answered = True
             elif smart.get("reply"):
-                _send(api, chat_id, _en_only(smart["reply"]) if lang == "en" else smart["reply"])
+                _reply = _en_only(smart["reply"]) if lang == "en" else smart["reply"]
+                _send(api, chat_id, _reply)
+                try:
+                    _want_voice = bool(msg.get("voice")) or (store.pref(cid, "voice") == "on")
+                except Exception:
+                    _want_voice = bool(msg.get("voice"))
+                if _want_voice:
+                    _send_voice(api, chat_id, _reply)
                 answered = True
     personal = False
     if not answered:
