@@ -30,6 +30,7 @@ PREFS_PATH = os.path.join(HERE, "prefs.json")
 CHATS_PATH = os.path.join(HERE, "chats_log.json")
 MEMBERS_PATH = os.path.join(HERE, "members.json")
 ERRORS_PATH = os.path.join(HERE, "errors.json")
+UPDATES_PATH = os.path.join(HERE, "updates_log.json")
 
 
 class Store(object):
@@ -68,6 +69,10 @@ class Store(object):
         if not isinstance(self._errors, list):
             self._errors = []
         self._errors_changed = False
+        self.updates_log = load(UPDATES_PATH, [])
+        if not isinstance(self.updates_log, list):
+            self.updates_log = []
+        self._updates_changed = False
         self.prefs = load(PREFS_PATH, {})
         if not isinstance(self.prefs, dict):
             self.prefs = {}
@@ -150,6 +155,38 @@ class Store(object):
         c["msgs"] = c["msgs"][-40:]
         self._chats_changed = True
         return c
+
+    def log_update(self, up):
+        """يسجل آخر التحديثات الخام (رسائل/فويس/أزرار) عشان تفضل متاحة للصور والتشخيص."""
+        m = up.get("message") or up.get("edited_message") or {}
+        cq = up.get("callback_query") or {}
+        cm = up.get("chat_member") or {}
+        entry = {"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        if m:
+            chat = m.get("chat") or {}
+            f = m.get("from") or {}
+            entry.update({"chat": chat.get("id"), "chat_type": chat.get("type"),
+                          "from": f.get("id"),
+                          "name": ("%s %s" % (f.get("first_name") or "", f.get("last_name") or "")).strip(),
+                          "username": f.get("username") or "",
+                          "text": (m.get("text") or m.get("caption") or "")[:500],
+                          "voice": bool(m.get("voice") or m.get("audio")),
+                          "photo": bool(m.get("photo")), "doc": bool(m.get("document")),
+                          "mid": m.get("message_id")})
+        elif cq:
+            entry.update({"chat": (cq.get("message") or {}).get("chat", {}).get("id"),
+                          "from": (cq.get("from") or {}).get("id"),
+                          "text": "[button] " + (cq.get("data") or ""), "mid": None})
+        elif cm:
+            u = (cm.get("new_chat_member") or {}).get("user") or {}
+            entry.update({"chat": (cm.get("chat") or {}).get("id"), "from": u.get("id"),
+                          "name": ("%s %s" % (u.get("first_name") or "", u.get("last_name") or "")).strip(),
+                          "username": u.get("username") or "", "text": "[member]"})
+        else:
+            return
+        self.updates_log.append(entry)
+        self.updates_log = self.updates_log[-300:]
+        self._updates_changed = True
 
     def add_error(self, entry):
         self._errors.append(entry)
@@ -252,6 +289,9 @@ class Store(object):
         if self._chats_changed:
             save(CHATS_PATH, self.chats)
             self._chats_changed = False
+        if self._updates_changed:
+            save(UPDATES_PATH, self.updates_log)
+            self._updates_changed = False
         if self._errors_changed:
             save(ERRORS_PATH, self._errors)
             self._errors_changed = False
@@ -335,6 +375,10 @@ def one_pass(api, store, offset):
         return offset, 0
     updates = res.get("result") or []
     for up in updates:
+        try:
+            store.log_update(up)
+        except Exception as e:
+            print("update log failed: %s" % e)
         uid = up.get("update_id")
         if isinstance(uid, int) and uid + 1 > offset:
             offset = uid + 1
