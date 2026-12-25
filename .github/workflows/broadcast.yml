@@ -1,0 +1,28 @@
+name: Telegram broadcast
+
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "نص الرسالة اللي هتتبعت لكل المشتركين"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  broadcast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Send message to all subscribers
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          MESSAGE: ${{ inputs.message }}
+        run: python bot/broadcast.py

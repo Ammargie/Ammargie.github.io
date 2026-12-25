@@ -1,0 +1,43 @@
+name: Telegram bot poll
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-poll
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Poll getUpdates and forward to owner
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: python bot/poll.py
+
+      - name: Commit state and subscribers
+        run: |
+          git config user.name "maro-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if git diff --quiet -- bot/state.json bot/subscribers.json; then
+            echo "no changes"
+            exit 0
+          fi
+          git add bot/state.json bot/subscribers.json
+          git commit -m "bot: update state"
+          git pull --rebase --autostash origin main || true
+          git push
