@@ -1125,6 +1125,33 @@ def handle(update, api, store):
                 _send(api, OWNER_CHAT_ID, "✅ جروب الإدارة اتسجل من رسالة فيه: %s\nchat id: %s" % (
                     chat.get("title") or "-", cid))
     source = None
+    _relay = (SESSIONS.get(str(OWNER_CHAT_ID)) or {}).get("relay_to")
+    if _relay and owner_is(cid) and (msg.get("document") or msg.get("photo")):
+        doc = msg.get("document") or {}
+        fid = doc.get("file_id") or (msg.get("photo") or [{}])[-1].get("file_id")
+        nm = doc.get("file_name") or "الملف"
+        api("sendDocument", {"chat_id": str(_relay), "document": fid, "caption": "تم ✅ — %s" % nm})
+        _send(api, _relay, "تم ✅ — طلبك اتنفذ، الملف فوق.")
+        SESSIONS[str(OWNER_CHAT_ID)].pop("relay_to", None)
+        _send(api, OWNER_CHAT_ID, "✅ الملف اتبعت للعضو.")
+        return
+    if (msg.get("document") or msg.get("photo")) and not owner_is(cid) and staff_is(cid, store):
+        doc = msg.get("document") or {}
+        name = doc.get("file_name") or ("photo-%s.jpg" % (msg.get("message_id")))
+        item = {"file_id": doc.get("file_id") or (msg.get("photo") or [{}])[-1].get("file_id"),
+                "name": name, "caption": msg.get("caption") or "",
+                "mime": doc.get("mime_type") or "image/jpeg",
+                "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        if hasattr(store, "add_archive"):
+            store.add_archive(item)
+        CATALOG.append({"id": "f%d" % (len(CATALOG) + 1), "subject": "Micro", "module": "", "type": "book",
+                        "title": name, "desc": (item.get("caption") or "")[:120], "kind": "tgfile",
+                        "file_id": item.get("file_id"), "match": _kw(item.get("caption")) + _kw(name)})
+        _send(api, chat_id, "ضفت الحاجة ✅ — تحقق منها\n• %s\nأي حد يطلبها هتوصله على طول." % name)
+        f = msg.get("from") or {}
+        who = ("@" + f["username"]) if f.get("username") else (f.get("first_name") or "أدمن")
+        _send(api, OWNER_CHAT_ID, "✏️ الأدمن %s ضاف ملف للمكتبة: %s" % (who, name))
+        return
     if (msg.get("document") or msg.get("photo")) and chat.get("type") == "private":
         cap = ((msg.get("caption") or "") + " " + (msg.get("text") or "")).lower()
         if any(w in cap for w in ARCHIVE_WORDS) or owner_is(cid) and SESSIONS.get(cid, {}).get("await") == "file":
@@ -1147,36 +1174,6 @@ def handle(update, api, store):
                 SESSIONS.setdefault(cid, {})["last_media"] = {"file_id": fid, "mime": mime, "caption": cap}
             mode = "mnemonic" if any(w in (cap or "").lower() for w in ["بصمج", "mnemonic", "احفظني"]) else "explain"
             explain_media(api, chat_id, msg, mode=mode)
-        return
-
-    _relay = (SESSIONS.get(str(OWNER_CHAT_ID)) or {}).get("relay_to")
-    if _relay and owner_is(cid) and (msg.get("document") or msg.get("photo")):
-        doc = msg.get("document") or {}
-        fid = doc.get("file_id") or (msg.get("photo") or [{}])[-1].get("file_id")
-        nm = doc.get("file_name") or "الملف"
-        api("sendDocument", {"chat_id": str(_relay), "document": fid,
-                             "caption": "تم ✅ — %s" % nm})
-        _send(api, _relay, "تم ✅ — طلبك اتنفذ، الملف فوق.")
-        SESSIONS[str(OWNER_CHAT_ID)].pop("relay_to", None)
-        _send(api, OWNER_CHAT_ID, "✅ الملف اتبعت للعضو.")
-        return
-    if (msg.get("document") or msg.get("photo")) and staff_is(cid, store):
-        doc = msg.get("document") or {}
-        name = doc.get("file_name") or ("photo-%s.jpg" % (msg.get("message_id")))
-        item = {"file_id": doc.get("file_id") or (msg.get("photo") or [{}])[-1].get("file_id"),
-                "name": name, "caption": msg.get("caption") or "",
-                "mime": doc.get("mime_type") or "image/jpeg",
-                "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-        if hasattr(store, "add_archive"):
-            store.add_archive(item)
-        CATALOG.append({"id": "f%d" % (len(CATALOG) + 1), "subject": "Micro", "module": "", "type": "book",
-                        "title": name, "desc": (item.get("caption") or "")[:120], "kind": "tgfile",
-                        "file_id": item.get("file_id"), "match": _kw(item.get("caption")) + _kw(name)})
-        _send(api, chat_id, "ضفت الحاجة ✅ — تحقق منها\n• %s\nأي حد يطلبها هتوصله على طول." % name, admin_panel())
-        if not owner_is(cid):
-            f = msg.get("from") or {}
-            who = ("@" + f["username"]) if f.get("username") else (f.get("first_name") or "أدمن")
-            _send(api, OWNER_CHAT_ID, "✏️ الأدمن %s ضاف ملف للمكتبة: %s" % (who, name))
         return
 
     if chat.get("type") == "private" and msg.get("message_id"):
@@ -1362,16 +1359,16 @@ def handle(update, api, store):
                 photo = ph[0][-1].get("file_id")
         except Exception:
             photo = None
+        mk = {"inline_keyboard": [[_btn("✅ تم — ابعتله الملف", "req:done:%s" % cid)]]}
         if photo:
-            api("sendPhoto", {"chat_id": OWNER_CHAT_ID, "photo": photo, "caption": note[:1000]})
+            api("sendPhoto", {"chat_id": OWNER_CHAT_ID, "photo": photo, "caption": note[:1000],
+                              "reply_markup": json.dumps(mk)})
         else:
-            _send(api, OWNER_CHAT_ID, note)
+            _send(api, OWNER_CHAT_ID, note, mk)
         gid = store.admin_group() if hasattr(store, "admin_group") else None
         if gid:
             _send(api, gid, "📥 طلب جديد اتسجل — هيتبعت للمالك.")
         _send(api, chat_id, "طلبك اتسجل ✅ — أول ما يتبقى هيجيلك هنا على طول.")
-        _send(api, OWNER_CHAT_ID, "📥 طلب من %s — دوس لما تنفذه:" % who,
-              {"inline_keyboard": [[_btn("✅ تم — ابعتله الملف", "req:done:%s" % cid)]]})
         return
     if chat.get("type") == "private" and not msg.get("_no_log") and (text or msg.get("photo") or msg.get("document")):
         label = text or ("📷 صورة" + ((" — " + (msg.get("caption") or "")) if msg.get("caption") else ""))
