@@ -1765,7 +1765,7 @@ def handle(update, api, store):
              "تمام — من دلوقتي البصمة الأول وبعدها النقط."),
             (["شرح الأول", "شرح الاول", "اشرح الأول", "اشرح الاول"], "style", "explain_first",
              "تمام — شرح الأول وبعدها البصمة لو مفيدة."),
-            (["متفلسفش", "بلا فلسفة", "مختصر", "قصير", "اختصر"], "length", "short",
+            (["متفلسفش", "بلا فلسفة", "ردود قصيرة"], "length", "short",
              "تمام — ردود قصيرة من دلوقتي."),
             (["قولي الصفحة", "قول الصفحة", "اذكر الصفحة", "الصفحة دايما"], "page", "always",
              "تمام — هذكر الملف والصفحة في كل رد."),
@@ -1817,6 +1817,23 @@ def handle(update, api, store):
             _q = quick_exam(int(_ex.group(1) or 5))
             if _q:
                 _send(api, chat_id, _q)
+                return
+    _short = (text or "").strip().lower()
+    if _short in ("تمام", "ماشي", "اوك", "أوك", "ok", "طيب", "حلو"):
+        _send(api, chat_id, "تحب نكمل في إيه؟")
+        return
+    _cont = {"كمّل": "كمّل الشرح من النقطة اللي وقفت عندها", "كمل": "كمّل الشرح من النقطة اللي وقفت عندها",
+             "اختصر": "اختصر آخر رد في 3 نقط بس", "عيد": "عيد آخر رد بصياغة تانية أقصر",
+             "ليه": "اشرح سبب آخر نقطة في الرد اللي فات بس، بشكل مبسط، من غير ما تجيب موضوع تاني",
+             "ليه؟": "اشرح سبب آخر نقطة في الرد اللي فات بس، بشكل مبسط، من غير ما تجيب موضوع تاني",
+             "امتى": "امتى بتتقال — السياق اللي بتستخدم فيه", "مثال": "اديني مثال سريري على آخر نقطة"}
+    if _short in _cont:
+        _prev = _last_bot(store, cid, 1)
+        if _prev:
+            _ask = "%s\n\n(آخر رد كان: %s)" % (_cont[_short], _prev[0][:700])
+            _alt = gemini_route(_ask, lang, _pref_note(store, cid), _history(store, cid), _memo_note(store, cid))
+            if _alt and _alt.get("reply"):
+                _send(api, chat_id, _alt["reply"])
                 return
     if text and any(w in text.lower() for w in SEARCH_WORDS):
         _q = re.sub(r"^(?:ابحث|search)\s*(?:لي|عن|في النت)?\s*", "", text).strip() or text
