@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f2f52">
+<title>كويز المايكرو — 59 سؤال MCQ | StudyDeck</title>
+<style>
+  :root{--navy:#0f2f52;--navy2:#123a63;--gold:#ffd479;--ink:#15263a;--dim:#5b6b7f;--line:#cfe1f2;--bg:#eef4fa;
+        --green:#0f9d6b;--greenbg:#e7f7ef;--red:#c8372d;--redbg:#fdecea}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#dbeaf8 0%,var(--bg) 45%,#e9f1f8 100%);
+       font-family:'Noto Sans Arabic','Segoe UI',system-ui,sans-serif;color:var(--ink);padding-bottom:34px}
+  .wrap{max-width:820px;margin:0 auto;padding:0 12px}
+  .top{background:linear-gradient(160deg,#0f2f52,#123a63 55%,#1b5488);color:#fff;border-radius:0 0 22px 22px;
+       padding:18px 14px 14px;box-shadow:0 12px 30px rgba(15,47,82,.2);text-align:center}
+  .top .k{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.5px}
+  .top h1{margin:6px 0 3px;font-size:22px}
+  .top p{margin:0 0 12px;font-size:12px;color:#c9dcef;line-height:1.8}
+
+  /* score panel — always visible at the top */
+  .scorepanel{position:sticky;top:0;z-index:20;background:rgba(15,47,82,.97);backdrop-filter:blur(6px);
+              border-radius:16px;padding:10px 12px;box-shadow:0 8px 22px rgba(15,47,82,.28);margin-top:-4px}
+  .srow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .sbig{display:flex;align-items:baseline;gap:6px;color:#fff}
+  .sbig b{font-size:30px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+  .sbig span{font-size:12px;color:#c9dcef}
+  .spos{font-size:12px;color:#c9dcef;font-weight:700}
+  .spct{font-size:13px;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border-radius:9px;padding:5px 9px}
+  .track{height:7px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:9px}
+  .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd479,#7ee2b8);transition:width .25s}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;
+        box-shadow:0 10px 26px rgba(18,58,99,.07)}
+  .qhead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .qn{background:var(--navy);color:#fff;font-weight:800;border-radius:9px;padding:3px 10px;font-size:13px}
+  .qtag{font-size:10px;font-weight:800;letter-spacing:.5px;color:#3f6c96;background:#eaf3fb;border-radius:7px;padding:3px 7px}
+  .qtext{font-size:16px;line-height:1.6;font-weight:700;color:#12304d;direction:ltr;text-align:left;margin-bottom:12px}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;direction:ltr;background:#f7fbff;
+       border:1.5px solid #d7e6f4;border-radius:13px;padding:12px 13px;font-size:14px;font-weight:600;color:#1b3a5c;
+       font-family:inherit;cursor:pointer;transition:.15s}
+  .opt:active{transform:scale(.995)}
+  .opt .l{flex:0 0 26px;height:26px;border-radius:8px;background:#e4eefa;color:#1f6fb2;font-weight:800;
+          display:flex;align-items:center;justify-content:center;font-size:12px}
+  .opt.correct{background:var(--greenbg);border-color:#9ad9bd;color:#0b6b4a}
+  .opt.correct .l{background:#bfe9d7;color:#0b6b4a}
+  .opt.wrong{background:var(--redbg);border-color:#f0b7b1;color:#8f2a21}
+  .opt.wrong .l{background:#f6cfca;color:#8f2a21}
+  .opt.dim{opacity:.55}
+  .opt:disabled{cursor:default}
+  .expl{margin-top:13px;border-radius:13px;padding:12px 13px;background:#f6f9fc;border:1px dashed #cfe1f2}
+  .exh{font-weight:800;font-size:13px;margin-bottom:6px}
+  .exh.ok{color:var(--green)} .exh.no{color:var(--red)}
+  .exb{font-size:14px;line-height:1.95;color:#2b4257}
+  .next{width:100%;margin-top:13px;background:linear-gradient(135deg,#1b5488,#0f2f52);color:#fff;border:0;
+        border-radius:13px;padding:14px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer}
+  .next.ghost{background:#eef5fb;color:#12406e;border:1px solid var(--line)}
+
+  /* result */
+  .big{background:linear-gradient(160deg,#0f2f52,#1b5488);color:#fff;border-radius:18px;padding:22px 16px;text-align:center;
+       box-shadow:0 14px 34px rgba(15,47,82,.22)}
+  .big .lbl{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:.5px}
+  .big .num{font-size:52px;font-weight:900;line-height:1.1;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+  .big .num small{font-size:22px;color:#c9dcef;font-weight:700}
+  .big .pc{font-size:16px;font-weight:800;color:#7ee2b8}
+  .big .msg{font-size:13px;color:#c9dcef;margin-top:8px;line-height:1.9}
+  .rev{margin-top:6px}
+  .rev h3{font-size:14px;color:#12406e;margin:16px 0 8px}
+  .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:9px}
+  .item .iq{font-size:13.5px;font-weight:700;color:#12304d;direction:ltr;text-align:left;line-height:1.5}
+  .item .ia{font-size:12.5px;margin-top:7px;color:#0b6b4a;direction:ltr;text-align:left}
+  .item .iy{font-size:12.5px;margin-top:4px;color:#8f2a21;direction:ltr;text-align:left}
+  .item .ie{font-size:13px;margin-top:7px;color:#2b4257;line-height:1.9;border-top:1px dashed #e2ecf6;padding-top:7px}
+  .row2{display:flex;gap:9px;margin-top:12px}
+  .row2 .next{flex:1}
+  .foot{text-align:center;font-size:11px;color:#8a9bb0;margin-top:16px;line-height:2}
+  .foot b{color:var(--navy)}
+  @media(max-width:420px){ .qtext{font-size:15px} .opt{font-size:13.5px;padding:11px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="k">MODULE 309 MICRO · GENERAL BACTERIOLOGY</div>
+    <h1>كويز المايكرو — 59 سؤال</h1>
+    <p>أسئلة د. هشام عصمت — General MCQ · اختار الإجابة ويظهر صح/غلط + الشرح العربي فورًا</p>
+    <div class="scorepanel">
+      <div class="srow">
+        <div class="sbig"><b id="scoreNow">0</b><span>/ 59 صح</span></div>
+        <div class="spos" id="qpos">سؤال 1 من 59</div>
+        <div class="spct" id="pct">0%</div>
+      </div>
+      <div class="track"><i id="barfill"></i></div>
+    </div>
+  </header>
+
+  <main id="main"></main>
+
+  <div class="foot">StudyDeck · <b>MARO</b> · كل الأسئلة والشرح من ملف د. هشام — Module 309 Micro<br>ammargie.github.io</div>
+</div>
+
+<script>
+var Q = [{"n":1,"q":"Which component is found in the cell wall of Gram-positive bacteria and not in Gram-negative bacteria?","opts":["Outer membrane","Peptidoglycan","Periplasmic space","Teichoic acid"],"a":3,"ar":"حمض التيكويك يوجد في جدار موجب الجرام فقط، وهو الأنتیجین السطحي الرئيسي، ولا يوجد في سالب الجرام."},{"n":2,"q":"Which function is mediated by the bacterial cytoplasmic membrane?","opts":["selective transport","staining affinity","maintaining characteristic shape","spreading through subcutaneous tissues"],"a":0,"ar":"الغشاء السيتوبلازمي يقوم بالنقل الاختياري وإفراز الإنزيمات والتنفس وبناء الجدار والتكاثر."},{"n":3,"q":"Which statement best describes L-forms?","opts":["lactose fermenters","exist naturally without a cell wall","exist without a cytoplasmic membrane","may survive antibiotic therapy"],"a":3,"ar":"L-forms فقدت جدارها بسبب محفز مثل البنسلين أو الليزوزيم، فقد تنجو من المضاد وتعيد بناء الجدار مسببة انتكاس."},{"n":4,"q":"Which statement best describes the bacterial capsule?","opts":["involved in cell division and sporulation","contributes to antibiotic resistance","formed both in vivo and in vitro","protects the cell from phagocytosis"],"a":3,"ar":"الكبسولة مضادة للبلعمة وعامل ضراوة مهم."},{"n":5,"q":"Which of the following pairs is CORRECTLY matched?","opts":["Cell wall - Respiration","Cytoplasmic membrane - Adherence","Flagella - Motility","Sex pilus - Reproduction"],"a":2,"ar":"flagella = motility، والالتصاق ونقل الجينات للـ pili."},{"n":6,"q":"Which best describes genotypic variation of bacteria?","opts":["not heritable","due to environmental changes","irreversible","L-forms are an example"],"a":2,"ar":"التغير الجيني ينتج عن تغير في التركيب الوراثي ويكون غير قابل للانعكاس وموروثًا."},{"n":7,"q":"Which best describes direct transfer of plasmid between 2 living bacteria?","opts":["Transduction","Conjugation","Transformation","Mutation"],"a":1,"ar":"الاقتران نقل الـ DNA بين خليتين عبر الـ sex pilus بتماس مباشر."},{"n":8,"q":"Which best describes selective toxicity?","opts":["function of a specific receptor in the human body","inhibition of a biochemical event essential for the host","ability to harm the pathogen without harming the host","range of organisms affected by the antibiotic"],"a":2,"ar":"السمية الانتقالية إيذاء الممرض دون إضرار العائل."},{"n":9,"q":"Regarding the mechanism of different antibiotics, which pair is CORRECTLY matched?","opts":["cell wall synthesis inhibition - Penicillin","nucleic acid synthesis inhibition - Sulfonamide","protein synthesis inhibition - Polymyxin","cell membrane function - Vancomycin"],"a":0,"ar":"البنسلين يثبط الجدار، Polymyxin يؤثر على الغشاء، والفانكومايسين يثبط الجدار."},{"n":10,"q":"Which of the following can't be killed by intermediate-level disinfection?","opts":["Enveloped viruses","Fungi","Spores","Tubercle bacilli"],"a":2,"ar":"التطهير المتوسط يقتل الخضرية والسل والفطريات والفيروسات لكنه لا يؤثر على الأبواغ."},{"n":11,"q":"Which statement best describes endotoxins?","opts":["highly antigenic","stable above 60C","can be converted to toxoid","have specific actions"],"a":1,"ar":"السموم الداخلية ثابتة حراريًا فوق 60، ضعيفة المستضدية، غير متخصصة، ولا تتحول إلى toxoid."},{"n":12,"q":"Which statement about bacteriophages is TRUE?","opts":["may be used to introduce foreign DNA into a host cell","all bacteria equally susceptible","nucleic acid core usually RNA","lytic cycle starts by adsorption of the phage head"],"a":0,"ar":"الفاج ينقل الـ DNA بالـ transduction، ويبدأ بالالتصاق بذيله برأسه، ونواته غالبًا DNA."},{"n":13,"q":"Minimal inhibitory concentration (MIC):","opts":["highest concentration preventing growth","concentration achieved in serum with optimal dose","lowest concentration preventing growth","lowest concentration allowing growth","determined by monoclonal antibodies"],"a":2,"ar":"MIC أقل تركيز من الدواء يمنع نمو الميكروب."},{"n":14,"q":"Regarding L-forms, all are correct EXCEPT:","opts":["wall-deficient","may resist antibiotic therapy","some may permanently lose the capacity to form a wall","they include Mycoplasma","some may resynthesize their walls"],"a":3,"ar":"Mycoplasma توجد طبيعيًا بلا جدار، أما L-forms فتنشأ من بكتيريا لها جدار وفقدته صناعيًا."},{"n":15,"q":"One of the following acts by inhibition of cell membrane function:","opts":["Penicillin","Cycloserine","Rifampin","Gentamycin","Polymyxin"],"a":4,"ar":"Polymyxin يتداخل مع وظيفة الغشاء وهو قاتل لكنه شديد السمية."},{"n":16,"q":"Lipid A is a cell wall component of:","opts":["Gram-positive","Gram-negative","Fungi","Algae","Viruses"],"a":1,"ar":"الجرام السالب يحتوي LPS الذي يضم Lipid A (السم الداخلي)."},{"n":17,"q":"Sporulation is triggered by all EXCEPT:","opts":["depletion of nutrients","accumulation of metabolites","change in oxygen tension","change in temperature","a target surface to establish infection"],"a":4,"ar":"العدوى ترتبط بالـ glycocalyx والـ pili."},{"n":18,"q":"Bacteria that synthesize organic compounds are:","opts":["Heterotrophic","Obligate anaerobic","Aerobic","Facultative anaerobic","Autotrophic"],"a":4,"ar":"ذاتية التغذية تصنع المواد العضوية من مواد غير عضوية بسيطة."},{"n":19,"q":"During lysogeny, the bacteriophage:","opts":["remains silent in the host cell","causes lysis","allows replication of other viruses","deletes all bacterial properties","expresses properties encoded by the prophage"],"a":4,"ar":"الـ prophage يكسب البكتيريا صفات جديدة (lysogenic conversion) ويجعلها منيعة ضد فاج آخر."},{"n":20,"q":"Plasmids:","opts":["single-stranded DNA","carry optional genes (dispensable)","carry genes essential for growth","always linear","always one copy per cell"],"a":1,"ar":"البلازميدات DNA دائري صغير خارج الكروموسوم يحمل جينات إضافية غير أساسية."},{"n":21,"q":"Regarding generalized transduction:","opts":["occurs during the lytic cycle","occurs during the lysogenic cycle of prophage","a specific piece of bacterial DNA is transferred","sex pilus is necessary","results in phenotypic variation"],"a":0,"ar":"Generalized transduction يحدث أثناء الدورة المحللة للفاج وينقل أي جزء من DNA البكتيريا."},{"n":22,"q":"Mechanisms of action of antimicrobial drugs include all EXCEPT:","opts":["interference with cell membrane function","blocking DNA gyrase","inhibition of RNA synthesis","inhibition of protein synthesis","inhibition of 60S ribosomal subunit"],"a":4,"ar":"ريبوسوم البكتيريا (30S و50S) 70S، والـ 60S جزء من ريبوسوم الإنسان 80S."},{"n":23,"q":"Cephalosporins exert their effect by:","opts":["competitive inhibition of PABA","inhibition of cell wall synthesis","inhibition of DNA gyrase","irreversible binding to 30S","irreversible binding to 50S"],"a":1,"ar":"السيفالوسبورينات من مضادات البيتالاكتام وتثبط الخطوات الأخيرة من بناء الجدار."},{"n":24,"q":"Which of the following is responsible for lysogenic conversion?","opts":["Lysosome","Plasmid","Prophage","Sex pilus"],"a":2,"ar":"الـ prophage المندمج في كروموسوم البكتيريا هو المسؤول عن اكتساب صفات جديدة."},{"n":25,"q":"Heat-sensitive surgical instruments are sterilized by:","opts":["Autoclave","Ultraviolet rays","Chlorine","Hydrogen peroxide gas plasma"],"a":3,"ar":"المواد الحساسة للحرارة تُعقّم بـ hydrogen peroxide gas plasma، والأوتوكلاف يقتلها."},{"n":26,"q":"What makes an organism intrinsically resistant to antimicrobial agents?","opts":["alteration of 50S","lacking the receptor for the antibiotic","loss of porins","production of beta-lactamase"],"a":1,"ar":"المقاومة الطبيعية تنشأ من غياب الهدف أو المستقبل للدواء."},{"n":27,"q":"Which microorganism has a nuclear membrane?","opts":["Viruses","Fungi","Prions","Bacteria","Viroids"],"a":1,"ar":"الفطريات حقيقية النواة وتمتلك نواة محاطة بغشاء نووي."},{"n":28,"q":"Regarding hot air oven:","opts":["used to sterilize powders and petroleum products","moist heat","corroding effect","doesn't necessitate prolonged exposure","rapid and even penetration"],"a":0,"ar":"فرن الهواء الساخن (تعقيم جاف) للبودرة والمنتجات البترولية."},{"n":29,"q":"One of the following is a function of the cell wall:","opts":["maintaining the characteristic shape","selective transport","respiration","protein synthesis","excretion of extracellular enzymes"],"a":0,"ar":"الجدار يحافظ على الشكل ويدعم الغشاء ضد الضغط الأسموزي ويحدد القابلية للصبغة ويساعد الانقسام."},{"n":30,"q":"All the following are characters of L-forms EXCEPT:","opts":["naturally occurring bacteria without a wall","resistant to cell-wall inhibitors","develop only in isotonic media","can produce relapses","may resynthesize the wall"],"a":0,"ar":"البكتيريا بلا جدار طبيعيًا هي Mycoplasma، أما L-forms فتفقد جدارها صناعيًا."},{"n":31,"q":"Bacteria are protected from phagocytosis by:","opts":["The capsule","Lipoprotein","The mesosome","The outer membrane","Peptidoglycan"],"a":0,"ar":"الكبسولة هي التركيب المسؤول عن الحماية من البلعمة."},{"n":32,"q":"All of the following are true concerning pili EXCEPT:","opts":["mediate adherence","involved in conjugation","their antigen is called H antigen","important virulence factors","protein in nature"],"a":2,"ar":"H antigen يخص الفلاجيلا (flagellin)، والـ pili من بروتين pilin وتشارك في الالتصاق والاقتران."},{"n":33,"q":"Which term best describes bacteria that lack catalase but not superoxide dismutase?","opts":["Obligate aerobe","Obligate anaerobe","Facultative anaerobe","Aerotolerant anaerobe","Microaerophilic"],"a":3,"ar":"البكتيريا المتحملة للأكسجين تمتلك superoxide dismutase فقط، فتتحمل الأكسجين."},{"n":34,"q":"Capnophilic bacteria require:","opts":["low O2","high O2","high CO2","alkaline pH","high temperature"],"a":2,"ar":"البكتيريا المحبة لـ CO2 تطلب 5-10% CO2 للنمو."},{"n":35,"q":"In the lytic cycle of bacteriophages, all occur EXCEPT:","opts":["lysis of host and release","tail sheath contracts and nucleic acid injected","phage attaches by its tail to a specific receptor","prophage carried inside the cell indefinitely passing to daughter cells","phage components aggregate into complete particles"],"a":3,"ar":"بقاء الـ prophage وثباته يحدث في الدورة الكامنة (temperate) لا المحللة."},{"n":36,"q":"The lysogenic bacterial cell is the cell containing:","opts":["Lysosomes","Lysozymes","Bacteriocins","Prophage","Endospores"],"a":3,"ar":"البكتيريا الحاملة للـ prophage تسمى lysogenic."},{"n":37,"q":"One of the following statements is CORRECT:","opts":["Sterilization is complete removal or inactivation of all forms of microbial life","Disinfection eliminates all pathogens including spores","Low level disinfection is effective against M. tuberculosis","Antiseptics are applied to surfaces and floors","High level disinfection is enough for surgical instruments and needles"],"a":0,"ar":"التعقيم يقضي على الأبواغ، والـ antiseptics للجلد والأغشية، والأدوات تحتاج تعقيمًا."},{"n":38,"q":"Pasteurization:","opts":["87C for 30 minutes","can destroy important pathogenic organisms","is a method of sterilization","done by hot water above 100C","cannot destroy Mycobacterium"],"a":1,"ar":"البسترة (63°C لمدة 30 دقيقة أو 72°C لمدة 20 ثانية) تدمر الممرضات المنقولة بالحليب، وهي ليست تعقيمًا."},{"n":39,"q":"Which is mediated by bacteriophage that carries host cell DNA:","opts":["Transformation","Conjugation","Transduction","Translation","Transcription"],"a":2,"ar":"Transduction نقل الـ DNA بواسطة البكتيريوفاج."},{"n":40,"q":"Disposable plastic syringes are sterilized by:","opts":["Steam","Incineration","Alcohol 70%","Hot air sterilizer","Ionizing radiation"],"a":4,"ar":"الأشعة المؤينة لتعقيم الأدوات البلاستيكية الحساسة للحرارة مثل السرنجات."},{"n":41,"q":"Which antimicrobial agent is most toxic to humans?","opts":["Bacitracin","Cephalosporin","Polymyxin","Penicillin","Vancomycin"],"a":2,"ar":"Polymyxin يستهدف الغشاء وهو عالي السمية (ضيق السمية الانتقالية)."},{"n":42,"q":"One drug is not among the group acting through inhibition of the bacterial cell wall:","opts":["Penicillin","Vancomycin","Cephalosporins","Bacitracin","Quinolones"],"a":4,"ar":"الكينولونات تثبط DNA gyrase، والباقي يثبط الجدار."},{"n":43,"q":"Combined antibiotic therapy is indicated in all EXCEPT:","opts":["Mixed infections","T.B.","Viral meningitis","Endocarditis","Febrile neutropenia"],"a":2,"ar":"العلاج المركب للعدوى البكتيرية الشديدة والمختلطة، وليس الفيروسية."},{"n":44,"q":"Which antibiotic inhibits protein synthesis by acting on the 30S subunit?","opts":["Vancomycin","Macrolides","Polymyxin","Aminoglycosides","Chloramphenicol"],"a":3,"ar":"aminoglycosides وtetracycline على 30S، أما chloramphenicol وmacrolides فعلى 50S."},{"n":45,"q":"Mechanisms of acquired resistance EXCEPT:","opts":["decreasing influx","modification of the target site","target elimination by new metabolic pathways","target overproduction","absence of cell wall"],"a":4,"ar":"غياب الجدار (كما في Mycoplasma) مقاومة فطرية لا مكتسبة."},{"n":46,"q":"Exotoxins have the following characters EXCEPT:","opts":["may be encoded on the chromosome","can be converted to toxoids","specific action","polypeptides","heat stable"],"a":4,"ar":"السموم الخارجية لا تتحمل فوق 60، لكنها تتحول إلى toxoid ولها فعل محدد."},{"n":47,"q":"Endotoxins:","opts":["secreted mainly by Gram-positive","highly antigenic","stable above 60C","can be converted to toxoid","have specific action"],"a":2,"ar":"السموم الداخلية تتحمل فوق 60، جزء من جدار سالب الجرام، ضعيفة المستضدية، ولا تتحول إلى toxoid."},{"n":48,"q":"Which statement best describes dry heat sterilizers?","opts":["used to sterilize powders and petroleum products","sterilizing agent is steam under pressure","corroding effect","cycle as short as 4 minutes"],"a":0,"ar":"التعقيم بالحرارة الجافة للبودرة والمنتجات البترولية."},{"n":49,"q":"What is the main disadvantage of the autoclave?","opts":["damage of heat-sensitive items","toxicity","time-consuming","inability to monitor"],"a":0,"ar":"العيب الرئيسي إتلاف المواد الحساسة للحرارة."},{"n":50,"q":"Which structure is responsible for motility?","opts":["Capsule","Flagella","Pili","Ribosome"],"a":1,"ar":"الفلاجيلا عضو الحركة."},{"n":51,"q":"Which is a function of the bacterial cell membrane?","opts":["Biofilm formation","maintenance of shape","Respiration","staining affinity"],"a":2,"ar":"الغشاء يقوم بالتنفس مثل الميتوكوندريا."},{"n":52,"q":"Which bacteria have an anaerobic pattern of metabolism but tolerate oxygen?","opts":["Aero-tolerant bacteria","Saprophytic","Micro-aerophilic","Strict anaerobes"],"a":0,"ar":"البكتيريا اللاهوائية المتحملة للأكسجين لامتلاكها superoxide dismutase."},{"n":53,"q":"Which term refers to the ability of a prophage to transfer a specific piece of chromosomal DNA from one cell to another?","opts":["Conjugation","Specialized transduction","Sporulation","Transformation"],"a":1,"ar":"في specialized transduction ينقل الفاج المعدل قطعة محددة مجاورة لموقع اندماج الـ prophage."},{"n":54,"q":"Which statement concerning plasmids is CORRECT?","opts":["encode properties essential for survival","may carry genes for antibiotic resistance","cannot be transferred to other cells","unable to replicate independently"],"a":1,"ar":"بلازميدات المقاومة تحمل جينات مقاومة، وتتنسخ مستقلة، وغير أساسية للحياة."},{"n":55,"q":"Which antibiotic acts by inhibition of bacterial nucleic acid synthesis?","opts":["Penicillin","Rifampin","Vancomycin","Polymyxin"],"a":1,"ar":"Rifampin يثبط RNA polymerase البكتيري."},{"n":56,"q":"Which mechanism is responsible for resistance to beta-lactam antibiotics in MRSA?","opts":["decreased influx","efflux pumps","enzymatic inactivation","target modification"],"a":3,"ar":"في MRSA المقاومة بتعديل الهدف (تغيير PBPs)."},{"n":57,"q":"Nephrotoxicity is a common complication of which class?","opts":["Aminoglycosides","Macrolides","Penicillins","Tetracyclines"],"a":0,"ar":"Nephrotoxicity من مضادات Aminoglycosides."},{"n":58,"q":"Which feature best characterizes endotoxins?","opts":["proteins","highly antigenic","can be converted into toxoid","can cause fever and shock"],"a":3,"ar":"السموم الداخلية غير متخصصة وتسبب الحمى والصدمة."},{"n":59,"q":"Which term refers to bacteria that cause disease only in immunocompromised patients?","opts":["Commensal","Opportunistic","Pathogenic","Lysogenic"],"a":1,"ar":"الانتهازية متعايشة أصلاً وتسبب المرض في نقص المناعة أو خارج موطنها الطبيعي."}];
+var N = Q.length;
+var idx = 0, score = 0, picked = [], done = false;
+
+var elScore = document.getElementById('scoreNow');
+var elPos   = document.getElementById('qpos');
+var elPct   = document.getElementById('pct');
+var elBar   = document.getElementById('barfill');
+var main    = document.getElementById('main');
+
+function letter(i){ return 'ABCDE'[i]; }
+
+function paintScore(){
+  elScore.textContent = score;
+  var answered = picked.filter(function(p){ return p !== null; }).length;
+  var pct = Math.round(score * 100 / N);
+  elPct.textContent = pct + '%';
+  elBar.style.width = (answered * 100 / N) + '%';
+  elPos.textContent = done ? ('خلصت · ' + answered + ' من ' + N) : ('سؤال ' + (idx + 1) + ' من ' + N);
+}
+
+function renderQuestion(){
+  done = false;
+  var q = Q[idx];
+  paintScore();
+  var html = '<section class="card">' +
+    '<div class="qhead"><span class="qn">سؤال ' + q.n + '</span><span class="qtag">MCQ</span></div>' +
+    '<div class="qtext">' + q.q + '</div><div class="opts" id="opts">';
+  for (var i = 0; i < q.opts.length; i++){
+    html += '<button class="opt" data-i="' + i + '"><span class="l">' + letter(i) + '</span><span>' + q.opts[i] + '</span></button>';
+  }
+  html += '</div><div class="expl" id="expl" hidden><div class="exh" id="exh"></div><div class="exb" id="exb"></div></div>' +
+          '<button class="next" id="next" hidden></button></section>';
+  main.innerHTML = html;
+
+  var btns = document.querySelectorAll('.opt');
+  for (var b = 0; b < btns.length; b++) btns[b].addEventListener('click', onPick);
+}
+
+function onPick(e){
+  var btn = e.currentTarget;
+  var i = parseInt(btn.getAttribute('data-i'), 10);
+  var q = Q[idx];
+  if (picked[idx] !== null && picked[idx] !== undefined) return;   // already answered
+  picked[idx] = i;
+  var ok = (i === q.a);
+  if (ok) score++;
+
+  var btns = document.querySelectorAll('.opt');
+  for (var b = 0; b < btns.length; b++){
+    var bi = parseInt(btns[b].getAttribute('data-i'), 10);
+    btns[b].disabled = true;
+    if (bi === q.a) btns[b].classList.add('correct');
+    else if (bi === i) btns[b].classList.add('wrong');
+    else btns[b].classList.add('dim');
+  }
+  var ex = document.getElementById('expl');
+  ex.hidden = false;
+  var h = document.getElementById('exh');
+  h.className = 'exh ' + (ok ? 'ok' : 'no');
+  h.textContent = ok ? '✔ صح — الإجابة الصح: ' + letter(q.a) + ' · ' + q.opts[q.a]
+                     : '✘ غلط — الإجابة الصح: ' + letter(q.a) + ' · ' + q.opts[q.a];
+  document.getElementById('exb').textContent = q.ar;
+  var nx = document.getElementById('next');
+  nx.hidden = false;
+  nx.textContent = (idx === N - 1) ? 'شوف النتيجة' : 'السؤال اللي بعده';
+  nx.addEventListener('click', nextQ);
+  paintScore();
+}
+
+function nextQ(){
+  if (idx === N - 1){ showResult(); return; }
+  idx++;
+  renderQuestion();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function showResult(){
+  done = true;
+  var pct = Math.round(score * 100 / N);
+  var msg = pct >= 85 ? 'ممتاز — إنت جاهز للامتحان.' :
+            pct >= 70 ? 'كويس جدًا — راجع الأخطاء وهتوصل.' :
+            pct >= 50 ? 'محتاج مراجعة تانية للصفحات اللي غلطت فيها.' :
+                        'ابدأ من أول الكتاب ورجع للكويز تاني.';
+  var wrong = [];
+  for (var i = 0; i < N; i++) if (picked[i] !== Q[i].a) wrong.push(i);
+
+  var html = '<section class="big"><div class="lbl">نتيجتك</div>' +
+    '<div class="num">' + score + '<small> / ' + N + '</small></div>' +
+    '<div class="pc">' + pct + '%</div><div class="msg">' + msg + '</div></section>';
+
+  if (wrong.length){
+    html += '<div class="rev"><h3>الأخطاء (' + wrong.length + ')</h3>';
+    for (var w = 0; w < wrong.length; w++){
+      var k = wrong[w], qq = Q[k], my = picked[k];
+      html += '<div class="item"><div class="iq">' + qq.n + '. ' + qq.q + '</div>' +
+        '<div class="ia">الصح: ' + letter(qq.a) + ' · ' + qq.opts[qq.a] + '</div>' +
+        (my === null || my === undefined ? '<div class="iy">سيبته فاضي</div>'
+          : '<div class="iy">إجابتك: ' + letter(my) + ' · ' + qq.opts[my] + '</div>') +
+        '<div class="ie">' + qq.ar + '</div></div>';
+    }
+    html += '</div>';
+  } else {
+    html += '<div class="rev"><h3>مفيش ولا غلطة — كل الإجابات صح</h3></div>';
+  }
+  html += '<div class="row2"><button class="next" id="again">أعد من الأول</button>' +
+          '<button class="next ghost" id="top">أول الصفحة</button></div>';
+  main.innerHTML = html;
+  document.getElementById('again').addEventListener('click', restart);
+  document.getElementById('top').addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  window.scrollTo({top:0, behavior:'smooth'});
+  paintScore();
+}
+
+function restart(){
+  idx = 0; score = 0; picked = []; done = false;
+  for (var i = 0; i < N; i++) picked[i] = null;
+  renderQuestion();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+for (var i = 0; i < N; i++) picked[i] = null;
+renderQuestion();
+</script>
+</body>
+</html>

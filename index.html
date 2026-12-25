@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>StudyDeck — Immunity 311</title>
-<link rel="stylesheet" href="styles.css?v=sd52">
+<link rel="stylesheet" href="styles.css?v=sd53">
 
 <style>
 /* MCQ home section */
@@ -28,6 +28,12 @@
 .mh-btn{flex:1;min-width:130px;text-align:center;background:linear-gradient(135deg,#1b5488,#0f2f52);color:#fff;
   border-radius:12px;padding:11px 14px;font-size:13px;font-weight:800;text-decoration:none}
 .mh-btn.ghost{background:#eef5fb;color:#12406e;border:1px solid #cfe1f2}
+.mh-quiz{display:flex;align-items:center;gap:10px;margin-top:9px;background:#eef5fb;border:1px solid #cfe1f2;
+  border-radius:13px;padding:11px 12px;text-decoration:none;color:#12406e}
+.mh-qb{font-size:10px;font-weight:800;color:#fff;background:#0f9d6b;border-radius:7px;padding:4px 8px}
+.mh-qt{flex:1;font-size:13.5px;font-weight:800;line-height:1.5;display:flex;flex-direction:column}
+.mh-qs{font-size:10.5px;font-weight:600;color:#5b7089;margin-top:2px}
+.mh-qg{font-size:10px;font-weight:800;color:#fff;background:#1f6fb2;border-radius:6px;padding:3px 6px}
 </style>
 </head>
 <body>
@@ -45,6 +51,11 @@
       <a class="mh-btn" data-req href="#">اطلبها في الخاص</a>
       <a class="mh-btn ghost" href="mcq-general.html">كل الصفحات</a>
     </div>
+    <a class="mh-quiz" href="micro-quiz.html">
+      <span class="mh-qb">كويز</span>
+      <span class="mh-qt">كويز المايكرو — 59 سؤال MCQ<span class="mh-qs">اختار وتشوف صح/غلط والشرح العربي فورًا، والنتيجة فوق</span></span>
+      <span class="mh-qg">OPEN</span>
+    </a>
   </section>
   <main id="app" class="app"></main>
   <footer class="foot">
@@ -70,10 +81,14 @@
     <div class="dlrow">
       <a class="dlbtn" href="mcq-general.html">ملخص أهم نقاط الـ MCQ — الصفحة الأولى (A3)<span>OPEN</span></a>
     </div>
+    <div class="dlsub">MCQ — كويز تفاعلي</div>
+    <div class="dlrow">
+      <a class="dlbtn" href="micro-quiz.html">كويز المايكرو — 59 سؤال MCQ (صح/غلط + الشرح)<span>QUIZ</span></a>
+    </div>
   </div>
 </div>
 <script src="imn311.js"></script>
-<script src="app.js?v=sd52"></script>
+<script src="app.js?v=sd53"></script>
 <script>
 setTimeout(function () {
   var a = document.getElementById('app');
