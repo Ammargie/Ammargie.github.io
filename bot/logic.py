@@ -30,6 +30,11 @@ def _load(name, default):
 
 
 CATALOG = _load("catalog.json", {"entries": []}).get("entries", [])
+
+try:
+    import search as _search
+except Exception:  # البحث اختياري — البوت يكمل من غيره
+    _search = None
 REPEATS = _load("repeats.json", {})
 
 OWNER_CHAT_ID = "5462972077"
@@ -156,8 +161,24 @@ def gemini_route(text):
     """
     if not GEMINI_KEY or not (text or "").strip():
         return None
+    ctx = ""
+    if _search is not None:
+        try:
+            hits = _search.search(text, 4)
+        except Exception as e:
+            print("search failed: %s" % e)
+            hits = []
+        if hits:
+            parts = []
+            for h in hits:
+                where = h["src"] + ((" صفحة %s" % h["page"]) if h.get("page") else "")
+                parts.append("[%s] %s" % (where, h["text"]))
+            ctx = "\n\nمقاطع من ملفات المستخدم:\n" + "\n---\n".join(parts) + "\n"
     prompt = (
         "أنت مساعد دراسي لطلبة طب، بتتكلم مصري، ردودك قصيرة ومباشرة (٣-٦ سطور كتير).\n"
+        "لو فيه مقاطع من ملفات المستخدم تحت، جاوب منها بالأساس واذكر المصدر في آخر الرد بالشكل: "
+        "(المصدر: اسم الملف — صفحة N). لو مش لاقي الإجابة في المقاطع، جاوب من معرفتك العامة "
+        "وقول صريح: \"ده مش من ملفاتك\".\n"
         "عندك كتالوج ملفات البوت وملخص التكرارات تحت. لو المستخدم طالب ملف/ملخص/كويز → رجّع item_id من الكتالوج.\n"
         "لو بيسأل سؤال دراسي أو طبي عام → جاوب في reply بثقة لو الموضوع عام، بالمصري وبإيجاز.\n"
         "لو السؤال محتاج تفصيل من كتابه أو حاجة مش عندك → اكتب في reply إن ده مش موجود عندك في الملفات ويسأل عمار، ومتخترعش.\n"
@@ -166,9 +187,9 @@ def gemini_route(text):
         '{"intent":"file|repeat|answer|clarify","subject":"Micro|Para|Pharma|Patho|null",'
         '"item_id":"<من الكتالوج أو null>","reply":"<الرد العربي>"}\n\n'
         "الكتالوج:\n" + json.dumps(_catalog_brief(), ensure_ascii=False) +
-        "\n\nالتكرارات:\n" + json.dumps(_repeats_brief(), ensure_ascii=False) +
-        "\n\nرسالة المستخدم: " + text[:800]
+        "\n\nالتكرارات:\n" + json.dumps(_repeats_brief(), ensure_ascii=False)
     )
+    prompt = prompt + ctx + "\n\nرسالة المستخدم: " + text[:800]
     body = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2, "maxOutputTokens": 300},
