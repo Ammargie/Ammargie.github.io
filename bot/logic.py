@@ -32,6 +32,27 @@ def _load(name, default):
 
 CATALOG = _load("catalog.json", {"entries": []}).get("entries", [])
 QUESTIONS = _load("questions.json", [])
+ARCHIVE = _load("archive.json", [])
+
+
+def _kw(text):
+    words = [w.strip().lower() for w in (text or "").replace("،", ",").split(",")]
+    return [w for w in words if len(w) > 1]
+
+
+def _extras():
+    out = []
+    for i, it in enumerate(ARCHIVE if isinstance(ARCHIVE, list) else []):
+        if not it.get("file_id"):
+            continue
+        kws = _kw(it.get("caption")) + _kw(it.get("name"))
+        out.append({"id": "f%d" % i, "subject": "Micro", "module": "", "type": "book",
+                    "title": it.get("name") or "ملف", "desc": (it.get("caption") or "")[:120],
+                    "kind": "tgfile", "file_id": it.get("file_id"), "match": kws})
+    return out
+
+
+CATALOG = CATALOG + _extras()
 SESSIONS = {}
 STARTED = time.time()
 COUNTER = {"msgs": 0}
@@ -321,6 +342,8 @@ def repeats_text(text):
 
 
 def entry_text(e):
+    if e.get("kind") == "tgfile":
+        return "📄 %s\n%s" % (e.get("title"), e.get("desc") or "")
     if e.get("type") == "soon":
         return "⏳ %s — %s" % (e.get("title"), e.get("desc") or "")
     return "%s\n%s\n%s" % (e.get("title"), e.get("desc") or "", e.get("url"))
@@ -598,6 +621,15 @@ def _answer(api, cb_id, text=None):
     api("answerCallbackQuery", params)
 
 
+def send_entry(api, chat_id, e):
+    if e.get("kind") == "tgfile" and e.get("file_id"):
+        api("sendDocument", {"chat_id": str(chat_id), "document": e["file_id"],
+                             "caption": ("%s\n%s" % (e.get("title") or "", e.get("desc") or ""))[:900]})
+        return True
+    _send(api, chat_id, entry_text(e))
+    return False
+
+
 def _send(api, chat_id, text, markup=None):
     params = {"chat_id": str(chat_id), "text": text[:4000], "disable_web_page_preview": "false"}
     if markup:
@@ -759,6 +791,11 @@ def handle(update, api, store):
                         "chat": cid, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
                 if hasattr(store, "add_archive"):
                     store.add_archive(item)
+                    CATALOG.append({"id": "f%d" % (len(CATALOG) + 1), "subject": "Micro", "module": "",
+                                    "type": "book", "title": item.get("name") or "ملف",
+                                    "desc": (item.get("caption") or "")[:120], "kind": "tgfile",
+                                    "file_id": item.get("file_id"),
+                                    "match": _kw(item.get("caption")) + _kw(item.get("name"))})
             return
     if is_group and chat.get("type") == "supergroup" and cid != str(OWNER_CHAT_ID):
         if hasattr(store, "admin_group") and not store.admin_group():
@@ -776,7 +813,10 @@ def handle(update, api, store):
                 "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
         if hasattr(store, "add_archive"):
             store.add_archive(item)
-        _send(api, chat_id, "✅ اتحفظ في الأرشيف: %s\n(هيترفع على الموقع ويتضاف للكتالوج في الخطوة الجاية)" % name, admin_panel())
+        CATALOG.append({"id": "f%d" % (len(CATALOG) + 1), "subject": "Micro", "module": "", "type": "book",
+                        "title": name, "desc": (item.get("caption") or "")[:120], "kind": "tgfile",
+                        "file_id": item.get("file_id"), "match": _kw(item.get("caption")) + _kw(name)})
+        _send(api, chat_id, "✅ اتحفظ: %s\nأي حد يطلبه هيتعمله إرسال على طول." % name, admin_panel())
         return
 
     if chat.get("type") == "private" and msg.get("message_id"):
@@ -885,7 +925,7 @@ def handle(update, api, store):
     if not answered and explicit_file and not question:
         e = match_catalog(text)
         if e:
-            _send(api, chat_id, entry_text(e))
+            send_entry(api, chat_id, e)
             _bump(store, "files", e.get("id"))
             answered = True
     smart = None
@@ -894,7 +934,7 @@ def handle(update, api, store):
         if smart:
             e2 = entry_by_id(smart.get("item_id") or "") if smart.get("intent") == "file" else None
             if e2:
-                _send(api, chat_id, entry_text(e2))
+                send_entry(api, chat_id, e2)
                 _bump(store, "files", e2.get("id"))
                 answered = True
             elif smart.get("intent") == "repeat":
