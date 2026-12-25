@@ -31,6 +31,7 @@ CHATS_PATH = os.path.join(HERE, "chats_log.json")
 MEMBERS_PATH = os.path.join(HERE, "members.json")
 ERRORS_PATH = os.path.join(HERE, "errors.json")
 UPDATES_PATH = os.path.join(HERE, "updates_log.json")
+USERS_DIR = os.path.join(HERE, "users")
 
 
 class Store(object):
@@ -73,6 +74,8 @@ class Store(object):
         if not isinstance(self.updates_log, list):
             self.updates_log = []
         self._updates_changed = False
+        self.users = {}
+        self._users_changed = set()
         self.prefs = load(PREFS_PATH, {})
         if not isinstance(self.prefs, dict):
             self.prefs = {}
@@ -155,6 +158,25 @@ class Store(object):
         c["msgs"] = c["msgs"][-40:]
         self._chats_changed = True
         return c
+
+    def user_get(self, cid):
+        cid = str(cid)
+        if cid not in self.users:
+            path = os.path.join(USERS_DIR, cid + ".json")
+            data = load(path, {})
+            if not isinstance(data, dict):
+                data = {}
+            data.setdefault("memos", [])
+            data.setdefault("topics", [])
+            data.setdefault("wrong", [])
+            data.setdefault("prefs", {})
+            self.users[cid] = data
+        return self.users[cid]
+
+    def user_save(self, cid):
+        cid = str(cid)
+        if cid in self.users:
+            self._users_changed.add(cid)
 
     def log_update(self, up):
         """يسجل آخر التحديثات الخام (رسائل/فويس/أزرار) عشان تفضل متاحة للصور والتشخيص."""
@@ -289,6 +311,14 @@ class Store(object):
         if self._chats_changed:
             save(CHATS_PATH, self.chats)
             self._chats_changed = False
+        if self._users_changed:
+            try:
+                os.makedirs(USERS_DIR, exist_ok=True)
+                for cid in list(self._users_changed):
+                    save(os.path.join(USERS_DIR, cid + ".json"), self.users.get(cid, {}))
+                self._users_changed = set()
+            except Exception as e:
+                print("user save failed: %s" % e)
         if self._updates_changed:
             save(UPDATES_PATH, self.updates_log)
             self._updates_changed = False

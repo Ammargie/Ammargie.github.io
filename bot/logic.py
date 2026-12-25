@@ -803,31 +803,91 @@ def _history(store, cid, n=12):
     return "\n".join(lines)
 
 
-def _memo(store, cid):
+def _uget(store, cid):
     try:
-        return store.pref(cid, "memo") or []
+        return store.user_get(cid)
     except Exception:
-        return []
+        return {"memos": [], "topics": [], "wrong": [], "prefs": {}}
+
+
+def _usave(store, cid):
+    try:
+        store.user_save(cid)
+    except Exception:
+        pass
+
+
+def _memo(store, cid):
+    return list(_uget(store, cid).get("memos") or [])
 
 
 def _add_memo(store, cid, fact):
     try:
-        mem = list(store.pref(cid, "memo") or [])
+        u = _uget(store, cid)
+        mem = list(u.get("memos") or [])
         fact = (fact or "").strip()[:200]
         if fact and fact not in mem:
             mem.append(fact)
-            store.set_pref(cid, "memo", mem[-20:])
+            u["memos"] = mem[-30:]
+            _usave(store, cid)
             return True
     except Exception:
         pass
     return False
 
 
+def _del_memo(store, cid, frag):
+    try:
+        u = _uget(store, cid)
+        mem = list(u.get("memos") or [])
+        frag = (frag or "").strip()
+        keep = [m for m in mem if frag and frag not in m]
+        if len(keep) != len(mem):
+            u["memos"] = keep
+            _usave(store, cid)
+            return len(mem) - len(keep)
+    except Exception:
+        pass
+    return 0
+
+
+def _progress_note(store, cid):
+    u = _uget(store, cid)
+    topics = u.get("topics") or []
+    wrong = u.get("wrong") or []
+    if not topics and not wrong:
+        return ""
+    out = "PROGRESS (تقدم المستخدم):\n"
+    if topics:
+        out += "- آخر مواضيع اتذاكرت: " + "، ".join(topics[-6:]) + "\n"
+    if wrong:
+        out += "- نقاط وقع فيها قبل كده: " + "، ".join(wrong[-6:]) + "\n"
+    return out
+
+
+def _add_topic(store, cid, topic):
+    try:
+        u = _uget(store, cid)
+        t = (topic or "").strip()[:80]
+        if not t:
+            return
+        topics = [x for x in (u.get("topics") or []) if x != t]
+        topics.append(t)
+        u["topics"] = topics[-20:]
+        _usave(store, cid)
+    except Exception:
+        pass
+
+
 def _memo_note(store, cid):
     mem = _memo(store, cid)
-    if not mem:
-        return ""
-    return "MEMORY (حاجات المستخدم قالها قبل كده):\n- " + "\n- ".join(mem[-8:])
+    parts = []
+    if mem:
+        parts.append("MEMORY (حاجات المستخدم قالها قبل كده):\n- " + "\n- ".join(mem[-10:]))
+    prog = _progress_note(store, cid)
+    if prog:
+        parts.append(prog)
+    return "\n".join(parts)
 
 
 
@@ -1778,6 +1838,17 @@ def handle(update, api, store):
                     pass
                 _send(api, chat_id, ack)
                 return
+    if text and text.strip().startswith(("نسيت", "امسح من ذاكرتك", "شيل من ذاكرتك")):
+        _frag = re.sub(r"^(?:نسيت|امسح من ذاكرتك|شيل من ذاكرتك)\s*", "", text).strip()
+        _n = _del_memo(store, cid, _frag)
+        _send(api, chat_id, ("شلتها من ذاكرتي ✅" if _n else "مفيش حاجة بالاسم ده في ذاكرتي."))
+        return
+    if text and text.strip() in ("أنا فين", "انا فين", "فين وصلت", "وصلت لفين"):
+        u = _uget(store, cid)
+        _t = "، ".join((u.get("topics") or [])[-5:]) or "لسه مفيش مواضيع متسجلة"
+        _w = "، ".join((u.get("wrong") or [])[-5:]) or "مفيش نقاط ضعف مسجلة"
+        _send(api, chat_id, "آخر اللي ذاكرناه: %s\nنقاط وقعت فيها: %s" % (_t, _w))
+        return
     if text and any(w in text.lower() for w in ["افتكر", "خد بالك", "معلومة عني", "أنا في سنة", "انا في سنة", "امتحاني", "مذاكرتي"]):
         if _add_memo(store, cid, text):
             _send(api, chat_id, "تمام، حفظتها. هفضل فاكرها في الردود الجاية.")
@@ -1997,6 +2068,7 @@ def handle(update, api, store):
                     _want_voice = bool(msg.get("voice"))
                 if _want_voice:
                     _send_voice(api, chat_id, _reply)
+                _add_topic(store, cid, (text or "")[:60])
                 answered = True
     personal = False
     if not answered:
