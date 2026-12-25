@@ -753,7 +753,7 @@ def handle(update, api, store):
                 if hasattr(store, "add_archive"):
                     store.add_archive(item)
             return
-    if is_group and cid != str(OWNER_CHAT_ID):
+    if is_group and chat.get("type") == "supergroup" and cid != str(OWNER_CHAT_ID):
         if hasattr(store, "admin_group") and not store.admin_group():
             if hasattr(store, "set_admin_group"):
                 store.set_admin_group(cid)

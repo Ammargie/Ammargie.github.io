@@ -83,6 +83,8 @@ class Store(object):
         return {}
 
     def set_admin_group(self, gid):
+        if gid in (None, "", "None"):
+            return False
         gid = str(gid)
         if self.config.get("admin_group_id") != gid:
             self.config["admin_group_id"] = gid
@@ -158,6 +160,8 @@ class Store(object):
             save(RECENT_PATH, self.recent)
             self._recent_changed = False
         if self._config_changed:
+            if self.config.get("admin_group_id") in (None, "", "None"):
+                self.config["admin_group_id"] = (load(CONFIG_PATH, {}) or {}).get("admin_group_id")
             save(CONFIG_PATH, self.config)
             self._config_changed = False
         if self._requests_changed:
