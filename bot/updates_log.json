@@ -1,0 +1,67 @@
+[
+ {
+  "chat": 5462972077,
+  "chat_type": "private",
+  "doc": false,
+  "from": 5462972077,
+  "mid": 244,
+  "name": "A",
+  "photo": false,
+  "t": "2026-12-25T16:04:41Z",
+  "text": "سمعني",
+  "username": "r9czi",
+  "voice": false
+ },
+ {
+  "chat": 5462972077,
+  "chat_type": "private",
+  "doc": false,
+  "from": 5462972077,
+  "mid": 246,
+  "name": "A",
+  "photo": false,
+  "t": "2026-12-25T16:04:54Z",
+  "text": "ب",
+  "username": "r9czi",
+  "voice": false
+ },
+ {
+  "chat": 5462972077,
+  "chat_type": "private",
+  "doc": false,
+  "from": 5462972077,
+  "mid": 248,
+  "name": "A",
+  "photo": false,
+  "t": "2026-12-25T16:04:58Z",
+  "text": "مطلبتش كنك دا",
+  "username": "r9czi",
+  "voice": false
+ },
+ {
+  "chat": 5462972077,
+  "chat_type": "private",
+  "doc": false,
+  "from": 5462972077,
+  "mid": 249,
+  "name": "A",
+  "photo": false,
+  "t": "2026-12-25T16:05:01Z",
+  "text": "منك",
+  "username": "r9czi",
+  "voice": false
+ },
+ {
+  "chat": 5462972077,
+  "chat_type": "private",
+  "doc": false,
+  "from": 5462972077,
+  "mid": 252,
+  "name": "A",
+  "photo": false,
+  "t": "2026-12-25T16:05:09Z",
+  "text": "",
+  "username": "r9czi",
+  "voice": true
+ }
+]
