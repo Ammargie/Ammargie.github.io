@@ -77,6 +77,12 @@
   .foot{text-align:center;font-size:11px;color:#8a9bb0;margin-top:16px;line-height:2}
   .foot b{color:var(--navy)}
   @media(max-width:420px){ .qtext{font-size:15px} .opt{font-size:13.5px;padding:11px} }
+
+  /* زر تعليم السؤال + عناصر المراجعة القابلة للضغط */
+  .star{background:transparent;border:0;font-size:22px;line-height:1;padding:2px 6px;cursor:pointer;color:#e0a800;margin-inline-start:auto}
+  .star.on{color:#ff8f00}
+  .item.tap{cursor:pointer}
+  .item.tap:active{opacity:.85}
 </style>
 </head>
 <body>
@@ -105,6 +111,22 @@ var Q = [{"n":1,"ch":"Bacterial Structure","q":"Which bacterial structure is ant
 var N = Q.length;
 var idx = 0, score = 0, picked = [], done = false;
 var KEY = 'sdquiz133_v1';
+var REDO_KEY = KEY + '_redo';
+var STARS_KEY = KEY + '_stars';
+var stars = {};
+try { var _st = JSON.parse(localStorage.getItem(STARS_KEY) || '{}'); if (_st && typeof _st === 'object') stars = _st; } catch(e){ stars = {}; }
+function isStarred(q){ return !!stars[q.n]; }
+function toggleStar(q){ if (stars[q.n]) delete stars[q.n]; else stars[q.n] = 1; try { localStorage.setItem(STARS_KEY, JSON.stringify(stars)); } catch(e){} }
+var _isRedo = location.search.indexOf('redo=1') >= 0;
+if (_isRedo){
+  var _idxs = null;
+  try { _idxs = JSON.parse(localStorage.getItem(REDO_KEY) || 'null'); } catch(e){ _idxs = null; }
+  if (_idxs && _idxs.length){
+    var _q2 = [];
+    for (var _ri = 0; _ri < _idxs.length; _ri++){ if (Q[_idxs[_ri]]) _q2.push(Q[_idxs[_ri]]); }
+    if (_q2.length){ Q = _q2; N = Q.length; KEY = KEY + '_redo'; }
+  }
+}
 
 var elScore = document.getElementById('scoreNow');
 var elPos   = document.getElementById('qpos');
@@ -134,11 +156,20 @@ function renderQuestion(){
     html += '<button class="opt" data-i="' + i + '"><span class="l">' + letter(i) + '</span><span>' + q.opts[i] + '</span></button>';
   }
   html += '</div><div class="expl" id="expl" hidden><div class="exh" id="exh"></div><div class="exb" id="exb"></div></div>' +
-          '<button class="next" id="next" hidden></button></section>';
+          '<button class="next" id="next" hidden></button>' +
+          '<button class="next ghost" id="finish" hidden>خلّصت — شوف النتيجة</button></section>';
   main.innerHTML = html;
 
   var btns = document.querySelectorAll('.opt');
   for (var b = 0; b < btns.length; b++) btns[b].addEventListener('click', onPick);
+  var st = document.getElementById('star');
+  if (st) st.onclick = function(){ toggleStar(q); st.textContent = isStarred(q) ? '★' : '☆'; st.className = 'star' + (isStarred(q) ? ' on' : ''); };
+  var fin = document.getElementById('finish');
+  if (fin){
+    var ans = picked.filter(function(p){ return p !== null && p !== undefined; }).length;
+    fin.hidden = ans === 0;
+    fin.onclick = showResult;
+  }
   if (picked[idx] !== null && picked[idx] !== undefined) paintAnswered(picked[idx]);
 }
 
@@ -191,6 +222,7 @@ function restore(){
   idx = Math.min(s.idx || 0, N - 1); score = s.score || 0;
   for (var j = 0; j < N; j++){ var v = s.picked[j]; picked[j] = (v === undefined ? null : v); }
   done = false;
+  if (s.done && answered === N){ showResult(); return true; }
   var html = '<section class="card"><div class="qhead"><span class="qn">تقدّمك محفوظ</span><span class="qtag">' + answered + ' / ' + N + '</span></div>' +
     '<div class="qtext">وقفت عند سؤال ' + (idx + 1) + ' من ' + N + ' — نتيجتك ' + score + ' صح لحد دلوقتي.</div>' +
     '<div class="row2"><button class="next" id="resume">كمّل من حيث وقفت</button>' +
@@ -221,15 +253,19 @@ function showResult(){
   var wrong = [];
   for (var i = 0; i < N; i++) if (picked[i] !== Q[i].a) wrong.push(i);
 
+  var right = 0;
+  for (var r = 0; r < N; r++) if (picked[r] === Q[r].a) right++;
   var html = '<section class="big"><div class="lbl">نتيجتك</div>' +
     '<div class="num">' + score + '<small> / ' + N + '</small></div>' +
-    '<div class="pc">' + pct + '%</div><div class="msg">' + msg + '</div></section>';
+    '<div class="pc">' + pct + '%</div>' +
+    '<div class="msg">صح ' + right + ' · غلط ' + wrong.length + '</div>' +
+    '<div class="msg">' + msg + '</div></section>';
 
   if (wrong.length){
-    html += '<div class="rev"><h3>الأخطاء (' + wrong.length + ')</h3>';
+    html += '<div class="rev"><h3>الأخطاء (' + wrong.length + ') — دوس على السؤال ترجع له</h3>';
     for (var w = 0; w < wrong.length; w++){
       var k = wrong[w], qq = Q[k], my = picked[k];
-      html += '<div class="item"><div class="iq">' + qq.n + '. ' + qq.q + '</div>' +
+      html += '<div class="item tap" data-k="' + k + '"><div class="iq">' + qq.n + '. ' + qq.q + '</div>' +
         '<div class="ia">الصح: ' + letter(qq.a) + ' · ' + qq.opts[qq.a] + '</div>' +
         (my === null || my === undefined ? '<div class="iy">سيبته فاضي</div>'
           : '<div class="iy">إجابتك: ' + letter(my) + ' · ' + qq.opts[my] + '</div>') +
@@ -239,9 +275,45 @@ function showResult(){
   } else {
     html += '<div class="rev"><h3>مفيش ولا غلطة — كل الإجابات صح</h3></div>';
   }
-  html += '<div class="row2"><button class="next" id="again">أعد من الأول</button>' +
+  var starred = [];
+  for (var sq = 0; sq < N; sq++) if (isStarred(Q[sq])) starred.push(sq);
+  if (starred.length){
+    html += '<div class="rev"><h3>المعلّمة (' + starred.length + ') — دوس على السؤال ترجع له</h3>';
+    for (var sw = 0; sw < starred.length; sw++){
+      var sk = starred[sw], sq2 = Q[sk];
+      html += '<div class="item tap" data-k="' + sk + '"><div class="iq">' + sq2.n + '. ' + sq2.q + '</div>' +
+        '<div class="ia">الصح: ' + letter(sq2.a) + ' · ' + sq2.opts[sq2.a] + '</div>' +
+        '<div class="ie">' + sq2.ar + '</div></div>';
+    }
+    html += '</div>';
+  }
+  html += '<div class="row2">' + (wrong.length ? '<button class="next" id="redowrong">عيّد الأخطاء بس (' + wrong.length + ')</button>' : '') +
+          (starred.length ? '<button class="next" id="redostar">عيّد المعلّمة بس (' + starred.length + ')</button>' : '') +
+          '<button class="next ghost" id="again">أعد من الأول</button>' +
           '<button class="next ghost" id="top">أول الصفحة</button></div>';
   main.innerHTML = html;
+  var items = document.querySelectorAll('.item.tap');
+  for (var t = 0; t < items.length; t++){
+    items[t].addEventListener('click', function(ev){
+      var kk = parseInt(ev.currentTarget.getAttribute('data-k'), 10);
+      idx = kk; done = false; save(); renderQuestion();
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+  var rs = document.getElementById('redostar');
+  if (rs) rs.addEventListener('click', function(){
+    var ids2 = [];
+    for (var i3 = 0; i3 < N; i3++) if (isStarred(Q[i3])) ids2.push(i3);
+    try { localStorage.setItem(REDO_KEY, JSON.stringify(ids2)); } catch(e){}
+    location.href = location.pathname + '?redo=1';
+  });
+  var rw = document.getElementById('redowrong');
+  if (rw) rw.addEventListener('click', function(){
+    var ids = [];
+    for (var i2 = 0; i2 < N; i2++) if (picked[i2] !== Q[i2].a) ids.push(i2);
+    try { localStorage.setItem(REDO_KEY, JSON.stringify(ids)); } catch(e){}
+    location.href = location.pathname + '?redo=1';
+  });
   document.getElementById('again').addEventListener('click', restart);
   document.getElementById('top').addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
   window.scrollTo({top:0, behavior:'smooth'});
@@ -250,6 +322,7 @@ function showResult(){
 
 function restart(){
   clearSaved();
+  if (_isRedo){ location.href = location.pathname; return; }
   idx = 0; score = 0; picked = []; done = false;
   for (var i = 0; i < N; i++) picked[i] = null;
   renderQuestion();
