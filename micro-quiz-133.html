@@ -150,7 +150,9 @@ function renderQuestion(){
   var q = Q[idx];
   paintScore();
   var html = '<section class="card">' +
-    '<div class="qhead"><span class="qn">سؤال ' + q.n + '</span><span class="qtag">' + (q.ch || 'MCQ') + '</span></div>' +
+    '<div class="qhead"><span class="qn">سؤال ' + q.n + '</span>' +
+      '<button class="star' + (isStarred(q) ? ' on' : '') + '" id="star" title="علّم السؤال">' + (isStarred(q) ? '★' : '☆') + '</button>' +
+      '<span class="qtag">' + (q.ch || 'MCQ') + '</span></div>' +
     '<div class="qtext">' + q.q + '</div><div class="opts" id="opts">';
   for (var i = 0; i < q.opts.length; i++){
     html += '<button class="opt" data-i="' + i + '"><span class="l">' + letter(i) + '</span><span>' + q.opts[i] + '</span></button>';
