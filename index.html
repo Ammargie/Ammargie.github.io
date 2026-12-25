@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>StudyDeck — Immunity 311</title>
-<link rel="stylesheet" href="styles.css?v=sd60">
+<link rel="stylesheet" href="styles.css?v=sd61">
 
 <style>
 /* MCQ home section */
@@ -95,7 +95,7 @@
     <span class="rb-t">ملخصات أهم نقاط الـ MCQ — A3</span>
     <span class="rb-a">افتح ›</span>
   </a>
-  <a class="gbtn" href="micro-quiz-133.html">كويز أسئلة متجمعة من سنين — 133 سؤال<span class="gsp">ابدأ ›</span></a>
+  <a class="gbtn" href="micro-quiz-133.html"><span id="g133t">كويز أسئلة متجمعة من سنين — 133 سؤال</span><span class="gsp" id="g133s">ابدأ ›</span></a>
   <section class="mcqhome" dir="rtl">
     <div class="mh-top"><span class="mh-k">MCQ · MODULE 309 MICRO</span><span class="mh-p">A3 · P01</span></div>
     <h2 class="mh-t">ملخص أهم نقاط الـ MCQ — الصفحة الأولى</h2>
@@ -137,7 +137,7 @@
   </div>
 </div>
 <script src="imn311.js"></script>
-<script src="app.js?v=sd60"></script>
+<script src="app.js?v=sd61"></script>
 <script>
 setTimeout(function () {
   var a = document.getElementById('app');
@@ -163,10 +163,21 @@ var REQUEST_LINK = "https://wa.me/201118963260";
     var answered = 0;
     for (var i = 0; i < s.picked.length; i++){ var p = s.picked[i]; if (p !== null && p !== undefined && p !== -1) answered++; }
     if (!answered) return;
-    var el = document.getElementById('qhprog'); if (!el) return;
-    var at = Math.min((s.idx || 0) + 1, 59);
-    el.textContent = 'وقفت عند سؤال ' + at + ' من 59 — نتيجتك ' + (s.score || 0) + ' صح · اضغط كمّل';
-    el.hidden = false;
+    var el = document.getElementById('qhprog');
+    if (el){
+      var at = Math.min((s.idx || 0) + 1, 59);
+      el.textContent = 'وقفت عند سؤال ' + at + ' من 59 — نتيجتك ' + (s.score || 0) + ' صح · اضغط كمّل';
+      el.hidden = false;
+    }
+  }catch(e){}
+  try{
+    var raw2 = localStorage.getItem('sdquiz133_v1'); if (!raw2) return;
+    var t = JSON.parse(raw2); if (!t || t.v !== 1 || t.N !== 133 || !t.picked) return;
+    var ans2 = 0;
+    for (var k = 0; k < t.picked.length; k++){ var pp = t.picked[k]; if (pp !== null && pp !== undefined && pp !== -1) ans2++; }
+    if (!ans2) return;
+    var tt = document.getElementById('g133t'), ss = document.getElementById('g133s');
+    if (tt && ss){ tt.textContent = 'كمّل كويز الـ133 — وقفت عند سؤال ' + Math.min((t.idx || 0) + 1, 133) + ' من 133'; ss.textContent = 'كمّل ›'; }
   }catch(e){}
 })();
 </script>
