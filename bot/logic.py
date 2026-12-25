@@ -814,6 +814,10 @@ def handle(update, api, store):
             _send(api, chat_id, "مش مسموح 🚫")
         return
 
+    if is_group and not text.startswith("/"):
+        _send(api, chat_id, "كلمني في الخاص وأنا أشرحلك 🙂 → https://t.me/MaroMedBot")
+        return
+
     if owner_is(cid) and text.startswith("/stats"):
         _send(api, chat_id, "📊 إحصائيات البوت\n• المشتركين: %d\n• أسئلة البنك: %d\n• ملفات الكتالوج: %d\n• مقاطع المصادر: %d" % (
             len(store.subs) if hasattr(store, "subs") else 0, len(QUESTIONS), len(CATALOG),
@@ -848,10 +852,21 @@ def handle(update, api, store):
         who = "%s (%s)" % (uname, req["name"]) if uname else "%s — ID %s" % (req["name"] or "حد", cid)
         hhmm = time.strftime("%H:%M", time.gmtime(time.time() + 2 * 3600))
         note = "📥 طلب من %s: %s — الساعة %s" % (who, req["text"], hhmm)
-        _send(api, OWNER_CHAT_ID, note)
+        photo = None
+        try:
+            pr = api("getUserProfilePhotos", {"user_id": cid, "limit": 1})
+            ph = ((pr or {}).get("result") or {}).get("photos") or []
+            if ph:
+                photo = ph[0][-1].get("file_id")
+        except Exception:
+            photo = None
+        if photo:
+            api("sendPhoto", {"chat_id": OWNER_CHAT_ID, "photo": photo, "caption": note[:1000]})
+        else:
+            _send(api, OWNER_CHAT_ID, note)
         gid = store.admin_group() if hasattr(store, "admin_group") else None
         if gid:
-            _send(api, gid, note)
+            _send(api, gid, "📥 طلب جديد اتسجل — هيتبعت للمالك.")
         _send(api, chat_id, "اتسجل وهيتنفذ ✅")
         return
     sess = SESSIONS.get(cid) or {}
