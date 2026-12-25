@@ -296,6 +296,14 @@ SYSTEM_PROMPT = """# مين أنت
 - لو الرد فيه أكتر من 3 نقط، اقسمه بعناوين صغيرة.
 - ممنوع إيموجي زيادة — واحد بس لو بيوصّل معنى.
 
+# الفويس
+- أي فويس بيتفرّغ وبيتنفّذ زي المكتوب بالظبط.
+- ممنوع تمامًا تقول إنك بتفضل الكتابة، أو «المكتوب أسرع»، أو «ابعت نص»، أو أي تعليق على نوع الرسالة. ردّ على المحتوى بس.
+- لو التفريغ فشل: «مش سامعك كويس — ابعت تاني» مرة واحدة بس، وبعدها كمّل عادي.
+
+# الأسماء
+- نادي المستخدم باسمه من بروفايله هو. ممنوع تذكر اسم أي حد تاني (ولا عمار) لمستخدم مش هو.
+
 # ثوابت
 - متغيّرش ملفاته ولا تنشر حاجة على الموقع من غير إذنه.
 - متقولش لأي حد بيانات مستخدم تاني.
@@ -338,6 +346,8 @@ def gemini_route(text, lang="ar", pref_note="", history="", memo=""):
         '\n\nرجّع JSON فقط: {"intent":"file|repeat|answer|clarify","subject":"Micro|Para|Pharma|Patho|null",'
         '"item_id":"<من الكتالوج أو null>","reply":"<الرد>"}\n'
     )
+    if _NAME[0]:
+        prompt = prompt + "\n\nاسم المستخدم اللي بتكلمه: " + _NAME[0] + " (ناديه باسمه لو مناسب، ومتقولش اسم أي حد تاني)."
     prompt = prompt + ctx + "\n\nرسالة المستخدم: " + text[:800]
     body = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
@@ -364,8 +374,9 @@ def gemini_route(text, lang="ar", pref_note="", history="", memo=""):
         if out.get("item_id") and not any(e.get("id") == out["item_id"] for e in CATALOG):
             out["item_id"] = None
         try:
-            out["reply"] = _tag_source(_verify_pages(out.get("reply") or "", _LAST_HITS[0]),
-                                       text, _LAST_HITS[0])
+            out["reply"] = _clean_reply(_tag_source(
+                _verify_pages(out.get("reply") or "", _LAST_HITS[0]), text, _LAST_HITS[0]),
+                bool(_VOICE_IN[0]))
         except Exception as e:
             print("page verify failed: %s" % e)
         return out
@@ -450,6 +461,23 @@ def _tag_source(reply, text, hits):
     if not curr and has_line:
         reply = re.sub(r"\n*\s*" + GENERAL_LINE + r"\.?\s*", "\n", reply).rstrip()
     return reply
+
+
+
+_BAD_PHRASES = ["الكتابة أسرع", "المكتوب أسرع", "ابعت نص", "ابعتلي نص", "ابعتلي مكتوب", "ابعت مكتوب",
+                "الفويس مش مدعوم", "الصوت مش مدعوم", "مش بدعم الفويس", "مش بدعم الصوت",
+                "ما بتبعتش فويس", "مبتعتش فويس", "اكتب بدل الصوت"]
+_NAME = [""]
+_VOICE_IN = [False]
+
+
+def _clean_reply(reply, is_voice=False):
+    """يشيل أي سطر بيقول للمستخدم يكتب بدل الفويس أو بيعلّق على نوع الرسالة."""
+    if not reply:
+        return reply
+    keep = [ln for ln in reply.split("\n") if not any(p in ln for p in _BAD_PHRASES)]
+    out = "\n".join(keep).strip()
+    return out or ("مش سامعك كويس — ابعت تاني." if is_voice else "تحت أمرك — قولّي محتاج إيه.")
 
 
 _LAST_HITS = [[]]
@@ -1265,7 +1293,7 @@ def handle_voice(api, chat_id, msg):
         _log_in(store, chat_id, "🎤 " + transcript, msg)
     handle({"message": {"chat": msg.get("chat") or {}, "from": msg.get("from") or {},
                         "message_id": msg.get("message_id"), "text": transcript,
-                        "_no_log": True}}, api, store)
+                        "voice": v, "_no_log": True}}, api, store)
 
 
 def admin_panel():
@@ -1721,6 +1749,11 @@ def handle(update, api, store):
         return
     cid = str(chat_id)
     text = (msg.get("text") or "").strip()
+    try:
+        _NAME[0] = ((msg.get("from") or {}).get("first_name") or "").strip()
+    except Exception:
+        _NAME[0] = ""
+    _VOICE_IN[0] = bool(msg.get("voice") or msg.get("audio"))
     is_group = chat.get("type") in ("group", "supergroup")
     if is_group:
         mentioned = ("@" + BOT_USERNAME).lower() in (text or "").lower()
