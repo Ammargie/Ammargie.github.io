@@ -311,16 +311,19 @@ def git_commit():
     """يحفظ الحالة في الريبو عشان الـ offset ما يضيعش لو الـ job اتقفل."""
     if os.environ.get("GIT_PUSH", "") != "1":
         return
-    cmds = [
-        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json", "bot/config.json", "bot/archive.json", "bot/requests.json", "bot/stats.json", "bot/prefs.json", "bot/chats_log.json", "bot/admins.json", "bot/members.json", "bot/errors.json"],
-        ["git", "commit", "-m", "bot: update state"],
-        ["git", "pull", "--rebase", "--autostash", "origin", "main"],
-        ["git", "push"],
-    ]
-    for c in cmds:
-        r = subprocess.run(c, capture_output=True, text=True)
-        if r.returncode != 0 and c[1] != "commit":
-            print("git %s: %s" % (" ".join(c[1:3]), (r.stderr or r.stdout).strip()[:300]))
+    def run(args):
+        r = subprocess.run(args, capture_output=True, text=True)
+        out = (r.stdout or "") + (r.stderr or "")
+        print("git %s -> %s %s" % (" ".join(args[1:3]), r.returncode, out.strip()[:200]))
+        return r.returncode
+    run(["git", "add", "-A", "bot"])
+    if run(["git", "commit", "-m", "bot: update state"]) != 0:
+        return
+    for attempt in (1, 2, 3):
+        run(["git", "pull", "--rebase", "--autostash", "origin", "main"])
+        if run(["git", "push", "origin", "HEAD:main"]) == 0:
+            return
+        time.sleep(3)
 
 
 def one_pass(api, store, offset):
