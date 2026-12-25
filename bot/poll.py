@@ -22,6 +22,7 @@ STATE_PATH = os.path.join(HERE, "state.json")
 SUBS_PATH = os.path.join(HERE, "subscribers.json")
 RECENT_PATH = os.path.join(HERE, "recent.json")
 CONFIG_PATH = os.path.join(HERE, "config.json")
+ARCHIVE_PATH = os.path.join(HERE, "archive.json")
 
 
 class Store(object):
@@ -39,6 +40,10 @@ class Store(object):
         if not isinstance(self.config, dict):
             self.config = {"admin_group_id": None}
         self._config_changed = False
+        self.archive_list = load(ARCHIVE_PATH, [])
+        if not isinstance(self.archive_list, list):
+            self.archive_list = []
+        self._archive_changed = False
         self.recent = load(RECENT_PATH, [])
         if not isinstance(self.recent, list):
             self.recent = []
@@ -70,6 +75,14 @@ class Store(object):
     def admin_group(self):
         return self.config.get("admin_group_id")
 
+    def add_archive(self, item):
+        self.archive_list.append(item)
+        self.archive_list = self.archive_list[-200:]
+        self._archive_changed = True
+
+    def archive(self):
+        return self.archive_list
+
     def people(self):
         return list(self.subs)
 
@@ -88,6 +101,9 @@ class Store(object):
         if self._config_changed:
             save(CONFIG_PATH, self.config)
             self._config_changed = False
+        if self._archive_changed:
+            save(ARCHIVE_PATH, self.archive_list)
+            self._archive_changed = False
 
 
 def load(path, default):
@@ -139,7 +155,7 @@ def git_commit():
     if os.environ.get("GIT_PUSH", "") != "1":
         return
     cmds = [
-        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json", "bot/config.json"],
+        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json", "bot/config.json", "bot/archive.json"],
         ["git", "commit", "-m", "bot: update state"],
         ["git", "pull", "--rebase", "--autostash", "origin", "main"],
         ["git", "push"],

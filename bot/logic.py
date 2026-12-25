@@ -15,6 +15,7 @@
 
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 
@@ -32,6 +33,9 @@ def _load(name, default):
 CATALOG = _load("catalog.json", {"entries": []}).get("entries", [])
 QUESTIONS = _load("questions.json", [])
 SESSIONS = {}
+STARTED = time.time()
+COUNTER = {"msgs": 0}
+LAST_ERROR = {"msg": None}
 RANDOM_WORDS = ["سؤال عشوائي", "اسألني", "امتحني", "اختبرني", "سؤال", "quiz", "امتحان سريع"]
 
 try:
@@ -357,6 +361,60 @@ def handle_voice(api, chat_id, msg):
         _send(api, chat_id, "الصوت مش واضح، ابعته كتابة 🙏")
 
 
+def admin_panel():
+    return {"inline_keyboard": [
+        [_btn("📣 إذاعة", "a:broadcast"), _btn("📥 الأرشيف", "a:archive")],
+        [_btn("📊 إحصائيات", "a:stats"), _btn("🧠 الأسئلة", "a:questions")],
+        [_btn("⚙️ حالة البوت", "a:status"), _btn("➕ إضافة ملف", "a:addfile")],
+        [_btn("👤 المشرفين", "a:admins"), _btn("✖️ إغلاق", "a:close")],
+    ]}
+
+
+def panel_text(store):
+    return ("🛠 لوحة تحكم StudyDeck\n"
+            "• المشتركين: %d\n• أسئلة البنك: %d\n• ملفات الكتالوج: %d\n"
+            "• جروب الإدارة: %s" % (
+                len(store.subs) if hasattr(store, "subs") else 0,
+                len(QUESTIONS), len(CATALOG),
+                (store.admin_group() if hasattr(store, "admin_group") and store.admin_group() else "لسه مش متسجل")))
+
+
+def status_text(store):
+    up = int(time.time() - STARTED)
+    return ("⚙️ حالة البوت\n• شغال من: %d دقيقة\n• رسائل متعالجة: %d\n"
+            "• آخر خطأ: %s\n• الموديل: %s\n• مقاطع المصادر: %d" % (
+                up // 60, COUNTER.get("msgs", 0), LAST_ERROR.get("msg") or "مفيش",
+                GEMINI_MODEL, _corpus_size()))
+
+
+def broadcast_start(api, chat_id):
+    SESSIONS.setdefault(str(chat_id), {})["await"] = "broadcast"
+    _send(api, chat_id, "📣 ابعت نص الرسالة اللي عايز تبعتها لكل المشتركين.")
+
+
+def broadcast_confirm(api, chat_id, text):
+    sess = SESSIONS.setdefault(str(chat_id), {})
+    sess["broadcast_text"] = text
+    sess["await"] = None
+    _send(api, chat_id, "هتبعت دي لكل المشتركين؟\n\n" + text[:1500],
+          {"inline_keyboard": [[_btn("✅ أرسل", "a:send"), _btn("✖️ إلغاء", "a:back")]]})
+
+
+def do_broadcast(api, chat_id, store):
+    text = SESSIONS.get(str(chat_id), {}).get("broadcast_text")
+    if not text:
+        _send(api, chat_id, "مفيش رسالة محفوظة.")
+        return
+    ok = fail = 0
+    for sid in list(getattr(store, "subs", [])):
+        r = api("sendMessage", {"chat_id": sid, "text": text[:4000]})
+        if isinstance(r, dict) and r.get("ok"):
+            ok += 1
+        else:
+            fail += 1
+    _send(api, chat_id, "📣 اتبعتت لـ %d، فشلت %d." % (ok, fail), admin_panel())
+
+
 def random_button():
     return {"inline_keyboard": [[_btn("🎲 سؤال عشوائي", "rnd")]]}
 
@@ -497,6 +555,46 @@ def handle_callback(update, api, store):
     if chat_id is None:
         return
     _answer(api, cb.get("id"))
+    if data.startswith("a:"):
+        act = data[2:]
+        if not owner_is(chat_id):
+            _send(api, chat_id, "مش مسموح 🚫")
+            return
+        if act == "back":
+            _send(api, chat_id, panel_text(store), admin_panel())
+        elif act == "close":
+            _send(api, chat_id, "اتقفلت. اكتب /admin لو محتاجها تاني.")
+        elif act == "broadcast":
+            broadcast_start(api, chat_id)
+        elif act == "send":
+            do_broadcast(api, chat_id, store)
+        elif act == "archive":
+            items = store.archive() if hasattr(store, "archive") else []
+            if not items:
+                _send(api, chat_id, "📥 الأرشيف فاضي لحد دلوقتي.", admin_panel())
+            else:
+                lines = ["📥 آخر %d ملف:" % min(len(items), 10)]
+                for it in items[-10:]:
+                    lines.append("• %s — %s" % (it.get("name"), (it.get("caption") or "")[:60]))
+                _send(api, chat_id, "\n".join(lines), admin_panel())
+        elif act == "stats":
+            _send(api, chat_id, "📊 إحصائيات\n• المشتركين: %d\n• رسائل متعالجة: %d\n• أسئلة البنك: %d" % (
+                len(store.subs) if hasattr(store, "subs") else 0, COUNTER.get("msgs", 0), len(QUESTIONS)), admin_panel())
+        elif act == "questions":
+            b59 = sum(1 for q in QUESTIONS if q.get("bank") == "59")
+            b133 = sum(1 for q in QUESTIONS if q.get("bank") == "133")
+            _send(api, chat_id, "🧠 الأسئلة\n• بنك الـ59: %d\n• بنك الـ133: %d\n• الإجمالي: %d" % (
+                b59, b133, len(QUESTIONS)), admin_panel())
+        elif act == "status":
+            _send(api, chat_id, status_text(store), admin_panel())
+        elif act == "addfile":
+            SESSIONS.setdefault(str(chat_id), {})["await"] = "file"
+            _send(api, chat_id, "➕ ابعت الملف هنا (PDF/صورة) ومعاه في الكابشن كلمات مفتاحية تفصله بفاصلة.", admin_panel())
+        elif act == "admins":
+            gid = store.admin_group() if hasattr(store, "admin_group") else None
+            _send(api, chat_id, "👤 الإدارة\n• المالك: 5462972077\n• جروب الإدارة: %s" % (gid or "لسه مش متسجل"), admin_panel())
+        return
+
     if data == "files":
         _send(api, chat_id, files_text())
     elif data == "quizzes":
@@ -559,6 +657,18 @@ def handle(update, api, store):
                     chat.get("title") or "-", cid))
     text = (msg.get("text") or "").strip()
     source = None
+    if (msg.get("document") or msg.get("photo")) and owner_is(cid):
+        doc = msg.get("document") or {}
+        name = doc.get("file_name") or ("photo-%s.jpg" % (msg.get("message_id")))
+        item = {"file_id": doc.get("file_id") or (msg.get("photo") or [{}])[-1].get("file_id"),
+                "name": name, "caption": msg.get("caption") or "",
+                "mime": doc.get("mime_type") or "image/jpeg",
+                "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        if hasattr(store, "add_archive"):
+            store.add_archive(item)
+        _send(api, chat_id, "✅ اتحفظ في الأرشيف: %s\n(هيترفع على الموقع ويتضاف للكتالوج في الخطوة الجاية)" % name, admin_panel())
+        return
+
     if msg.get("voice") or msg.get("audio"):
         handle_voice(api, chat_id, msg)
         return
@@ -578,6 +688,13 @@ def handle(update, api, store):
             _send(api, chat_id, WELCOME + admin, keyboard_for(cid))
         else:
             _send(api, chat_id, WELCOME + "\n\nتحب تختبر نفسك؟ سؤال عشوائي من بنك الأسئلة 👇", random_button())
+        return
+
+    if text.startswith("/admin"):
+        if owner_is(cid):
+            _send(api, chat_id, panel_text(store), admin_panel())
+        else:
+            _send(api, chat_id, "مش مسموح 🚫")
         return
 
     if owner_is(cid) and text.startswith("/stats"):
@@ -601,6 +718,11 @@ def handle(update, api, store):
         if rep:
             _send(api, chat_id, rep)
             answered = True
+    COUNTER["msgs"] = COUNTER.get("msgs", 0) + 1
+    sess = SESSIONS.get(cid) or {}
+    if sess.get("await") == "broadcast" and text:
+        broadcast_confirm(api, chat_id, text)
+        return
     if grade_answer(api, chat_id, text):
         return
     if any(w in text.lower() for w in RANDOM_WORDS) and len(text) < 40:
@@ -632,11 +754,11 @@ def handle(update, api, store):
             elif smart.get("reply"):
                 _send(api, chat_id, smart["reply"])
                 answered = True
-    personal = (not is_owner) and (is_personal(text) or (smart or {}).get("intent") == "personal")
+    personal = False
     if not answered:
         if personal:
             _send(api, chat_id, "هوصلها لعمار ✍️")
         else:
-            _send(api, chat_id, ask_more(), subjects_keyboard())
+            _send(api, chat_id, ask_more())
 
     # مفيش إشعارات لصاحب الموقع — البوت بيرد لوحده
