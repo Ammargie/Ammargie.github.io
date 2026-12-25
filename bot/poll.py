@@ -24,21 +24,38 @@ RECENT_PATH = os.path.join(HERE, "recent.json")
 
 
 class Store(object):
+    """subscribers.json = قائمة chat ids بس. مفيش أي بيانات شخصية."""
+
     def __init__(self):
-        self.subs = load(SUBS_PATH, [])
-        if not isinstance(self.subs, list):
-            self.subs = []
+        raw = load(SUBS_PATH, [])
+        ids = []
+        if isinstance(raw, list):
+            ids = [str(x) for x in raw]
+        elif isinstance(raw, dict):
+            ids = [str(k) for k in raw.keys()]
+        self.subs = sorted(set(ids), key=lambda x: (len(x), x))
         self.recent = load(RECENT_PATH, [])
         if not isinstance(self.recent, list):
             self.recent = []
-        self._subs_changed = False
+        self._changed = False
         self._recent_changed = False
 
     def add_sub(self, cid):
         cid = str(cid)
         if cid not in self.subs:
             self.subs.append(cid)
-            self._subs_changed = True
+            self._changed = True
+
+    # توافق مع النسخ القديمة
+    def touch(self, cid, msg=None, source=None):
+        self.add_sub(cid)
+        return False
+
+    def get(self, cid):
+        return {}
+
+    def people(self):
+        return list(self.subs)
 
     def add_recent(self, entry):
         self.recent.append(entry)
@@ -46,10 +63,12 @@ class Store(object):
         self._recent_changed = True
 
     def flush(self):
-        if self._subs_changed:
+        if self._changed:
             save(SUBS_PATH, sorted(set(self.subs), key=lambda x: (len(x), x)))
+            self._changed = False
         if self._recent_changed:
             save(RECENT_PATH, self.recent)
+            self._recent_changed = False
 
 
 def load(path, default):
@@ -61,9 +80,11 @@ def load(path, default):
 
 
 def save(path, obj):
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(obj, f, ensure_ascii=False, indent=1)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
+    os.replace(tmp, path)
 
 
 def make_api(token):

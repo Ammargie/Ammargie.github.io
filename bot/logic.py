@@ -15,6 +15,8 @@
 
 import json
 import os
+import urllib.error
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -61,7 +63,7 @@ CHAPTER_WORDS = {
     "Systemic Mycology": ["systemic", "جهازية", "كانديدا", "candida"],
 }
 
-REPEAT_WORDS = ["متكرر", "اتكرر", "أكتر حاجة", "اكتر حاجة", "أهم حاجة", "اهم حاجة", "التكرار", "تكرار"]
+REPEAT_WORDS = ["متكرر", "اتكرر", "بيتكرر", "تكرر", "مكرر", "repeat", "أكتر حاجة", "اكتر حاجة", "أهم حاجة", "اهم حاجة", "التكرار", "تكرار"]
 
 
 SUBJECT_WORDS = {
@@ -75,6 +77,13 @@ TYPE_WORDS = {
     "summary": ["ملخص", "ملخصات", "a3", "summary"],
     "book": ["ملف", "ملفات", "ملزمة", "كتاب", "book", "pdf", "مذكرة"],
 }
+QUESTION_WORDS = ["يعني ايه", "يعني إيه", "ايه معنى", "إيه معنى", "اشرح", "اشرحلي", "وضح", "what is", "what are",
+                  "explain", "ليه", "لماذا", "ازاي", "إزاي", "ايه الفرق", "إيه الفرق", "امتى", "إمتى"]
+
+
+TIMING_WORDS = ["امتى", "إمتى", "when", "موعد", "معاد", "أمتى"]
+
+
 PERSONAL_WORDS = ["مشكلة", "شخصي", "خاص", "اشتكي", "شكوى", "كلم عمار", "كلّم عمار", "اتكلم معاك"]
 
 
@@ -114,6 +123,78 @@ def match_catalog(text):
     if best_score < 1.5:
         return None
     return best
+
+
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
+
+
+def _catalog_brief():
+    rows = []
+    for e in CATALOG:
+        rows.append({"item_id": e.get("id"), "subject": e.get("subject"), "module": e.get("module"),
+                     "type": e.get("type"), "title": e.get("title"), "desc": e.get("desc"),
+                     "kind": e.get("kind"), "url": e.get("url")})
+    return rows
+
+
+def _repeats_brief():
+    if not REPEATS:
+        return {}
+    return {"overall_top": [{"topic": t["topic"], "count": t["count"]} for t in REPEATS.get("overall_top", [])[:8]],
+            "duplicate_groups": len(REPEATS.get("duplicate_groups", [])),
+            "chapters": {ch: [{"topic": t["topic"], "count": t["count"], "ids": t["ids"]}
+                              for t in d.get("top", [])] for ch, d in REPEATS.get("chapters", {}).items()}}
+
+
+def gemini_route(text):
+    """يفهم الطلب بالذكاء الاصطناعي لما الكتالوج ما يطابقش بثقة.
+
+    بيرجع dict فيه item_id/intent/subject/reply أو None لو فشل أو المفتاح مش موجود.
+    طلب واحد بس لكل رسالة، timeout 10 ثواني، وأي فشل بيرجع None (البوت يكمل عادي).
+    """
+    if not GEMINI_KEY or not (text or "").strip():
+        return None
+    prompt = (
+        "أنت مساعد دراسي لطلبة طب، بتتكلم مصري، ردودك قصيرة ومباشرة (٣-٦ سطور كتير).\n"
+        "عندك كتالوج ملفات البوت وملخص التكرارات تحت. لو المستخدم طالب ملف/ملخص/كويز → رجّع item_id من الكتالوج.\n"
+        "لو بيسأل سؤال دراسي أو طبي عام → جاوب في reply بثقة لو الموضوع عام، بالمصري وبإيجاز.\n"
+        "لو السؤال محتاج تفصيل من كتابه أو حاجة مش عندك → اكتب في reply إن ده مش موجود عندك في الملفات ويسأل عمار، ومتخترعش.\n"
+        "اذكر إنك مش بديل عن الكتاب في المحتوى الطبي (سطر واحد قصير، مرة واحدة بس).\n"
+        "متخترعش ملفات مش موجودة. رجّع JSON فقط:\n"
+        '{"intent":"file|repeat|answer|clarify","subject":"Micro|Para|Pharma|Patho|null",'
+        '"item_id":"<من الكتالوج أو null>","reply":"<الرد العربي>"}\n\n'
+        "الكتالوج:\n" + json.dumps(_catalog_brief(), ensure_ascii=False) +
+        "\n\nالتكرارات:\n" + json.dumps(_repeats_brief(), ensure_ascii=False) +
+        "\n\nرسالة المستخدم: " + text[:800]
+    )
+    body = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2, "maxOutputTokens": 300},
+    }).encode("utf-8")
+    req = urllib.request.Request(GEMINI_URL % GEMINI_MODEL, data=body,
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        raw = data["candidates"][0]["content"]["parts"][0]["text"]
+        out = json.loads(raw)
+        if not isinstance(out, dict):
+            return None
+        if out.get("item_id") and not any(e.get("id") == out["item_id"] for e in CATALOG):
+            out["item_id"] = None
+        return out
+    except Exception as e:
+        print("gemini failed: %s" % e)
+        return None
+
+
+def entry_by_id(item_id):
+    for e in CATALOG:
+        if e.get("id") == item_id:
+            return e
+    return None
 
 
 def is_personal(text):
@@ -278,8 +359,8 @@ def handle_callback(update, api, store):
     elif data == "broadcast":
         _send(api, chat_id, "📣 للإذاعة: تبويب Actions في الريبو → Telegram broadcast → Run workflow واكتب الرسالة.")
     elif data == "people":
-        subs = list(store.subs)
-        _send(api, chat_id, "👥 عدد الناس اللي كلّموا البوت: %d\n\n%s" % (len(subs), "\n".join(subs) or "مفيش حد لسه"))
+        n = len(store.subs) if hasattr(store, "subs") else 0
+        _send(api, chat_id, "👥 عدد المشتركين: %d" % n)
     elif data == "inbox":
         recent = list(store.recent)[-5:]
         if not recent:
@@ -302,8 +383,13 @@ def handle(update, api, store):
     if chat_id is None:
         return
     cid = str(chat_id)
-    store.add_sub(cid)
     text = (msg.get("text") or "").strip()
+    source = None
+    if text.startswith("/start"):
+        parts = text.split(None, 1)
+        if len(parts) > 1 and parts[1].strip():
+            source = parts[1].strip()[:40]
+    is_new = store.touch(cid, msg, source)
     is_owner = cid == OWNER_CHAT_ID
 
     if text.startswith("/start"):
@@ -323,21 +409,36 @@ def handle(update, api, store):
         if rep:
             _send(api, chat_id, rep)
             answered = True
-    if not answered:
+    question = any(w in text.lower() for w in QUESTION_WORDS)
+    if not answered and not question:
         e = match_catalog(text)
         if e:
             _send(api, chat_id, entry_text(e))
             answered = True
-    personal = (not is_owner) and is_personal(text)
+    smart = None
+    if not answered:
+        smart = gemini_route(text)
+        if smart:
+            e2 = entry_by_id(smart.get("item_id") or "")
+            if e2:
+                _send(api, chat_id, entry_text(e2))
+                answered = True
+            elif smart.get("intent") == "repeat":
+                rep = repeats_text(text) or repeats_text("")
+                if rep:
+                    _send(api, chat_id, rep)
+                    answered = True
+            elif smart.get("intent") == "personal":
+                _send(api, chat_id, "أنا هنا أساعدك في المذاكرة والملفات 🙏 لو عندك حاجة شخصية كلّم عمار.", subjects_keyboard())
+                answered = True
+            elif smart.get("reply"):
+                _send(api, chat_id, smart["reply"])
+                answered = True
+    personal = (not is_owner) and (is_personal(text) or (smart or {}).get("intent") == "personal")
     if not answered:
         if personal:
             _send(api, chat_id, "هوصلها لعمار ✍️")
         else:
             _send(api, chat_id, ask_more(), subjects_keyboard())
 
-    # تحويل لصاحب الموقع في حالة واحدة بس: طلب شخصي صريح
-    if personal and not answered:
-        store.add_recent({"name": _name(msg), "username": _username(msg), "text": _describe(msg), "id": cid})
-        forward = "📩 رسالة محتاجة ردك (البوت ملقاش لها إجابة)\nمن: %s\nيوزر: %s\nID: %s\n\n%s" % (
-            _name(msg), _username(msg), cid, _describe(msg))
-        _send(api, OWNER_CHAT_ID, forward)
+    # مفيش إشعارات لصاحب الموقع — البوت بيرد لوحده
