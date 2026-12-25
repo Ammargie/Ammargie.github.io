@@ -46,7 +46,9 @@ def _extras():
         if not it.get("file_id"):
             continue
         kws = _kw(it.get("caption")) + _kw(it.get("name"))
-        out.append({"id": "f%d" % i, "subject": "Micro", "module": "", "type": "book",
+        blob = ((it.get("name") or "") + " " + (it.get("caption") or "")).lower()
+        subj = "Para" if ("para" in blob or "بارا" in blob or "parasit" in blob) else "Micro"
+        out.append({"id": "f%d" % i, "subject": subj, "module": "", "type": "book",
                     "title": it.get("name") or "ملف", "desc": (it.get("caption") or "")[:120],
                     "kind": "tgfile", "file_id": it.get("file_id"), "match": kws})
     return out
