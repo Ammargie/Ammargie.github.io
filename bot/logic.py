@@ -779,6 +779,13 @@ def handle(update, api, store):
         _send(api, chat_id, "✅ اتحفظ في الأرشيف: %s\n(هيترفع على الموقع ويتضاف للكتالوج في الخطوة الجاية)" % name, admin_panel())
         return
 
+    if chat.get("type") == "private" and msg.get("message_id"):
+        try:
+            api("setMessageReaction", {"chat_id": cid, "message_id": msg.get("message_id"),
+                                       "reaction": json.dumps([{"type": "emoji", "emoji": "👀"}])})
+        except Exception:
+            pass
+
     if msg.get("voice") or msg.get("audio"):
         handle_voice(api, chat_id, msg)
         return
