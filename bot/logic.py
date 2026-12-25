@@ -632,6 +632,73 @@ def _log_out(store, cid, text):
     store.log_msg(cid, "bot", text)
 
 
+
+VOICE_ALIASES = {"بارا": "بارا", "بارا 1": "بارا", "بارا١": "بارا", "بارا تو": "بارا",
+                 "مايكرو": "مايكرو", "ميكرو": "مايكرو", "فارما": "فارما", "باثو": "باثو",
+                 "بصمجلي": "بصمجلي", "بصمج": "بصمجلي", "كمّل": "كمّل", "كمل": "كمّل"}
+
+
+def _ogg_to_wav(data):
+    """تحويل ogg/opus لـ wav 16k عشان التفريغ يبقى أدق (لو ffmpeg موجود)."""
+    import tempfile
+    import subprocess
+    try:
+        src = tempfile.NamedTemporaryFile(suffix=".ogg", delete=False)
+        src.write(data); src.close()
+        dst = src.name.replace(".ogg", ".wav")
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src.name,
+                            "-ar", "16000", "-ac", "1", dst],
+                           capture_output=True, timeout=30)
+        if r.returncode == 0 and os.path.exists(dst) and os.path.getsize(dst) > 1000:
+            with open(dst, "rb") as f:
+                out = f.read()
+            os.unlink(src.name); os.unlink(dst)
+            return out, "audio/wav"
+        os.unlink(src.name)
+    except Exception as e:
+        print("ffmpeg convert failed: %s" % e)
+    return data, "audio/ogg"
+
+
+def _transcribe(data, mime):
+    """تفريغ الصوت مع إعادات محاولة وموديل بديل."""
+    import base64 as _b64
+    models = [VOICE_MODEL, "gemini-3.5-flash-lite"]
+    prompt = ("فرّغ الرسالة الصوتية دي نصيًا حرفيًا زي ما اتقالت (مصري بمصطلحات إنجليزي طبية). "
+              "لو الكلام كلمة واحدة اكتبها زي ما هي. متضيفش أي كلام من عندك ولا ترجمة.")
+    for model in models:
+        body = json.dumps({
+            "contents": [{"parts": [
+                {"text": prompt},
+                {"inline_data": {"mime_type": mime, "data": _b64.b64encode(data).decode()}},
+            ]}],
+            "generationConfig": {"temperature": 0.0, "maxOutputTokens": 1500,
+                                 "thinkingConfig": {"thinkingBudget": 0}},
+        }).encode("utf-8")
+        for attempt in (1, 2, 3):
+            req = urllib.request.Request(GEMINI_URL % model, data=body,
+                                         headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+            try:
+                with urllib.request.urlopen(req, timeout=90) as r:
+                    out = json.loads(r.read().decode("utf-8"))
+                parts = out["candidates"][0]["content"].get("parts") or []
+                txt = "".join(pt.get("text", "") for pt in parts).strip().strip('"').strip()
+                if txt and not txt.upper().startswith("UNCLEAR"):
+                    return txt
+                if txt:
+                    return ""
+            except urllib.error.HTTPError as he:
+                print("transcribe http %s (%s try %d)" % (he.code, model, attempt))
+                if he.code in (429, 500, 502, 503, 504):
+                    time.sleep(3 if attempt == 1 else 7)
+                    continue
+                break
+            except Exception as e:
+                print("transcribe failed (%s): %s" % (model, e))
+                time.sleep(2)
+    return ""
+
+
 store_ref = [None]
 
 
@@ -649,41 +716,16 @@ def handle_voice(api, chat_id, msg):
     if size > 19 * 1024 * 1024:
         _send(api, chat_id, "الصوت طويل أوي — قسّمه على رسالتين.")
         return
-    import base64 as _b64
-    mime = v.get("mime_type") or "audio/ogg"
-    body = json.dumps({
-        "contents": [{"parts": [
-            {"text": "فرّغ الرسالة الصوتية دي نصيًا حرفيًا زي ما اتقالت (مصري بمصطلحات إنجليزي). "
-                     "لو مش واضحة أو مقطوعة اكتب: UNCLEAR. متضيفش أي كلام من عندك ولا ترجمة."},
-            {"inline_data": {"mime_type": mime, "data": _b64.b64encode(data).decode()}},
-        ]}],
-        "generationConfig": {"temperature": 0.0, "maxOutputTokens": 1500, "thinkingConfig": {"thinkingBudget": 0}},
-    }).encode("utf-8")
-    req = urllib.request.Request(GEMINI_URL % VOICE_MODEL, data=body,
-                                 headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
-    transcript = ""
-    for attempt in (1, 2, 3):
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                out = json.loads(r.read().decode("utf-8"))
-            parts = out["candidates"][0]["content"].get("parts") or []
-            transcript = "".join(pt.get("text", "") for pt in parts).strip()
-            break
-        except urllib.error.HTTPError as he:
-            print("voice transcribe http %s" % he.code)
-            if he.code in (429, 500, 502, 503, 504) and attempt < 3:
-                time.sleep(3 if attempt == 1 else 7)
-                continue
-            break
-        except Exception as e:
-            print("voice transcribe failed: %s" % e)
-            break
-    if transcript.upper().startswith("UNCLEAR"):
-        transcript = ""
-    transcript = transcript.strip().strip('"').strip()
-    if len(transcript) < 2:
-        _send(api, chat_id, "الصوت قطع — كمّل أو ابعته تاني.")
+    data, mime = _ogg_to_wav(data) if (v.get("mime_type") or "audio/ogg").find("ogg") >= 0 else (data, v.get("mime_type") or "audio/ogg")
+    transcript = _transcribe(data, mime)
+    transcript = (transcript or "").strip().strip('"').strip()
+    if len(transcript) < 1:
+        _send(api, chat_id, "مش سامعك — ابعت تاني.")
         return
+    # كلمة واحدة فيها مصطلح مادة: نفهمها كموضوع
+    _key = transcript.strip().rstrip(".،!").lower()
+    if _key in VOICE_ALIASES:
+        transcript = VOICE_ALIASES[_key]
     print("voice transcript: %s" % transcript[:200])
     store = store_ref[0]
     if store is None:
