@@ -282,7 +282,7 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
       '<span>اللهم صلِّ وسلم على نبينا محمد</span>' +
     '</div></div>';
     h += '<div class="nextcard" dir="rtl"><div class="nt1">ملفات <b>Micro</b> نزلت — و<b>Para</b> قريب <span class="hrt">♥️</span></div>' +
-      '<div class="nt2">نزّل المايكرو من قسم التحميلات تحت 👇</div></div>';
+      '<div class="nt2">المايكرو بقى <b>142 صفحة</b> — 59 سؤال MCQ بتوع الدكتور + 133 سؤال متجمعة من سنين. نزّله من قسم التحميلات تحت 👇</div></div>';
     h += '<div class="chips" style="margin-top:14px">';
     h += '<button class="chip gear" id="acc">My account</button>';
     h += '<button class="chip" id="gear">Settings</button>';
