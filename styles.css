@@ -412,3 +412,6 @@ html,body{overscroll-behavior-x:none}
 .item.tap{cursor:pointer;transition:transform .08s ease}
 .item.tap:active{transform:scale(.995)}
 .item.tap::after{content:'›';float:left;color:#8aa;font-weight:800}
+
+.ailink{margin:10px 0 6px;text-align:center}
+.ailink a{display:inline-block;background:linear-gradient(135deg,#ffd479,#ffb300);color:#3a2a00;font-weight:800;font-size:13px;padding:10px 18px;border-radius:12px;text-decoration:none}
