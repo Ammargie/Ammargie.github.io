@@ -45,6 +45,7 @@ except Exception:  # البحث اختياري — البوت يكمل من غي
 REPEATS = _load("repeats.json", {})
 
 OWNER_CHAT_ID = "5462972077"
+BOT_USERNAME = "MaroMedBot"
 SITE = "https://ammargie.github.io"
 
 FILES = {
@@ -686,13 +687,30 @@ def handle(update, api, store):
     if chat_id is None:
         return
     cid = str(chat_id)
-    if chat.get("type") in ("group", "supergroup") and cid != str(OWNER_CHAT_ID):
+    text = (msg.get("text") or "").strip()
+    is_group = chat.get("type") in ("group", "supergroup")
+    if is_group:
+        mentioned = ("@" + BOT_USERNAME).lower() in (text or "").lower()
+        rtm = msg.get("reply_to_message") or {}
+        reply_to_bot = bool((rtm.get("from") or {}).get("is_bot"))
+        is_command = (text or "").startswith("/")
+        if not (mentioned or reply_to_bot or is_command):
+            # في الجروبات: نسكت، بس نأرشف أي ملف يترفع
+            if msg.get("document") or msg.get("photo"):
+                doc = msg.get("document") or {}
+                item = {"file_id": doc.get("file_id") or (msg.get("photo") or [{}])[-1].get("file_id"),
+                        "name": doc.get("file_name") or ("photo-%s" % msg.get("message_id")),
+                        "caption": msg.get("caption") or "",
+                        "chat": cid, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+                if hasattr(store, "add_archive"):
+                    store.add_archive(item)
+            return
+    if is_group and cid != str(OWNER_CHAT_ID):
         if hasattr(store, "admin_group") and not store.admin_group():
             if hasattr(store, "set_admin_group"):
                 store.set_admin_group(cid)
                 _send(api, OWNER_CHAT_ID, "✅ جروب الإدارة اتسجل من رسالة فيه: %s\nchat id: %s" % (
                     chat.get("title") or "-", cid))
-    text = (msg.get("text") or "").strip()
     source = None
     if (msg.get("document") or msg.get("photo")) and owner_is(cid):
         doc = msg.get("document") or {}
