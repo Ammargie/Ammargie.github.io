@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>StudyDeck — Immunity 311</title>
-<link rel="stylesheet" href="styles.css?v=sd59">
+<link rel="stylesheet" href="styles.css?v=sd60">
 
 <style>
 /* MCQ home section */
@@ -88,12 +88,14 @@
     </div>
     <div class="qh-cta">ابدأ الكويز</div>
     <div class="qh-foot"><span>59 سؤال · اختيار من متعدد</span><span>نتيجتك فوق على طول</span></div>
+    <div class="qh-prog" id="qhprog" hidden></div>
   </a>
   <a class="redbtn" href="mcq-general.html">
     <span class="rb-i">A3</span>
     <span class="rb-t">ملخصات أهم نقاط الـ MCQ — A3</span>
     <span class="rb-a">افتح ›</span>
   </a>
+  <a class="gbtn" href="micro-quiz-133.html">كويز أسئلة متجمعة من سنين — 133 سؤال<span class="gsp">ابدأ ›</span></a>
   <section class="mcqhome" dir="rtl">
     <div class="mh-top"><span class="mh-k">MCQ · MODULE 309 MICRO</span><span class="mh-p">A3 · P01</span></div>
     <h2 class="mh-t">ملخص أهم نقاط الـ MCQ — الصفحة الأولى</h2>
@@ -130,11 +132,12 @@
     <div class="dlsub">MCQ — كويز تفاعلي</div>
     <div class="dlrow">
       <a class="dlbtn" href="micro-quiz.html">كويز المايكرو — 59 سؤال MCQ (صح/غلط + الشرح)<span>QUIZ</span></a>
+      <a class="dlbtn" href="micro-quiz-133.html">كويز أسئلة متجمعة من سنين — 133 سؤال MCQ (صح/غلط + الشرح)<span>QUIZ</span></a>
     </div>
   </div>
 </div>
 <script src="imn311.js"></script>
-<script src="app.js?v=sd59"></script>
+<script src="app.js?v=sd60"></script>
 <script>
 setTimeout(function () {
   var a = document.getElementById('app');
@@ -151,6 +154,21 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
 var REQUEST_LINK = "https://wa.me/201118963260";
 (function(){ if(!REQUEST_LINK) return; var as=document.querySelectorAll('[data-req]');
   for(var i=0;i<as.length;i++){ as[i].href=REQUEST_LINK; as[i].target='_blank'; as[i].rel='noopener'; } })();
+</script>
+<script>
+(function(){
+  try{
+    var raw = localStorage.getItem('sdquiz59_v1'); if (!raw) return;
+    var s = JSON.parse(raw); if (!s || s.v !== 1 || s.N !== 59 || !s.picked) return;
+    var answered = 0;
+    for (var i = 0; i < s.picked.length; i++){ var p = s.picked[i]; if (p !== null && p !== undefined && p !== -1) answered++; }
+    if (!answered) return;
+    var el = document.getElementById('qhprog'); if (!el) return;
+    var at = Math.min((s.idx || 0) + 1, 59);
+    el.textContent = 'وقفت عند سؤال ' + at + ' من 59 — نتيجتك ' + (s.score || 0) + ' صح · اضغط كمّل';
+    el.hidden = false;
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
