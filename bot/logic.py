@@ -618,7 +618,7 @@ def flush_chat_snapshots(api, store):
 
 
 def _log_in(store, cid, text, msg):
-    if not hasattr(store, "log_msg") or str(cid) == str(OWNER_CHAT_ID):
+    if not hasattr(store, "log_msg"):
         return
     f = msg.get("from") or {}
     store.log_msg(cid, "user", text, f.get("first_name") or "", f.get("username") or "")
@@ -1122,10 +1122,37 @@ def handle_my_chat_member(update, api, store):
         _send(api, OWNER_CHAT_ID, "⚠️ البوت خرج من الجروب: %s (%s)" % (chat.get("title") or "-", chat.get("id")))
 
 
+def handle_member(update, api, store):
+    """تسجيل أي حد يدخل الجروب + إشعار عمار."""
+    cm = update.get("chat_member") or {}
+    cjr = update.get("chat_join_request") or {}
+    chat = cm.get("chat") or cjr.get("chat") or {}
+    user = cm.get("new_chat_member", {}).get("user") or cjr.get("from") or {}
+    old = (cm.get("old_chat_member") or {}).get("status") or "left"
+    new = (cm.get("new_chat_member") or {}).get("status") or "member"
+    if not user or new in ("left", "kicked") or (old == new):
+        return
+    entry = {"id": user.get("id"), "name": ("%s %s" % (user.get("first_name") or "", user.get("last_name") or "")).strip(),
+             "username": user.get("username") or "", "chat": chat.get("title") or "",
+             "chat_id": chat.get("id"), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    fresh = True
+    try:
+        fresh = store.log_member(entry)
+    except Exception as e:
+        print("member log failed: %s" % e)
+    if fresh:
+        uname = ("@" + entry["username"]) if entry["username"] else "بدون يوزر"
+        _send(api, OWNER_CHAT_ID, "دخل جديد: %s (%s)\nID: %s · الجروب: %s" % (
+            entry["name"] or "حد", uname, entry["id"], entry["chat"] or "-"))
+
+
 def handle(update, api, store):
     store_ref[0] = store
     if update.get("my_chat_member"):
         handle_my_chat_member(update, api, store)
+        return
+    if update.get("chat_member") or update.get("chat_join_request"):
+        handle_member(update, api, store)
         return
     if update.get("callback_query"):
         handle_callback(update, api, store)

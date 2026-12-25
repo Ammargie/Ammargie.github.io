@@ -28,6 +28,7 @@ REQUESTS_PATH = os.path.join(HERE, "requests.json")
 STATS_PATH = os.path.join(HERE, "stats.json")
 PREFS_PATH = os.path.join(HERE, "prefs.json")
 CHATS_PATH = os.path.join(HERE, "chats_log.json")
+MEMBERS_PATH = os.path.join(HERE, "members.json")
 
 
 class Store(object):
@@ -58,6 +59,10 @@ class Store(object):
         if not isinstance(self.chats, dict):
             self.chats = {}
         self._chats_changed = False
+        self.members = load(MEMBERS_PATH, [])
+        if not isinstance(self.members, list):
+            self.members = []
+        self._members_changed = False
         self.prefs = load(PREFS_PATH, {})
         if not isinstance(self.prefs, dict):
             self.prefs = {}
@@ -140,6 +145,16 @@ class Store(object):
         c["msgs"] = c["msgs"][-40:]
         self._chats_changed = True
         return c
+
+    def log_member(self, entry):
+        key = (str(entry.get("id")), entry.get("at", "")[:10])
+        for m in self.members:
+            if (str(m.get("id")), (m.get("at") or "")[:10]) == key:
+                return False
+        self.members.append(entry)
+        self.members = self.members[-500:]
+        self._members_changed = True
+        return True
 
     def add_staff(self, cid):
         cid = str(cid)
@@ -224,6 +239,9 @@ class Store(object):
         if self._chats_changed:
             save(CHATS_PATH, self.chats)
             self._chats_changed = False
+        if self._members_changed:
+            save(MEMBERS_PATH, self.members)
+            self._members_changed = False
         if self._archive_changed:
             save(ARCHIVE_PATH, self.archive_list)
             self._archive_changed = False
@@ -278,7 +296,7 @@ def git_commit():
     if os.environ.get("GIT_PUSH", "") != "1":
         return
     cmds = [
-        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json", "bot/config.json", "bot/archive.json", "bot/requests.json", "bot/stats.json", "bot/prefs.json", "bot/chats_log.json", "bot/admins.json"],
+        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json", "bot/config.json", "bot/archive.json", "bot/requests.json", "bot/stats.json", "bot/prefs.json", "bot/chats_log.json", "bot/admins.json", "bot/members.json"],
         ["git", "commit", "-m", "bot: update state"],
         ["git", "pull", "--rebase", "--autostash", "origin", "main"],
         ["git", "push"],
@@ -291,7 +309,8 @@ def git_commit():
 
 def one_pass(api, store, offset):
     res = api("getUpdates", {"offset": offset, "timeout": LONG_POLL,
-                             "allowed_updates": json.dumps(["message", "callback_query", "my_chat_member", "channel_post"])})
+                             "allowed_updates": json.dumps(["message", "callback_query", "my_chat_member", "channel_post",
+                                                               "chat_member", "chat_join_request"])})
     if not res.get("ok"):
         print("getUpdates failed: %s" % res.get("description"))
         return offset, 0
