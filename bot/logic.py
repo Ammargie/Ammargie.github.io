@@ -64,16 +64,73 @@ CHAPTER_WORDS = {
 REPEAT_WORDS = ["متكرر", "اتكرر", "أكتر حاجة", "اكتر حاجة", "أهم حاجة", "اهم حاجة", "التكرار", "تكرار"]
 
 
+SUBJECT_WORDS = {
+    "Micro": ["مايكرو", "micro", "بكتيريا", "فيروس", "فطر", "309", "موديول 309"],
+    "Para": ["بارا", "para", "طفيليات"],
+    "Pharma": ["فارما", "pharma", "أدوية", "ادوية"],
+    "Patho": ["باثو", "patho", "باثولوجي"],
+}
+TYPE_WORDS = {
+    "quiz": ["كويز", "quiz", "أسئلة", "اسئلة", "اختبار", "امتحان"],
+    "summary": ["ملخص", "ملخصات", "a3", "summary"],
+    "book": ["ملف", "ملفات", "ملزمة", "كتاب", "book", "pdf", "مذكرة"],
+}
+PERSONAL_WORDS = ["مشكلة", "شخصي", "خاص", "اشتكي", "شكوى", "كلم عمار", "كلّم عمار", "اتكلم معاك"]
+
+
+def detect(text):
+    """يستنتج (المادة، نوع الملف) من كلام الشخص."""
+    t = (text or "").lower()
+    subj = None
+    for sname, words in SUBJECT_WORDS.items():
+        if any(w in t for w in words):
+            subj = sname
+            break
+    typ = None
+    for k, words in TYPE_WORDS.items():
+        if any(w in t for w in words):
+            typ = k
+            break
+    return subj, typ
+
+
 def match_catalog(text):
-    """يرجع أنسب مدخل في الكتالوج حسب الكلمات المفتاحية."""
+    """أنسب مدخل: الأولوية للمادة + النوع، وبعدين أطول كلمة مفتاحية."""
     t = (text or "").strip().lower()
-    best, best_len = None, 0
+    subj, typ = detect(t)
+    best, best_score = None, 0
     for e in CATALOG:
+        score = 0
+        if subj and e.get("subject") == subj:
+            score += 3
+        if typ and e.get("type") == typ:
+            score += 2
         for k in e.get("match", []):
             k = k.lower()
-            if k and k in t and len(k) > best_len:
-                best, best_len = e, len(k)
+            if k and k in t:
+                score += 1 + len(k) / 50.0
+        if score > best_score:
+            best, best_score = e, score
+    if best_score < 1.5:
+        return None
     return best
+
+
+def is_personal(text):
+    t = (text or "").lower()
+    return any(w in t for w in PERSONAL_WORDS)
+
+
+def subjects_keyboard():
+    return {"inline_keyboard": [
+        [_btn("🧫 مايكرو 309", "s:Micro"), _btn("🐛 بارا", "s:Para")],
+        [_btn("💊 فارما", "s:Pharma"), _btn("🔬 باثو", "s:Patho")],
+        [_btn("✍️ كلّم عمار", "contact")],
+    ]}
+
+
+def ask_more():
+    return "ممكن توضحلي أكتر؟ 🙂\nعايز ملف، كويز، ولا ملخصات؟ ومسؤول عن أي مادة؟"
 
 
 def wants_repeats(text):
@@ -271,12 +328,16 @@ def handle(update, api, store):
         if e:
             _send(api, chat_id, entry_text(e))
             answered = True
+    personal = (not is_owner) and is_personal(text)
     if not answered:
-        _send(api, chat_id, FALLBACK, {"inline_keyboard": [[_btn("✍️ كلّم عمار", "contact")]]})
+        if personal:
+            _send(api, chat_id, "هوصلها لعمار ✍️")
+        else:
+            _send(api, chat_id, ask_more(), subjects_keyboard())
 
-    # تحويل الرسالة لصاحب الموقع
-    if not is_owner:
+    # تحويل لصاحب الموقع في حالة واحدة بس: طلب شخصي صريح
+    if personal and not answered:
         store.add_recent({"name": _name(msg), "username": _username(msg), "text": _describe(msg), "id": cid})
-        forward = "📩 رسالة جديدة على البوت\nمن: %s\nيوزر: %s\nID: %s\n\n%s" % (
+        forward = "📩 رسالة محتاجة ردك (البوت ملقاش لها إجابة)\nمن: %s\nيوزر: %s\nID: %s\n\n%s" % (
             _name(msg), _username(msg), cid, _describe(msg))
         _send(api, OWNER_CHAT_ID, forward)

@@ -1,81 +1,101 @@
 {
  "entries": [
   {
-   "id": "micro",
-   "type": "file",
-   "url": "https://ammargie.github.io/books/micro-309-complete.pdf",
+   "id": "micro-book",
+   "subject": "Micro",
+   "module": "309",
+   "type": "book",
    "title": "ملف المايكرو الكامل (Module 309)",
    "desc": "General + Bacteriology + Virology + Mycology — 114 صفحة PDF",
+   "url": "https://ammargie.github.io/books/micro-309-complete.pdf",
+   "kind": "file",
    "match": [
     "ملف المايكرو",
     "ملف مايكرو",
     "المايكرو",
     "مايكرو",
     "micro",
-    "ملف",
-    "ملفات",
+    "الملزمة",
+    "ملزمة",
+    "الكتاب",
+    "book",
     "pdf",
     "بكتيريا",
     "فيروسات",
     "فطريات",
-    "المذكرة",
-    "مذكرة"
+    "موديول 309",
+    "309"
    ]
   },
   {
-   "id": "quiz59",
-   "type": "link",
-   "url": "https://ammargie.github.io/micro-quiz.html",
+   "id": "micro-quiz59",
+   "subject": "Micro",
+   "module": "309",
+   "type": "quiz",
    "title": "كويز المايكرو — 59 سؤال",
    "desc": "أسئلة د. هشام · صح/غلط + الشرح العربي + حفظ التقدّم",
+   "url": "https://ammargie.github.io/micro-quiz.html",
+   "kind": "link",
    "match": [
     "كويز 59",
     "كويز ال59",
     "كويز المايكرو",
     "كويز",
     "quiz",
-    "امتحان",
+    "امتحان المايكرو",
     "أسئلة",
     "اسئلة",
-    "اختبار"
+    "اختبار",
+    "59"
    ]
   },
   {
-   "id": "quiz133",
-   "type": "link",
-   "url": "https://ammargie.github.io/micro-quiz-133.html",
+   "id": "micro-quiz133",
+   "subject": "Micro",
+   "module": "309",
+   "type": "quiz",
    "title": "كويز أسئلة متجمعة من سنين — 133 سؤال",
    "desc": "8 فصول · صح/غلط + الشرح العربي + حفظ التقدّم",
+   "url": "https://ammargie.github.io/micro-quiz-133.html",
+   "kind": "link",
    "match": [
     "133",
     "متجمعة",
     "اتجمعة",
     "سنين",
-    "كويز كبير",
-    "الاسئلة المتجمعة"
+    "الاسئلة المتجمعة",
+    "اسئلة السنين"
    ]
   },
   {
-   "id": "mcq",
-   "type": "link",
-   "url": "https://ammargie.github.io/mcq-general.html",
+   "id": "micro-mcq",
+   "subject": "Micro",
+   "module": "309",
+   "type": "summary",
    "title": "ملخصات أهم نقاط الـ MCQ — A3",
    "desc": "ملخص كل صفحة في ورقة A3 · الجسم بالإنجليزي زي الكتاب والمهم للـ MCQ مظلّل",
+   "url": "https://ammargie.github.io/mcq-general.html",
+   "kind": "link",
    "match": [
-    "ملخص",
+    "ملخصات المايكرو",
+    "ملخص المايكرو",
     "ملخصات",
+    "ملخص",
     "a3",
     "الملخصات",
-    "ملخصات mcq",
-    "mcq"
+    "mcq",
+    "مهم للامتحان"
    ]
   },
   {
    "id": "para",
-   "type": "soon",
-   "url": "",
+   "subject": "Para",
+   "module": "",
+   "type": "book",
    "title": "ملفات البارا",
    "desc": "لسه بتترفع — هتتضاف هنا أول ما تجهز",
+   "url": "",
+   "kind": "soon",
    "match": [
     "بارا",
     "para",
@@ -85,15 +105,34 @@
   },
   {
    "id": "pharma",
-   "type": "soon",
-   "url": "",
+   "subject": "Pharma",
+   "module": "",
+   "type": "book",
    "title": "ملفات الفارما",
    "desc": "لسه بتترفع — هتتضاف هنا أول ما تجهز",
+   "url": "",
+   "kind": "soon",
    "match": [
     "فارما",
     "pharma",
     "أدوية",
     "ادوية"
+   ]
+  },
+  {
+   "id": "patho",
+   "subject": "Patho",
+   "module": "",
+   "type": "book",
+   "title": "ملفات الباثولوجي",
+   "desc": "لسه بتترفع — هتتضاف هنا أول ما تجهز",
+   "url": "",
+   "kind": "soon",
+   "match": [
+    "باثو",
+    "باثولوجي",
+    "patho",
+    "pathology"
    ]
   }
  ]
