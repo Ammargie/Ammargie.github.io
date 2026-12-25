@@ -221,6 +221,13 @@ def entry_by_id(item_id):
     return None
 
 
+def _corpus_size():
+    try:
+        return len(_search._load())
+    except Exception:
+        return 0
+
+
 def is_personal(text):
     t = (text or "").lower()
     return any(w in t for w in PERSONAL_WORDS)
@@ -399,11 +406,18 @@ def grade_answer(api, chat_id, text):
     return True
 
 
+def owner_is(chat_id):
+    return str(chat_id).strip() == str(OWNER_CHAT_ID).strip()
+
+
 def keyboard_for(chat_id):
-    rows = [[_btn("📚 الملفات", "files"), _btn("🧠 الكويزات", "quizzes"), _btn("✍️ كلّم عمار", "contact")]]
-    if str(chat_id) == OWNER_CHAT_ID:
-        rows.append([_btn("📣 إذاعة", "broadcast"), _btn("👥 الناس", "people"), _btn("📥 آخر الرسائل", "inbox")])
-    return {"inline_keyboard": rows}
+    if owner_is(chat_id):
+        return {"inline_keyboard": [
+            [_btn("📊 إحصائيات", "stats"), _btn("👥 الناس", "people")],
+            [_btn("📥 آخر الرسائل", "inbox"), _btn("📣 إذاعة", "broadcast")],
+            [_btn("🎲 سؤال عشوائي", "rnd")],
+        ]}
+    return random_button()
 
 
 def route(text):
@@ -493,6 +507,9 @@ def handle_callback(update, api, store):
         _send(api, chat_id, "📣 للإذاعة: تبويب Actions في الريبو → Telegram broadcast → Run workflow واكتب الرسالة.")
     elif data == "rnd":
         ask_random(api, chat_id)
+    elif data == "stats":
+        _send(api, chat_id, "📊 إحصائيات البوت\n• المشتركين: %d\n• أسئلة البنك: %d\n• ملفات الكتالوج: %d\n• مقاطع المصادر: %d" % (
+            len(store.subs) if hasattr(store, "subs") else 0, len(QUESTIONS), len(CATALOG), _corpus_size()))
     elif data == "people":
         n = len(store.subs) if hasattr(store, "subs") else 0
         _send(api, chat_id, "👥 عدد المشتركين: %d" % n)
@@ -532,9 +549,23 @@ def handle(update, api, store):
     is_owner = cid == OWNER_CHAT_ID
 
     if text.startswith("/start"):
-        _send(api, chat_id, WELCOME + "\n\nتحب تختبر نفسك؟ سؤال عشوائي من بنك الأسئلة 👇", random_button())
+        if owner_is(cid):
+            admin = ("\n\n👑 إنت الأدمن الوحيد للبوت.\n"
+                     "الأوامر: /stats · /people · /broadcast · /archive\n"
+                     "أي رسالة من حد تتحول لك، والبوت بيرد لوحده على الباقي.")
+            _send(api, chat_id, WELCOME + admin, keyboard_for(cid))
+        else:
+            _send(api, chat_id, WELCOME + "\n\nتحب تختبر نفسك؟ سؤال عشوائي من بنك الأسئلة 👇", random_button())
         return
 
+    if owner_is(cid) and text.startswith("/stats"):
+        _send(api, chat_id, "📊 إحصائيات البوت\n• المشتركين: %d\n• أسئلة البنك: %d\n• ملفات الكتالوج: %d\n• مقاطع المصادر: %d" % (
+            len(store.subs) if hasattr(store, "subs") else 0, len(QUESTIONS), len(CATALOG),
+            _corpus_size()))
+        return
+    if owner_is(cid) and text.startswith("/archive"):
+        _send(api, chat_id, "📦 الأرشيف لسه فاضي — هيتفعّل لما البوت يبقى أدمن في القناة.")
+        return
     if is_owner and text.startswith("/people"):
         handle_callback({"callback_query": {"id": "0", "data": "people", "message": msg}}, api, store)
         return
