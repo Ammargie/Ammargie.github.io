@@ -303,6 +303,7 @@ SYSTEM_PROMPT = """# مين أنت
 """
 
 
+
 def gemini_route(text, lang="ar", pref_note="", history="", memo=""):
     """يفهم الطلب بالذكاء الاصطناعي لما الكتالوج ما يطابقش بثقة.
 
@@ -315,9 +316,11 @@ def gemini_route(text, lang="ar", pref_note="", history="", memo=""):
     if _search is not None:
         try:
             hits = _search.search(text, 4)
+            _LAST_HITS[0] = hits
         except Exception as e:
             print("search failed: %s" % e)
             hits = []
+            _LAST_HITS[0] = []
         if hits:
             parts = []
             for h in hits:
@@ -360,6 +363,11 @@ def gemini_route(text, lang="ar", pref_note="", history="", memo=""):
             return None
         if out.get("item_id") and not any(e.get("id") == out["item_id"] for e in CATALOG):
             out["item_id"] = None
+        try:
+            out["reply"] = _tag_source(_verify_pages(out.get("reply") or "", _LAST_HITS[0]),
+                                       text, _LAST_HITS[0])
+        except Exception as e:
+            print("page verify failed: %s" % e)
         return out
     except Exception as e:
         print("gemini failed: %s" % e)
@@ -371,6 +379,101 @@ def entry_by_id(item_id):
         if e.get("id") == item_id:
             return e
     return None
+
+
+
+SOURCE_RULE = """
+وسم المصدر:
+- سؤال منهج أو طبي متعلق بالمذاكرة: لو الجواب من ملفات المستخدم اذكر اسم الملف + الصفحة، لو من معرفة عامة ضيف سطر لوحده: «دي معلومة عامة مش من ملفاتك.»، لو من النت اذكر المصدر أو اللينك بوضوح.
+- ممنوع السطر ده في الكلام العادي والأسئلة الشخصية والأسئلة العامة اللي مالهاش علاقة بالمنهج (ازيك، امتى القطر، أفضل موبايل).
+- التصنيف على حسب نية السؤال وسياقه مش بمجرد وجود كلمة طبية: «الفرق بين paracetamol و ibuprofen» في سياق مذاكرة = منهج، «عندي صداع آخد إيه» = مش منهج.
+"""
+SYSTEM_PROMPT = SYSTEM_PROMPT + "\n\n" + SOURCE_RULE
+
+
+GENERAL_LINE = "دي معلومة عامة مش من ملفاتك"
+_CURRIC_WORDS = ["micro", "para", "pharma", "patho", "bacteri", "virus", "fung", "antibiotic", "immun",
+                 "chapter", "exam", "quiz", "mcq", "منهج", "مذاكر", "امتحان", "شابتر", "بكتيريا", "فيروس",
+                 "فطر", "طفيلي", "مضاد حيوي", "مناعة", "مايكرو", "بارا", "فارما", "باثو", "سؤال", "محاضرة",
+                 "book", "page", "صفحة", "ملف"]
+_CHAT_WORDS = ["ازيك", "إزيك", "اخبارك", "أخبارك", "صباح", "مساء", "شكرا", "شكرًا", "تسلم", "سلام",
+               "هاي", "hello", "hi ", "thanks", "عامل ايه", "ايه الاخبار", "بخير"]
+
+
+_SICK_WORDS = ["عندي ", "عندى ", "وجع", "ألم", "الم في", "صداع", "سخون", "حرار", "اخد ايه", "آخد إيه",
+               "أعمل إيه", "اعمل ايه", "علاج ايه", "أروح لدكتور", "اروح لدكتور", "دوا ايه", "دواء ايه"]
+_VOCAB = [None]
+
+
+def _corpus_vocab():
+    if _VOCAB[0] is None:
+        try:
+            v = set()
+            for d in _search._load():
+                v.update(d.get("tf") or {})
+            _VOCAB[0] = v
+        except Exception:
+            _VOCAB[0] = set()
+    return _VOCAB[0]
+
+
+def _is_curriculum(text, hits):
+    t = (text or "").lower().strip()
+    if not t:
+        return False
+    if any(w in t for w in _CHAT_WORDS) and len(t) < 40:
+        return False
+    if any(w in t for w in _SICK_WORDS):
+        return False
+    if hits:
+        return True
+    if any(w in t for w in _CURRIC_WORDS):
+        return True
+    vocab = _corpus_vocab()
+    for w in re.findall(r"[a-z]{4,}", t):
+        if w in vocab:
+            return True
+    return False
+
+
+def _tag_source(reply, text, hits):
+    """يطبّق قاعدة وسم المصدر على الرد: يضيف السطر للأسئلة المنهجية العامة ويشيله من الكلام العادي."""
+    if not reply:
+        return reply
+    has_line = GENERAL_LINE in reply
+    curr = _is_curriculum(text, hits)
+    if curr and not has_line:
+        tail = reply.rstrip()
+        if not re.search(r"(https?://|مصدر:|المصدر)", tail):
+            return tail + "\n\n" + GENERAL_LINE + "."
+        return reply
+    if not curr and has_line:
+        reply = re.sub(r"\n*\s*" + GENERAL_LINE + r"\.?\s*", "\n", reply).rstrip()
+    return reply
+
+
+_LAST_HITS = [[]]
+
+
+def _verify_pages(reply, hits):
+    """يتأكد إن أي رقم صفحة مذكور موجود فعلًا في المقاطع المسترجعة؛ لو لأ يستبدله بصفحة أعلى نتيجة."""
+    if not reply:
+        return reply
+    pages = []
+    for h in (hits or []):
+        pg = h.get("page")
+        if pg and pg not in pages:
+            pages.append(pg)
+    if not pages:
+        return reply
+    cited = re.findall(r"(?:صفحة|page)\s*(\d+)", reply)
+    bad = [int(c) for c in cited if int(c) not in pages]
+    if not bad:
+        return reply
+    top = pages[0]
+    for b in set(bad):
+        reply = re.sub(r"((?:صفحة|page)\s*)%d\b" % b, r"\g<1>%s" % top, reply)
+    return reply
 
 
 def _bump(store, kind, key):
