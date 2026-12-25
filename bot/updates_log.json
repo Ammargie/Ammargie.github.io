@@ -76,5 +76,26 @@
   "text": "",
   "username": "r9czi",
   "voice": true
+ },
+ {
+  "chat": -1005708622922,
+  "from": 8499742238,
+  "name": "عُ",
+  "t": "2026-12-25T16:30:46Z",
+  "text": "[member]",
+  "username": "o9_a06"
+ },
+ {
+  "chat": -1005708622922,
+  "chat_type": "supergroup",
+  "doc": false,
+  "from": 8499742238,
+  "mid": 8,
+  "name": "عُ",
+  "photo": false,
+  "t": "2026-12-25T16:30:48Z",
+  "text": "",
+  "username": "o9_a06",
+  "voice": false
  }
 ]
