@@ -794,7 +794,7 @@ def _tts_ogg(text):
     if not GEMINI_KEY or not (text or "").strip():
         return None
     body = json.dumps({
-        "contents": [{"parts": [{"text": text[:900]}]}],
+        "contents": [{"parts": [{"text": text[:700]}]}],
         "generationConfig": {"responseModalities": ["AUDIO"],
                              "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Kore"}}}},
     }).encode("utf-8")
@@ -1571,6 +1571,13 @@ def handle(update, api, store):
         if _add_memo(store, cid, text):
             _send(api, chat_id, "تمام، حفظتها. هفضل فاكرها في الردود الجاية.")
             return
+    if text and text.strip() in ("كتابة", "كتابه", "نص", "بدون صوت", "وقف الصوت"):
+        try:
+            store.set_pref(cid, "voice", "off")
+        except Exception:
+            pass
+        _send(api, chat_id, "تمام — هرجع أرد كتابة.")
+        return
     if text and any(w in text.lower() for w in ["رد صوت", "ردود صوت", "voice reply", "صوتي"]):
         cur = (store.pref(cid, "voice") or "off") if hasattr(store, "pref") else "off"
         new = "off" if cur == "on" else "on"
