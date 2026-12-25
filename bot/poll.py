@@ -288,6 +288,12 @@ class Store(object):
         self._recent_changed = True
 
     def flush(self):
+        try:
+            self._flush_inner()
+        except Exception as e:
+            print("flush failed: %s" % e)
+
+    def _flush_inner(self):
         if self._changed:
             save(SUBS_PATH, sorted(set(self.subs), key=lambda x: (len(x), x)))
             self._changed = False
@@ -342,11 +348,17 @@ def load(path, default):
 
 
 def save(path, obj):
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(obj, f, ensure_ascii=False, indent=1, sort_keys=True)
-        f.write("\n")
-    os.replace(tmp, path)
+    """best-effort: أي فشل في الكتابة ما يوقّفش البوت."""
+    try:
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False, indent=1, sort_keys=True)
+            f.write("\n")
+        os.replace(tmp, path)
+        return True
+    except Exception as e:
+        print("save failed (%s): %s" % (path, e))
+        return False
 
 
 def make_api(token):
@@ -387,7 +399,9 @@ def git_commit():
         print("git %s -> %s %s" % (" ".join(args[1:3]), r.returncode, out.strip()[:200]))
         return r.returncode
     run(["git", "add", "-A", "bot"])
-    if run(["git", "commit", "-m", "bot: update state"]) != 0:
+    if run(["git", "diff", "--cached", "--quiet"]) == 0:
+        return  # مفيش حاجة جديدة تستاهل كوميت (ملفات الحالة بقت في الكاش)
+    if run(["git", "commit", "-m", "bot: update content"]) != 0:
         return
     for attempt in (1, 2, 3):
         run(["git", "pull", "--rebase", "--autostash", "origin", "main"])
