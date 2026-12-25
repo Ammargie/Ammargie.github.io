@@ -892,6 +892,7 @@ def send_entry(api, chat_id, e):
     if e.get("kind") == "tgfile" and e.get("file_id"):
         api("sendDocument", {"chat_id": str(chat_id), "document": e["file_id"],
                              "caption": ("%s\n%s" % (e.get("title") or "", e.get("desc") or ""))[:900]})
+        _send(api, chat_id, "تم ✅ — %s" % (e.get("title") or "الملف"))
         return True
     _send(api, chat_id, entry_text(e))
     return False
@@ -956,6 +957,16 @@ def _describe(msg):
 def handle_callback(update, api, store):
     cq = update.get("callback_query") or {}
     data = (cq.get("data") or "").strip()
+    if data.startswith("req:done:"):
+        frm = (cq.get("from") or {}).get("id")
+        if not owner_is(frm):
+            api("answerCallbackQuery", {"callback_query_id": cq.get("id"), "text": "دي لعمار بس"})
+            return
+        target = data.split(":")[-1]
+        SESSIONS.setdefault(str(OWNER_CHAT_ID), {})["relay_to"] = target
+        api("answerCallbackQuery", {"callback_query_id": cq.get("id"), "text": "ابعت الملف هنا"})
+        _send(api, OWNER_CHAT_ID, "📤 ابعت الملف دلوقتي هنا وهيوصل للعضو مع \"تم ✅\".")
+        return
     if data.startswith("adm:"):
         frm = (cq.get("from") or {}).get("id")
         if not owner_is(frm):
@@ -1129,7 +1140,7 @@ def handle(update, api, store):
                             "type": "book", "title": item["name"], "desc": (item.get("caption") or "")[:120],
                             "kind": "tgfile", "file_id": item["file_id"],
                             "match": _kw(item.get("caption")) + _kw(item.get("name"))})
-            _send(api, chat_id, "✅ اتحفظ: %s" % item["name"])
+            _send(api, chat_id, "ضفت الحاجة ✅ — تحقق منها\n• %s" % item["name"])
         else:
             fid, mime, cap = _media_of(msg)
             if fid:
@@ -1138,6 +1149,17 @@ def handle(update, api, store):
             explain_media(api, chat_id, msg, mode=mode)
         return
 
+    _relay = (SESSIONS.get(str(OWNER_CHAT_ID)) or {}).get("relay_to")
+    if _relay and owner_is(cid) and (msg.get("document") or msg.get("photo")):
+        doc = msg.get("document") or {}
+        fid = doc.get("file_id") or (msg.get("photo") or [{}])[-1].get("file_id")
+        nm = doc.get("file_name") or "الملف"
+        api("sendDocument", {"chat_id": str(_relay), "document": fid,
+                             "caption": "تم ✅ — %s" % nm})
+        _send(api, _relay, "تم ✅ — طلبك اتنفذ، الملف فوق.")
+        SESSIONS[str(OWNER_CHAT_ID)].pop("relay_to", None)
+        _send(api, OWNER_CHAT_ID, "✅ الملف اتبعت للعضو.")
+        return
     if (msg.get("document") or msg.get("photo")) and staff_is(cid, store):
         doc = msg.get("document") or {}
         name = doc.get("file_name") or ("photo-%s.jpg" % (msg.get("message_id")))
@@ -1150,7 +1172,7 @@ def handle(update, api, store):
         CATALOG.append({"id": "f%d" % (len(CATALOG) + 1), "subject": "Micro", "module": "", "type": "book",
                         "title": name, "desc": (item.get("caption") or "")[:120], "kind": "tgfile",
                         "file_id": item.get("file_id"), "match": _kw(item.get("caption")) + _kw(name)})
-        _send(api, chat_id, "✅ اتحفظ: %s\nأي حد يطلبه هيتعمله إرسال على طول." % name, admin_panel())
+        _send(api, chat_id, "ضفت الحاجة ✅ — تحقق منها\n• %s\nأي حد يطلبها هتوصله على طول." % name, admin_panel())
         if not owner_is(cid):
             f = msg.get("from") or {}
             who = ("@" + f["username"]) if f.get("username") else (f.get("first_name") or "أدمن")
@@ -1347,7 +1369,9 @@ def handle(update, api, store):
         gid = store.admin_group() if hasattr(store, "admin_group") else None
         if gid:
             _send(api, gid, "📥 طلب جديد اتسجل — هيتبعت للمالك.")
-        _send(api, chat_id, "اتسجل وهيتنفذ ✅")
+        _send(api, chat_id, "طلبك اتسجل ✅ — أول ما يتبقى هيجيلك هنا على طول.")
+        _send(api, OWNER_CHAT_ID, "📥 طلب من %s — دوس لما تنفذه:" % who,
+              {"inline_keyboard": [[_btn("✅ تم — ابعتله الملف", "req:done:%s" % cid)]]})
         return
     if chat.get("type") == "private" and not msg.get("_no_log") and (text or msg.get("photo") or msg.get("document")):
         label = text or ("📷 صورة" + ((" — " + (msg.get("caption") or "")) if msg.get("caption") else ""))
