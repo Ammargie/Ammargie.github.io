@@ -252,15 +252,17 @@ function showResult(){
             pct >= 70 ? 'كويس جدًا — راجع الأخطاء وهتوصل.' :
             pct >= 50 ? 'محتاج مراجعة تانية للصفحات اللي غلطت فيها.' :
                         'ابدأ من أول الكتاب ورجع للكويز تاني.';
-  var wrong = [];
-  for (var i = 0; i < N; i++) if (picked[i] !== Q[i].a) wrong.push(i);
-
-  var right = 0;
-  for (var r = 0; r < N; r++) if (picked[r] === Q[r].a) right++;
+  var right = 0, skipped = 0, wrongAns = [];
+  for (var r = 0; r < N; r++){
+    if (picked[r] === Q[r].a) right++;
+    else if (picked[r] === null || picked[r] === undefined) skipped++;
+    else wrongAns.push(r);
+  }
+  var wrong = wrongAns;
   var html = '<section class="big"><div class="lbl">نتيجتك</div>' +
     '<div class="num">' + score + '<small> / ' + N + '</small></div>' +
     '<div class="pc">' + pct + '%</div>' +
-    '<div class="msg">صح ' + right + ' · غلط ' + wrong.length + '</div>' +
+    '<div class="msg">صح ' + right + ' · غلط ' + wrong.length + (skipped ? (' · سيبته ' + skipped) : '') + '</div>' +
     '<div class="msg">' + msg + '</div></section>';
 
   if (wrong.length){
