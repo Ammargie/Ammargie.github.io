@@ -32,6 +32,29 @@ jobs:
         with:
           python-version: "3.11"
 
+      # حالة البوت (مستخدمين/سجلات/مشتركين) بتتحفظ في كاش الـ Actions مش في الريبو
+      - name: Restore bot state
+        uses: actions/cache@v4
+        with:
+          path: |
+            bot/users
+            bot/state.json
+            bot/chats_log.json
+            bot/updates_log.json
+            bot/members.json
+            bot/subscribers.json
+            bot/recent.json
+            bot/repeats.json
+            bot/prefs.json
+            bot/requests.json
+            bot/errors.json
+            bot/stats.json
+            bot/admins.json
+            bot/config.json
+          key: botstate-${{ github.run_id }}
+          restore-keys: |
+            botstate-
+
       - name: Install render deps
         run: pip install --quiet pillow pypdf python-docx openpyxl
 
@@ -52,3 +75,24 @@ jobs:
           else
             python bot/poll.py
           fi
+
+      - name: Save bot state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            bot/users
+            bot/state.json
+            bot/chats_log.json
+            bot/updates_log.json
+            bot/members.json
+            bot/subscribers.json
+            bot/recent.json
+            bot/repeats.json
+            bot/prefs.json
+            bot/requests.json
+            bot/errors.json
+            bot/stats.json
+            bot/admins.json
+            bot/config.json
+          key: botstate-${{ github.run_id }}
