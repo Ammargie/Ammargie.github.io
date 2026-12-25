@@ -27,6 +27,7 @@ ADMINS_PATH = os.path.join(HERE, "admins.json")
 REQUESTS_PATH = os.path.join(HERE, "requests.json")
 STATS_PATH = os.path.join(HERE, "stats.json")
 PREFS_PATH = os.path.join(HERE, "prefs.json")
+CHATS_PATH = os.path.join(HERE, "chats_log.json")
 
 
 class Store(object):
@@ -53,6 +54,10 @@ class Store(object):
         self.stats = load(STATS_PATH, {"files": {}, "questions": {}})
         if not isinstance(self.stats, dict):
             self.stats = {"files": {}, "questions": {}}
+        self.chats = load(CHATS_PATH, {})
+        if not isinstance(self.chats, dict):
+            self.chats = {}
+        self._chats_changed = False
         self.prefs = load(PREFS_PATH, {})
         if not isinstance(self.prefs, dict):
             self.prefs = {}
@@ -122,6 +127,34 @@ class Store(object):
         cid = str(cid)
         return cid == str(self.admins.get("owner")) or cid in [str(x) for x in self.admins.get("admins", [])]
 
+    def log_msg(self, cid, who, text, name=None, username=None):
+        cid = str(cid)
+        c = self.chats.setdefault(cid, {"name": name or "", "username": username or "",
+                                        "msgs": [], "last_sent": 0, "last_ts": 0, "first_sent": False})
+        if name:
+            c["name"] = name
+        if username:
+            c["username"] = username
+        c["msgs"].append({"who": who, "text": (text or "")[:900],
+                          "t": time.strftime("%H:%M", time.gmtime(time.time() + 2 * 3600))})
+        c["msgs"] = c["msgs"][-40:]
+        self._chats_changed = True
+        return c
+
+    def add_staff(self, cid):
+        cid = str(cid)
+        adm = [str(x) for x in self.admins.get("admins", [])]
+        if cid not in adm:
+            adm.append(cid)
+            self.admins["admins"] = adm
+            self._changed = True
+        return True
+
+    def del_staff(self, cid):
+        cid = str(cid)
+        self.admins["admins"] = [str(x) for x in self.admins.get("admins", []) if str(x) != cid]
+        self._changed = True
+
     def add_request(self, req):
         self.requests.setdefault("open", []).append(req)
         self._requests_changed = True
@@ -188,6 +221,9 @@ class Store(object):
         if self._stats_changed:
             save(STATS_PATH, self.stats)
             self._stats_changed = False
+        if self._chats_changed:
+            save(CHATS_PATH, self.chats)
+            self._chats_changed = False
         if self._archive_changed:
             save(ARCHIVE_PATH, self.archive_list)
             self._archive_changed = False
@@ -242,7 +278,7 @@ def git_commit():
     if os.environ.get("GIT_PUSH", "") != "1":
         return
     cmds = [
-        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json", "bot/config.json", "bot/archive.json", "bot/requests.json", "bot/stats.json", "bot/prefs.json"],
+        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json", "bot/config.json", "bot/archive.json", "bot/requests.json", "bot/stats.json", "bot/prefs.json", "bot/chats_log.json", "bot/admins.json"],
         ["git", "commit", "-m", "bot: update state"],
         ["git", "pull", "--rebase", "--autostash", "origin", "main"],
         ["git", "push"],
@@ -295,6 +331,11 @@ def main():
         if time.time() - last_commit > COMMIT_EVERY:
             git_commit()
             last_commit = time.time()
+        # صور شات المستخدمين للمالك (كل ~10 دقايق لو فيه جديد)
+        try:
+            logic.flush_chat_snapshots(api, store)
+        except Exception as e:
+            print("chat snapshots failed: %s" % e)
         # ملخص يومي للمالك الساعة 9 بالليل بتوقيت القاهرة
         try:
             cairo = time.gmtime(time.time() + 2 * 3600)

@@ -118,6 +118,16 @@ LANG_EN_WORDS = ["speak english", "in english", "english please", "talk english"
                  "كلمني انجلش", "كلمنى انجلش", "بالانجليزي", "بالإنجليزي", "english"]
 LANG_AR_WORDS = ["speak arabic", "in arabic", "بالعربي", "عربي", "كلمني عربي", "عربى"]
 
+ADMIN_CAPS = ("أنت أدمن ✅\n• تضيف ملفات وترفعها للمكتبة\n• تضيف أسئلة ولينكات\n"
+              "• تعدّل محتوى الصفحات والأسئلة والملفات الموجودة\n"
+              "• الحذف والتصميم واللون والصفحات الجديدة لعمار بس\n/admin")
+
+ADMIN_ASK = ["أنا أدمن", "انا ادمن", "أنا admin", "انا admin", "عايز أدمن", "عايز ابقى ادمن",
+             "عاوز أدمن", "صلاحياتي", "صلاحيات الأدمن", "الصلاحيات", "أدمن ولا لأ", "ابقى ادمن"]
+
+OWNER_ONLY = ["حذف", "امسح", "امسحي", "شيل الملف", "شيل الصفحة", "تصميم", "اللون", "الألوان",
+              "صفحة جديدة", "صفحة جديد", "لوجو", "هوية الموقع", "غيّر الشكل"]
+
 FOLLOWUP_WORDS = ["بصمجلي", "بصمج", "بصمجة", "mnemonic", "احفظني", "احفظهالي", "قصدي على دي", "قصدي على ده",
                   "دي", "ده", "الصورة اللي فوق", "الصورة دي", "اشرحها", "اشرحه", "اشرحلي", "اشرح", "وضح", "فسر",
                   "كمّل", "كمل", "الملف اللي فوق", "اللي فوق", "الصفحة دي"]
@@ -216,7 +226,7 @@ def _repeats_brief():
                               for t in d.get("top", [])] for ch, d in REPEATS.get("chapters", {}).items()}}
 
 
-def gemini_route(text, lang="ar"):
+def gemini_route(text, lang="ar", pref_note=""):
     """يفهم الطلب بالذكاء الاصطناعي لما الكتالوج ما يطابقش بثقة.
 
     بيرجع dict فيه item_id/intent/subject/reply أو None لو فشل أو المفتاح مش موجود.
@@ -257,6 +267,7 @@ def gemini_route(text, lang="ar"):
         "• ممنوع تقول \"مش فاهم قصدك\" كرد افتراضي. لو مش واضح اسأل سؤال واحد قصير محدد.\n"
         "الكتالوج:\n" + json.dumps(_catalog_brief(), ensure_ascii=False) +
         "\n\nالتكرارات:\n" + json.dumps(_repeats_brief(), ensure_ascii=False) +
+        (pref_note + "\n" if pref_note else "") +
         ("\nFINAL RULE: the user asked for English. Write \"reply\" entirely in English — even greetings, "
          "confirmations and examples. Zero Arabic characters.\n" if lang == "en" else "") +
         '\n\nرجّع JSON فقط: {"intent":"file|repeat|answer|clarify","subject":"Micro|Para|Pharma|Patho|null",'
@@ -490,6 +501,115 @@ def explain_media(api, chat_id, msg, mode="explain", extra=""):
     sess["last_explain"] = text[:1500]
 
 
+
+# ===== صور شات المستخدمين للمالك =====
+SNAP_EVERY = 600  # ثانية
+
+
+def _multipart_photo(token, chat_id, path, caption=""):
+    import uuid
+    boundary = "----sd" + uuid.uuid4().hex
+    parts = []
+    for k, v in (("chat_id", str(chat_id)), ("caption", caption[:900])):
+        parts.append(("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n"
+                      % (boundary, k, v)).encode("utf-8"))
+    with open(path, "rb") as f:
+        blob = f.read()
+    parts.append(("--%s\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"chat.png\"\r\n"
+                  "Content-Type: image/png\r\n\r\n" % boundary).encode("utf-8") + blob + b"\r\n")
+    parts.append(("--%s--\r\n" % boundary).encode("utf-8"))
+    body = b"".join(parts)
+    req = urllib.request.Request("https://api.telegram.org/bot%s/sendPhoto" % token, data=body,
+                                 headers={"Content-Type": "multipart/form-data; boundary=%s" % boundary})
+    try:
+        with urllib.request.urlopen(req, timeout=45) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except Exception as e:
+        print("sendPhoto failed: %s" % e)
+        return {"ok": False}
+
+
+def _snapshot_one(api, store, cid):
+    token = os.environ.get("BOT_TOKEN", "").strip()
+    c = store.chats.get(str(cid)) or {}
+    msgs = (c.get("msgs") or [])[-15:]
+    if not msgs:
+        return False
+    try:
+        import render as _r
+    except Exception as e:
+        print("render import failed: %s" % e)
+        return False
+    warn = any(any(k in (m.get("text") or "") for k in ("مش قادر", "الصوت قطع", "مش فاهم", "حصل خطأ"))
+               for m in msgs)
+    note = "⚠️ فيه رد فيه مشكلة — راجعه" if warn else ""
+    im = _r.render(msgs, c.get("name") or "مستخدم", c.get("username") or "", note)
+    path = "/tmp/shot_%s.png" % str(cid)
+    im.save(path)
+    caption = "👤 %s%s — %d رسالة" % (c.get("name") or "مستخدم",
+                                      (" @" + c["username"]) if c.get("username") else "", len(msgs))
+    ok = _multipart_photo(token, OWNER_CHAT_ID, path, caption).get("ok") if token else False
+    if ok:
+        c["last_sent"] = len(c.get("msgs") or [])
+        c["last_ts"] = time.time()
+        c["first_sent"] = True
+        store._chats_changed = True
+    return ok
+
+
+def _pref_note(store, cid):
+    try:
+        style = store.pref(cid, "style")
+        length = store.pref(cid, "length")
+        page = store.pref(cid, "page")
+        extra = store.pref(cid, "extra")
+    except Exception:
+        return ""
+    bits = []
+    if style == "mnemonic_first":
+        bits.append("The user wants the mnemonic FIRST, then the points.")
+    elif style == "explain_first":
+        bits.append("The user wants the explanation first, mnemonic after if useful.")
+    if length == "short":
+        bits.append("Keep it very short: 2 lines max.")
+    if page == "always":
+        bits.append("Always name the file and page.")
+    if extra:
+        bits.append("User preference: %s" % str(extra)[:200])
+    return "USER PREFS: " + " ".join(bits) if bits else ""
+
+
+def flush_chat_snapshots(api, store):
+    if not hasattr(store, "chats"):
+        return
+    now = time.time()
+    for cid, c in list(store.chats.items()):
+        if str(cid) == str(OWNER_CHAT_ID):
+            continue
+        total = len(c.get("msgs") or [])
+        if total <= int(c.get("last_sent") or 0):
+            continue
+        first = not c.get("first_sent")
+        if not first and (now - float(c.get("last_ts") or 0)) < SNAP_EVERY:
+            continue
+        _snapshot_one(api, store, cid)
+
+
+def _log_in(store, cid, text, msg):
+    if not hasattr(store, "log_msg") or str(cid) == str(OWNER_CHAT_ID):
+        return
+    f = msg.get("from") or {}
+    store.log_msg(cid, "user", text, f.get("first_name") or "", f.get("username") or "")
+
+
+def _log_out(store, cid, text):
+    if not hasattr(store, "log_msg") or str(cid) == str(OWNER_CHAT_ID):
+        return
+    if str(cid) not in getattr(store, "chats", {}):
+        return
+    store.log_msg(cid, "bot", text)
+
+
 store_ref = [None]
 
 
@@ -547,8 +667,11 @@ def handle_voice(api, chat_id, msg):
     if store is None:
         _send(api, chat_id, transcript[:3800])
         return
+    if store is not None:
+        _log_in(store, chat_id, "🎤 " + transcript, msg)
     handle({"message": {"chat": msg.get("chat") or {}, "from": msg.get("from") or {},
-                        "message_id": msg.get("message_id"), "text": transcript}}, api, store)
+                        "message_id": msg.get("message_id"), "text": transcript,
+                        "_no_log": True}}, api, store)
 
 
 def admin_panel():
@@ -687,30 +810,14 @@ STAFF_CACHE = {}
 
 
 def staff_is(chat_id, store, api=None):
-    """المالك دائمًا أدمن. أي حد في جروب الإدارة أدمن. وأي حد في admins.json."""
+    """المالك + اللي عمار عيّنهم بنفسه في admins.json. مفيش أدمن تلقائي."""
     cid = str(chat_id)
     if owner_is(cid):
         return True
-    gid = store.admin_group() if hasattr(store, "admin_group") else None
-    if gid and str(gid) == cid:
-        return True
     try:
-        if store.staff(cid):
-            return True
+        return bool(store.staff(cid))
     except Exception:
-        pass
-    if gid and api is not None:
-        if STAFF_CACHE.get(cid) is True:
-            return True
-        try:
-            r = api("getChatMember", {"chat_id": str(gid), "user_id": cid})
-            st = ((r or {}).get("result") or {}).get("status")
-            if st in ("creator", "administrator", "member"):
-                STAFF_CACHE[cid] = True
-                return True
-        except Exception:
-            pass
-    return False
+        return False
 
 
 def keyboard_for(chat_id):
@@ -788,6 +895,11 @@ _CUR_LANG = ["ar"]
 def _send(api, chat_id, text, markup=None):
     if _CUR_LANG[0] == "en" and text and any("\u0600" <= ch <= "\u06FF" for ch in text):
         text = _en_only(text)
+    try:
+        if store_ref[0] is not None:
+            _log_out(store_ref[0], chat_id, text)
+    except Exception:
+        pass
     params = {"chat_id": str(chat_id), "text": text[:4000], "disable_web_page_preview": "false"}
     if markup:
         import json as _json
@@ -820,6 +932,24 @@ def _describe(msg):
 
 
 def handle_callback(update, api, store):
+    cq = update.get("callback_query") or {}
+    data = (cq.get("data") or "").strip()
+    if data.startswith("adm:"):
+        frm = (cq.get("from") or {}).get("id")
+        if not owner_is(frm):
+            api("answerCallbackQuery", {"callback_query_id": cq.get("id"), "text": "دي لعمار بس"})
+            return
+        parts = data.split(":")
+        target = parts[2] if len(parts) > 2 else ""
+        if parts[1] == "ok":
+            store.add_staff(target)
+            api("answerCallbackQuery", {"callback_query_id": cq.get("id"), "text": "اتضاف أدمن"})
+            _send(api, target, "✅ عمار وافق — بقيت أدمن.\n" + ADMIN_CAPS)
+            _send(api, OWNER_CHAT_ID, "✅ %s بقى أدمن" % target)
+        else:
+            api("answerCallbackQuery", {"callback_query_id": cq.get("id"), "text": "مرفوض"})
+            _send(api, target, "عمار رفض طلب الأدمن — تفضل مستخدم عادي.")
+        return
     cb = update.get("callback_query") or {}
     data = cb.get("data") or ""
     msg = cb.get("message") or {}
@@ -986,7 +1116,7 @@ def handle(update, api, store):
             explain_media(api, chat_id, msg, mode=mode)
         return
 
-    if (msg.get("document") or msg.get("photo")) and owner_is(cid):
+    if (msg.get("document") or msg.get("photo")) and staff_is(cid, store):
         doc = msg.get("document") or {}
         name = doc.get("file_name") or ("photo-%s.jpg" % (msg.get("message_id")))
         item = {"file_id": doc.get("file_id") or (msg.get("photo") or [{}])[-1].get("file_id"),
@@ -999,6 +1129,10 @@ def handle(update, api, store):
                         "title": name, "desc": (item.get("caption") or "")[:120], "kind": "tgfile",
                         "file_id": item.get("file_id"), "match": _kw(item.get("caption")) + _kw(name)})
         _send(api, chat_id, "✅ اتحفظ: %s\nأي حد يطلبه هيتعمله إرسال على طول." % name, admin_panel())
+        if not owner_is(cid):
+            f = msg.get("from") or {}
+            who = ("@" + f["username"]) if f.get("username") else (f.get("first_name") or "أدمن")
+            _send(api, OWNER_CHAT_ID, "✏️ الأدمن %s ضاف ملف للمكتبة: %s" % (who, name))
         return
 
     if chat.get("type") == "private" and msg.get("message_id"):
@@ -1087,6 +1221,51 @@ def handle(update, api, store):
     if text and len(text.split()) <= 4 and any(g in text.lower() for g in GREET):
         _send(api, chat_id, "What are we starting with?" if lang == "en" else "تمام، نبدأ بإيه؟")
         return
+    if text:
+        tl = text.lower()
+        PREF_RULES = [
+            (["ابدأ بالبصمة", "ابدأ بالبصمه", "بصمة الأول", "بصمه الاول", "ابدأ بالبصم"], "style", "mnemonic_first",
+             "تمام — من دلوقتي البصمة الأول وبعدها النقط."),
+            (["شرح الأول", "شرح الاول", "اشرح الأول", "اشرح الاول"], "style", "explain_first",
+             "تمام — شرح الأول وبعدها البصمة لو مفيدة."),
+            (["متفلسفش", "بلا فلسفة", "مختصر", "قصير", "اختصر"], "length", "short",
+             "تمام — ردود قصيرة من دلوقتي."),
+            (["قولي الصفحة", "قول الصفحة", "اذكر الصفحة", "الصفحة دايما"], "page", "always",
+             "تمام — هذكر الملف والصفحة في كل رد."),
+        ]
+        for words, key, val, ack in PREF_RULES:
+            if len(text) < 60 and any(w in tl for w in words):
+                try:
+                    store.set_pref(cid, key, val)
+                except Exception:
+                    pass
+                _send(api, chat_id, ack)
+                return
+        # أول رسالة من شات جديد: اللغة الافتراضية حسب لغته هو
+        try:
+            if store.pref(cid, "lang") is None:
+                has_ar = any("\u0600" <= ch <= "\u06FF" for ch in text)
+                store.set_pref(cid, "lang", "ar" if has_ar else "en")
+                lang = "ar" if has_ar else "en"
+                _CUR_LANG[0] = lang
+        except Exception:
+            pass
+    if text and any(w in text.lower() for w in ADMIN_ASK):
+        if staff_is(cid, store):
+            _send(api, chat_id, ADMIN_CAPS)
+        else:
+            _send(api, chat_id, "أنت مستخدم عادي — لو عايز صلاحية أدمن ابعت طلب ويروح لعمار.")
+            f = msg.get("from") or {}
+            who = ("@" + f["username"]) if f.get("username") else (f.get("first_name") or "مستخدم")
+            _send(api, OWNER_CHAT_ID, "🔐 طلب صلاحية أدمن من %s — ID %s" % (who, cid),
+                  {"inline_keyboard": [[_btn("✅ وافق", "adm:ok:%s" % cid), _btn("❌ ارفض", "adm:no:%s" % cid)]]})
+        return
+    if text and not owner_is(cid) and staff_is(cid, store) and any(w in text.lower() for w in OWNER_ONLY):
+        _send(api, chat_id, "دي لعمار — بعتله الطلب وهو اللي يقرر.")
+        f = msg.get("from") or {}
+        who = ("@" + f["username"]) if f.get("username") else (f.get("first_name") or "أدمن")
+        _send(api, OWNER_CHAT_ID, "⚠️ الأدمن %s حاول يعمل حاجة لعمار بس: %s" % (who, text[:300]))
+        return
     if text and len(text.split()) <= 2 and not _has_followup(text):
         last = (SESSIONS.get(cid) or {}).get("last_request")
         if last:
@@ -1136,6 +1315,9 @@ def handle(update, api, store):
             _send(api, gid, "📥 طلب جديد اتسجل — هيتبعت للمالك.")
         _send(api, chat_id, "اتسجل وهيتنفذ ✅")
         return
+    if chat.get("type") == "private" and not msg.get("_no_log") and (text or msg.get("photo") or msg.get("document")):
+        label = text or ("📷 صورة" + ((" — " + (msg.get("caption") or "")) if msg.get("caption") else ""))
+        _log_in(store, cid, label, msg)
     sess = SESSIONS.get(cid) or {}
     if sess.get("await") == "broadcast" and text:
         broadcast_confirm(api, chat_id, text)
@@ -1157,7 +1339,7 @@ def handle(update, api, store):
             answered = True
     smart = None
     if not answered:
-        smart = gemini_route(text, lang)
+        smart = gemini_route(text, lang, _pref_note(store, cid))
         if smart:
             e2 = entry_by_id(smart.get("item_id") or "") if smart.get("intent") == "file" else None
             if e2:
