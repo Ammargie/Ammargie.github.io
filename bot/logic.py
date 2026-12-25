@@ -13,6 +13,23 @@
                ودوال add_sub(cid) و add_recent(entry)
 """
 
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _load(name, default):
+    try:
+        with open(os.path.join(HERE, name), encoding="utf-8") as f:
+            return json.load(f)
+    except (IOError, ValueError):
+        return default
+
+
+CATALOG = _load("catalog.json", {"entries": []}).get("entries", [])
+REPEATS = _load("repeats.json", {})
+
 OWNER_CHAT_ID = "5462972077"
 SITE = "https://ammargie.github.io"
 
@@ -31,15 +48,80 @@ WELCOME = (
 
 CONTACT_TEXT = "اكتب رسالتك هنا وأنا هوصلها لعمار على طول ✍️"
 
-KEYWORDS = [
-    (("ملفات", "ملف", "مايكرو", "micro", "pdf", "بكتيريا", "فيروسات", "فطريات"), "files"),
-    (("كويز", "quiz", "امتحان", "امتحانات", "أسئلة", "اسئلة", "اختبار"), "quizzes"),
-    (("بارا", "para", "طفيليات", "بارازيتولوجي"), "para"),
-    (("فارما", "pharma", "أدوية", "ادوية"), "pharma"),
-    (("محاضرة", "محاضرات", "سلايد", "سلايدات"), "files"),
-]
+FALLBACK = "مش لاقي ده 🤔\nقولّي المادة والموضوع وأنا أوصلك اللي عندي، أو اكتب رسالتك لعمار."
 
-FALLBACK = "قولّي عايز إيه وأنا أوصله لعمار 🙂"
+CHAPTER_WORDS = {
+    "Bacterial Structure": ["تركيب", "structure", "جدار", "cell wall"],
+    "Bacterial Growth": ["growth", "نمو", "تنفس", "metabolism"],
+    "Bacterial Viruses (Bacteriophage)": ["فيروسات بكتيرية", "bacteriophage", "phage", "فاج"],
+    "Bacterial Genetics": ["genetics", "وراثة", "جينات", "plasmid", "بلازميد"],
+    "Antimicrobial agents": ["مضادات", "antibiotic", "antimicrobial", "مقاومة"],
+    "Bacterial Pathogenesis": ["pathogenesis", "ضراوة", "virulence", "سموم"],
+    "General Mycology": ["mycology", "فطريات", "فطر"],
+    "Systemic Mycology": ["systemic", "جهازية", "كانديدا", "candida"],
+}
+
+REPEAT_WORDS = ["متكرر", "اتكرر", "أكتر حاجة", "اكتر حاجة", "أهم حاجة", "اهم حاجة", "التكرار", "تكرار"]
+
+
+def match_catalog(text):
+    """يرجع أنسب مدخل في الكتالوج حسب الكلمات المفتاحية."""
+    t = (text or "").strip().lower()
+    best, best_len = None, 0
+    for e in CATALOG:
+        for k in e.get("match", []):
+            k = k.lower()
+            if k and k in t and len(k) > best_len:
+                best, best_len = e, len(k)
+    return best
+
+
+def wants_repeats(text):
+    t = (text or "").strip().lower()
+    return any(w in t for w in REPEAT_WORDS)
+
+
+def pick_chapter(text):
+    t = (text or "").strip().lower()
+    for ch, words in CHAPTER_WORDS.items():
+        for w in words:
+            if w.lower() in t:
+                return ch
+    return None
+
+
+def repeats_text(text):
+    """إجابة سؤال التكرار من bot/repeats.json (محسوبة من بنك الـ133)."""
+    if not REPEATS:
+        return None
+    ch = pick_chapter(text)
+    if ch and ch in REPEATS.get("chapters", {}):
+        data = REPEATS["chapters"][ch]
+        lines = ["📊 أكتر الموضوعات تكرارًا في فصل *%s* (%d سؤال):" % (ch, data.get("questions", 0))]
+        for t in data.get("top", [])[:4]:
+            lines.append("• %s — %d سؤال (أسئلة %s)" % (t["topic"], t["count"], ", ".join(str(x) for x in t["ids"][:8])))
+        dups = data.get("duplicates", [])
+        if dups:
+            lines.append("")
+            lines.append("🔁 أسئلة متطابقة حرفيًا في الفصل:")
+            for d in dups[:6]:
+                lines.append("• %s — %s" % (" = ".join("Q%d" % x for x in d["ids"]), d["topic"]))
+        return "\n".join(lines)
+
+    lines = ["📊 أكتر الموضوعات تكرارًا في بنك الـ133 سؤال:"]
+    for t in REPEATS.get("overall_top", [])[:5]:
+        lines.append("• %s — %d سؤال" % (t["topic"], t["count"]))
+    dups = REPEATS.get("duplicate_groups", [])
+    lines.append("")
+    lines.append("🔁 فيه %d مجموعة أسئلة مكررة حرفيًا (زي Q01=Q11، Q02=Q12، Q68=Q80 …)." % len(dups))
+    lines.append("اكتب اسم الفصل (structure · genetics · antimicrobial · mycology …) وأنا أقولك تكراره.")
+    return "\n".join(lines)
+
+
+def entry_text(e):
+    if e.get("type") == "soon":
+        return "⏳ %s — %s" % (e.get("title"), e.get("desc") or "")
+    return "%s\n%s\n%s" % (e.get("title"), e.get("desc") or "", e.get("url"))
 
 
 def _btn(text, data):
@@ -171,25 +253,26 @@ def handle(update, api, store):
         _send(api, chat_id, WELCOME, keyboard_for(cid))
         return
 
-    if is_owner:
-        if text.startswith("/people"):
-            handle_callback({"callback_query": {"id": "0", "data": "people", "message": msg}}, api, store)
-            return
-        if text.startswith("/inbox"):
-            handle_callback({"callback_query": {"id": "0", "data": "inbox", "message": msg}}, api, store)
-            return
+    if is_owner and text.startswith("/people"):
+        handle_callback({"callback_query": {"id": "0", "data": "people", "message": msg}}, api, store)
+        return
+    if is_owner and text.startswith("/inbox"):
+        handle_callback({"callback_query": {"id": "0", "data": "inbox", "message": msg}}, api, store)
+        return
 
-    key = route(text)
-    if key == "files":
-        _send(api, chat_id, files_text())
-    elif key == "quizzes":
-        _send(api, chat_id, quizzes_text())
-    elif key == "para":
-        _send(api, chat_id, para_text())
-    elif key == "pharma":
-        _send(api, chat_id, pharma_text())
-    else:
-        _send(api, chat_id, FALLBACK)
+    answered = False
+    if wants_repeats(text):
+        rep = repeats_text(text)
+        if rep:
+            _send(api, chat_id, rep)
+            answered = True
+    if not answered:
+        e = match_catalog(text)
+        if e:
+            _send(api, chat_id, entry_text(e))
+            answered = True
+    if not answered:
+        _send(api, chat_id, FALLBACK, {"inline_keyboard": [[_btn("✍️ كلّم عمار", "contact")]]})
 
     # تحويل الرسالة لصاحب الموقع
     if not is_owner:
