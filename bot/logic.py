@@ -740,6 +740,22 @@ def _transcribe(data, mime):
 
 
 
+def _similar(a, b):
+    ta = set(re.findall(r"[\w\u0600-\u06FF]+", (a or "").lower()))
+    tb = set(re.findall(r"[\w\u0600-\u06FF]+", (b or "").lower()))
+    if not ta or not tb:
+        return 0.0
+    return len(ta & tb) / float(max(1, min(len(ta), len(tb))))
+
+
+def _last_bot(store, cid, n=2):
+    try:
+        msgs = ((getattr(store, "chats", {}) or {}).get(str(cid)) or {}).get("msgs") or []
+    except Exception:
+        return []
+    return [m.get("text") or "" for m in msgs if m.get("who") == "bot"][-n:]
+
+
 def _history(store, cid, n=12):
     """آخر n رسالة من الشات (المستخدم + البوت) كسياق."""
     try:
@@ -1695,6 +1711,16 @@ def handle(update, api, store):
                 answered = True
             elif smart.get("reply"):
                 _reply = _en_only(smart["reply"]) if lang == "en" else smart["reply"]
+                _prev = _last_bot(store, cid)
+                if any(_similar(_reply, p) > 0.72 for p in _prev):
+                    _alt = gemini_route(
+                        text + "\n\n(مهم: ما تعيدش نفس الرد السابق ولا نفس التعريف بنفسك. "
+                               "لو الرسالة قصيرة أو مش واضحة اسأل سؤال واحد قصير جدًا زي: تقصد إيه؟)",
+                        lang, _pref_note(store, cid), _history(store, cid), _memo_note(store, cid))
+                    if _alt and _alt.get("reply") and not any(_similar(_alt["reply"], p) > 0.72 for p in _prev):
+                        _reply = _alt["reply"]
+                    else:
+                        _reply = "مش واضح تقصد إيه — قولّي كلمة زيادة."
                 _send(api, chat_id, _reply)
                 try:
                     _want_voice = bool(msg.get("voice")) or (store.pref(cid, "voice") == "on")
