@@ -241,6 +241,8 @@ def _bump(store, kind, key):
     try:
         if hasattr(store, "bump") and key:
             store.bump(kind, key)
+        if hasattr(store, "daily_bump") and key:
+            store.daily_bump(kind, key)
     except Exception:
         pass
 
@@ -397,6 +399,31 @@ def panel_text(store):
                 len(store.subs) if hasattr(store, "subs") else 0,
                 len(QUESTIONS), len(CATALOG),
                 (store.admin_group() if hasattr(store, "admin_group") and store.admin_group() else "لسه مش متسجل")))
+
+
+def digest_text(store):
+    """ملخص يومي للمالك — بيرجع None لو مفيش حاجة تستاهل."""
+    d = store.daily() if hasattr(store, "daily") else {}
+    reqs = store.open_requests() if hasattr(store, "open_requests") else []
+    files = (d.get("files") or {})
+    top = sorted(files.items(), key=lambda x: -x[1])[:3]
+    new_subs = int(d.get("new_subs") or 0)
+    errors = int(d.get("errors") or 0)
+    if not reqs and not top and not new_subs and not errors:
+        return None
+    lines = ["🗓 ملخص اليوم — %s" % (d.get("date") or "")]
+    if new_subs:
+        lines.append("• مشتركين جدد: %d" % new_subs)
+    if top:
+        lines.append("• أكتر الملفات طلبًا:")
+        lines += ["   - %s (%d)" % (k, v) for k, v in top]
+    if reqs:
+        lines.append("• طلبات مفتوحة: %d" % len(reqs))
+        for r in reqs[-5:]:
+            lines.append("   - %s" % (r.get("text") or "")[:80])
+    if errors:
+        lines.append("• أخطاء: %d (آخر خطأ: %s)" % (errors, LAST_ERROR.get("msg") or "-"))
+    return "\n".join(lines)
 
 
 def status_text(store):

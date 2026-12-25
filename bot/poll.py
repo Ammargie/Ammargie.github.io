@@ -69,6 +69,10 @@ class Store(object):
         if cid not in self.subs:
             self.subs.append(cid)
             self._changed = True
+            try:
+                self.daily_bump("subs")
+            except Exception:
+                pass
 
     # توافق مع النسخ القديمة
     def touch(self, cid, msg=None, source=None):
@@ -107,6 +111,27 @@ class Store(object):
 
     def open_requests(self):
         return self.requests.get("open", [])
+
+    def _today(self):
+        return time.strftime("%Y-%m-%d")
+
+    def daily(self):
+        d = self.stats.get("daily") or {}
+        if d.get("date") != self._today():
+            d = {"date": self._today(), "new_subs": 0, "files": {}, "errors": 0}
+            self.stats["daily"] = d
+            self._stats_changed = True
+        return d
+
+    def daily_bump(self, kind, key=None):
+        d = self.daily()
+        if kind == "subs":
+            d["new_subs"] = int(d.get("new_subs", 0)) + 1
+        elif kind == "files" and key:
+            d.setdefault("files", {})[str(key)] = int(d.get("files", {}).get(str(key), 0)) + 1
+        elif kind == "errors":
+            d["errors"] = int(d.get("errors", 0)) + 1
+        self._stats_changed = True
 
     def bump(self, kind, key):
         bucket = self.stats.setdefault(kind, {})
@@ -248,6 +273,18 @@ def main():
         if time.time() - last_commit > COMMIT_EVERY:
             git_commit()
             last_commit = time.time()
+        # ملخص يومي للمالك الساعة 9 بالليل بتوقيت القاهرة
+        try:
+            cairo = time.gmtime(time.time() + 2 * 3600)
+            today = time.strftime("%Y-%m-%d", cairo)
+            if cairo.tm_hour >= 21 and store.config.get("last_digest") != today:
+                txt = logic.digest_text(store)
+                if txt:
+                    api("sendMessage", {"chat_id": logic.OWNER_CHAT_ID, "text": txt})
+                store.config["last_digest"] = today
+                store._config_changed = True
+        except Exception as e:
+            print("digest failed: %s" % e)
         if once or (time.time() - started) > MAX_SECONDS:
             break
         if n == 0:
