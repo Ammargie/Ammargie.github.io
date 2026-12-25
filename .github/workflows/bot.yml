@@ -35,6 +35,8 @@ jobs:
       - name: Poll Telegram (loop)
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
           GIT_PUSH: "1"
           MAX_SECONDS: "21000"
           COMMIT_EVERY: "900"
