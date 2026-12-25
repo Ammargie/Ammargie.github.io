@@ -1,0 +1,29 @@
+name: Bot chat snapshots (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      only_chat:
+        description: "chat id واحد بس (اختياري)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install --quiet pillow
+      - name: Send snapshots
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          ONLY_CHAT: ${{ inputs.only_chat }}
+        run: python bot/snapshot_once.py
