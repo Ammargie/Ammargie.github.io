@@ -23,6 +23,9 @@ SUBS_PATH = os.path.join(HERE, "subscribers.json")
 RECENT_PATH = os.path.join(HERE, "recent.json")
 CONFIG_PATH = os.path.join(HERE, "config.json")
 ARCHIVE_PATH = os.path.join(HERE, "archive.json")
+ADMINS_PATH = os.path.join(HERE, "admins.json")
+REQUESTS_PATH = os.path.join(HERE, "requests.json")
+STATS_PATH = os.path.join(HERE, "stats.json")
 
 
 class Store(object):
@@ -40,6 +43,17 @@ class Store(object):
         if not isinstance(self.config, dict):
             self.config = {"admin_group_id": None}
         self._config_changed = False
+        self.admins = load(ADMINS_PATH, {"owner": "5462972077", "admins": []})
+        if not isinstance(self.admins, dict):
+            self.admins = {"owner": "5462972077", "admins": []}
+        self.requests = load(REQUESTS_PATH, {"open": [], "closed": []})
+        if not isinstance(self.requests, dict):
+            self.requests = {"open": [], "closed": []}
+        self.stats = load(STATS_PATH, {"files": {}, "questions": {}})
+        if not isinstance(self.stats, dict):
+            self.stats = {"files": {}, "questions": {}}
+        self._requests_changed = False
+        self._stats_changed = False
         self.archive_list = load(ARCHIVE_PATH, [])
         if not isinstance(self.archive_list, list):
             self.archive_list = []
@@ -83,6 +97,26 @@ class Store(object):
     def archive(self):
         return self.archive_list
 
+    def staff(self, cid):
+        cid = str(cid)
+        return cid == str(self.admins.get("owner")) or cid in [str(x) for x in self.admins.get("admins", [])]
+
+    def add_request(self, req):
+        self.requests.setdefault("open", []).append(req)
+        self._requests_changed = True
+
+    def open_requests(self):
+        return self.requests.get("open", [])
+
+    def bump(self, kind, key):
+        bucket = self.stats.setdefault(kind, {})
+        bucket[str(key)] = int(bucket.get(str(key), 0)) + 1
+        self._stats_changed = True
+
+    def top(self, kind, n=5):
+        b = self.stats.get(kind, {})
+        return sorted(b.items(), key=lambda x: -x[1])[:n]
+
     def people(self):
         return list(self.subs)
 
@@ -101,6 +135,12 @@ class Store(object):
         if self._config_changed:
             save(CONFIG_PATH, self.config)
             self._config_changed = False
+        if self._requests_changed:
+            save(REQUESTS_PATH, self.requests)
+            self._requests_changed = False
+        if self._stats_changed:
+            save(STATS_PATH, self.stats)
+            self._stats_changed = False
         if self._archive_changed:
             save(ARCHIVE_PATH, self.archive_list)
             self._archive_changed = False
@@ -155,7 +195,7 @@ def git_commit():
     if os.environ.get("GIT_PUSH", "") != "1":
         return
     cmds = [
-        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json", "bot/config.json", "bot/archive.json"],
+        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json", "bot/config.json", "bot/archive.json", "bot/requests.json", "bot/stats.json"],
         ["git", "commit", "-m", "bot: update state"],
         ["git", "pull", "--rebase", "--autostash", "origin", "main"],
         ["git", "push"],

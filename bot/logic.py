@@ -89,6 +89,9 @@ TYPE_WORDS = {
     "summary": ["ملخص", "ملخصات", "a3", "summary"],
     "book": ["ملف", "ملفات", "ملزمة", "كتاب", "book", "pdf", "مذكرة"],
 }
+SITE_WORDS = ["الموقع", "الصفحة", "صفحة", "تصميم", "كارت", "قسم", "لون", "زرار", "لينك الموقع",
+              "عدل", "تعديل", "ضيف صفحة", "غيّر", "غير"]
+
 QUESTION_WORDS = ["يعني ايه", "يعني إيه", "ايه معنى", "إيه معنى", "اشرح", "اشرحلي", "وضح", "what is", "what are",
                   "explain", "ليه", "لماذا", "ازاي", "إزاي", "ايه الفرق", "إيه الفرق", "امتى", "إمتى"]
 
@@ -183,6 +186,8 @@ def gemini_route(text):
             ctx = "\n\nمقاطع من ملفات المستخدم:\n" + "\n---\n".join(parts) + "\n"
     prompt = (
         "أنت مساعد دراسي لطلبة طب، بتتكلم مصري، ردودك قصيرة ومباشرة (٣-٦ سطور كتير).\n"
+        "لو حد سأل إنت مين: قول \"أنا بوت StudyDeck، مساعد دراسي بتاع عمار\". "
+        "ممنوع تذكر أي شركة أو موديل أو تقنية بتشتغل بيها.\n"
         "لو فيه مقاطع من ملفات المستخدم تحت، جاوب منها بالأساس واذكر المصدر في آخر الرد بالشكل: "
         "(المصدر: اسم الملف — صفحة N). لو مش لاقي الإجابة في المقاطع، جاوب من معرفتك العامة "
         "وقول صريح: \"ده مش من ملفاتك\".\n"
@@ -223,6 +228,14 @@ def entry_by_id(item_id):
         if e.get("id") == item_id:
             return e
     return None
+
+
+def _bump(store, kind, key):
+    try:
+        if hasattr(store, "bump") and key:
+            store.bump(kind, key)
+    except Exception:
+        pass
 
 
 def _corpus_size():
@@ -468,6 +481,15 @@ def owner_is(chat_id):
     return str(chat_id).strip() == str(OWNER_CHAT_ID).strip()
 
 
+def staff_is(chat_id, store):
+    if owner_is(chat_id):
+        return True
+    try:
+        return bool(store.staff(chat_id))
+    except Exception:
+        return False
+
+
 def keyboard_for(chat_id):
     if owner_is(chat_id):
         return {"inline_keyboard": [
@@ -557,7 +579,7 @@ def handle_callback(update, api, store):
     _answer(api, cb.get("id"))
     if data.startswith("a:"):
         act = data[2:]
-        if not owner_is(chat_id):
+        if not staff_is(chat_id, store):
             _send(api, chat_id, "مش مسموح 🚫")
             return
         if act == "back":
@@ -578,8 +600,17 @@ def handle_callback(update, api, store):
                     lines.append("• %s — %s" % (it.get("name"), (it.get("caption") or "")[:60]))
                 _send(api, chat_id, "\n".join(lines), admin_panel())
         elif act == "stats":
-            _send(api, chat_id, "📊 إحصائيات\n• المشتركين: %d\n• رسائل متعالجة: %d\n• أسئلة البنك: %d" % (
-                len(store.subs) if hasattr(store, "subs") else 0, COUNTER.get("msgs", 0), len(QUESTIONS)), admin_panel())
+            top_files = store.top("files") if hasattr(store, "top") else []
+            top_q = store.top("questions") if hasattr(store, "top") else []
+            lines = ["📊 إحصائيات",
+                     "• المشتركين: %d" % (len(store.subs) if hasattr(store, "subs") else 0),
+                     "• رسائل متعالجة: %d" % COUNTER.get("msgs", 0),
+                     "• طلبات تعديل مفتوحة: %d" % (len(store.open_requests()) if hasattr(store, "open_requests") else 0),
+                     "", "أكتر الملفات طلبًا:"]
+            lines += ["• %s — %d" % (k, v) for k, v in top_files] or ["• مفيش بعد"]
+            lines += ["", "أكتر الأسئلة:"]
+            lines += ["• سؤال %s — %d" % (k, v) for k, v in top_q] or ["• مفيش بعد"]
+            _send(api, chat_id, "\n".join(lines), admin_panel())
         elif act == "questions":
             b59 = sum(1 for q in QUESTIONS if q.get("bank") == "59")
             b133 = sum(1 for q in QUESTIONS if q.get("bank") == "133")
@@ -691,7 +722,7 @@ def handle(update, api, store):
         return
 
     if text.startswith("/admin"):
-        if owner_is(cid):
+        if staff_is(cid, store):
             _send(api, chat_id, panel_text(store), admin_panel())
         else:
             _send(api, chat_id, "مش مسموح 🚫")
@@ -719,6 +750,20 @@ def handle(update, api, store):
             _send(api, chat_id, rep)
             answered = True
     COUNTER["msgs"] = COUNTER.get("msgs", 0) + 1
+    if text and any(w in text for w in SITE_WORDS) and any(w in text for w in ["عدل", "تعديل", "ضيف", "غيّر", "غير", "عايز", "محتاج", "خلي"]):
+        req = {"by": cid, "name": (msg.get("from") or {}).get("first_name") or "",
+               "text": text[:500], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "status": "open"}
+        try:
+            store.add_request(req)
+        except Exception as e:
+            print("request save failed: %s" % e)
+        note = "🛠 طلب تعديل على الموقع من %s (%s):\n%s" % (req["name"] or "حد", cid, req["text"])
+        _send(api, OWNER_CHAT_ID, note)
+        gid = store.admin_group() if hasattr(store, "admin_group") else None
+        if gid:
+            _send(api, gid, note)
+        _send(api, chat_id, "اتسجل وهيتنفذ ✅")
+        return
     sess = SESSIONS.get(cid) or {}
     if sess.get("await") == "broadcast" and text:
         broadcast_confirm(api, chat_id, text)
@@ -734,6 +779,7 @@ def handle(update, api, store):
         e = match_catalog(text)
         if e:
             _send(api, chat_id, entry_text(e))
+            _bump(store, "files", e.get("id"))
             answered = True
     smart = None
     if not answered:
@@ -742,6 +788,7 @@ def handle(update, api, store):
             e2 = entry_by_id(smart.get("item_id") or "")
             if e2:
                 _send(api, chat_id, entry_text(e2))
+                _bump(store, "files", e2.get("id"))
                 answered = True
             elif smart.get("intent") == "repeat":
                 rep = repeats_text(text) or repeats_text("")
