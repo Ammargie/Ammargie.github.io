@@ -89,6 +89,10 @@ TYPE_WORDS = {
     "summary": ["ملخص", "ملخصات", "a3", "summary"],
     "book": ["ملف", "ملفات", "ملزمة", "كتاب", "book", "pdf", "مذكرة"],
 }
+FILE_REQUEST_WORDS = ["ابعتلي", "بعتلي", "ابعتلى", "هات", "نزل", "نزّل", "حمل", "حمّل", "send me",
+                      "عايز ملف", "عايز الملف", "عايز الملزمة", "عايز الكويز", "عايز الملخص",
+                      "فين الملف", "فين الكويز", "فين الملزمة", "لينك", "رابط", "pdf"]
+
 SITE_WORDS = ["الموقع", "الصفحة", "صفحة", "تصميم", "كارت", "قسم", "لون", "زرار", "لينك الموقع",
               "عدل", "تعديل", "ضيف صفحة", "غيّر", "غير"]
 
@@ -188,6 +192,8 @@ def gemini_route(text):
         "أنت مساعد دراسي لطلبة طب، بتتكلم مصري، ردودك قصيرة ومباشرة (٣-٦ سطور كتير).\n"
         "لو حد سأل إنت مين: قول \"أنا بوت StudyDeck، مساعد دراسي بتاع عمار\". "
         "ممنوع تذكر أي شركة أو موديل أو تقنية بتشتغل بيها.\n"
+        "لو السؤال عن محتوى: جاوب الإجابة نفسها كلام واشرحها في سطرين، وبعدها بس اذكر المرجع: "
+        "\"وموجود في ملف المايكرو صفحة X\". ممنوع ترد بمجرد \"هتلاقيه في صفحة كذا\" من غير إجابة.\n"
         "لو فيه مقاطع من ملفات المستخدم تحت، جاوب منها بالأساس واذكر المصدر في آخر الرد بالشكل: "
         "(المصدر: اسم الملف — صفحة N). لو مش لاقي الإجابة في المقاطع، جاوب من معرفتك العامة "
         "وقول صريح: \"ده مش من ملفاتك\".\n"
@@ -775,7 +781,9 @@ def handle(update, api, store):
         return
 
     question = any(w in text.lower() for w in QUESTION_WORDS)
-    if not answered and not question:
+    tl = text.lower()
+    explicit_file = any(w in tl for w in FILE_REQUEST_WORDS) or (len(text.split()) <= 4 and detect(text)[1] is not None)
+    if not answered and explicit_file and not question:
         e = match_catalog(text)
         if e:
             _send(api, chat_id, entry_text(e))
@@ -785,7 +793,7 @@ def handle(update, api, store):
     if not answered:
         smart = gemini_route(text)
         if smart:
-            e2 = entry_by_id(smart.get("item_id") or "")
+            e2 = entry_by_id(smart.get("item_id") or "") if smart.get("intent") == "file" else None
             if e2:
                 _send(api, chat_id, entry_text(e2))
                 _bump(store, "files", e2.get("id"))

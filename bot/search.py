@@ -75,23 +75,24 @@ def search(query, k=4):
                 continue
             idf = math.log(1 + (N - df.get(w, 0) + 0.5) / (df.get(w, 0) + 0.5))
             s += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * d["len"] / avg))
+        if d["src"].startswith("micro-309"):
+            s *= 0.4          # الملف المجمّع نصه ضعيف — الأولوية للأصول
         if s > 0:
             scored.append((s, d))
     scored.sort(key=lambda x: -x[0])
-    picked, per_src = [], {}
+    picked, per_src, banks = [], {}, 0
     for sc, d in scored:
         if len(picked) >= k:
             break
+        is_bank = d["src"].startswith("bank")
+        if is_bank and banks >= 1:      # سؤال واحد بس من بنوك الأسئلة
+            continue
         if per_src.get(d["src"], 0) >= 2:
             continue
         per_src[d["src"]] = per_src.get(d["src"], 0) + 1
+        if is_bank:
+            banks += 1
         picked.append((sc, d))
-    # لازم يبقى فيه مقطع من الكتاب نفسه لو موجود
-    if not any(d["src"].startswith("micro") for _, d in picked):
-        for sc, d in scored:
-            if d["src"].startswith("micro"):
-                picked = picked[:max(0, k - 1)] + [(sc, d)]
-                break
     return [{"src": d["src"], "page": d["page"], "text": d["text"][:1200], "score": round(sc, 2)}
             for sc, d in picked[:k]]
 
