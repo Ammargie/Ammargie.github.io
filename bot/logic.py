@@ -235,7 +235,7 @@ def subjects_keyboard():
 
 
 def ask_more():
-    return "ممكن توضحلي أكتر؟ 🙂\nعايز ملف، كويز، ولا ملخصات؟ ومسؤول عن أي مادة؟"
+    return "مش فاهم قصدك بالظبط — تحب أشرحلك، ولا أجبلك الملف نفسه؟"
 
 
 def wants_repeats(text):
@@ -288,6 +288,66 @@ def entry_text(e):
 
 def _btn(text, data):
     return {"text": text, "callback_data": data}
+
+
+VOICE_MODEL = "gemini-2.5-flash"
+
+
+def _download_tg_file(token, file_id):
+    url = "https://api.telegram.org/bot%s/getFile" % token
+    try:
+        req = urllib.request.Request(url, data=("file_id=" + file_id).encode())
+        with urllib.request.urlopen(req, timeout=15) as r:
+            info = json.loads(r.read().decode("utf-8"))
+        path = (info.get("result") or {}).get("file_path")
+        if not path:
+            return None, 0
+        with urllib.request.urlopen("https://api.telegram.org/file/bot%s/%s" % (token, path), timeout=25) as r:
+            data = r.read(21 * 1024 * 1024)
+        return data, len(data)
+    except Exception as e:
+        print("voice download failed: %s" % e)
+        return None, 0
+
+
+def handle_voice(api, chat_id, msg):
+    token = os.environ.get("BOT_TOKEN", "").strip()
+    if not token or not GEMINI_KEY:
+        _send(api, chat_id, "الصوت مش واضح، ابعته كتابة 🙏")
+        return
+    v = msg.get("voice") or msg.get("audio") or {}
+    file_id = v.get("file_id")
+    if not file_id:
+        _send(api, chat_id, "الصوت مش واضح، ابعته كتابة 🙏")
+        return
+    data, size = _download_tg_file(token, file_id)
+    if not data:
+        _send(api, chat_id, "الصوت مش واضح، ابعته كتابة 🙏")
+        return
+    if size > 20 * 1024 * 1024:
+        _send(api, chat_id, "الصوت طويل أوي — ابعته أقصر أو كتابة.")
+        return
+    import base64 as _b64
+    mime = v.get("mime_type") or "audio/ogg"
+    body = json.dumps({
+        "contents": [{"parts": [
+            {"text": "افهم الكلام اللي في الرسالة الصوتية ورد على طلب المستخدم بالمصري، قصير ومباشر. "
+                     "لو الكلام مش واضح قول إنك مش سامع كويس وتطلب منه يكتب. "
+                     "لو سأل عن ملفات البوت، قول إنه يكتب طلبه نص عشان تتبعتله الملف."},
+            {"inline_data": {"mime_type": mime, "data": _b64.b64encode(data).decode()}},
+        ]}],
+        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 400},
+    }).encode("utf-8")
+    req = urllib.request.Request(GEMINI_URL % VOICE_MODEL, data=body,
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            out = json.loads(r.read().decode("utf-8"))
+        text = out["candidates"][0]["content"]["parts"][0]["text"].strip()
+        _send(api, chat_id, text[:3800])
+    except Exception as e:
+        print("voice gemini failed: %s" % e)
+        _send(api, chat_id, "الصوت مش واضح، ابعته كتابة 🙏")
 
 
 def random_button():
@@ -460,6 +520,10 @@ def handle(update, api, store):
     cid = str(chat_id)
     text = (msg.get("text") or "").strip()
     source = None
+    if msg.get("voice") or msg.get("audio"):
+        handle_voice(api, chat_id, msg)
+        return
+
     if text.startswith("/start"):
         parts = text.split(None, 1)
         if len(parts) > 1 and parts[1].strip():
