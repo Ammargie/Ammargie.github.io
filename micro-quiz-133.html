@@ -366,7 +366,7 @@ function showResult(){
   var rw = document.getElementById('redowrong');
   if (rw) rw.addEventListener('click', function(){
     var ids = [];
-    for (var i2 = 0; i2 < N; i2++) if (picked[i2] !== Q[i2].a) ids.push(i2);
+    for (var i2 = 0; i2 < N; i2++){ var _p2 = picked[i2]; if (_p2 === null || _p2 === undefined) continue; if (skipped[i2]) continue; if (_p2 !== Q[i2].a) ids.push(i2); }
     try { localStorage.setItem(REDO_KEY, JSON.stringify(ids)); } catch(e){}
     location.href = location.pathname + '?redo=1';
   });
