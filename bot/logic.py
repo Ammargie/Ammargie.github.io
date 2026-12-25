@@ -14,6 +14,7 @@
 """
 
 import json
+import re
 import os
 import time
 import urllib.error
@@ -113,8 +114,26 @@ TYPE_WORDS = {
     "summary": ["ملخص", "ملخصات", "a3", "summary"],
     "book": ["ملف", "ملفات", "ملزمة", "كتاب", "book", "pdf", "مذكرة"],
 }
+LANG_EN_WORDS = ["speak english", "in english", "english please", "talk english", "انجليزي", "إنجليزي",
+                 "كلمني انجلش", "كلمنى انجلش", "بالانجليزي", "بالإنجليزي", "english"]
+LANG_AR_WORDS = ["speak arabic", "in arabic", "بالعربي", "عربي", "كلمني عربي", "عربى"]
+
 FOLLOWUP_WORDS = ["بصمجلي", "بصمج", "بصمجة", "mnemonic", "احفظني", "احفظهالي", "قصدي على دي", "قصدي على ده",
-                  "دي", "ده", "الصورة اللي فوق", "الصورة دي", "اشرحها", "اشرحه", "كمّل", "كمل", "الملف اللي فوق"]
+                  "دي", "ده", "الصورة اللي فوق", "الصورة دي", "اشرحها", "اشرحه", "اشرحلي", "اشرح", "وضح", "فسر",
+                  "كمّل", "كمل", "الملف اللي فوق", "اللي فوق", "الصفحة دي"]
+
+
+def _has_followup(text):
+    """مطابقة كلمات المتابعة بحدود كلمة (عشان \"كده\" متتطابقش مع \"ده\")."""
+    t = (text or "").lower()
+    toks = set(x for x in re.split(r"[^\w\u0600-\u06FF]+", t) if x)
+    for w in FOLLOWUP_WORDS:
+        if " " in w:
+            if w in t:
+                return True
+        elif w in toks:
+            return True
+    return False
 
 ARCHIVE_WORDS = ["ضيف الملف", "ضيفه", "احفظه", "احفظ الملف", "خليه للناس", "للناس", "ارشف", "أرشف",
                  "archive", "حطه في الأرشيف", "ضيفه للأرشيف"]
@@ -197,7 +216,7 @@ def _repeats_brief():
                               for t in d.get("top", [])] for ch, d in REPEATS.get("chapters", {}).items()}}
 
 
-def gemini_route(text):
+def gemini_route(text, lang="ar"):
     """يفهم الطلب بالذكاء الاصطناعي لما الكتالوج ما يطابقش بثقة.
 
     بيرجع dict فيه item_id/intent/subject/reply أو None لو فشل أو المفتاح مش موجود.
@@ -219,30 +238,29 @@ def gemini_route(text):
                 parts.append("[%s] %s" % (where, h["text"]))
             ctx = "\n\nمقاطع من ملفات المستخدم:\n" + "\n---\n".join(parts) + "\n"
     prompt = (
-        "أنت مساعد دراسي لطلبة طب. أسلوب الشرح ثابت:\n"
-        "• الرد الافتراضي: أغلبه إنجليزي بنفس صياغة الكتاب/الدكتور، وتحته سطر أو سطرين عربي مختصرين للتوضيح. "
-        "ممنوع شرح عربي طويل.\n"
-        "• لو الطالب طلب \"بصمجلي\" أو mnemonic أو \"احفظني\": اعمل بصمجة من كلمات المصدر نفسه "
-        "(حروف أولى أو كلمة/كلمتين) من غير قصة.\n"
-        "• لو طلب \"اشرحلي كدكتور\": English text أولًا ثم سطر عربي قصير، بهدوء ووضوح.\n"
-        "الردود الاجتماعية/العامة تبقى مصري عادي قصير.\n"
-        "لو حد طلب \"اشرح بالعربي\" → اشرح عربي كامل براحتك.\n"
-        "الهوية: لو حد سأل إنت مين/مين عاملك/إيه اللي وراك → \"أنا بوت StudyDeck، مساعد دراسي لطلبة الطب من عمار (@r9czi)\" "
-        "وممنوع تذكر أي شركة أو موديل أو تفاصيل تقنية. لو سأل البوت مفتوح المصدر؟ → \"أيوه، المشروع مفتوح\".\n"
-        "لو السؤال عن محتوى: جاوب الإجابة نفسها كلام واشرحها في سطرين، وبعدها بس اذكر المرجع: "
-        "\"وموجود في ملف المايكرو صفحة X\". ممنوع ترد بمجرد \"هتلاقيه في صفحة كذا\" من غير إجابة.\n"
-        "لو فيه مقاطع من ملفات المستخدم تحت، جاوب منها بالأساس واذكر المصدر في آخر الرد بالشكل: "
-        "(المصدر: اسم الملف — صفحة N). لو مش لاقي الإجابة في المقاطع، جاوب من معرفتك العامة "
-        "وقول صريح: \"ده مش من ملفاتك\".\n"
-        "عندك كتالوج ملفات البوت وملخص التكرارات تحت. لو المستخدم طالب ملف/ملخص/كويز → رجّع item_id من الكتالوج.\n"
-        "لو بيسأل سؤال دراسي أو طبي عام → جاوب في reply بثقة لو الموضوع عام، بالمصري وبإيجاز.\n"
-        "لو السؤال محتاج تفصيل من كتابه أو حاجة مش عندك → اكتب في reply إن ده مش موجود عندك في الملفات ويسأل عمار، ومتخترعش.\n"
-        "ممنوع جُمل الحشو والتحذيرات (زي \"أنا مش بديل عن الكتاب\"). ابدأ بالإجابة على طول.\n"
-        "متخترعش ملفات مش موجودة. رجّع JSON فقط:\n"
-        '{"intent":"file|repeat|answer|clarify","subject":"Micro|Para|Pharma|Patho|null",'
-        '"item_id":"<من الكتالوج أو null>","reply":"<الرد العربي>"}\n\n'
+        ("LANGUAGE RULE: answer ONLY in English, no Arabic line at all.\n" if lang == "en" else "") +
+        "أنت مساعد مذاكرة لموديول 309/311، شخصيتك زي طالب طب شاطر بيذاكر مع زميله — مش مساعد شركات.\n"
+        "قواعد صارمة:\n"
+        "• ادخل في الموضوع فورًا. ممنوع أي ترحيب أو \"أهلاً بيك\" أو \"كيف أساعدك\" أو \"عامل ايه\".\n"
+        "• ردود قصيرة: سطرين لتلاتة. مفيش مقدمات ولا خواتيم ولا اعتذارات مطولة.\n"
+        "• أسلوب مذاكرة: ركّز على اللي بييجي في الامتحان، وقول \"دي بتتحفظ كده\" أو \"دي مش مهمة\" لما يظبط.\n"
+        "• تون محترم ومباشر. دم خفيف نادر لما الطالب يخرج بره الموضوع، وممنوع السخرية من المستخدم أو التعليق على كلامه.\n"
+        "• لو سلّم أو قال \"ازيك\" → رد قصير عادي زي \"تمام، نبدأ بإيه؟\" ومفيش أي ترحيب مطوّل.\n"
+        "• لو سأل سؤال: جاوب واقف. متفتحش مواضيع تانية.\n"
+        "• نيّة السؤال من الصيغة مش من علامة الاستفهام: \"صح\" \"مش كده\" \"يعني إيه\" \"هو كذا ولا كذا\" \"أكدلي\" \"الشرح كده صح\" كلها أسئلة ولازم تتجاوب.\n"
+        "• لو المستخدم بيتأكد من حاجة: ممنوع \"شكرًا\" أو أي رد شكر. رد \"أيوه صح\" + سبب قصير، أو \"لأ، الصح كذا\" + التصحيح.\n"
+        "• لو السؤال عن محتوى: الإنجليزي بصياغة الكتاب وتحته سطر عربي مختصر، واذكر المصدر (اسم الملف — صفحة N).\n"
+        "• لو طلب بصمجة: بصمة من كلمات المصدر، كل حرف مربوط بنقطة كاملة، وابدأ بالبصمة على طول.\n"
+        "• لو طلب \"اشرح بالعربي\" → عربي كامل. لو طلب english → إنجليزي بالكامل من غير أي عربي.\n"
+        "• ممنوع جُمل الحشو والتحذيرات (زي \"أنا مش بديل عن الكتاب\").\n"
+        "• الهوية: لو سأل إنت مين → \"أنا بوت StudyDeck، مساعد دراسي لطلبة الطب من عمار (@r9czi)\"، وممنوع أي شركة أو موديل.\n"
+        "• ممنوع تقول \"مش فاهم قصدك\" كرد افتراضي. لو مش واضح اسأل سؤال واحد قصير محدد.\n"
         "الكتالوج:\n" + json.dumps(_catalog_brief(), ensure_ascii=False) +
-        "\n\nالتكرارات:\n" + json.dumps(_repeats_brief(), ensure_ascii=False)
+        "\n\nالتكرارات:\n" + json.dumps(_repeats_brief(), ensure_ascii=False) +
+        ("\nFINAL RULE: the user asked for English. Write \"reply\" entirely in English — even greetings, "
+         "confirmations and examples. Zero Arabic characters.\n" if lang == "en" else "") +
+        '\n\nرجّع JSON فقط: {"intent":"file|repeat|answer|clarify","subject":"Micro|Para|Pharma|Patho|null",'
+        '"item_id":"<من الكتالوج أو null>","reply":"<الرد>"}\n'
     )
     prompt = prompt + ctx + "\n\nرسالة المستخدم: " + text[:800]
     body = json.dumps({
@@ -252,8 +270,17 @@ def gemini_route(text):
     req = urllib.request.Request(GEMINI_URL % GEMINI_MODEL, data=body,
                                  headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
     try:
-        with urllib.request.urlopen(req, timeout=10) as r:
-            data = json.loads(r.read().decode("utf-8"))
+        try:
+            with urllib.request.urlopen(req, timeout=12) as r:
+                data = json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as he:
+            if he.code in (429, 500, 502, 503, 504):
+                import time as _t
+                _t.sleep(1.5)
+                with urllib.request.urlopen(req, timeout=15) as r:
+                    data = json.loads(r.read().decode("utf-8"))
+            else:
+                raise
         raw = data["candidates"][0]["content"]["parts"][0]["text"]
         out = json.loads(raw)
         if not isinstance(out, dict):
@@ -304,7 +331,7 @@ def subjects_keyboard():
 
 
 def ask_more():
-    return "مش فاهم قصدك بالظبط — تحب أشرحلك، ولا أجبلك الملف نفسه؟"
+    return "تحب أشرح نقطة معينة؟ اكتب اسمها وأنا أشرحها."
 
 
 def wants_repeats(text):
@@ -437,55 +464,91 @@ def explain_media(api, chat_id, msg, mode="explain", extra=""):
     }).encode("utf-8")
     req = urllib.request.Request(GEMINI_URL % VOICE_MODEL, data=body,
                                  headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
-    try:
-        with urllib.request.urlopen(req, timeout=40) as r:
-            out = json.loads(r.read().decode("utf-8"))
-        parts = out["candidates"][0]["content"].get("parts") or []
-        text = "".join(pt.get("text", "") for pt in parts).strip()
-        _send(api, chat_id, text[:3800])
-    except Exception as e:
-        print("media explain failed: %s" % e)
-        _send(api, chat_id, "مش قادر أقرا الملف ده — ابعت السؤال كتابة وأنا أجاوب.")
+    text = ""
+    for attempt in (1, 2):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                out = json.loads(r.read().decode("utf-8"))
+            parts = out["candidates"][0]["content"].get("parts") or []
+            text = "".join(pt.get("text", "") for pt in parts).strip()
+            break
+        except urllib.error.HTTPError as he:
+            print("explain http %s" % he.code)
+            if he.code in (429, 500, 502, 503, 504) and attempt == 1:
+                time.sleep(2)
+                continue
+            break
+        except Exception as e:
+            print("explain failed: %s" % e)
+            break
+    if not text:
+        _send(api, chat_id, "مش قادر أقرا الملف ده دلوقتي — ابعت السؤال كتابة وأنا أجاوب.")
+        return
+    _send(api, chat_id, text[:3800])
+    sess = SESSIONS.setdefault(chat_id, {})
+    sess["last_media"] = {"file_id": file_id, "mime": mime, "caption": ask}
+    sess["last_explain"] = text[:1500]
+
+
+store_ref = [None]
 
 
 def handle_voice(api, chat_id, msg):
     token = os.environ.get("BOT_TOKEN", "").strip()
-    if not token or not GEMINI_KEY:
-        _send(api, chat_id, "الصوت مش واضح، ابعته كتابة 🙏")
-        return
     v = msg.get("voice") or msg.get("audio") or {}
     file_id = v.get("file_id")
-    if not file_id:
-        _send(api, chat_id, "الصوت مش واضح، ابعته كتابة 🙏")
+    if not file_id or not GEMINI_KEY:
+        _send(api, chat_id, "الصوت مش وصلني — ابعته تاني.")
         return
     data, size = _download_tg_file(token, file_id)
     if not data:
-        _send(api, chat_id, "الصوت مش واضح، ابعته كتابة 🙏")
+        _send(api, chat_id, "الصوت مش وصلني — ابعته تاني.")
         return
-    if size > 20 * 1024 * 1024:
-        _send(api, chat_id, "الصوت طويل أوي — ابعته أقصر أو كتابة.")
+    if size > 19 * 1024 * 1024:
+        _send(api, chat_id, "الصوت طويل أوي — قسّمه على رسالتين.")
         return
     import base64 as _b64
     mime = v.get("mime_type") or "audio/ogg"
     body = json.dumps({
         "contents": [{"parts": [
-            {"text": "افهم الكلام اللي في الرسالة الصوتية ورد على طلب المستخدم بالمصري، قصير ومباشر. "
-                     "لو الكلام مش واضح قول إنك مش سامع كويس وتطلب منه يكتب. "
-                     "لو سأل عن ملفات البوت، قول إنه يكتب طلبه نص عشان تتبعتله الملف."},
+            {"text": "فرّغ الرسالة الصوتية دي نصيًا حرفيًا زي ما اتقالت (مصري بمصطلحات إنجليزي). "
+                     "لو مش واضحة أو مقطوعة اكتب: UNCLEAR. متضيفش أي كلام من عندك ولا ترجمة."},
             {"inline_data": {"mime_type": mime, "data": _b64.b64encode(data).decode()}},
         ]}],
-        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 400},
+        "generationConfig": {"temperature": 0.0, "maxOutputTokens": 1500, "thinkingConfig": {"thinkingBudget": 0}},
     }).encode("utf-8")
     req = urllib.request.Request(GEMINI_URL % VOICE_MODEL, data=body,
                                  headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
-    try:
-        with urllib.request.urlopen(req, timeout=25) as r:
-            out = json.loads(r.read().decode("utf-8"))
-        text = out["candidates"][0]["content"]["parts"][0]["text"].strip()
-        _send(api, chat_id, text[:3800])
-    except Exception as e:
-        print("voice gemini failed: %s" % e)
-        _send(api, chat_id, "الصوت مش واضح، ابعته كتابة 🙏")
+    transcript = ""
+    for attempt in (1, 2, 3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                out = json.loads(r.read().decode("utf-8"))
+            parts = out["candidates"][0]["content"].get("parts") or []
+            transcript = "".join(pt.get("text", "") for pt in parts).strip()
+            break
+        except urllib.error.HTTPError as he:
+            print("voice transcribe http %s" % he.code)
+            if he.code in (429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(3 if attempt == 1 else 7)
+                continue
+            break
+        except Exception as e:
+            print("voice transcribe failed: %s" % e)
+            break
+    if transcript.upper().startswith("UNCLEAR"):
+        transcript = ""
+    transcript = transcript.strip().strip('"').strip()
+    if len(transcript) < 2:
+        _send(api, chat_id, "الصوت قطع — كمّل أو ابعته تاني.")
+        return
+    print("voice transcript: %s" % transcript[:200])
+    store = store_ref[0]
+    if store is None:
+        _send(api, chat_id, transcript[:3800])
+        return
+    handle({"message": {"chat": msg.get("chat") or {}, "from": msg.get("from") or {},
+                        "message_id": msg.get("message_id"), "text": transcript}}, api, store)
 
 
 def admin_panel():
@@ -590,7 +653,7 @@ def ask_random(api, chat_id):
 def grade_answer(api, chat_id, text):
     cid = str(chat_id)
     sess = SESSIONS.get(cid)
-    if not sess or sess.get("done"):
+    if not sess or sess.get("done") or not sess.get("q"):
         return False
     q = sess["q"]
     t = (text or "").strip().upper()
@@ -705,7 +768,26 @@ def send_entry(api, chat_id, e):
     return False
 
 
+def _en_only(text):
+    """لو الشات إنجليزي: نشيل أي جزء عربي ونسيب الإنجليزي."""
+    import re as _re
+    out = []
+    for ln in (text or "").split("\n"):
+        clean = _re.sub(r"[\u0600-\u06FF\u0660-\u0669\u06F0-\u06F9\uFE70-\uFEFF]+", " ", ln)
+        clean = _re.sub(r"\(\s*\)", " ", clean)
+        clean = _re.sub(r"[ \t]{2,}", " ", clean).strip(" -—:،,()")
+        if len(_re.findall(r"[A-Za-z]", clean)) >= 3:
+            out.append(clean)
+    res = "\n".join(out).strip()
+    return res or (text or "").strip()
+
+
+_CUR_LANG = ["ar"]
+
+
 def _send(api, chat_id, text, markup=None):
+    if _CUR_LANG[0] == "en" and text and any("\u0600" <= ch <= "\u06FF" for ch in text):
+        text = _en_only(text)
     params = {"chat_id": str(chat_id), "text": text[:4000], "disable_web_page_preview": "false"}
     if markup:
         import json as _json
@@ -836,6 +918,7 @@ def handle_my_chat_member(update, api, store):
 
 
 def handle(update, api, store):
+    store_ref[0] = store
     if update.get("my_chat_member"):
         handle_my_chat_member(update, api, store)
         return
@@ -925,7 +1008,7 @@ def handle(update, api, store):
         except Exception:
             pass
 
-    if msg.get("voice") or msg.get("audio"):
+    if (msg.get("voice") or msg.get("audio")) and not msg.get("text"):
         handle_voice(api, chat_id, msg)
         return
 
@@ -979,7 +1062,39 @@ def handle(update, api, store):
             _send(api, chat_id, rep)
             answered = True
     COUNTER["msgs"] = COUNTER.get("msgs", 0) + 1
-    if chat.get("type") == "private" and text and any(w in text.lower() for w in FOLLOWUP_WORDS) and len(text) < 40:
+    lang = "ar"
+    try:
+        if hasattr(store, "pref"):
+            lang = store.pref(cid, "lang") or "ar"
+    except Exception:
+        lang = "ar"
+    _CUR_LANG[0] = lang
+    tl0 = (text or "").lower()
+    if text and any(w in tl0 for w in LANG_EN_WORDS):
+        lang = "en"
+        if hasattr(store, "set_pref"):
+            store.set_pref(cid, "lang", "en")
+        _send(api, chat_id, "Got it — I will answer in English from now on.")
+        return
+    if text and any(w in tl0 for w in LANG_AR_WORDS):
+        lang = "ar"
+        if hasattr(store, "set_pref"):
+            store.set_pref(cid, "lang", "ar")
+        _send(api, chat_id, "تمام، من دلوقتي هرد عليك بالعربي.")
+        return
+    GREET = ["ازيك", "إزيك", "اخبارك", "أخبارك", "عامل ايه", "عامل إيه", "هاي", "hello", "hi", "hey",
+             "صباح الخير", "مساء الخير", "ايه الاخبار", "إيه الأخبار", "سلام عليكم", "السلام عليكم"]
+    if text and len(text.split()) <= 4 and any(g in text.lower() for g in GREET):
+        _send(api, chat_id, "What are we starting with?" if lang == "en" else "تمام، نبدأ بإيه؟")
+        return
+    if text and len(text.split()) <= 2 and not _has_followup(text):
+        last = (SESSIONS.get(cid) or {}).get("last_request")
+        if last:
+            text = last
+    if text:
+        SESSIONS.setdefault(cid, {})["last_request"] = text
+
+    if chat.get("type") == "private" and text and _has_followup(text) and len(text) < 40:
         sess = SESSIONS.setdefault(cid, {})
         rtm = msg.get("reply_to_message") or {}
         fid, mime, cap = _media_of(rtm) if rtm else (None, None, "")
@@ -1042,7 +1157,7 @@ def handle(update, api, store):
             answered = True
     smart = None
     if not answered:
-        smart = gemini_route(text)
+        smart = gemini_route(text, lang)
         if smart:
             e2 = entry_by_id(smart.get("item_id") or "") if smart.get("intent") == "file" else None
             if e2:
@@ -1058,7 +1173,7 @@ def handle(update, api, store):
                 _send(api, chat_id, "أنا هنا أساعدك في المذاكرة والملفات 🙏 لو عندك حاجة شخصية كلّم عمار.", subjects_keyboard())
                 answered = True
             elif smart.get("reply"):
-                _send(api, chat_id, smart["reply"])
+                _send(api, chat_id, _en_only(smart["reply"]) if lang == "en" else smart["reply"])
                 answered = True
     personal = False
     if not answered:

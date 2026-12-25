@@ -26,6 +26,7 @@ ARCHIVE_PATH = os.path.join(HERE, "archive.json")
 ADMINS_PATH = os.path.join(HERE, "admins.json")
 REQUESTS_PATH = os.path.join(HERE, "requests.json")
 STATS_PATH = os.path.join(HERE, "stats.json")
+PREFS_PATH = os.path.join(HERE, "prefs.json")
 
 
 class Store(object):
@@ -52,6 +53,10 @@ class Store(object):
         self.stats = load(STATS_PATH, {"files": {}, "questions": {}})
         if not isinstance(self.stats, dict):
             self.stats = {"files": {}, "questions": {}}
+        self.prefs = load(PREFS_PATH, {})
+        if not isinstance(self.prefs, dict):
+            self.prefs = {}
+        self._prefs_changed = False
         self._requests_changed = False
         self._stats_changed = False
         self.archive_list = load(ARCHIVE_PATH, [])
@@ -102,6 +107,16 @@ class Store(object):
 
     def archive(self):
         return self.archive_list
+
+    def pref(self, cid, key, default=None):
+        return (self.prefs.get(str(cid)) or {}).get(key, default)
+
+    def set_pref(self, cid, key, value):
+        cid = str(cid)
+        rec = self.prefs.setdefault(cid, {})
+        if rec.get(key) != value:
+            rec[key] = value
+            self._prefs_changed = True
 
     def staff(self, cid):
         cid = str(cid)
@@ -164,6 +179,9 @@ class Store(object):
                 self.config["admin_group_id"] = (load(CONFIG_PATH, {}) or {}).get("admin_group_id")
             save(CONFIG_PATH, self.config)
             self._config_changed = False
+        if self._prefs_changed:
+            save(PREFS_PATH, self.prefs)
+            self._prefs_changed = False
         if self._requests_changed:
             save(REQUESTS_PATH, self.requests)
             self._requests_changed = False
@@ -224,7 +242,7 @@ def git_commit():
     if os.environ.get("GIT_PUSH", "") != "1":
         return
     cmds = [
-        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json", "bot/config.json", "bot/archive.json", "bot/requests.json", "bot/stats.json"],
+        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json", "bot/config.json", "bot/archive.json", "bot/requests.json", "bot/stats.json", "bot/prefs.json"],
         ["git", "commit", "-m", "bot: update state"],
         ["git", "pull", "--rebase", "--autostash", "origin", "main"],
         ["git", "push"],
