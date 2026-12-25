@@ -843,7 +843,11 @@ def handle(update, api, store):
             store.add_request(req)
         except Exception as e:
             print("request save failed: %s" % e)
-        note = "🛠 طلب تعديل على الموقع من %s (%s):\n%s" % (req["name"] or "حد", cid, req["text"])
+        f = msg.get("from") or {}
+        uname = ("@" + f["username"]) if f.get("username") else ""
+        who = "%s (%s)" % (uname, req["name"]) if uname else "%s — ID %s" % (req["name"] or "حد", cid)
+        hhmm = time.strftime("%H:%M", time.gmtime(time.time() + 2 * 3600))
+        note = "📥 طلب من %s: %s — الساعة %s" % (who, req["text"], hhmm)
         _send(api, OWNER_CHAT_ID, note)
         gid = store.admin_group() if hasattr(store, "admin_group") else None
         if gid:
