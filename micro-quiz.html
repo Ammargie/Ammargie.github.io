@@ -83,6 +83,7 @@
   .star.on{color:#ff8f00}
   .item.tap{cursor:pointer}
   .item.tap:active{opacity:.85}
+.qtag.skiptag{color:#8a5a00;background:#fff2d6}
 </style>
 </head>
 <body>
@@ -128,6 +129,12 @@ if (_isRedo){
   }
 }
 
+var SEQ = [];
+for (var _sq = 0; _sq < N; _sq++) SEQ.push(_sq);
+var skipped = {};
+function curQi(){ return SEQ[idx]; }
+function curQ(){ return Q[curQi()]; }
+
 var elScore = document.getElementById('scoreNow');
 var elPos   = document.getElementById('qpos');
 var elPct   = document.getElementById('pct');
@@ -147,18 +154,20 @@ function paintScore(){
 
 function renderQuestion(){
   done = false;
-  var q = Q[idx];
+  var q = curQ();
   paintScore();
   var html = '<section class="card">' +
     '<div class="qhead"><span class="qn">سؤال ' + q.n + '</span>' +
       '<button class="star' + (isStarred(q) ? ' on' : '') + '" id="star" title="علّم السؤال">' + (isStarred(q) ? '★' : '☆') + '</button>' +
-      '<span class="qtag">MCQ</span></div>' +
+      '<span class="qtag">MCQ</span>' +
+      (skipped[curQi()] ? '<span class="qtag skiptag">Skipped</span>' : '') + '</div>' +
     '<div class="qtext">' + q.q + '</div><div class="opts" id="opts">';
   for (var i = 0; i < q.opts.length; i++){
     html += '<button class="opt" data-i="' + i + '"><span class="l">' + letter(i) + '</span><span>' + q.opts[i] + '</span></button>';
   }
   html += '</div><div class="expl" id="expl" hidden><div class="exh" id="exh"></div><div class="exb" id="exb"></div></div>' +
           '<button class="next" id="next" hidden></button>' +
+          '<button class="next ghost" id="skip">تخطّي السؤال (Skip)</button>' +
           '<button class="next ghost" id="finish" hidden>خلّصت — شوف النتيجة</button></section>';
   main.innerHTML = html;
 
@@ -172,11 +181,13 @@ function renderQuestion(){
     fin.hidden = ans === 0;
     fin.onclick = showResult;
   }
-  if (picked[idx] !== null && picked[idx] !== undefined) paintAnswered(picked[idx]);
+  var skp = document.getElementById('skip');
+  if (skp) skp.onclick = skipQ;
+  if (picked[curQi()] !== null && picked[curQi()] !== undefined) paintAnswered(picked[curQi()]);
 }
 
 function paintAnswered(i){
-  var q = Q[idx];
+  var q = curQ();
   var btns = document.querySelectorAll('.opt');
   for (var b = 0; b < btns.length; b++){
     var bi = parseInt(btns[b].getAttribute('data-i'), 10);
@@ -202,22 +213,29 @@ function paintAnswered(i){
 function onPick(e){
   var btn = e.currentTarget;
   var i = parseInt(btn.getAttribute('data-i'), 10);
-  if (picked[idx] !== null && picked[idx] !== undefined) return;
-  picked[idx] = i;
-  if (i === Q[idx].a) score++;
+  var _qi = curQi();
+  if (picked[_qi] !== null && picked[_qi] !== undefined) return;
+  picked[_qi] = i;
+  if (i === Q[_qi].a) score++;
   paintAnswered(i);
   paintScore();
   save();
 }
 
 function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify({v:1,N:N,idx:idx,score:score,picked:picked,done:done})); }catch(e){}
+  try{ localStorage.setItem(KEY, JSON.stringify({v:2,N:N,idx:idx,score:score,picked:picked,done:done,seq:SEQ,sk:skipped})); }catch(e){}
 }
 function clearSaved(){ try{ localStorage.removeItem(KEY); }catch(e){} }
 function restore(){
   var s = null;
   try{ s = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){ s = null; }
-  if (!s || s.v !== 1 || s.N !== N || !s.picked || s.picked.length !== N){ clearSaved(); return false; }
+  if (!s || (s.v !== 1 && s.v !== 2) || s.N !== N || !s.picked || s.picked.length !== N){ clearSaved(); return false; }
+  if (s.v === 2 && s.seq && s.seq.length === N){
+    var _ok = {}, _all = true;
+    for (var _k = 0; _k < N; _k++){ var _v = s.seq[_k]; if (typeof _v !== 'number' || _v < 0 || _v >= N || _ok[_v]) { _all = false; break; } _ok[_v] = 1; }
+    if (_all) SEQ = s.seq.slice();
+  }
+  if (s.v === 2 && s.sk && typeof s.sk === 'object'){ skipped = {}; for (var _kk in s.sk){ if (s.sk[_kk]) skipped[_kk] = 1; } }
   var answered = 0;
   for (var i = 0; i < N; i++){ var p = s.picked[i]; if (p !== null && p !== undefined && p !== -1) answered++; }
   if (!answered && !s.done){ clearSaved(); return false; }
@@ -236,6 +254,22 @@ function restore(){
   return true;
 }
 
+function skipQ(){
+  var qi = curQi();
+  if (picked[qi] !== null && picked[qi] !== undefined) return;
+  skipped[qi] = 1;
+  var left = 0;
+  for (var i = 0; i < SEQ.length; i++){ var p = picked[SEQ[i]]; if (p === null || p === undefined) left++; }
+  if (left > 1){
+    SEQ.splice(idx, 1);
+    SEQ.push(qi);
+    if (idx >= SEQ.length) idx = SEQ.length - 1;
+  }
+  save();
+  renderQuestion();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
 function nextQ(){
   if (idx === N - 1){ showResult(); return; }
   idx++;
@@ -252,17 +286,18 @@ function showResult(){
             pct >= 70 ? 'كويس جدًا — راجع الأخطاء وهتوصل.' :
             pct >= 50 ? 'محتاج مراجعة تانية للصفحات اللي غلطت فيها.' :
                         'ابدأ من أول الكتاب ورجع للكويز تاني.';
-  var right = 0, skipped = 0, wrongAns = [];
+  var right = 0, unans = 0, wrongAns = [], skipList = [];
   for (var r = 0; r < N; r++){
     if (picked[r] === Q[r].a) right++;
-    else if (picked[r] === null || picked[r] === undefined) skipped++;
+    else if (picked[r] === null || picked[r] === undefined) unans++;
     else wrongAns.push(r);
+    if (skipped[r]) skipList.push(r);
   }
   var wrong = wrongAns;
   var html = '<section class="big"><div class="lbl">نتيجتك</div>' +
     '<div class="num">' + score + '<small> / ' + N + '</small></div>' +
     '<div class="pc">' + pct + '%</div>' +
-    '<div class="msg">صح ' + right + ' · غلط ' + wrong.length + (skipped ? (' · سيبته ' + skipped) : '') + '</div>' +
+    '<div class="msg">صح ' + right + ' · غلط ' + wrong.length + (skipList.length ? (' · تخطّيت ' + skipList.length) : '') + (unans ? (' · سيبته ' + unans) : '') + '</div>' +
     '<div class="msg">' + msg + '</div></section>';
 
   if (wrong.length){
@@ -279,6 +314,17 @@ function showResult(){
   } else {
     html += '<div class="rev"><h3>مفيش ولا غلطة — كل الإجابات صح</h3></div>';
   }
+  if (skipList.length){
+    html += '<div class="rev"><h3>اللي عملت له Skip (' + skipList.length + ') — دوس على السؤال ترجع له</h3>';
+    for (var sx = 0; sx < skipList.length; sx++){
+      var skq = skipList[sx], sqq = Q[skq];
+      html += '<div class="item tap" data-k="' + skq + '"><div class="iq">' + sqq.n + '. ' + sqq.q + '</div>' +
+        '<div class="ia">الصح: ' + letter(sqq.a) + ' · ' + sqq.opts[sqq.a] + '</div>' +
+        '<div class="iy">تخطّيته</div>' +
+        '<div class="ie">' + sqq.ar + '</div></div>';
+    }
+    html += '</div>';
+  }
   var starred = [];
   for (var sq = 0; sq < N; sq++) if (isStarred(Q[sq])) starred.push(sq);
   if (starred.length){
@@ -292,6 +338,7 @@ function showResult(){
     html += '</div>';
   }
   html += '<div class="row2">' + (wrong.length ? '<button class="next" id="redowrong">عيّد الأخطاء بس (' + wrong.length + ')</button>' : '') +
+          (skipList.length ? '<button class="next" id="redoskip">عيّد الـ Skipped بس (' + skipList.length + ')</button>' : '') +
           (starred.length ? '<button class="next" id="redostar">عيّد المعلّمة بس (' + starred.length + ')</button>' : '') +
           '<button class="next ghost" id="again">أعد من الأول</button>' +
           '<button class="next ghost" id="top">أول الصفحة</button></div>';
@@ -300,7 +347,7 @@ function showResult(){
   for (var t = 0; t < items.length; t++){
     items[t].addEventListener('click', function(ev){
       var kk = parseInt(ev.currentTarget.getAttribute('data-k'), 10);
-      idx = kk; done = false; save(); renderQuestion();
+      var _p = SEQ.indexOf(kk); if (_p >= 0) idx = _p; done = false; save(); renderQuestion();
       window.scrollTo({top:0, behavior:'smooth'});
     });
   }
@@ -309,6 +356,11 @@ function showResult(){
     var ids2 = [];
     for (var i3 = 0; i3 < N; i3++) if (isStarred(Q[i3])) ids2.push(i3);
     try { localStorage.setItem(REDO_KEY, JSON.stringify(ids2)); } catch(e){}
+    location.href = location.pathname + '?redo=1';
+  });
+  var rsk = document.getElementById('redoskip');
+  if (rsk) rsk.addEventListener('click', function(){
+    try { localStorage.setItem(REDO_KEY, JSON.stringify(skipList)); } catch(e){}
     location.href = location.pathname + '?redo=1';
   });
   var rw = document.getElementById('redowrong');
@@ -328,7 +380,8 @@ function restart(){
   clearSaved();
   if (_isRedo){ location.href = location.pathname; return; }
   idx = 0; score = 0; picked = []; done = false;
-  for (var i = 0; i < N; i++) picked[i] = null;
+  SEQ = []; skipped = {};
+  for (var i = 0; i < N; i++){ picked[i] = null; SEQ.push(i); }
   renderQuestion();
   window.scrollTo({top:0, behavior:'smooth'});
 }
