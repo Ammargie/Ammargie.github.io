@@ -515,13 +515,34 @@ def owner_is(chat_id):
     return str(chat_id).strip() == str(OWNER_CHAT_ID).strip()
 
 
-def staff_is(chat_id, store):
-    if owner_is(chat_id):
+STAFF_CACHE = {}
+
+
+def staff_is(chat_id, store, api=None):
+    """المالك دائمًا أدمن. أي حد في جروب الإدارة أدمن. وأي حد في admins.json."""
+    cid = str(chat_id)
+    if owner_is(cid):
+        return True
+    gid = store.admin_group() if hasattr(store, "admin_group") else None
+    if gid and str(gid) == cid:
         return True
     try:
-        return bool(store.staff(chat_id))
+        if store.staff(cid):
+            return True
     except Exception:
-        return False
+        pass
+    if gid and api is not None:
+        if STAFF_CACHE.get(cid) is True:
+            return True
+        try:
+            r = api("getChatMember", {"chat_id": str(gid), "user_id": cid})
+            st = ((r or {}).get("result") or {}).get("status")
+            if st in ("creator", "administrator", "member"):
+                STAFF_CACHE[cid] = True
+                return True
+        except Exception:
+            pass
+    return False
 
 
 def keyboard_for(chat_id):
@@ -613,7 +634,7 @@ def handle_callback(update, api, store):
     _answer(api, cb.get("id"))
     if data.startswith("a:"):
         act = data[2:]
-        if not staff_is(chat_id, store):
+        if not staff_is(chat_id, store, api):
             _send(api, chat_id, "مش مسموح 🚫")
             return
         if act == "back":
@@ -773,7 +794,7 @@ def handle(update, api, store):
         return
 
     if text.startswith("/admin"):
-        if staff_is(cid, store):
+        if staff_is(cid, store, api):
             _send(api, chat_id, panel_text(store), admin_panel())
         else:
             _send(api, chat_id, "مش مسموح 🚫")
