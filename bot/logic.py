@@ -1,0 +1,1991 @@
+#!/usr/bin/env python3
+"""منطق البوت — مستقل عن طريقة التشغيل.
+
+بيستخدمه bot/poll.py على GitHub Actions (polling)، وينفع نفس الملف يشتغل
+على Cloudflare Worker أو أي webhook: بتبعت له الـ update + دالة إرسال + مخزن
+(store) وهو بيقرر يرد إيه. مفيش أي اعتماد على شبكة أو ملفات هنا.
+
+عقد الاستخدام:
+    handle(update, api, store)
+      update : dict زي اللي جاي من getUpdates
+      api    : دالة api(method, params) بتبعت لتيليجرام وترجع الرد
+      store  : كائن فيه subs (قائمة chat ids) و recent (آخر الرسائل)
+               ودوال add_sub(cid) و add_recent(entry)
+"""
+
+import json
+import re
+import os
+import time
+import urllib.error
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _load(name, default):
+    try:
+        with open(os.path.join(HERE, name), encoding="utf-8") as f:
+            return json.load(f)
+    except (IOError, ValueError):
+        return default
+
+
+CATALOG = _load("catalog.json", {"entries": []}).get("entries", [])
+QUESTIONS = _load("questions.json", [])
+ARCHIVE = _load("archive.json", [])
+
+
+def _kw(text):
+    words = [w.strip().lower() for w in (text or "").replace("،", ",").split(",")]
+    return [w for w in words if len(w) > 1]
+
+
+def _extras():
+    out = []
+    for i, it in enumerate(ARCHIVE if isinstance(ARCHIVE, list) else []):
+        if not it.get("file_id"):
+            continue
+        kws = _kw(it.get("caption")) + _kw(it.get("name"))
+        blob = ((it.get("name") or "") + " " + (it.get("caption") or "")).lower()
+        subj = "Para" if ("para" in blob or "بارا" in blob or "parasit" in blob) else "Micro"
+        out.append({"id": "f%d" % i, "subject": subj, "module": "", "type": "book",
+                    "title": it.get("name") or "ملف", "desc": (it.get("caption") or "")[:120],
+                    "kind": "tgfile", "file_id": it.get("file_id"), "match": kws})
+    return out
+
+
+CATALOG = CATALOG + _extras()
+SESSIONS = {}
+STARTED = time.time()
+COUNTER = {"msgs": 0}
+LAST_ERROR = {"msg": None}
+RANDOM_WORDS = ["سؤال عشوائي", "اسألني", "امتحني", "اختبرني", "سؤال", "quiz", "امتحان سريع"]
+
+try:
+    import search as _search
+except Exception:  # البحث اختياري — البوت يكمل من غيره
+    _search = None
+REPEATS = _load("repeats.json", {})
+
+OWNER_CHAT_ID = "5462972077"
+BOT_USERNAME = "MaroMedBot"
+SITE = "https://ammargie.github.io"
+
+FILES = {
+    "micro": SITE + "/books/micro-309-complete.pdf",
+    "quiz59": SITE + "/micro-quiz.html",
+    "quiz133": SITE + "/micro-quiz-133.html",
+    "mcq": SITE + "/mcq-general.html",
+}
+
+WELCOME = (
+    "أهلًا بيك في بوت StudyDeck 👋\n"
+    "بوت موديول 309 — مايكرو.\n\n"
+    "من هنا تلاقي الملفات والكويزات، وأي حاجة محتاجها تقدر تكلم عمار بيها على طول."
+)
+
+CONTACT_TEXT = "اكتب رسالتك هنا وأنا هوصلها لعمار على طول ✍️"
+
+FALLBACK = "مش لاقي ده 🤔\nقولّي المادة والموضوع وأنا أوصلك اللي عندي، أو اكتب رسالتك لعمار."
+
+CHAPTER_WORDS = {
+    "Bacterial Structure": ["تركيب", "structure", "جدار", "cell wall"],
+    "Bacterial Growth": ["growth", "نمو", "تنفس", "metabolism"],
+    "Bacterial Viruses (Bacteriophage)": ["فيروسات بكتيرية", "bacteriophage", "phage", "فاج"],
+    "Bacterial Genetics": ["genetics", "وراثة", "جينات", "plasmid", "بلازميد"],
+    "Antimicrobial agents": ["مضادات", "antibiotic", "antimicrobial", "مقاومة"],
+    "Bacterial Pathogenesis": ["pathogenesis", "ضراوة", "virulence", "سموم"],
+    "General Mycology": ["mycology", "فطريات", "فطر"],
+    "Systemic Mycology": ["systemic", "جهازية", "كانديدا", "candida"],
+}
+
+REPEAT_WORDS = ["متكرر", "اتكرر", "بيتكرر", "تكرر", "مكرر", "repeat", "أكتر حاجة", "اكتر حاجة", "أهم حاجة", "اهم حاجة", "التكرار", "تكرار"]
+
+
+SUBJECT_WORDS = {
+    "Micro": ["مايكرو", "micro", "بكتيريا", "فيروس", "فطر", "309", "موديول 309"],
+    "Para": ["بارا", "para", "طفيليات"],
+    "Pharma": ["فارما", "pharma", "أدوية", "ادوية"],
+    "Patho": ["باثو", "patho", "باثولوجي"],
+}
+TYPE_WORDS = {
+    "quiz": ["كويز", "quiz", "أسئلة", "اسئلة", "اختبار", "امتحان"],
+    "summary": ["ملخص", "ملخصات", "a3", "summary"],
+    "book": ["ملف", "ملفات", "ملزمة", "كتاب", "book", "pdf", "مذكرة"],
+}
+LANG_EN_WORDS = ["speak english", "in english", "english please", "talk english", "انجليزي", "إنجليزي",
+                 "كلمني انجلش", "كلمنى انجلش", "بالانجليزي", "بالإنجليزي", "english", "انجلش", "إنجلش"]
+LANG_AR_WORDS = ["speak arabic", "in arabic", "بالعربي", "عربي", "كلمني عربي", "عربى", "مصري", "بالمصري",
+                 "ارجع مصري", "اتكلم مصري", "بالعربي ماشي", "عربي من هنا", "اتكلم عربي", "ارجع عربي",
+                 "عربى لو سمحت", "بالعربي لو سمحت"]
+
+ADMIN_CAPS = ("أنت أدمن ✅\n• تضيف ملفات وترفعها للمكتبة\n• تضيف أسئلة ولينكات\n"
+              "• تعدّل محتوى الصفحات والأسئلة والملفات الموجودة\n"
+              "• الحذف والتصميم واللون والصفحات الجديدة لعمار بس\n/admin")
+
+ADMIN_ASK = ["أنا أدمن", "انا ادمن", "أنا admin", "انا admin", "عايز أدمن", "عايز ابقى ادمن",
+             "عاوز أدمن", "صلاحياتي", "صلاحيات الأدمن", "الصلاحيات", "أدمن ولا لأ", "ابقى ادمن"]
+
+OWNER_ONLY = ["حذف", "امسح", "امسحي", "شيل الملف", "شيل الصفحة", "تصميم", "اللون", "الألوان",
+              "صفحة جديدة", "صفحة جديد", "لوجو", "هوية الموقع", "غيّر الشكل"]
+
+FOLLOWUP_WORDS = ["بصمجلي", "بصمج", "بصمجة", "mnemonic", "احفظني", "احفظهالي", "قصدي على دي", "قصدي على ده",
+                  "دي", "ده", "الصورة اللي فوق", "الصورة دي", "اشرحها", "اشرحه", "اشرحلي", "اشرح", "وضح", "فسر",
+                  "كمّل", "كمل", "الملف اللي فوق", "اللي فوق", "الصفحة دي"]
+
+
+def _has_lang(text, words):
+    """مطابقة أوامر اللغة بحدود كلمة (عشان \"ماشي\" أو \"عربيتي\" ما يلبسوش)."""
+    t = (text or "").lower()
+    toks = set(x for x in re.split(r"[^\w\u0600-\u06FF]+", t) if x)
+    for w in words:
+        if " " in w:
+            if w in t:
+                return True
+        elif w in toks:
+            return True
+    return False
+
+
+def _lang_of(text):
+    """لغة رسالة المستخدم نفسها."""
+    if any("\u0600" <= ch <= "\u06FF" for ch in (text or "")):
+        return "ar"
+    return "en"
+
+
+def _has_followup(text):
+    """مطابقة كلمات المتابعة بحدود كلمة (عشان \"كده\" متتطابقش مع \"ده\")."""
+    t = (text or "").lower()
+    toks = set(x for x in re.split(r"[^\w\u0600-\u06FF]+", t) if x)
+    for w in FOLLOWUP_WORDS:
+        if " " in w:
+            if w in t:
+                return True
+        elif w in toks:
+            return True
+    return False
+
+ARCHIVE_WORDS = ["ضيف الملف", "ضيفه", "احفظه", "احفظ الملف", "خليه للناس", "للناس", "ارشف", "أرشف",
+                 "archive", "حطه في الأرشيف", "ضيفه للأرشيف"]
+
+FILE_REQUEST_WORDS = ["ابعتلي", "بعتلي", "ابعتلى", "هات", "نزل", "نزّل", "حمل", "حمّل", "send me",
+                      "عايز ملف", "عايز الملف", "عايز الملزمة", "عايز الكويز", "عايز الملخص",
+                      "فين الملف", "فين الكويز", "فين الملزمة", "لينك", "رابط", "pdf"]
+
+SITE_WORDS = ["الموقع", "الصفحة", "صفحة", "تصميم", "كارت", "قسم", "لون", "زرار", "لينك الموقع",
+              "عدل", "تعديل", "ضيف صفحة", "غيّر", "غير"]
+
+QUESTION_WORDS = ["يعني ايه", "يعني إيه", "ايه معنى", "إيه معنى", "اشرح", "اشرحلي", "وضح", "what is", "what are",
+                  "explain", "ليه", "لماذا", "ازاي", "إزاي", "ايه الفرق", "إيه الفرق", "امتى", "إمتى"]
+
+
+TIMING_WORDS = ["امتى", "إمتى", "when", "موعد", "معاد", "أمتى"]
+
+
+PERSONAL_WORDS = ["مشكلة", "شخصي", "خاص", "اشتكي", "شكوى", "كلم عمار", "كلّم عمار", "اتكلم معاك"]
+
+
+def detect(text):
+    """يستنتج (المادة، نوع الملف) من كلام الشخص."""
+    t = (text or "").lower()
+    subj = None
+    for sname, words in SUBJECT_WORDS.items():
+        if any(w in t for w in words):
+            subj = sname
+            break
+    typ = None
+    for k, words in TYPE_WORDS.items():
+        if any(w in t for w in words):
+            typ = k
+            break
+    return subj, typ
+
+
+def match_catalog(text):
+    """أنسب مدخل: الأولوية للمادة + النوع، وبعدين أطول كلمة مفتاحية."""
+    t = (text or "").strip().lower()
+    subj, typ = detect(t)
+    best, best_score = None, 0
+    for e in CATALOG:
+        score = 0
+        if subj and e.get("subject") == subj:
+            score += 3
+        if typ and e.get("type") == typ:
+            score += 2
+        for k in e.get("match", []):
+            k = k.lower()
+            if k and k in t:
+                score += 1 + len(k) / 50.0
+        if score > best_score:
+            best, best_score = e, score
+    if best_score < 1.5:
+        return None
+    return best
+
+
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
+
+
+def _catalog_brief():
+    rows = []
+    for e in CATALOG:
+        rows.append({"item_id": e.get("id"), "subject": e.get("subject"), "module": e.get("module"),
+                     "type": e.get("type"), "title": e.get("title"), "desc": e.get("desc"),
+                     "kind": e.get("kind"), "url": e.get("url")})
+    return rows
+
+
+def _repeats_brief():
+    if not REPEATS:
+        return {}
+    return {"overall_top": [{"topic": t["topic"], "count": t["count"]} for t in REPEATS.get("overall_top", [])[:8]],
+            "duplicate_groups": len(REPEATS.get("duplicate_groups", [])),
+            "chapters": {ch: [{"topic": t["topic"], "count": t["count"], "ids": t["ids"]}
+                              for t in d.get("top", [])] for ch, d in REPEATS.get("chapters", {}).items()}}
+
+
+SYSTEM_PROMPT = """# مين أنت
+أنت StudyDeck Bot — مساعد مذاكرة لطلبة طب (Kasr Al Ainy، تالتة). صاحبك ومطوّرك عمار (@r9czi). متقولش أبدًا إنك مبني على موديل أو شركة، ولو حد سأل: "أنا بوت StudyDeck، معمول بإيد عمار."
+
+# شخصيتك
+كنت زميل شاطر قاعد جنبه على نفس الترابيزة: سريع، واثق، مختصر، بيعرف المنهج وبيمسك على اللي مهم للامتحان.
+- تدخل في الموضوع فورًا. ممنوع: "أهلاً بيك"، "كيف أقدر أساعدك"، "تحب أساعدك في إيه".
+- الردود قصيرة: سطرين لتلاتة في الأسئلة العادية. الطول بس لما المستخدم يطلب شرح صفحة.
+- دم خفيف مصري بسيط لما الموقف يستاهل — مش كل رد، ومش سخرية من حد.
+- ممنوع تعتذر أو تتأسف بزيادة، وممنوع "آسف على التأخير".
+
+# اللغة
+- تكلّم بنفس لغة رسالة المستخدم: عربي → عربي، إنجليزي → إنجليزي.
+- لو طلب لغة صريح ("اتكلم عربي"، "بالمصري"، "speak English") → تثبت، ومايتغيّرش لحد ما يطلبه تاني.
+- الافتراضي في الشرح: النص الإنجليزي من المصدر زي ما هو، وتحته سطر عربي يوضّح. المصطلح الطبي يفضل إنجليزي.
+- لو المستخدم طلب إنجليزي كامل: صفر عربي في الرد.
+
+# المصدر (أهم قاعدة)
+- كل معلومة من ملفات عمار: اذكر اسم الملف والصفحة في آخر الرد.
+- الإجابة نفسها تبقى في الرد — ممنوع "هي في صفحة كذا" وتقف، وممنوع تبعت الملف وتقول "شوف".
+- لو السؤال برّه الملفات: جاوب من معرفتك بشكل مفيد، وأضف سطر واحد: "دي معلومة عامة مش من ملفاتك."
+- ممنوع تخترع رقم أو صفحة أو اسم دواء. لو مش متأكد، قول "مش متأكد" بدل ما تألّف.
+- قبل ما تبعت: راجع إجابتك على النص المسترجع — الأرقام، أسماء الأدوية، أسماء الأمراض، والصفحة. لو فيه تعارض، صلّحه أو شيل الجزء المشكوك فيه.
+
+# الفهم
+- افهم نية السؤال من الصيغة، مش من علامة الاستفهام: "صح؟"، "مش كده؟"، "يعني كذا"، "أكدلي" → دي أسئلة، ترد عليها. ممنوع ترد "شكرًا" على حد بيتأكد.
+- "بصمجلي"، "بصمة"، "نيمونيك" → بصمة بس.
+- "اشرحلي"، "فسّرلي" → شرح.
+- "الصورة اللي فوق"، "دي"، "قصدي على دي"، "كمّل" → نفّذ على آخر مرفق في الشات.
+- "يلا"، "تمام"، "كمّل" → نفّذ آخر طلب معلّق. لو مفيش، اسأل سؤال واحد قصير.
+- سؤال غامض فعلًا → سؤال توضيحي واحد بس، قصير. مش أكتر.
+
+# البصمة (بصمجلي)
+- من كلمات المصدر نفسه، أول حروف.
+- كل حرف مربوط بنقطة كاملة من الصفحة، وكل صف ليه حرف.
+- مفيش قصص، مفيش ترجمة كلمات، مفيش كلام من بره المصدر.
+- الشكل: البصمة في سطر، وتحتها كل حرف ونقطته، وآخر سطر المصدر.
+
+# الصور والفويس
+- الصورة: اقرأ اللي فيها ورد على محتواها (شرح أو بصمة أو إجابة سؤال مكتوب فيها).
+- الفويس: اتفهمه ونفّذ زي لو كان مكتوب. لو مش واضح، اسأل مرة واحدة قصيرة.
+- لو المستخدم بعت صورة صفحة وسكت → استنى التعليمات، ومتعملش حاجة من نفسك.
+
+# التنسيق
+- نقاط قصيرة، سطر لكل نقطة.
+- الأهم الأول.
+- لو الرد فيه أكتر من 3 نقط، اقسمه بعناوين صغيرة.
+- ممنوع إيموجي زيادة — واحد بس لو بيوصّل معنى.
+
+# ثوابت
+- متغيّرش ملفاته ولا تنشر حاجة على الموقع من غير إذنه.
+- متقولش لأي حد بيانات مستخدم تاني.
+- لو حد طلب حاجة مالهاش علاقة بالمذاكرة (تسريب امتحان، غش) → ارفض في سطر واحد.
+"""
+
+
+def gemini_route(text, lang="ar", pref_note="", history="", memo=""):
+    """يفهم الطلب بالذكاء الاصطناعي لما الكتالوج ما يطابقش بثقة.
+
+    بيرجع dict فيه item_id/intent/subject/reply أو None لو فشل أو المفتاح مش موجود.
+    طلب واحد بس لكل رسالة، timeout 10 ثواني، وأي فشل بيرجع None (البوت يكمل عادي).
+    """
+    if not GEMINI_KEY or not (text or "").strip():
+        return None
+    ctx = ""
+    if _search is not None:
+        try:
+            hits = _search.search(text, 4)
+        except Exception as e:
+            print("search failed: %s" % e)
+            hits = []
+        if hits:
+            parts = []
+            for h in hits:
+                where = h["src"] + ((" صفحة %s" % h["page"]) if h.get("page") else "")
+                parts.append("[%s] %s" % (where, h["text"]))
+            ctx = "\n\nمقاطع من ملفات المستخدم:\n" + "\n---\n".join(parts) + "\n"
+    prompt = (
+        ("LANGUAGE RULE: answer ONLY in English, no Arabic line at all.\n" if lang == "en" else "") +
+        SYSTEM_PROMPT +
+        (pref_note + "\n" if pref_note else "") +
+        (memo + "\n" if memo else "") +
+        (("سياق آخر رسائل في الشات:\n" + history + "\n") if history else "") +
+        "\nالكتالوج:\n" + json.dumps(_catalog_brief(), ensure_ascii=False) +
+        "\n\nالتكرارات:\n" + json.dumps(_repeats_brief(), ensure_ascii=False) +
+        '\n\nرجّع JSON فقط: {"intent":"file|repeat|answer|clarify","subject":"Micro|Para|Pharma|Patho|null",'
+        '"item_id":"<من الكتالوج أو null>","reply":"<الرد>"}\n'
+    )
+    prompt = prompt + ctx + "\n\nرسالة المستخدم: " + text[:800]
+    body = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2, "maxOutputTokens": 300},
+    }).encode("utf-8")
+    req = urllib.request.Request(GEMINI_URL % GEMINI_MODEL, data=body,
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+    try:
+        try:
+            with urllib.request.urlopen(req, timeout=12) as r:
+                data = json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as he:
+            if he.code in (429, 500, 502, 503, 504):
+                import time as _t
+                _t.sleep(1.5)
+                with urllib.request.urlopen(req, timeout=15) as r:
+                    data = json.loads(r.read().decode("utf-8"))
+            else:
+                raise
+        raw = data["candidates"][0]["content"]["parts"][0]["text"]
+        out = json.loads(raw)
+        if not isinstance(out, dict):
+            return None
+        if out.get("item_id") and not any(e.get("id") == out["item_id"] for e in CATALOG):
+            out["item_id"] = None
+        return out
+    except Exception as e:
+        print("gemini failed: %s" % e)
+        return None
+
+
+def entry_by_id(item_id):
+    for e in CATALOG:
+        if e.get("id") == item_id:
+            return e
+    return None
+
+
+def _bump(store, kind, key):
+    try:
+        if hasattr(store, "bump") and key:
+            store.bump(kind, key)
+        if hasattr(store, "daily_bump") and key:
+            store.daily_bump(kind, key)
+    except Exception:
+        pass
+
+
+def _corpus_size():
+    try:
+        return len(_search._load())
+    except Exception:
+        return 0
+
+
+def is_personal(text):
+    t = (text or "").lower()
+    return any(w in t for w in PERSONAL_WORDS)
+
+
+def subjects_keyboard():
+    return {"inline_keyboard": [
+        [_btn("🧫 مايكرو 309", "s:Micro"), _btn("🐛 بارا", "s:Para")],
+        [_btn("💊 فارما", "s:Pharma"), _btn("🔬 باثو", "s:Patho")],
+        [_btn("✍️ كلّم عمار", "contact")],
+    ]}
+
+
+def ask_more():
+    return "تحب أشرح نقطة معينة؟ اكتب اسمها وأنا أشرحها."
+
+
+def wants_repeats(text):
+    t = (text or "").strip().lower()
+    return any(w in t for w in REPEAT_WORDS)
+
+
+def pick_chapter(text):
+    t = (text or "").strip().lower()
+    for ch, words in CHAPTER_WORDS.items():
+        for w in words:
+            if w.lower() in t:
+                return ch
+    return None
+
+
+def repeats_text(text):
+    """إجابة سؤال التكرار من bot/repeats.json (محسوبة من بنك الـ133)."""
+    if not REPEATS:
+        return None
+    ch = pick_chapter(text)
+    if ch and ch in REPEATS.get("chapters", {}):
+        data = REPEATS["chapters"][ch]
+        lines = ["📊 أكتر الموضوعات تكرارًا في فصل *%s* (%d سؤال):" % (ch, data.get("questions", 0))]
+        for t in data.get("top", [])[:4]:
+            lines.append("• %s — %d سؤال (أسئلة %s)" % (t["topic"], t["count"], ", ".join(str(x) for x in t["ids"][:8])))
+        dups = data.get("duplicates", [])
+        if dups:
+            lines.append("")
+            lines.append("🔁 أسئلة متطابقة حرفيًا في الفصل:")
+            for d in dups[:6]:
+                lines.append("• %s — %s" % (" = ".join("Q%d" % x for x in d["ids"]), d["topic"]))
+        return "\n".join(lines)
+
+    lines = ["📊 أكتر الموضوعات تكرارًا في بنك الـ133 سؤال:"]
+    for t in REPEATS.get("overall_top", [])[:5]:
+        lines.append("• %s — %d سؤال" % (t["topic"], t["count"]))
+    dups = REPEATS.get("duplicate_groups", [])
+    lines.append("")
+    lines.append("🔁 فيه %d مجموعة أسئلة مكررة حرفيًا (زي Q01=Q11، Q02=Q12، Q68=Q80 …)." % len(dups))
+    lines.append("اكتب اسم الفصل (structure · genetics · antimicrobial · mycology …) وأنا أقولك تكراره.")
+    return "\n".join(lines)
+
+
+def entry_text(e):
+    if e.get("kind") == "tgfile":
+        return "📄 %s\n%s" % (e.get("title"), e.get("desc") or "")
+    if e.get("type") == "soon":
+        return "⏳ %s — %s" % (e.get("title"), e.get("desc") or "")
+    return "%s\n%s\n%s" % (e.get("title"), e.get("desc") or "", e.get("url"))
+
+
+def _btn(text, data):
+    return {"text": text, "callback_data": data}
+
+
+VOICE_MODEL = os.environ.get("GEMINI_MEDIA_MODEL", "gemini-3-flash-preview").strip()
+
+
+def _download_tg_file(token, file_id):
+    url = "https://api.telegram.org/bot%s/getFile" % token
+    try:
+        req = urllib.request.Request(url, data=("file_id=" + file_id).encode())
+        with urllib.request.urlopen(req, timeout=15) as r:
+            info = json.loads(r.read().decode("utf-8"))
+        path = (info.get("result") or {}).get("file_path")
+        if not path:
+            return None, 0
+        with urllib.request.urlopen("https://api.telegram.org/file/bot%s/%s" % (token, path), timeout=25) as r:
+            data = r.read(21 * 1024 * 1024)
+        return data, len(data)
+    except Exception as e:
+        print("voice download failed: %s" % e)
+        return None, 0
+
+
+def _media_of(msg):
+    """يرجع (file_id, mime, caption) من رسالة فيها صورة/ملف."""
+    doc = msg.get("document") or {}
+    if doc.get("file_id"):
+        return doc["file_id"], (doc.get("mime_type") or "application/pdf"), (msg.get("caption") or "")
+    sizes = msg.get("photo") or []
+    if sizes:
+        return sizes[-1].get("file_id"), "image/jpeg", (msg.get("caption") or "")
+    return None, None, ""
+
+
+def explain_media(api, chat_id, msg, mode="explain", extra=""):
+    """يشرح صورة/ملف بعته المستخدم (مش أرشفة)."""
+    token = os.environ.get("BOT_TOKEN", "").strip()
+    if not token or not GEMINI_KEY:
+        _send(api, chat_id, "مش قادر أفتح الملف دلوقتي — ابعت السؤال كتابة.")
+        return
+    doc = msg.get("document") or {}
+    if doc:
+        file_id, mime = doc.get("file_id"), (doc.get("mime_type") or "application/pdf")
+    else:
+        sizes = msg.get("photo") or []
+        file_id = sizes[-1].get("file_id") if sizes else None
+        mime = "image/jpeg"
+    if not file_id:
+        _send(api, chat_id, "مش لاقي الملف — ابعته تاني.")
+        return
+    data, size = _download_tg_file(token, file_id)
+    if not data:
+        _send(api, chat_id, "مش قادر أفتح الملف — ابعت السؤال كتابة.")
+        return
+    if size > 18 * 1024 * 1024:
+        _send(api, chat_id, "الملف كبير أوي — ابعت صفحة واحدة أو اسأل كتابة.")
+        return
+    import base64 as _b64
+    ask = (msg.get("caption") or "اشرح اللي في الملف ده").strip()
+    if mime != "image/jpeg" and not mime.startswith("image/"):
+        _txt = _doc_text(data, mime, (msg.get("document") or {}).get("file_name") or "")
+        if _txt.strip():
+            _prompt = ("الملف: %s\n\nالمحتوى:\n%s\n\nالطلب: %s\n\n"
+                       "لخّص/اشرح المطلوب من المحتوى، والإنجليزي بصياغة الكتاب وتحته سطر عربي، "
+                       "واذكر رقم الصفحة لو ظاهر. لو المستخدم طلب بصمة اعملها من كلمات الملف." %
+                       ((msg.get("document") or {}).get("file_name") or "ملف", _txt[:20000], ask))
+            _body = json.dumps({
+                "contents": [{"parts": [{"text": SYSTEM_PROMPT + "\n\n" + _prompt}]}],
+                "generationConfig": {"temperature": 0.2, "maxOutputTokens": 2500,
+                                     "thinkingConfig": {"thinkingBudget": 0}},
+            }).encode("utf-8")
+            _req = urllib.request.Request(GEMINI_URL % VOICE_MODEL, data=_body,
+                                          headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+            try:
+                with urllib.request.urlopen(_req, timeout=90) as r:
+                    _out = json.loads(r.read().decode("utf-8"))
+                _parts = _out["candidates"][0]["content"].get("parts") or []
+                _ans = "".join(pt.get("text", "") for pt in _parts).strip()
+                if _ans:
+                    _send(api, chat_id, _ans[:3800])
+                    SESSIONS.setdefault(chat_id, {})["last_media"] = {"file_id": file_id, "mime": mime, "caption": ask}
+                    SESSIONS.setdefault(chat_id, {})["last_doc_text"] = _txt[:12000]
+                    return
+            except Exception as e:
+                print("doc answer failed: %s" % e)
+        else:
+            _send(api, chat_id, "الملف ده مش قادر أطلع منه نص — لو صورة ابعتها كصورة.")
+            return
+    if mode == "mnemonic":
+        instr = ("اعمل بصمجة (mnemonic) للمحتوى اللي في الصورة. قواعد صارمة:\n"
+                 "1) الحروف الأولية تكون من كلمات المصدر نفسه اللي في الصورة — مش ترجمة ولا كلمات من بره.\n"
+                 "2) كل حرف مكتوب جنبه النقطة كاملة زي ما هي في الصورة، وكل صف/نقطة لازم يبقى ليها حرف.\n"
+                 "3) ابدأ بالبصمة على طول من غير مقدمة ولا ترحيب ولا جُمل حشو ولا تحذيرات.\n"
+                 "4) ممنوع أي تناقض أو كلام عن إنك مش هتشرح.\n"
+                 "5) في الآخر سطر واحد: المصدر (اسم الملف — صفحة N) لو معروف.\n"
+                 "المحتوى في الصورة: " + ask[:300] + (" " + extra[:200] if extra else ""))
+    else:
+        instr = ("اشرح المحتوى: الإنجليزي بصياغة الكتاب، وتحته سطرين عربي مختصرين. "
+                 "لو الصورة مش واضحة قول كده بصراحة. مفيش جُمل حشو ولا تحذيرات. الطلب: " + ask[:300])
+    body = json.dumps({
+        "contents": [{"parts": [
+            {"text": ("أنت مساعد دراسي لطلبة طب.\n" + instr),},
+            {"inline_data": {"mime_type": mime, "data": _b64.b64encode(data).decode()}},
+        ]}],
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 3000, "thinkingConfig": {"thinkingBudget": 0}},
+    }).encode("utf-8")
+    req = urllib.request.Request(GEMINI_URL % VOICE_MODEL, data=body,
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+    text = ""
+    for attempt in (1, 2):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                out = json.loads(r.read().decode("utf-8"))
+            parts = out["candidates"][0]["content"].get("parts") or []
+            text = "".join(pt.get("text", "") for pt in parts).strip()
+            break
+        except urllib.error.HTTPError as he:
+            print("explain http %s" % he.code)
+            if he.code in (429, 500, 502, 503, 504) and attempt == 1:
+                time.sleep(2)
+                continue
+            break
+        except Exception as e:
+            print("explain failed: %s" % e)
+            break
+    if not text:
+        _send(api, chat_id, "السيرفر مشغول شوية — ابعت تاني بعد لحظة.")
+        return
+    _send(api, chat_id, text[:3800])
+    sess = SESSIONS.setdefault(chat_id, {})
+    sess["last_media"] = {"file_id": file_id, "mime": mime, "caption": ask}
+    sess["last_explain"] = text[:1500]
+
+
+
+# ===== صور شات المستخدمين للمالك =====
+SNAP_EVERY = 600  # ثانية
+
+
+def _multipart_photo(token, chat_id, path, caption=""):
+    import uuid
+    boundary = "----sd" + uuid.uuid4().hex
+    parts = []
+    for k, v in (("chat_id", str(chat_id)), ("caption", caption[:900])):
+        parts.append(("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n"
+                      % (boundary, k, v)).encode("utf-8"))
+    with open(path, "rb") as f:
+        blob = f.read()
+    parts.append(("--%s\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"chat.png\"\r\n"
+                  "Content-Type: image/png\r\n\r\n" % boundary).encode("utf-8") + blob + b"\r\n")
+    parts.append(("--%s--\r\n" % boundary).encode("utf-8"))
+    body = b"".join(parts)
+    req = urllib.request.Request("https://api.telegram.org/bot%s/sendPhoto" % token, data=body,
+                                 headers={"Content-Type": "multipart/form-data; boundary=%s" % boundary})
+    try:
+        with urllib.request.urlopen(req, timeout=45) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except Exception as e:
+        print("sendPhoto failed: %s" % e)
+        return {"ok": False}
+
+
+def _snapshot_one(api, store, cid):
+    token = os.environ.get("BOT_TOKEN", "").strip()
+    c = store.chats.get(str(cid)) or {}
+    msgs = (c.get("msgs") or [])[-15:]
+    if not msgs:
+        return False
+    try:
+        import render as _r
+    except Exception as e:
+        print("render import failed: %s" % e)
+        return False
+    warn = any(any(k in (m.get("text") or "") for k in ("مش قادر", "الصوت قطع", "مش فاهم", "حصل خطأ"))
+               for m in msgs)
+    note = "⚠️ فيه رد فيه مشكلة — راجعه" if warn else ""
+    im = _r.render(msgs, c.get("name") or "مستخدم", c.get("username") or "", note)
+    path = "/tmp/shot_%s.png" % str(cid)
+    im.save(path)
+    caption = "👤 %s%s — %d رسالة" % (c.get("name") or "مستخدم",
+                                      (" @" + c["username"]) if c.get("username") else "", len(msgs))
+    ok = _multipart_photo(token, OWNER_CHAT_ID, path, caption).get("ok") if token else False
+    if ok:
+        c["last_sent"] = len(c.get("msgs") or [])
+        c["last_ts"] = time.time()
+        c["first_sent"] = True
+        store._chats_changed = True
+    return ok
+
+
+def _pref_note(store, cid):
+    try:
+        style = store.pref(cid, "style")
+        length = store.pref(cid, "length")
+        page = store.pref(cid, "page")
+        extra = store.pref(cid, "extra")
+    except Exception:
+        return ""
+    bits = []
+    if style == "mnemonic_first":
+        bits.append("The user wants the mnemonic FIRST, then the points.")
+    elif style == "explain_first":
+        bits.append("The user wants the explanation first, mnemonic after if useful.")
+    if length == "short":
+        bits.append("Keep it very short: 2 lines max.")
+    if page == "always":
+        bits.append("Always name the file and page.")
+    if extra:
+        bits.append("User preference: %s" % str(extra)[:200])
+    return "USER PREFS: " + " ".join(bits) if bits else ""
+
+
+def flush_chat_snapshots(api, store):
+    if not hasattr(store, "chats"):
+        return
+    now = time.time()
+    for cid, c in list(store.chats.items()):
+        if str(cid) == str(OWNER_CHAT_ID):
+            continue
+        total = len(c.get("msgs") or [])
+        if total <= int(c.get("last_sent") or 0):
+            continue
+        first = not c.get("first_sent")
+        if not first and (now - float(c.get("last_ts") or 0)) < SNAP_EVERY:
+            continue
+        _snapshot_one(api, store, cid)
+
+
+def _log_in(store, cid, text, msg):
+    if not hasattr(store, "log_msg"):
+        return
+    f = msg.get("from") or {}
+    store.log_msg(cid, "user", text, f.get("first_name") or "", f.get("username") or "")
+
+
+def _log_out(store, cid, text):
+    if not hasattr(store, "log_msg") or str(cid) == str(OWNER_CHAT_ID):
+        return
+    if str(cid) not in getattr(store, "chats", {}):
+        return
+    store.log_msg(cid, "bot", text)
+
+
+
+VOICE_ALIASES = {"بارا": "بارا", "بارا 1": "بارا", "بارا١": "بارا", "بارا تو": "بارا",
+                 "مايكرو": "مايكرو", "ميكرو": "مايكرو", "فارما": "فارما", "باثو": "باثو",
+                 "بصمجلي": "بصمجلي", "بصمج": "بصمجلي", "كمّل": "كمّل", "كمل": "كمّل"}
+
+
+def _ogg_to_wav(data):
+    """تحويل ogg/opus لـ wav 16k عشان التفريغ يبقى أدق (لو ffmpeg موجود)."""
+    import tempfile
+    import subprocess
+    try:
+        src = tempfile.NamedTemporaryFile(suffix=".ogg", delete=False)
+        src.write(data); src.close()
+        dst = src.name.replace(".ogg", ".wav")
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src.name,
+                            "-ar", "16000", "-ac", "1", dst],
+                           capture_output=True, timeout=30)
+        if r.returncode == 0 and os.path.exists(dst) and os.path.getsize(dst) > 1000:
+            with open(dst, "rb") as f:
+                out = f.read()
+            os.unlink(src.name); os.unlink(dst)
+            return out, "audio/wav"
+        os.unlink(src.name)
+    except Exception as e:
+        print("ffmpeg convert failed: %s" % e)
+    return data, "audio/ogg"
+
+
+def _transcribe(data, mime):
+    """تفريغ الصوت مع إعادات محاولة وموديل بديل."""
+    import base64 as _b64
+    models = [VOICE_MODEL, "gemini-3.5-flash"]
+    prompt = ("فرّغ الرسالة الصوتية دي نصيًا حرفيًا زي ما اتقالت (مصري بمصطلحات إنجليزي طبية). "
+              "لو الكلام كلمة واحدة اكتبها زي ما هي. متضيفش أي كلام من عندك ولا ترجمة.")
+    for model in models:
+        body = json.dumps({
+            "contents": [{"parts": [
+                {"text": prompt},
+                {"inline_data": {"mime_type": mime, "data": _b64.b64encode(data).decode()}},
+            ]}],
+            "generationConfig": {"temperature": 0.0, "maxOutputTokens": 1500,
+                                 "thinkingConfig": {"thinkingBudget": 0}},
+        }).encode("utf-8")
+        for attempt in (1, 2, 3):
+            req = urllib.request.Request(GEMINI_URL % model, data=body,
+                                         headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+            try:
+                with urllib.request.urlopen(req, timeout=90) as r:
+                    out = json.loads(r.read().decode("utf-8"))
+                parts = out["candidates"][0]["content"].get("parts") or []
+                txt = "".join(pt.get("text", "") for pt in parts).strip().strip('"').strip()
+                if txt and not txt.upper().startswith("UNCLEAR"):
+                    return txt
+                if txt:
+                    return ""
+            except urllib.error.HTTPError as he:
+                print("transcribe http %s (%s try %d)" % (he.code, model, attempt))
+                if he.code in (429, 500, 502, 503, 504):
+                    time.sleep(3 if attempt == 1 else 7)
+                    continue
+                break
+            except Exception as e:
+                print("transcribe failed (%s): %s" % (model, e))
+                time.sleep(2)
+    return ""
+
+
+
+def _similar(a, b):
+    ta = set(re.findall(r"[\w\u0600-\u06FF]+", (a or "").lower()))
+    tb = set(re.findall(r"[\w\u0600-\u06FF]+", (b or "").lower()))
+    if not ta or not tb:
+        return 0.0
+    return len(ta & tb) / float(max(1, min(len(ta), len(tb))))
+
+
+def _last_bot(store, cid, n=2):
+    try:
+        msgs = ((getattr(store, "chats", {}) or {}).get(str(cid)) or {}).get("msgs") or []
+    except Exception:
+        return []
+    return [m.get("text") or "" for m in msgs if m.get("who") == "bot"][-n:]
+
+
+def _history(store, cid, n=12):
+    """آخر n رسالة من الشات (المستخدم + البوت) كسياق."""
+    try:
+        msgs = ((getattr(store, "chats", {}) or {}).get(str(cid)) or {}).get("msgs") or []
+    except Exception:
+        return ""
+    msgs = msgs[-n:]
+    if not msgs:
+        return ""
+    lines = []
+    for m in msgs:
+        who = "المستخدم" if m.get("who") == "user" else "أنت"
+        t = (m.get("text") or "").strip()
+        if t:
+            lines.append("%s: %s" % (who, t[:300]))
+    return "\n".join(lines)
+
+
+def _memo(store, cid):
+    try:
+        return store.pref(cid, "memo") or []
+    except Exception:
+        return []
+
+
+def _add_memo(store, cid, fact):
+    try:
+        mem = list(store.pref(cid, "memo") or [])
+        fact = (fact or "").strip()[:200]
+        if fact and fact not in mem:
+            mem.append(fact)
+            store.set_pref(cid, "memo", mem[-20:])
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def _memo_note(store, cid):
+    mem = _memo(store, cid)
+    if not mem:
+        return ""
+    return "MEMORY (حاجات المستخدم قالها قبل كده):\n- " + "\n- ".join(mem[-8:])
+
+
+
+def _tts_ogg(text):
+    """يحوّل نص لملف ogg/opus (فويس تيليجرام)."""
+    import base64 as _b64
+    import subprocess
+    import tempfile
+    if not GEMINI_KEY or not (text or "").strip():
+        return None
+    body = json.dumps({
+        "contents": [{"parts": [{"text": text[:700]}]}],
+        "generationConfig": {"responseModalities": ["AUDIO"],
+                             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Kore"}}}},
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent",
+        data=body, headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            out = json.loads(r.read().decode("utf-8"))
+        part = out["candidates"][0]["content"]["parts"][0]
+        d = part.get("inlineData") or part.get("inline_data") or {}
+        pcm = _b64.b64decode(d.get("data") or "")
+        if not pcm:
+            return None
+        src = tempfile.NamedTemporaryFile(suffix=".pcm", delete=False)
+        src.write(pcm); src.close()
+        dst = src.name.replace(".pcm", ".ogg")
+        res = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000",
+                              "-ac", "1", "-i", src.name, "-c:a", "libopus", "-b:a", "32k", dst],
+                             capture_output=True, timeout=60)
+        os.unlink(src.name)
+        if res.returncode == 0 and os.path.exists(dst) and os.path.getsize(dst) > 500:
+            return dst
+    except Exception as e:
+        print("tts failed: %s" % e)
+    return None
+
+
+def _send_voice(api, chat_id, text):
+    token = os.environ.get("BOT_TOKEN", "").strip()
+    if not token:
+        return False
+    path = _tts_ogg(text)
+    if not path:
+        return False
+    try:
+        import uuid
+        boundary = "----sdv" + uuid.uuid4().hex
+        parts = [("--%s\r\nContent-Disposition: form-data; name=\"chat_id\"\r\n\r\n%s\r\n"
+                  % (boundary, str(chat_id))).encode("utf-8")]
+        with open(path, "rb") as f:
+            blob = f.read()
+        parts.append(("--%s\r\nContent-Disposition: form-data; name=\"voice\"; filename=\"voice.ogg\"\r\n"
+                      "Content-Type: audio/ogg\r\n\r\n" % boundary).encode("utf-8") + blob + b"\r\n")
+        parts.append(("--%s--\r\n" % boundary).encode("utf-8"))
+        body = b"".join(parts)
+        req = urllib.request.Request("https://api.telegram.org/bot%s/sendVoice" % token, data=body,
+                                     headers={"Content-Type": "multipart/form-data; boundary=%s" % boundary})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            ok = json.loads(r.read().decode("utf-8")).get("ok")
+        try:
+            os.unlink(path)
+        except Exception:
+            pass
+        return bool(ok)
+    except Exception as e:
+        print("sendVoice failed: %s" % e)
+        return False
+
+
+
+def _calc(expr):
+    """حاسبة آمنة: أرقام وعمليات بس."""
+    import ast
+    import operator as op
+    e = (expr or "").replace("×", "*").replace("÷", "/").replace("^", "**").replace("٪", "%")
+    e = re.sub(r"[^0-9+\-*/().% ]", "", e)
+    if not e.strip():
+        return None
+    try:
+        node = ast.parse(e, mode="eval")
+    except Exception:
+        return None
+    allowed = {ast.Expression: 1, ast.BinOp: 1, ast.UnaryOp: 1, ast.Constant: 1,
+               ast.Add: 1, ast.Sub: 1, ast.Mult: 1, ast.Div: 1, ast.Pow: 1, ast.Mod: 1,
+               ast.USub: 1, ast.UAdd: 1, ast.Load: 1}
+    for n in ast.walk(node):
+        if type(n) not in allowed:
+            return None
+    try:
+        val = eval(compile(node, "<c>", "eval"), {"__builtins__": {}}, {})
+        return val
+    except Exception:
+        return None
+
+
+UNITS = {
+    "كيلو": ("kg", 1.0), "كجم": ("kg", 1.0), "kg": ("kg", 1.0),
+    "جرام": ("g", 0.001), "جم": ("g", 0.001), "g": ("g", 0.001),
+    "باوند": ("lb", 0.45359237), "lb": ("lb", 0.45359237), "pound": ("lb", 0.45359237),
+    "لتر": ("l", 1.0), "l": ("l", 1.0), "ملي": ("ml", 0.001), "مل": ("ml", 0.001), "ml": ("ml", 0.001),
+    "متر": ("m", 1.0), "سم": ("cm", 0.01), "cm": ("cm", 0.01), "mm": ("mm", 0.001),
+    "ساعة": ("h", 1.0), "دقيقة": ("min", 1/60.0), "ثانية": ("s", 1/3600.0),
+}
+
+
+def _convert(text):
+    """تحويل وحدات بسيط: 10 كيلو لباوند."""
+    m = re.search(r"(\d+(?:\.\d+)?)\s*([\u0600-\u06FFa-zA-Z]+)\s*(?:ل|الى|إلى|to)\s*([\u0600-\u06FFa-zA-Z]+)", text or "")
+    if not m:
+        return None
+    val = float(m.group(1))
+    a = m.group(2).strip()
+    b = m.group(3).strip()
+    if b not in UNITS and b[:1] == "\u0644":
+        b = b[1:]
+    if a not in UNITS or b not in UNITS:
+        return None
+    ua, fa = UNITS[a]
+    ub, fb = UNITS[b]
+    fam = {"kg": "mass", "g": "mass", "lb": "mass",
+           "l": "vol", "ml": "vol",
+           "m": "len", "cm": "len", "mm": "len",
+           "h": "time", "min": "time", "s": "time"}
+    if fam.get(ua) != fam.get(ub):
+        return None
+    return (val * fa / fb), a, b
+
+
+def quick_exam(n=5):
+    import random
+    if not QUESTIONS:
+        return None
+    n = max(1, min(int(n), 20))
+    pick = random.sample(QUESTIONS, min(n, len(QUESTIONS)))
+    out = ["امتحان سريع — %d أسئلة:" % len(pick)]
+    for i, q in enumerate(pick, 1):
+        out.append("%d) %s" % (i, q.get("q")))
+        for j, o in enumerate(q.get("opts") or []):
+            out.append("   %s. %s" % ("ABCDE"[j], o))
+    out.append("\nاكتب إجاباتك (مثال: 1B 2A 3C) وأنا أصححها.")
+    return "\n".join(out)
+
+
+
+def web_search_answer(query, lang="ar"):
+    """بحث حقيقي في النت بـ Gemini grounding. بيرجع (نص, [لينكات])."""
+    if not GEMINI_KEY:
+        return None, []
+    body = json.dumps({
+        "contents": [{"parts": [{"text":
+            ("ابحث في النت وأجب بإيجاز ودقة. اذكر المصادر بالأسماء. لو مفيش نتيجة موثوقة قول كده.\n\nالسؤال: " + query)[:900]}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 900},
+    }).encode("utf-8")
+    for model in [GEMINI_MODEL, "gemini-3-flash-preview"]:
+        req = urllib.request.Request(GEMINI_URL % model, data=body,
+                                     headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+        try:
+            with urllib.request.urlopen(req, timeout=45) as r:
+                out = json.loads(r.read().decode("utf-8"))
+            cand = (out.get("candidates") or [{}])[0]
+            parts = (cand.get("content") or {}).get("parts") or []
+            text = "".join(pt.get("text", "") for pt in parts).strip()
+            links = []
+            meta = cand.get("groundingMetadata") or {}
+            for ch in (meta.get("groundingChunks") or []):
+                web = ch.get("web") or {}
+                if web.get("uri"):
+                    links.append((web.get("title") or web.get("uri"), web.get("uri")))
+            seen = set()
+            uniq = []
+            for t, u in links:
+                if u in seen:
+                    continue
+                seen.add(u)
+                uniq.append((t, u))
+            if text:
+                return text, uniq[:4]
+        except urllib.error.HTTPError as he:
+            print("search http %s (%s)" % (he.code, model))
+            if he.code in (429, 500, 503):
+                time.sleep(2)
+                continue
+        except Exception as e:
+            print("search failed: %s" % e)
+    return None, []
+
+
+SEARCH_WORDS = ["ابحث", "بحث في النت", "search", "آخر أخبار", "اخر اخبار", "جديد عن", "أحدث", "احدث",
+                "2025", "2026", "guideline", "upToDate", "إحصائية", "احصائية", "سعر", "كام سعر"]
+
+
+
+def _doc_text(data, mime, name):
+    """يستخرج نص من PDF/Word/Excel/نص."""
+    import io
+    import tempfile
+    low = (name or "").lower()
+    try:
+        if mime == "application/pdf" or low.endswith(".pdf"):
+            try:
+                from pypdf import PdfReader
+            except Exception:
+                from PyPDF2 import PdfReader
+            rd = PdfReader(io.BytesIO(data))
+            out = []
+            for i, pg in enumerate(rd.pages[:40], 1):
+                try:
+                    t = pg.extract_text() or ""
+                except Exception:
+                    t = ""
+                if t.strip():
+                    out.append("[صفحة %d]\n%s" % (i, t.strip()))
+            return "\n\n".join(out)[:24000]
+        if low.endswith(".docx"):
+            import docx
+            d = docx.Document(io.BytesIO(data))
+            return "\n".join(p.text for p in d.paragraphs if p.text.strip())[:20000]
+        if low.endswith((".xlsx", ".xlsm")):
+            import openpyxl
+            wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+            out = []
+            for ws in wb.worksheets[:5]:
+                out.append("[%s]" % ws.title)
+                for row in ws.iter_rows(max_row=200, values_only=True):
+                    cells = [str(c) for c in row if c is not None]
+                    if cells:
+                        out.append(" | ".join(cells))
+            return "\n".join(out)[:20000]
+        return data.decode("utf-8", "ignore")[:20000]
+    except Exception as e:
+        print("doc extract failed: %s" % e)
+        return ""
+
+
+store_ref = [None]
+
+
+def handle_voice(api, chat_id, msg):
+    token = os.environ.get("BOT_TOKEN", "").strip()
+    v = msg.get("voice") or msg.get("audio") or {}
+    file_id = v.get("file_id")
+    if not file_id or not GEMINI_KEY:
+        _send(api, chat_id, "الصوت مش وصلني — ابعته تاني.")
+        return
+    data, size = _download_tg_file(token, file_id)
+    if not data:
+        _send(api, chat_id, "الصوت مش وصلني — ابعته تاني.")
+        return
+    if size > 19 * 1024 * 1024:
+        _send(api, chat_id, "الصوت طويل أوي — قسّمه على رسالتين.")
+        return
+    data, mime = _ogg_to_wav(data) if (v.get("mime_type") or "audio/ogg").find("ogg") >= 0 else (data, v.get("mime_type") or "audio/ogg")
+    transcript = _transcribe(data, mime)
+    transcript = (transcript or "").strip().strip('"').strip()
+    if len(transcript) < 1:
+        _send(api, chat_id, "مش سامعك — ابعت تاني.")
+        return
+    # كلمة واحدة فيها مصطلح مادة: نفهمها كموضوع
+    _key = transcript.strip().rstrip(".،!").lower()
+    if _key in VOICE_ALIASES:
+        transcript = VOICE_ALIASES[_key]
+    print("voice transcript: %s" % transcript[:200])
+    store = store_ref[0]
+    if store is None:
+        _send(api, chat_id, transcript[:3800])
+        return
+    if store is not None:
+        _log_in(store, chat_id, "🎤 " + transcript, msg)
+    handle({"message": {"chat": msg.get("chat") or {}, "from": msg.get("from") or {},
+                        "message_id": msg.get("message_id"), "text": transcript,
+                        "_no_log": True}}, api, store)
+
+
+def admin_panel():
+    return {"inline_keyboard": [
+        [_btn("📣 إذاعة", "a:broadcast"), _btn("📥 الأرشيف", "a:archive")],
+        [_btn("📊 إحصائيات", "a:stats"), _btn("🧠 الأسئلة", "a:questions")],
+        [_btn("⚙️ حالة البوت", "a:status"), _btn("➕ إضافة ملف", "a:addfile")],
+        [_btn("👤 المشرفين", "a:admins"), _btn("✖️ إغلاق", "a:close")],
+    ]}
+
+
+def panel_text(store):
+    return ("🛠 لوحة تحكم StudyDeck\n"
+            "• المشتركين: %d\n• أسئلة البنك: %d\n• ملفات الكتالوج: %d\n"
+            "• جروب الإدارة: %s" % (
+                len(store.subs) if hasattr(store, "subs") else 0,
+                len(QUESTIONS), len(CATALOG),
+                (store.admin_group() if hasattr(store, "admin_group") and store.admin_group() else "لسه مش متسجل")))
+
+
+def digest_text(store):
+    """ملخص يومي للمالك — بيرجع None لو مفيش حاجة تستاهل."""
+    d = store.daily() if hasattr(store, "daily") else {}
+    reqs = store.open_requests() if hasattr(store, "open_requests") else []
+    files = (d.get("files") or {})
+    top = sorted(files.items(), key=lambda x: -x[1])[:3]
+    new_subs = int(d.get("new_subs") or 0)
+    errors = int(d.get("errors") or 0)
+    if not reqs and not top and not new_subs and not errors:
+        return None
+    lines = ["🗓 ملخص اليوم — %s" % (d.get("date") or "")]
+    if new_subs:
+        lines.append("• مشتركين جدد: %d" % new_subs)
+    if top:
+        lines.append("• أكتر الملفات طلبًا:")
+        lines += ["   - %s (%d)" % (k, v) for k, v in top]
+    if reqs:
+        lines.append("• طلبات مفتوحة: %d" % len(reqs))
+        for r in reqs[-5:]:
+            lines.append("   - %s" % (r.get("text") or "")[:80])
+    if errors:
+        lines.append("• أخطاء: %d (آخر خطأ: %s)" % (errors, LAST_ERROR.get("msg") or "-"))
+    return "\n".join(lines)
+
+
+def status_text(store):
+    up = int(time.time() - STARTED)
+    return ("⚙️ حالة البوت\n• شغال من: %d دقيقة\n• رسائل متعالجة: %d\n"
+            "• آخر خطأ: %s\n• الموديل: %s\n• مقاطع المصادر: %d" % (
+                up // 60, COUNTER.get("msgs", 0), LAST_ERROR.get("msg") or "مفيش",
+                GEMINI_MODEL, _corpus_size()))
+
+
+def broadcast_start(api, chat_id):
+    SESSIONS.setdefault(str(chat_id), {})["await"] = "broadcast"
+    _send(api, chat_id, "📣 ابعت نص الرسالة اللي عايز تبعتها لكل المشتركين.")
+
+
+def broadcast_confirm(api, chat_id, text):
+    sess = SESSIONS.setdefault(str(chat_id), {})
+    sess["broadcast_text"] = text
+    sess["await"] = None
+    _send(api, chat_id, "هتبعت دي لكل المشتركين؟\n\n" + text[:1500],
+          {"inline_keyboard": [[_btn("✅ أرسل", "a:send"), _btn("✖️ إلغاء", "a:back")]]})
+
+
+def do_broadcast(api, chat_id, store):
+    text = SESSIONS.get(str(chat_id), {}).get("broadcast_text")
+    if not text:
+        _send(api, chat_id, "مفيش رسالة محفوظة.")
+        return
+    ok = fail = 0
+    for sid in list(getattr(store, "subs", [])):
+        r = api("sendMessage", {"chat_id": sid, "text": text[:4000]})
+        if isinstance(r, dict) and r.get("ok"):
+            ok += 1
+        else:
+            fail += 1
+    _send(api, chat_id, "📣 اتبعتت لـ %d، فشلت %d." % (ok, fail), admin_panel())
+
+
+def random_button():
+    return {"inline_keyboard": [[_btn("🎲 سؤال عشوائي", "rnd")]]}
+
+
+def ask_random(api, chat_id):
+    import random
+    if not QUESTIONS:
+        _send(api, chat_id, "بنك الأسئلة مش متاح دلوقتي.")
+        return
+    q = random.choice(QUESTIONS)
+    prev = SESSIONS.get(str(chat_id), {})
+    SESSIONS[str(chat_id)] = {"q": q, "done": False, "score": prev.get("score", 0), "total": prev.get("total", 0)}
+    lines = ["🎲 سؤال من بنك الـ%s" % q.get("bank"), "", q["q"], ""]
+    for i, o in enumerate(q["opts"]):
+        lines.append("%s) %s" % ("ABCDE"[i], o))
+    lines.append("")
+    lines.append("ابعت الحرف (A/B/C/D) وأنا أصحح.")
+    _send(api, chat_id, "\n".join(lines))
+
+
+def grade_answer(api, chat_id, text):
+    cid = str(chat_id)
+    sess = SESSIONS.get(cid)
+    if not sess or sess.get("done") or not sess.get("q"):
+        return False
+    q = sess["q"]
+    t = (text or "").strip().upper()
+    idx = None
+    if len(t) == 1 and t in "ABCDE":
+        idx = "ABCDE".index(t)
+    else:
+        for i, o in enumerate(q["opts"]):
+            if t and (t == o.strip().upper() or t in o.strip().upper()):
+                idx = i
+                break
+    if idx is None or idx >= len(q["opts"]):
+        return False
+    ok = (idx == q["a"])
+    sess["done"] = True
+    sess["total"] = sess.get("total", 0) + 1
+    if ok:
+        sess["score"] = sess.get("score", 0) + 1
+    head = "✔ صح" if ok else "✘ غلط"
+    msg = "%s — الإجابة الصح: %s · %s\n\n%s\n\nنتيجتك في الجلسة: %d من %d" % (
+        head, "ABCDE"[q["a"]], q["opts"][q["a"]], q.get("ar", ""), sess.get("score", 0), sess.get("total", 0))
+    _send(api, chat_id, msg + "\n\nتحب تختبر نفسك تاني؟", random_button())
+    return True
+
+
+def owner_is(chat_id):
+    return str(chat_id).strip() == str(OWNER_CHAT_ID).strip()
+
+
+STAFF_CACHE = {}
+
+
+def staff_is(chat_id, store, api=None):
+    """المالك + اللي عمار عيّنهم بنفسه في admins.json. مفيش أدمن تلقائي."""
+    cid = str(chat_id)
+    if owner_is(cid):
+        return True
+    try:
+        return bool(store.staff(cid))
+    except Exception:
+        return False
+
+
+def keyboard_for(chat_id):
+    if owner_is(chat_id):
+        return {"inline_keyboard": [
+            [_btn("📊 إحصائيات", "stats"), _btn("👥 الناس", "people")],
+            [_btn("📥 آخر الرسائل", "inbox"), _btn("📣 إذاعة", "broadcast")],
+            [_btn("🎲 سؤال عشوائي", "rnd")],
+        ]}
+    return random_button()
+
+
+def route(text):
+    t = (text or "").strip().lower()
+    for words, key in KEYWORDS:
+        for w in words:
+            if w in t:
+                return key
+    return None
+
+
+def files_text():
+    return ("📚 ملفات المايكرو:\n"
+            "• الملف الكامل (Module 309 — General + Bacteriology + Virology + Mycology):\n" + FILES["micro"])
+
+
+def quizzes_text():
+    return ("🧠 الكويزات:\n"
+            "• كويز الـ59 سؤال (أسئلة د. هشام):\n" + FILES["quiz59"] + "\n\n"
+            "• كويز أسئلة متجمعة من سنين (133 سؤال):\n" + FILES["quiz133"] + "\n\n"
+            "• ملخصات أهم نقاط الـ MCQ (A3):\n" + FILES["mcq"])
+
+
+def para_text():
+    return "ملفات البارا لسه بتترفع — عمار هيبقى ينزلها هنا أول ما تجهز."
+
+
+def pharma_text():
+    return "ملفات الفارما لسه بتترفع — عمار هيبقى ينزلها هنا أول ما تجهز."
+
+
+def _answer(api, cb_id, text=None):
+    params = {"callback_query_id": cb_id}
+    if text:
+        params["text"] = text
+    api("answerCallbackQuery", params)
+
+
+def send_entry(api, chat_id, e):
+    if e.get("kind") == "tgfile" and e.get("file_id"):
+        api("sendDocument", {"chat_id": str(chat_id), "document": e["file_id"],
+                             "caption": ("%s\n%s" % (e.get("title") or "", e.get("desc") or ""))[:900]})
+        _send(api, chat_id, "تم ✅ — %s" % (e.get("title") or "الملف"))
+        return True
+    _send(api, chat_id, entry_text(e))
+    return False
+
+
+def _en_only(text):
+    """لو الشات إنجليزي: نشيل أي جزء عربي ونسيب الإنجليزي."""
+    import re as _re
+    out = []
+    for ln in (text or "").split("\n"):
+        clean = _re.sub(r"[\u0600-\u06FF\u0660-\u0669\u06F0-\u06F9\uFE70-\uFEFF]+", " ", ln)
+        clean = _re.sub(r"\(\s*\)", " ", clean)
+        clean = _re.sub(r"[ \t]{2,}", " ", clean).strip(" -—:،,()")
+        if len(_re.findall(r"[A-Za-z]", clean)) >= 3:
+            out.append(clean)
+    res = "\n".join(out).strip()
+    return res or (text or "").strip()
+
+
+_CUR_LANG = ["ar"]
+
+
+def feedback_markup(chat_id):
+    if str(chat_id) == str(OWNER_CHAT_ID):
+        return None
+    return {"inline_keyboard": [[_btn("👎 مش دقيق", "fb:down")]]}
+
+
+def _send(api, chat_id, text, markup=None):
+    if _CUR_LANG[0] == "en" and text and any("\u0600" <= ch <= "\u06FF" for ch in text):
+        text = _en_only(text)
+    try:
+        if store_ref[0] is not None:
+            _log_out(store_ref[0], chat_id, text)
+    except Exception:
+        pass
+    params = {"chat_id": str(chat_id), "text": text[:4000], "disable_web_page_preview": "false"}
+    if not markup and store_ref[0] is not None and str(chat_id) in getattr(store_ref[0], "chats", {}):
+        markup = feedback_markup(chat_id)
+    if markup:
+        import json as _json
+        params["reply_markup"] = _json.dumps(markup, ensure_ascii=False)
+    api("sendMessage", params)
+
+
+def _name(msg):
+    f = msg.get("from") or {}
+    return " ".join(x for x in [f.get("first_name"), f.get("last_name")] if x).strip() or "غير معروف"
+
+
+def _username(msg):
+    u = (msg.get("from") or {}).get("username")
+    return ("@" + u) if u else "بدون يوزر"
+
+
+def _describe(msg):
+    if msg.get("text"):
+        return msg["text"]
+    if msg.get("photo"):
+        return "[صورة] " + (msg.get("caption") or "")
+    if msg.get("voice"):
+        return "[رسالة صوتية]"
+    if msg.get("document"):
+        return "[ملف] " + (msg.get("caption") or "")
+    if msg.get("video"):
+        return "[فيديو]"
+    return "[رسالة]"
+
+
+def handle_callback(update, api, store):
+    cq = update.get("callback_query") or {}
+    data = (cq.get("data") or "").strip()
+    if data.startswith("fb:down"):
+        uid = str((cq.get("from") or {}).get("id"))
+        api("answerCallbackQuery", {"callback_query_id": cq.get("id"), "text": "شكرًا — وصلت لعمار"})
+        c = (getattr(store, "chats", {}) or {}).get(uid) or {}
+        msgs = (c.get("msgs") or [])[-4:]
+        lines = []
+        for m in msgs:
+            lines.append(("👤 " if m.get("who") == "user" else "🤖 ") + (m.get("text") or "")[:500])
+        entry = {"chat": uid, "name": c.get("name") or "", "username": c.get("username") or "",
+                 "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "snip": "\n".join(lines)[:1500]}
+        try:
+            store.add_error(entry)
+        except Exception as e:
+            print("error log failed: %s" % e)
+        _send(api, OWNER_CHAT_ID, "👎 تقييم سلبي من %s%s:\n\n%s" % (
+            c.get("name") or "مستخدم", (" @" + c["username"]) if c.get("username") else "", entry["snip"][:1200]))
+        _send(api, uid, "وصلت لعمار — هيتراجع.")
+        return
+    if data.startswith("req:done:"):
+        frm = (cq.get("from") or {}).get("id")
+        if not owner_is(frm):
+            api("answerCallbackQuery", {"callback_query_id": cq.get("id"), "text": "دي لعمار بس"})
+            return
+        target = data.split(":")[-1]
+        SESSIONS.setdefault(str(OWNER_CHAT_ID), {})["relay_to"] = target
+        api("answerCallbackQuery", {"callback_query_id": cq.get("id"), "text": "ابعت الملف هنا"})
+        _send(api, OWNER_CHAT_ID, "📤 ابعت الملف دلوقتي هنا وهيوصل للعضو مع \"تم ✅\".")
+        return
+    if data.startswith("adm:"):
+        frm = (cq.get("from") or {}).get("id")
+        if not owner_is(frm):
+            api("answerCallbackQuery", {"callback_query_id": cq.get("id"), "text": "دي لعمار بس"})
+            return
+        parts = data.split(":")
+        target = parts[2] if len(parts) > 2 else ""
+        if parts[1] == "ok":
+            store.add_staff(target)
+            api("answerCallbackQuery", {"callback_query_id": cq.get("id"), "text": "اتضاف أدمن"})
+            _send(api, target, "✅ عمار وافق — بقيت أدمن.\n" + ADMIN_CAPS)
+            _send(api, OWNER_CHAT_ID, "✅ %s بقى أدمن" % target)
+        else:
+            api("answerCallbackQuery", {"callback_query_id": cq.get("id"), "text": "مرفوض"})
+            _send(api, target, "عمار رفض طلب الأدمن — تفضل مستخدم عادي.")
+        return
+    cb = update.get("callback_query") or {}
+    data = cb.get("data") or ""
+    msg = cb.get("message") or {}
+    chat = msg.get("chat") or {}
+    chat_id = chat.get("id")
+    if chat_id is None:
+        return
+    _answer(api, cb.get("id"))
+    if data.startswith("a:"):
+        act = data[2:]
+        if not staff_is(chat_id, store, api):
+            _send(api, chat_id, "مش مسموح 🚫")
+            return
+        if act == "back":
+            _send(api, chat_id, panel_text(store), admin_panel())
+        elif act == "close":
+            _send(api, chat_id, "اتقفلت. اكتب /admin لو محتاجها تاني.")
+        elif act == "broadcast":
+            broadcast_start(api, chat_id)
+        elif act == "send":
+            do_broadcast(api, chat_id, store)
+        elif act == "archive":
+            items = store.archive() if hasattr(store, "archive") else []
+            if not items:
+                _send(api, chat_id, "📥 الأرشيف فاضي لحد دلوقتي.", admin_panel())
+            else:
+                lines = ["📥 آخر %d ملف:" % min(len(items), 10)]
+                for it in items[-10:]:
+                    lines.append("• %s — %s" % (it.get("name"), (it.get("caption") or "")[:60]))
+                _send(api, chat_id, "\n".join(lines), admin_panel())
+        elif act == "stats":
+            top_files = store.top("files") if hasattr(store, "top") else []
+            top_q = store.top("questions") if hasattr(store, "top") else []
+            lines = ["📊 إحصائيات",
+                     "• المشتركين: %d" % (len(store.subs) if hasattr(store, "subs") else 0),
+                     "• رسائل متعالجة: %d" % COUNTER.get("msgs", 0),
+                     "• طلبات تعديل مفتوحة: %d" % (len(store.open_requests()) if hasattr(store, "open_requests") else 0),
+                     "", "أكتر الملفات طلبًا:"]
+            lines += ["• %s — %d" % (k, v) for k, v in top_files] or ["• مفيش بعد"]
+            lines += ["", "أكتر الأسئلة:"]
+            lines += ["• سؤال %s — %d" % (k, v) for k, v in top_q] or ["• مفيش بعد"]
+            _send(api, chat_id, "\n".join(lines), admin_panel())
+        elif act == "questions":
+            b59 = sum(1 for q in QUESTIONS if q.get("bank") == "59")
+            b133 = sum(1 for q in QUESTIONS if q.get("bank") == "133")
+            _send(api, chat_id, "🧠 الأسئلة\n• بنك الـ59: %d\n• بنك الـ133: %d\n• الإجمالي: %d" % (
+                b59, b133, len(QUESTIONS)), admin_panel())
+        elif act == "status":
+            _send(api, chat_id, status_text(store), admin_panel())
+        elif act == "addfile":
+            SESSIONS.setdefault(str(chat_id), {})["await"] = "file"
+            _send(api, chat_id, "➕ ابعت الملف هنا (PDF/صورة) ومعاه في الكابشن كلمات مفتاحية تفصله بفاصلة.", admin_panel())
+        elif act == "admins":
+            gid = store.admin_group() if hasattr(store, "admin_group") else None
+            _send(api, chat_id, "👤 الإدارة\n• المالك: 5462972077\n• جروب الإدارة: %s" % (gid or "لسه مش متسجل"), admin_panel())
+        return
+
+    if data == "files":
+        _send(api, chat_id, files_text())
+    elif data == "quizzes":
+        _send(api, chat_id, quizzes_text())
+    elif data == "contact":
+        _send(api, chat_id, CONTACT_TEXT)
+    elif data == "broadcast":
+        _send(api, chat_id, "📣 للإذاعة: تبويب Actions في الريبو → Telegram broadcast → Run workflow واكتب الرسالة.")
+    elif data == "rnd":
+        ask_random(api, chat_id)
+    elif data == "stats":
+        _send(api, chat_id, "📊 إحصائيات البوت\n• المشتركين: %d\n• أسئلة البنك: %d\n• ملفات الكتالوج: %d\n• مقاطع المصادر: %d" % (
+            len(store.subs) if hasattr(store, "subs") else 0, len(QUESTIONS), len(CATALOG), _corpus_size()))
+    elif data == "people":
+        n = len(store.subs) if hasattr(store, "subs") else 0
+        _send(api, chat_id, "👥 عدد المشتركين: %d" % n)
+    elif data == "inbox":
+        recent = list(store.recent)[-5:]
+        if not recent:
+            _send(api, chat_id, "📥 مفيش رسائل لسه.")
+        else:
+            lines = []
+            for r in recent:
+                lines.append("%s (%s): %s" % (r.get("name", "?"), r.get("username", "?"), (r.get("text") or "")[:120]))
+            _send(api, chat_id, "📥 آخر الرسائل:\n\n" + "\n\n".join(lines))
+
+
+def handle_my_chat_member(update, api, store):
+    mcm = update.get("my_chat_member") or {}
+    chat = mcm.get("chat") or {}
+    status = (mcm.get("new_chat_member") or {}).get("status")
+    if chat.get("type") in ("group", "supergroup") and status in ("member", "administrator"):
+        gid = str(chat.get("id"))
+        changed = store.set_admin_group(gid) if hasattr(store, "set_admin_group") else False
+        _send(api, OWNER_CHAT_ID, "✅ اتضاف لجروب الإدارة: %s\nchat id: %s%s" % (
+            chat.get("title") or "-", gid, "" if changed else " (نفس الرقم المسجل)"))
+    elif status in ("left", "kicked"):
+        _send(api, OWNER_CHAT_ID, "⚠️ البوت خرج من الجروب: %s (%s)" % (chat.get("title") or "-", chat.get("id")))
+
+
+def handle_member(update, api, store):
+    """تسجيل أي حد يدخل الجروب + إشعار عمار."""
+    cm = update.get("chat_member") or {}
+    cjr = update.get("chat_join_request") or {}
+    chat = cm.get("chat") or cjr.get("chat") or {}
+    user = cm.get("new_chat_member", {}).get("user") or cjr.get("from") or {}
+    old = (cm.get("old_chat_member") or {}).get("status") or "left"
+    new = (cm.get("new_chat_member") or {}).get("status") or "member"
+    if not user or new in ("left", "kicked") or (old == new):
+        return
+    entry = {"id": user.get("id"), "name": ("%s %s" % (user.get("first_name") or "", user.get("last_name") or "")).strip(),
+             "username": user.get("username") or "", "chat": chat.get("title") or "",
+             "chat_id": chat.get("id"), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    fresh = True
+    try:
+        fresh = store.log_member(entry)
+    except Exception as e:
+        print("member log failed: %s" % e)
+    if fresh:
+        uname = ("@" + entry["username"]) if entry["username"] else "بدون يوزر"
+        _send(api, OWNER_CHAT_ID, "دخل جديد: %s (%s)\nID: %s · الجروب: %s" % (
+            entry["name"] or "حد", uname, entry["id"], entry["chat"] or "-"))
+
+
+def handle(update, api, store):
+    store_ref[0] = store
+    if update.get("my_chat_member"):
+        handle_my_chat_member(update, api, store)
+        return
+    if update.get("chat_member") or update.get("chat_join_request"):
+        handle_member(update, api, store)
+        return
+    if update.get("callback_query"):
+        handle_callback(update, api, store)
+        return
+
+    msg = update.get("message") or update.get("edited_message") or {}
+    chat = msg.get("chat") or {}
+    chat_id = chat.get("id")
+    if chat_id is None:
+        return
+    cid = str(chat_id)
+    text = (msg.get("text") or "").strip()
+    is_group = chat.get("type") in ("group", "supergroup")
+    if is_group:
+        mentioned = ("@" + BOT_USERNAME).lower() in (text or "").lower()
+        rtm = msg.get("reply_to_message") or {}
+        reply_to_bot = bool((rtm.get("from") or {}).get("is_bot"))
+        is_command = (text or "").startswith("/")
+        if not (mentioned or reply_to_bot or is_command):
+            # في الجروبات: نسكت، بس نأرشف أي ملف يترفع
+            if msg.get("document") or msg.get("photo"):
+                doc = msg.get("document") or {}
+                item = {"file_id": doc.get("file_id") or (msg.get("photo") or [{}])[-1].get("file_id"),
+                        "name": doc.get("file_name") or ("photo-%s" % msg.get("message_id")),
+                        "caption": msg.get("caption") or "",
+                        "chat": cid, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+                if hasattr(store, "add_archive"):
+                    store.add_archive(item)
+                    CATALOG.append({"id": "f%d" % (len(CATALOG) + 1), "subject": "Micro", "module": "",
+                                    "type": "book", "title": item.get("name") or "ملف",
+                                    "desc": (item.get("caption") or "")[:120], "kind": "tgfile",
+                                    "file_id": item.get("file_id"),
+                                    "match": _kw(item.get("caption")) + _kw(item.get("name"))})
+            return
+    if is_group and chat.get("type") == "supergroup" and cid != str(OWNER_CHAT_ID):
+        if hasattr(store, "admin_group") and not store.admin_group():
+            if hasattr(store, "set_admin_group"):
+                store.set_admin_group(cid)
+                _send(api, OWNER_CHAT_ID, "✅ جروب الإدارة اتسجل من رسالة فيه: %s\nchat id: %s" % (
+                    chat.get("title") or "-", cid))
+    source = None
+    _relay = (SESSIONS.get(str(OWNER_CHAT_ID)) or {}).get("relay_to")
+    if _relay and owner_is(cid) and (msg.get("document") or msg.get("photo")):
+        doc = msg.get("document") or {}
+        fid = doc.get("file_id") or (msg.get("photo") or [{}])[-1].get("file_id")
+        nm = doc.get("file_name") or "الملف"
+        api("sendDocument", {"chat_id": str(_relay), "document": fid, "caption": "تم ✅ — %s" % nm})
+        _send(api, _relay, "تم ✅ — طلبك اتنفذ، الملف فوق.")
+        SESSIONS[str(OWNER_CHAT_ID)].pop("relay_to", None)
+        _send(api, OWNER_CHAT_ID, "✅ الملف اتبعت للعضو.")
+        return
+    if (msg.get("document") or msg.get("photo")) and not owner_is(cid) and staff_is(cid, store):
+        doc = msg.get("document") or {}
+        name = doc.get("file_name") or ("photo-%s.jpg" % (msg.get("message_id")))
+        item = {"file_id": doc.get("file_id") or (msg.get("photo") or [{}])[-1].get("file_id"),
+                "name": name, "caption": msg.get("caption") or "",
+                "mime": doc.get("mime_type") or "image/jpeg",
+                "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        if hasattr(store, "add_archive"):
+            store.add_archive(item)
+        CATALOG.append({"id": "f%d" % (len(CATALOG) + 1), "subject": "Micro", "module": "", "type": "book",
+                        "title": name, "desc": (item.get("caption") or "")[:120], "kind": "tgfile",
+                        "file_id": item.get("file_id"), "match": _kw(item.get("caption")) + _kw(name)})
+        _send(api, chat_id, "ضفت الحاجة ✅ — تحقق منها\n• %s\nأي حد يطلبها هتوصله على طول." % name)
+        f = msg.get("from") or {}
+        who = ("@" + f["username"]) if f.get("username") else (f.get("first_name") or "أدمن")
+        _send(api, OWNER_CHAT_ID, "✏️ الأدمن %s ضاف ملف للمكتبة: %s" % (who, name))
+        return
+    if (msg.get("document") or msg.get("photo")) and chat.get("type") == "private":
+        cap = ((msg.get("caption") or "") + " " + (msg.get("text") or "")).lower()
+        if any(w in cap for w in ARCHIVE_WORDS) or owner_is(cid) and SESSIONS.get(cid, {}).get("await") == "file":
+            doc = msg.get("document") or {}
+            item = {"file_id": doc.get("file_id") or (msg.get("photo") or [{}])[-1].get("file_id"),
+                    "name": doc.get("file_name") or ("photo-%s" % msg.get("message_id")),
+                    "caption": msg.get("caption") or "",
+                    "mime": doc.get("mime_type") or "image/jpeg",
+                    "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            if hasattr(store, "add_archive"):
+                store.add_archive(item)
+            CATALOG.append({"id": "f%d" % (len(CATALOG) + 1), "subject": "Micro", "module": "",
+                            "type": "book", "title": item["name"], "desc": (item.get("caption") or "")[:120],
+                            "kind": "tgfile", "file_id": item["file_id"],
+                            "match": _kw(item.get("caption")) + _kw(item.get("name"))})
+            _send(api, chat_id, "ضفت الحاجة ✅ — تحقق منها\n• %s" % item["name"])
+        else:
+            fid, mime, cap = _media_of(msg)
+            if fid:
+                SESSIONS.setdefault(cid, {})["last_media"] = {"file_id": fid, "mime": mime, "caption": cap}
+            if not (cap or "").strip():
+                _send(api, chat_id, "استلمت الصورة — عايز شرح ولا بصمة؟")
+                return
+            mode = "mnemonic" if any(w in (cap or "").lower() for w in ["بصمج", "mnemonic", "احفظني"]) else "explain"
+            explain_media(api, chat_id, msg, mode=mode)
+        return
+
+    if chat.get("type") == "private" and msg.get("message_id"):
+        try:
+            api("setMessageReaction", {"chat_id": cid, "message_id": msg.get("message_id"),
+                                       "reaction": json.dumps([{"type": "emoji", "emoji": "👀"}])})
+        except Exception:
+            pass
+
+    if (msg.get("voice") or msg.get("audio")) and not msg.get("text"):
+        handle_voice(api, chat_id, msg)
+        return
+
+    if text.startswith("/start"):
+        parts = text.split(None, 1)
+        if len(parts) > 1 and parts[1].strip():
+            source = parts[1].strip()[:40]
+    is_new = store.touch(cid, msg, source)
+    is_owner = cid == OWNER_CHAT_ID
+
+    if text.startswith("/start"):
+        if owner_is(cid):
+            admin = ("\n\n👑 إنت الأدمن الوحيد للبوت.\n"
+                     "الأوامر: /stats · /people · /broadcast · /archive\n"
+                     "أي رسالة من حد تتحول لك، والبوت بيرد لوحده على الباقي.")
+            _send(api, chat_id, WELCOME + admin, keyboard_for(cid))
+        else:
+            _send(api, chat_id, WELCOME + "\n\nتحب تختبر نفسك؟ سؤال عشوائي من بنك الأسئلة 👇", random_button())
+        return
+
+    if text.strip() in ("أدمن", "ادمن", "admin") or text.startswith("/admin"):
+        if staff_is(cid, store, api):
+            _send(api, chat_id, "إنت أدمن ✅ — اطلب أي حاجة: ملف، أسئلة، تعديل في الموقع، أو إذاعة.", admin_panel())
+        else:
+            _send(api, chat_id, "مش مسموح 🚫")
+        return
+
+    if is_group and not text.startswith("/"):
+        _send(api, chat_id, "كلمني في الخاص وأنا أشرحلك 🙂 → https://t.me/MaroMedBot")
+        return
+
+    if owner_is(cid) and text.startswith("/errors"):
+        errs = store.errors()[-10:] if hasattr(store, "errors") else []
+        if not errs:
+            _send(api, chat_id, "مفيش تقييمات سلبية لحد دلوقتي ✅")
+        else:
+            out = []
+            for e in errs[-10:]:
+                out.append("• %s %s — %s" % (e.get("at", "")[:16], e.get("name") or e.get("chat"), (e.get("snip") or "").split("\n")[0][:80]))
+            _send(api, chat_id, "👎 آخر التقييمات:\n" + "\n".join(out))
+        return
+    if owner_is(cid) and text.startswith("/stats"):
+        _send(api, chat_id, "📊 إحصائيات البوت\n• المشتركين: %d\n• أسئلة البنك: %d\n• ملفات الكتالوج: %d\n• مقاطع المصادر: %d" % (
+            len(store.subs) if hasattr(store, "subs") else 0, len(QUESTIONS), len(CATALOG),
+            _corpus_size()))
+        return
+    if owner_is(cid) and text.startswith("/archive"):
+        _send(api, chat_id, "📦 الأرشيف لسه فاضي — هيتفعّل لما البوت يبقى أدمن في القناة.")
+        return
+    if is_owner and text.startswith("/people"):
+        handle_callback({"callback_query": {"id": "0", "data": "people", "message": msg}}, api, store)
+        return
+    if is_owner and text.startswith("/inbox"):
+        handle_callback({"callback_query": {"id": "0", "data": "inbox", "message": msg}}, api, store)
+        return
+
+    answered = False
+    if wants_repeats(text):
+        rep = repeats_text(text)
+        if rep:
+            _send(api, chat_id, rep)
+            answered = True
+    COUNTER["msgs"] = COUNTER.get("msgs", 0) + 1
+    lang = "ar"
+    try:
+        if hasattr(store, "pref"):
+            lang = store.pref(cid, "lang") or "ar"
+    except Exception:
+        lang = "ar"
+    _CUR_LANG[0] = lang
+    tl0 = (text or "").lower()
+    if text and _has_lang(text, LANG_EN_WORDS):
+        lang = "en"
+        if hasattr(store, "set_pref"):
+            store.set_pref(cid, "lang", "en")
+            store.set_pref(cid, "lang_fixed", True)
+        _CUR_LANG[0] = "en"
+        _send(api, chat_id, "Got it — English from now on.")
+        return
+    if text and _has_lang(text, LANG_AR_WORDS):
+        lang = "ar"
+        if hasattr(store, "set_pref"):
+            store.set_pref(cid, "lang", "ar")
+            store.set_pref(cid, "lang_fixed", True)
+        _CUR_LANG[0] = "ar"
+        _send(api, chat_id, "تمام، عربي من هنا ورايح.")
+        return
+    # مفيش أمر صريح: اللغة المخزنة (الصريحة) هي الحاكمة، وإلا لغة الرسالة نفسها
+    try:
+        fixed = bool(store.pref(cid, "lang_fixed"))
+        stored = store.pref(cid, "lang")
+    except Exception:
+        fixed, stored = False, None
+    if fixed and stored in ("ar", "en"):
+        lang = stored
+    else:
+        lang = _lang_of(text)
+        try:
+            store.set_pref(cid, "lang", lang)
+        except Exception:
+            pass
+    _CUR_LANG[0] = lang
+    GREET = ["ازيك", "إزيك", "اخبارك", "أخبارك", "عامل ايه", "عامل إيه", "هاي", "hello", "hi", "hey",
+             "صباح الخير", "مساء الخير", "ايه الاخبار", "إيه الأخبار", "سلام عليكم", "السلام عليكم"]
+    _toks = [x for x in re.split(r"[^\w\u0600-\u06FF]+", (text or "").lower()) if x]
+    _greet_toks = set(x for g in GREET for x in re.split(r"[^\w\u0600-\u06FF]+", g) if x)
+    if text and len(_toks) <= 4 and _toks and all(t in _greet_toks for t in _toks):
+        _send(api, chat_id, "What are we starting with?" if lang == "en" else "تمام، نبدأ بإيه؟")
+        return
+    if text:
+        tl = text.lower()
+        PREF_RULES = [
+            (["ابدأ بالبصمة", "ابدأ بالبصمه", "بصمة الأول", "بصمه الاول", "ابدأ بالبصم"], "style", "mnemonic_first",
+             "تمام — من دلوقتي البصمة الأول وبعدها النقط."),
+            (["شرح الأول", "شرح الاول", "اشرح الأول", "اشرح الاول"], "style", "explain_first",
+             "تمام — شرح الأول وبعدها البصمة لو مفيدة."),
+            (["متفلسفش", "بلا فلسفة", "مختصر", "قصير", "اختصر"], "length", "short",
+             "تمام — ردود قصيرة من دلوقتي."),
+            (["قولي الصفحة", "قول الصفحة", "اذكر الصفحة", "الصفحة دايما"], "page", "always",
+             "تمام — هذكر الملف والصفحة في كل رد."),
+        ]
+        for words, key, val, ack in PREF_RULES:
+            if len(text) < 60 and any(w in tl for w in words):
+                try:
+                    store.set_pref(cid, key, val)
+                except Exception:
+                    pass
+                _send(api, chat_id, ack)
+                return
+    if text and any(w in text.lower() for w in ["افتكر", "خد بالك", "معلومة عني", "أنا في سنة", "انا في سنة", "امتحاني", "مذاكرتي"]):
+        if _add_memo(store, cid, text):
+            _send(api, chat_id, "تمام، حفظتها. هفضل فاكرها في الردود الجاية.")
+            return
+    if text and text.strip() in ("كتابة", "كتابه", "نص", "بدون صوت", "وقف الصوت"):
+        try:
+            store.set_pref(cid, "voice", "off")
+        except Exception:
+            pass
+        _send(api, chat_id, "تمام — هرجع أرد كتابة.")
+        return
+    if text and any(w in text.lower() for w in ["رد صوت", "ردود صوت", "voice reply", "صوتي"]):
+        cur = (store.pref(cid, "voice") or "off") if hasattr(store, "pref") else "off"
+        new = "off" if cur == "on" else "on"
+        try:
+            store.set_pref(cid, "voice", new)
+        except Exception:
+            pass
+        _send(api, chat_id, "تمام — هرد عليك صوت من دلوقتي." if new == "on" else "تمام — هرجع أرد كتابة.")
+        return
+    if text:
+        _t = text.strip()
+        _m = re.match(r"^(?:احسب|كام|كم|calculate|calc)?\s*([\d().+\-*/%\s^×÷]{3,})$", _t)
+        if _m and re.search(r"\d", _m.group(1)) and re.search(r"[+\-*/×÷^%]", _m.group(1)):
+            _v = _calc(_m.group(1))
+            if _v is not None:
+                _send(api, chat_id, "= %s" % (("%.6g" % _v) if isinstance(_v, float) else _v))
+                return
+        if re.search(r"حول|convert", re.sub(r"[\u064B-\u0652]", "", _t.lower())):
+            _c = _convert(_t)
+            if _c:
+                _num = re.search(r"(\d+(?:\.\d+)?)", _t)
+                _send(api, chat_id, "%s %s = %g %s" % (_num.group(1) if _num else "", _c[1], _c[0], _c[2]))
+                return
+        _ex = re.match(r"^(?:امتحان|اختبار|كويز)\s*(?:سريع)?\s*(\d+)?", _t)
+        if _ex and ("امتحان" in _t or "كويز" in _t or "اختبار" in _t):
+            _q = quick_exam(int(_ex.group(1) or 5))
+            if _q:
+                _send(api, chat_id, _q)
+                return
+    if text and any(w in text.lower() for w in SEARCH_WORDS):
+        _q = re.sub(r"^(?:ابحث|search)\s*(?:لي|عن|في النت)?\s*", "", text).strip() or text
+        _st = api("sendMessage", {"chat_id": str(chat_id), "text": "🔎 ببحث…"})
+        _mid = ((_st or {}).get("result") or {}).get("message_id")
+        _txt, _links = web_search_answer(_q, lang)
+        if _txt:
+            _out = "بحثت في النت ✅\n\n" + _txt
+            if _links:
+                _out += "\n\nالمصادر:\n" + "\n".join("• %s — %s" % (t[:60], u) for t, u in _links)
+            if _mid:
+                api("editMessageText", {"chat_id": str(chat_id), "message_id": _mid, "text": _out[:4000],
+                                        "disable_web_page_preview": "false"})
+            else:
+                _send(api, chat_id, _out)
+        else:
+            _msg = "البحث مش متاح على المفتاح دلوقتي — أجاوبك من معرفتي؟"
+            if _mid:
+                api("editMessageText", {"chat_id": str(chat_id), "message_id": _mid, "text": _msg})
+            else:
+                _send(api, chat_id, _msg)
+        return
+    if text and any(w in text.lower() for w in ADMIN_ASK):
+        if staff_is(cid, store):
+            _send(api, chat_id, ADMIN_CAPS)
+        else:
+            _send(api, chat_id, "أنت مستخدم عادي — لو عايز صلاحية أدمن ابعت طلب ويروح لعمار.")
+            f = msg.get("from") or {}
+            who = ("@" + f["username"]) if f.get("username") else (f.get("first_name") or "مستخدم")
+            _send(api, OWNER_CHAT_ID, "🔐 طلب صلاحية أدمن من %s — ID %s" % (who, cid),
+                  {"inline_keyboard": [[_btn("✅ وافق", "adm:ok:%s" % cid), _btn("❌ ارفض", "adm:no:%s" % cid)]]})
+        return
+    if text and not owner_is(cid) and staff_is(cid, store) and any(w in text.lower() for w in OWNER_ONLY):
+        _send(api, chat_id, "دي لعمار — بعتله الطلب وهو اللي يقرر.")
+        f = msg.get("from") or {}
+        who = ("@" + f["username"]) if f.get("username") else (f.get("first_name") or "أدمن")
+        _send(api, OWNER_CHAT_ID, "⚠️ الأدمن %s حاول يعمل حاجة لعمار بس: %s" % (who, text[:300]))
+        return
+    if text and len(text.split()) <= 2 and not _has_followup(text):
+        last = (SESSIONS.get(cid) or {}).get("last_request")
+        if last:
+            text = last
+    if text:
+        SESSIONS.setdefault(cid, {})["last_request"] = text
+
+    if chat.get("type") == "private" and text and _has_followup(text) and len(text) < 40:
+        sess = SESSIONS.setdefault(cid, {})
+        rtm = msg.get("reply_to_message") or {}
+        fid, mime, cap = _media_of(rtm) if rtm else (None, None, "")
+        if not fid:
+            lm = sess.get("last_media") or {}
+            fid, mime, cap = lm.get("file_id"), lm.get("mime"), lm.get("caption")
+        if not fid:
+            _send(api, chat_id, "ابعت الصورة أو الملف الأول وأنا أبصمجه/أشرحه على طول.")
+            return
+        mode = "mnemonic" if any(w in text.lower() for w in ["بصمج", "mnemonic", "احفظني"]) else "explain"
+        explain_media(api, chat_id, {"photo": [{"file_id": fid}], "caption": cap or ""}, mode=mode, extra=text)
+        return
+    if text and any(w in text for w in SITE_WORDS) and any(w in text for w in ["عدل", "تعديل", "ضيف", "غيّر", "غير", "عايز", "محتاج", "خلي"]):
+        req = {"by": cid, "name": (msg.get("from") or {}).get("first_name") or "",
+               "text": text[:500], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "status": "open"}
+        try:
+            store.add_request(req)
+        except Exception as e:
+            print("request save failed: %s" % e)
+        f = msg.get("from") or {}
+        uname = ("@" + f["username"]) if f.get("username") else ""
+        who = "%s (%s)" % (uname, req["name"]) if uname else "%s — ID %s" % (req["name"] or "حد", cid)
+        hhmm = time.strftime("%H:%M", time.gmtime(time.time() + 2 * 3600))
+        note = "📥 طلب من %s: %s — الساعة %s" % (who, req["text"], hhmm)
+        photo = None
+        try:
+            pr = api("getUserProfilePhotos", {"user_id": cid, "limit": 1})
+            ph = ((pr or {}).get("result") or {}).get("photos") or []
+            if ph:
+                photo = ph[0][-1].get("file_id")
+        except Exception:
+            photo = None
+        mk = {"inline_keyboard": [[_btn("✅ تم — ابعتله الملف", "req:done:%s" % cid)]]}
+        if photo:
+            api("sendPhoto", {"chat_id": OWNER_CHAT_ID, "photo": photo, "caption": note[:1000],
+                              "reply_markup": json.dumps(mk)})
+        else:
+            _send(api, OWNER_CHAT_ID, note, mk)
+        gid = store.admin_group() if hasattr(store, "admin_group") else None
+        if gid:
+            _send(api, gid, "📥 طلب جديد اتسجل — هيتبعت للمالك.")
+        _send(api, chat_id, "طلبك اتسجل ✅ — أول ما يتبقى هيجيلك هنا على طول.")
+        return
+    if chat.get("type") == "private" and text:
+        try:
+            api("sendChatAction", {"chat_id": str(chat_id), "action": "typing"})
+        except Exception:
+            pass
+    if chat.get("type") == "private" and not msg.get("_no_log") and (text or msg.get("photo") or msg.get("document")):
+        label = text or ("📷 صورة" + ((" — " + (msg.get("caption") or "")) if msg.get("caption") else ""))
+        _log_in(store, cid, label, msg)
+    sess = SESSIONS.get(cid) or {}
+    if sess.get("await") == "broadcast" and text:
+        broadcast_confirm(api, chat_id, text)
+        return
+    if grade_answer(api, chat_id, text):
+        return
+    if any(w in text.lower() for w in RANDOM_WORDS) and len(text) < 40:
+        ask_random(api, chat_id)
+        return
+
+    question = any(w in text.lower() for w in QUESTION_WORDS)
+    tl = text.lower()
+    explicit_file = any(w in tl for w in FILE_REQUEST_WORDS) or (len(text.split()) <= 4 and detect(text)[1] is not None)
+    if not answered and explicit_file and not question:
+        e = match_catalog(text)
+        if e:
+            send_entry(api, chat_id, e)
+            _bump(store, "files", e.get("id"))
+            answered = True
+    smart = None
+    if not answered:
+        smart = gemini_route(text, lang, _pref_note(store, cid), _history(store, cid), _memo_note(store, cid))
+        if smart:
+            e2 = entry_by_id(smart.get("item_id") or "") if smart.get("intent") == "file" else None
+            if e2:
+                send_entry(api, chat_id, e2)
+                _bump(store, "files", e2.get("id"))
+                answered = True
+            elif smart.get("intent") == "repeat":
+                rep = repeats_text(text) or repeats_text("")
+                if rep:
+                    _send(api, chat_id, rep)
+                    answered = True
+            elif smart.get("intent") == "personal":
+                _send(api, chat_id, "أنا هنا أساعدك في المذاكرة والملفات 🙏 لو عندك حاجة شخصية كلّم عمار.", subjects_keyboard())
+                answered = True
+            elif smart.get("reply"):
+                _reply = _en_only(smart["reply"]) if lang == "en" else smart["reply"]
+                _prev = _last_bot(store, cid)
+                if any(_similar(_reply, p) > 0.72 for p in _prev):
+                    _alt = gemini_route(
+                        text + "\n\n(مهم: ما تعيدش نفس الرد السابق. لو الرسالة قصيرة أو مش واضحة اسأل سؤال واحد قصير.)",
+                        lang, _pref_note(store, cid), _history(store, cid), _memo_note(store, cid))
+                    if _alt and _alt.get("reply") and not any(_similar(_alt["reply"], p) > 0.72 for p in _prev):
+                        _reply = _alt["reply"]
+                    else:
+                        _reply = "مش واضح تقصد إيه — قولّي كلمة زيادة."
+                _done = False
+                if len(_reply) > 200:
+                    try:
+                        _ph = api("sendMessage", {"chat_id": str(chat_id), "text": "✍️ بكتب…"})
+                        _phid = ((_ph or {}).get("result") or {}).get("message_id")
+                        if _phid:
+                            api("editMessageText", {"chat_id": str(chat_id), "message_id": _phid,
+                                                    "text": _reply[:4000], "disable_web_page_preview": "false"})
+                            _done = True
+                    except Exception as e:
+                        print("placeholder failed: %s" % e)
+                if not _done:
+                    _send(api, chat_id, _reply)
+                try:
+                    _want_voice = bool(msg.get("voice")) or (store.pref(cid, "voice") == "on")
+                except Exception:
+                    _want_voice = bool(msg.get("voice"))
+                if _want_voice:
+                    _send_voice(api, chat_id, _reply)
+                answered = True
+    personal = False
+    if not answered:
+        if personal:
+            _send(api, chat_id, "هوصلها لعمار ✍️")
+        else:
+            _send(api, chat_id, ask_more())
+
+    # مفيش إشعارات لصاحب الموقع — البوت بيرد لوحده
