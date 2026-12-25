@@ -113,6 +113,9 @@ TYPE_WORDS = {
     "summary": ["ملخص", "ملخصات", "a3", "summary"],
     "book": ["ملف", "ملفات", "ملزمة", "كتاب", "book", "pdf", "مذكرة"],
 }
+FOLLOWUP_WORDS = ["بصمجلي", "بصمج", "بصمجة", "mnemonic", "احفظني", "احفظهالي", "قصدي على دي", "قصدي على ده",
+                  "دي", "ده", "الصورة اللي فوق", "الصورة دي", "اشرحها", "اشرحه", "كمّل", "كمل", "الملف اللي فوق"]
+
 ARCHIVE_WORDS = ["ضيف الملف", "ضيفه", "احفظه", "احفظ الملف", "خليه للناس", "للناس", "ارشف", "أرشف",
                  "archive", "حطه في الأرشيف", "ضيفه للأرشيف"]
 
@@ -234,7 +237,7 @@ def gemini_route(text):
         "عندك كتالوج ملفات البوت وملخص التكرارات تحت. لو المستخدم طالب ملف/ملخص/كويز → رجّع item_id من الكتالوج.\n"
         "لو بيسأل سؤال دراسي أو طبي عام → جاوب في reply بثقة لو الموضوع عام، بالمصري وبإيجاز.\n"
         "لو السؤال محتاج تفصيل من كتابه أو حاجة مش عندك → اكتب في reply إن ده مش موجود عندك في الملفات ويسأل عمار، ومتخترعش.\n"
-        "اذكر إنك مش بديل عن الكتاب في المحتوى الطبي (سطر واحد قصير، مرة واحدة بس).\n"
+        "ممنوع جُمل الحشو والتحذيرات (زي \"أنا مش بديل عن الكتاب\"). ابدأ بالإجابة على طول.\n"
         "متخترعش ملفات مش موجودة. رجّع JSON فقط:\n"
         '{"intent":"file|repeat|answer|clarify","subject":"Micro|Para|Pharma|Patho|null",'
         '"item_id":"<من الكتالوج أو null>","reply":"<الرد العربي>"}\n\n'
@@ -378,7 +381,18 @@ def _download_tg_file(token, file_id):
         return None, 0
 
 
-def explain_media(api, chat_id, msg):
+def _media_of(msg):
+    """يرجع (file_id, mime, caption) من رسالة فيها صورة/ملف."""
+    doc = msg.get("document") or {}
+    if doc.get("file_id"):
+        return doc["file_id"], (doc.get("mime_type") or "application/pdf"), (msg.get("caption") or "")
+    sizes = msg.get("photo") or []
+    if sizes:
+        return sizes[-1].get("file_id"), "image/jpeg", (msg.get("caption") or "")
+    return None, None, ""
+
+
+def explain_media(api, chat_id, msg, mode="explain", extra=""):
     """يشرح صورة/ملف بعته المستخدم (مش أرشفة)."""
     token = os.environ.get("BOT_TOKEN", "").strip()
     if not token or not GEMINI_KEY:
@@ -403,22 +417,31 @@ def explain_media(api, chat_id, msg):
         return
     import base64 as _b64
     ask = (msg.get("caption") or "اشرح اللي في الملف ده").strip()
+    if mode == "mnemonic":
+        instr = ("اعمل بصمجة (mnemonic) للمحتوى اللي في الصورة. قواعد صارمة:\n"
+                 "1) الحروف الأولية تكون من كلمات المصدر نفسه اللي في الصورة — مش ترجمة ولا كلمات من بره.\n"
+                 "2) كل حرف مكتوب جنبه النقطة كاملة زي ما هي في الصورة، وكل صف/نقطة لازم يبقى ليها حرف.\n"
+                 "3) ابدأ بالبصمة على طول من غير مقدمة ولا ترحيب ولا جُمل حشو ولا تحذيرات.\n"
+                 "4) ممنوع أي تناقض أو كلام عن إنك مش هتشرح.\n"
+                 "5) في الآخر سطر واحد: المصدر (اسم الملف — صفحة N) لو معروف.\n"
+                 "المحتوى في الصورة: " + ask[:300] + (" " + extra[:200] if extra else ""))
+    else:
+        instr = ("اشرح المحتوى: الإنجليزي بصياغة الكتاب، وتحته سطرين عربي مختصرين. "
+                 "لو الصورة مش واضحة قول كده بصراحة. مفيش جُمل حشو ولا تحذيرات. الطلب: " + ask[:300])
     body = json.dumps({
         "contents": [{"parts": [
-            {"text": ("أنت مساعد دراسي لطلبة طب. المستخدم بعتلك ملف/صورة وطلب: " + ask[:400] +
-                      "\nاشرح المحتوى: الإنجليزي بصياغة الكتاب، وتحته سطرين عربي مختصرين. "
-                      "لو الطلب بصمجة اعمل بصمجة من كلمات المصدر. لو الصورة مش واضحة قول كده بصراحة."),
-             },
+            {"text": ("أنت مساعد دراسي لطلبة طب.\n" + instr),},
             {"inline_data": {"mime_type": mime, "data": _b64.b64encode(data).decode()}},
         ]}],
-        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 900},
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 3000, "thinkingConfig": {"thinkingBudget": 0}},
     }).encode("utf-8")
     req = urllib.request.Request(GEMINI_URL % VOICE_MODEL, data=body,
                                  headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
     try:
         with urllib.request.urlopen(req, timeout=40) as r:
             out = json.loads(r.read().decode("utf-8"))
-        text = out["candidates"][0]["content"]["parts"][0]["text"].strip()
+        parts = out["candidates"][0]["content"].get("parts") or []
+        text = "".join(pt.get("text", "") for pt in parts).strip()
         _send(api, chat_id, text[:3800])
     except Exception as e:
         print("media explain failed: %s" % e)
@@ -873,7 +896,11 @@ def handle(update, api, store):
                             "match": _kw(item.get("caption")) + _kw(item.get("name"))})
             _send(api, chat_id, "✅ اتحفظ: %s" % item["name"])
         else:
-            explain_media(api, chat_id, msg)
+            fid, mime, cap = _media_of(msg)
+            if fid:
+                SESSIONS.setdefault(cid, {})["last_media"] = {"file_id": fid, "mime": mime, "caption": cap}
+            mode = "mnemonic" if any(w in (cap or "").lower() for w in ["بصمج", "mnemonic", "احفظني"]) else "explain"
+            explain_media(api, chat_id, msg, mode=mode)
         return
 
     if (msg.get("document") or msg.get("photo")) and owner_is(cid):
@@ -952,6 +979,19 @@ def handle(update, api, store):
             _send(api, chat_id, rep)
             answered = True
     COUNTER["msgs"] = COUNTER.get("msgs", 0) + 1
+    if chat.get("type") == "private" and text and any(w in text.lower() for w in FOLLOWUP_WORDS) and len(text) < 40:
+        sess = SESSIONS.setdefault(cid, {})
+        rtm = msg.get("reply_to_message") or {}
+        fid, mime, cap = _media_of(rtm) if rtm else (None, None, "")
+        if not fid:
+            lm = sess.get("last_media") or {}
+            fid, mime, cap = lm.get("file_id"), lm.get("mime"), lm.get("caption")
+        if not fid:
+            _send(api, chat_id, "ابعت الصورة أو الملف الأول وأنا أبصمجه/أشرحه على طول.")
+            return
+        mode = "mnemonic" if any(w in text.lower() for w in ["بصمج", "mnemonic", "احفظني"]) else "explain"
+        explain_media(api, chat_id, {"photo": [{"file_id": fid}], "caption": cap or ""}, mode=mode, extra=text)
+        return
     if text and any(w in text for w in SITE_WORDS) and any(w in text for w in ["عدل", "تعديل", "ضيف", "غيّر", "غير", "عايز", "محتاج", "خلي"]):
         req = {"by": cid, "name": (msg.get("from") or {}).get("first_name") or "",
                "text": text[:500], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "status": "open"}
