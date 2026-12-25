@@ -115,8 +115,10 @@ TYPE_WORDS = {
     "book": ["ملف", "ملفات", "ملزمة", "كتاب", "book", "pdf", "مذكرة"],
 }
 LANG_EN_WORDS = ["speak english", "in english", "english please", "talk english", "انجليزي", "إنجليزي",
-                 "كلمني انجلش", "كلمنى انجلش", "بالانجليزي", "بالإنجليزي", "english"]
-LANG_AR_WORDS = ["speak arabic", "in arabic", "بالعربي", "عربي", "كلمني عربي", "عربى"]
+                 "كلمني انجلش", "كلمنى انجلش", "بالانجليزي", "بالإنجليزي", "english", "انجلش", "إنجلش"]
+LANG_AR_WORDS = ["speak arabic", "in arabic", "بالعربي", "عربي", "كلمني عربي", "عربى", "مصري", "بالمصري",
+                 "ارجع مصري", "اتكلم مصري", "بالعربي ماشي", "عربي من هنا", "اتكلم عربي", "ارجع عربي",
+                 "عربى لو سمحت", "بالعربي لو سمحت"]
 
 ADMIN_CAPS = ("أنت أدمن ✅\n• تضيف ملفات وترفعها للمكتبة\n• تضيف أسئلة ولينكات\n"
               "• تعدّل محتوى الصفحات والأسئلة والملفات الموجودة\n"
@@ -131,6 +133,26 @@ OWNER_ONLY = ["حذف", "امسح", "امسحي", "شيل الملف", "شيل �
 FOLLOWUP_WORDS = ["بصمجلي", "بصمج", "بصمجة", "mnemonic", "احفظني", "احفظهالي", "قصدي على دي", "قصدي على ده",
                   "دي", "ده", "الصورة اللي فوق", "الصورة دي", "اشرحها", "اشرحه", "اشرحلي", "اشرح", "وضح", "فسر",
                   "كمّل", "كمل", "الملف اللي فوق", "اللي فوق", "الصفحة دي"]
+
+
+def _has_lang(text, words):
+    """مطابقة أوامر اللغة بحدود كلمة (عشان \"ماشي\" أو \"عربيتي\" ما يلبسوش)."""
+    t = (text or "").lower()
+    toks = set(x for x in re.split(r"[^\w\u0600-\u06FF]+", t) if x)
+    for w in words:
+        if " " in w:
+            if w in t:
+                return True
+        elif w in toks:
+            return True
+    return False
+
+
+def _lang_of(text):
+    """لغة رسالة المستخدم نفسها."""
+    if any("\u0600" <= ch <= "\u06FF" for ch in (text or "")):
+        return "ar"
+    return "en"
 
 
 def _has_followup(text):
@@ -1204,21 +1226,42 @@ def handle(update, api, store):
         lang = "ar"
     _CUR_LANG[0] = lang
     tl0 = (text or "").lower()
-    if text and any(w in tl0 for w in LANG_EN_WORDS):
+    if text and _has_lang(text, LANG_EN_WORDS):
         lang = "en"
         if hasattr(store, "set_pref"):
             store.set_pref(cid, "lang", "en")
-        _send(api, chat_id, "Got it — I will answer in English from now on.")
+            store.set_pref(cid, "lang_fixed", True)
+        _CUR_LANG[0] = "en"
+        _send(api, chat_id, "Got it — English from now on.")
         return
-    if text and any(w in tl0 for w in LANG_AR_WORDS):
+    if text and _has_lang(text, LANG_AR_WORDS):
         lang = "ar"
         if hasattr(store, "set_pref"):
             store.set_pref(cid, "lang", "ar")
-        _send(api, chat_id, "تمام، من دلوقتي هرد عليك بالعربي.")
+            store.set_pref(cid, "lang_fixed", True)
+        _CUR_LANG[0] = "ar"
+        _send(api, chat_id, "تمام، عربي من هنا ورايح.")
         return
+    # مفيش أمر صريح: اللغة المخزنة (الصريحة) هي الحاكمة، وإلا لغة الرسالة نفسها
+    try:
+        fixed = bool(store.pref(cid, "lang_fixed"))
+        stored = store.pref(cid, "lang")
+    except Exception:
+        fixed, stored = False, None
+    if fixed and stored in ("ar", "en"):
+        lang = stored
+    else:
+        lang = _lang_of(text)
+        try:
+            store.set_pref(cid, "lang", lang)
+        except Exception:
+            pass
+    _CUR_LANG[0] = lang
     GREET = ["ازيك", "إزيك", "اخبارك", "أخبارك", "عامل ايه", "عامل إيه", "هاي", "hello", "hi", "hey",
              "صباح الخير", "مساء الخير", "ايه الاخبار", "إيه الأخبار", "سلام عليكم", "السلام عليكم"]
-    if text and len(text.split()) <= 4 and any(g in text.lower() for g in GREET):
+    _toks = [x for x in re.split(r"[^\w\u0600-\u06FF]+", (text or "").lower()) if x]
+    _greet_toks = set(x for g in GREET for x in re.split(r"[^\w\u0600-\u06FF]+", g) if x)
+    if text and len(_toks) <= 4 and _toks and all(t in _greet_toks for t in _toks):
         _send(api, chat_id, "What are we starting with?" if lang == "en" else "تمام، نبدأ بإيه؟")
         return
     if text:
@@ -1241,15 +1284,6 @@ def handle(update, api, store):
                     pass
                 _send(api, chat_id, ack)
                 return
-        # أول رسالة من شات جديد: اللغة الافتراضية حسب لغته هو
-        try:
-            if store.pref(cid, "lang") is None:
-                has_ar = any("\u0600" <= ch <= "\u06FF" for ch in text)
-                store.set_pref(cid, "lang", "ar" if has_ar else "en")
-                lang = "ar" if has_ar else "en"
-                _CUR_LANG[0] = lang
-        except Exception:
-            pass
     if text and any(w in text.lower() for w in ADMIN_ASK):
         if staff_is(cid, store):
             _send(api, chat_id, ADMIN_CAPS)
