@@ -31,6 +31,22 @@
 
 السكربت بيقرا `bot/subscribers.json` ويبعت لكل واحد فيهم، واللوج بيقول كام واحد نجح وكام فشل.
 
+
+## هيكل الملفات
+
+- `bot/logic.py` — **كل منطق البوت**: رسالة الترحيب، الأزرار (inline keyboard)، ردود الأزرار، الرد التلقائي على الكلمات (ملفات/مايكرو/كويز/امتحان/بارا/فارما/محاضرة)، وتحويل الرسائل لصاحب الموقع. الملف ده مستقل تمامًا: بياخد الـ update ودالة إرسال ومخزن، ومش بيتكلم مع تيليجرام ولا بيقرا ملفات.
+- `bot/poll.py` — طريقة التشغيل على GitHub Actions: بيقرا `getUpdates`، بينادي `logic.handle`، ويحفظ `state.json` و`subscribers.json` و`recent.json`.
+- `bot/broadcast.py` — الإذاعة لكل المشتركين (workflow منفصل).
+- `bot/state.json` / `bot/subscribers.json` / `bot/recent.json` — الحالة.
+
+عشان تشغّل نفس البوت على Cloudflare Worker (webhook) بدل GitHub Actions: خد الـ update من الـ webhook ونادي `logic.handle(update, api, store)` — نفس الملف من غير أي تعديل، بس اعمل `api` و`store` بتوعك.
+
+## أوامر صاحب الموقع
+
+- `/people` — عدد المشتركين وقائمة الـ chat ids.
+- `/inbox` — آخر 5 رسائل وصلت للبوت.
+- الأزرار الإضافية في `/start`: 📣 إذاعة · 👥 الناس · 📥 آخر الرسائل.
+
 ## تشغيل محلي (اختياري)
 
 ```bash
