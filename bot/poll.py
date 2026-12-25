@@ -29,6 +29,7 @@ STATS_PATH = os.path.join(HERE, "stats.json")
 PREFS_PATH = os.path.join(HERE, "prefs.json")
 CHATS_PATH = os.path.join(HERE, "chats_log.json")
 MEMBERS_PATH = os.path.join(HERE, "members.json")
+ERRORS_PATH = os.path.join(HERE, "errors.json")
 
 
 class Store(object):
@@ -63,6 +64,10 @@ class Store(object):
         if not isinstance(self.members, list):
             self.members = []
         self._members_changed = False
+        self._errors = load(ERRORS_PATH, [])
+        if not isinstance(self._errors, list):
+            self._errors = []
+        self._errors_changed = False
         self.prefs = load(PREFS_PATH, {})
         if not isinstance(self.prefs, dict):
             self.prefs = {}
@@ -145,6 +150,14 @@ class Store(object):
         c["msgs"] = c["msgs"][-40:]
         self._chats_changed = True
         return c
+
+    def add_error(self, entry):
+        self._errors.append(entry)
+        self._errors = self._errors[-200:]
+        self._errors_changed = True
+
+    def errors(self):
+        return list(self._errors)
 
     def log_member(self, entry):
         key = (str(entry.get("id")), entry.get("at", "")[:10])
@@ -239,6 +252,9 @@ class Store(object):
         if self._chats_changed:
             save(CHATS_PATH, self.chats)
             self._chats_changed = False
+        if self._errors_changed:
+            save(ERRORS_PATH, self._errors)
+            self._errors_changed = False
         if self._members_changed:
             save(MEMBERS_PATH, self.members)
             self._members_changed = False
@@ -296,7 +312,7 @@ def git_commit():
     if os.environ.get("GIT_PUSH", "") != "1":
         return
     cmds = [
-        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json", "bot/config.json", "bot/archive.json", "bot/requests.json", "bot/stats.json", "bot/prefs.json", "bot/chats_log.json", "bot/admins.json", "bot/members.json"],
+        ["git", "add", "bot/state.json", "bot/subscribers.json", "bot/recent.json", "bot/config.json", "bot/archive.json", "bot/requests.json", "bot/stats.json", "bot/prefs.json", "bot/chats_log.json", "bot/admins.json", "bot/members.json", "bot/errors.json"],
         ["git", "commit", "-m", "bot: update state"],
         ["git", "pull", "--rebase", "--autostash", "origin", "main"],
         ["git", "push"],

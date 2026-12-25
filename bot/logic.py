@@ -269,6 +269,7 @@ SYSTEM_PROMPT = """# مين أنت
 - الإجابة نفسها تبقى في الرد — ممنوع "هي في صفحة كذا" وتقف، وممنوع تبعت الملف وتقول "شوف".
 - لو السؤال برّه الملفات: جاوب من معرفتك بشكل مفيد، وأضف سطر واحد: "دي معلومة عامة مش من ملفاتك."
 - ممنوع تخترع رقم أو صفحة أو اسم دواء. لو مش متأكد، قول "مش متأكد" بدل ما تألّف.
+- قبل ما تبعت: راجع إجابتك على النص المسترجع — الأرقام، أسماء الأدوية، أسماء الأمراض، والصفحة. لو فيه تعارض، صلّحه أو شيل الجزء المشكوك فيه.
 
 # الفهم
 - افهم نية السؤال من الصيغة، مش من علامة الاستفهام: "صح؟"، "مش كده؟"، "يعني كذا"، "أكدلي" → دي أسئلة، ترد عليها. ممنوع ترد "شكرًا" على حد بيتأكد.
@@ -994,6 +995,12 @@ def _en_only(text):
 _CUR_LANG = ["ar"]
 
 
+def feedback_markup(chat_id):
+    if str(chat_id) == str(OWNER_CHAT_ID):
+        return None
+    return {"inline_keyboard": [[_btn("👎 مش دقيق", "fb:down")]]}
+
+
 def _send(api, chat_id, text, markup=None):
     if _CUR_LANG[0] == "en" and text and any("\u0600" <= ch <= "\u06FF" for ch in text):
         text = _en_only(text)
@@ -1003,6 +1010,8 @@ def _send(api, chat_id, text, markup=None):
     except Exception:
         pass
     params = {"chat_id": str(chat_id), "text": text[:4000], "disable_web_page_preview": "false"}
+    if not markup and store_ref[0] is not None and str(chat_id) in getattr(store_ref[0], "chats", {}):
+        markup = feedback_markup(chat_id)
     if markup:
         import json as _json
         params["reply_markup"] = _json.dumps(markup, ensure_ascii=False)
@@ -1036,6 +1045,24 @@ def _describe(msg):
 def handle_callback(update, api, store):
     cq = update.get("callback_query") or {}
     data = (cq.get("data") or "").strip()
+    if data.startswith("fb:down"):
+        uid = str((cq.get("from") or {}).get("id"))
+        api("answerCallbackQuery", {"callback_query_id": cq.get("id"), "text": "شكرًا — وصلت لعمار"})
+        c = (getattr(store, "chats", {}) or {}).get(uid) or {}
+        msgs = (c.get("msgs") or [])[-4:]
+        lines = []
+        for m in msgs:
+            lines.append(("👤 " if m.get("who") == "user" else "🤖 ") + (m.get("text") or "")[:500])
+        entry = {"chat": uid, "name": c.get("name") or "", "username": c.get("username") or "",
+                 "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "snip": "\n".join(lines)[:1500]}
+        try:
+            store.add_error(entry)
+        except Exception as e:
+            print("error log failed: %s" % e)
+        _send(api, OWNER_CHAT_ID, "👎 تقييم سلبي من %s%s:\n\n%s" % (
+            c.get("name") or "مستخدم", (" @" + c["username"]) if c.get("username") else "", entry["snip"][:1200]))
+        _send(api, uid, "وصلت لعمار — هيتراجع.")
+        return
     if data.startswith("req:done:"):
         frm = (cq.get("from") or {}).get("id")
         if not owner_is(frm):
@@ -1324,6 +1351,16 @@ def handle(update, api, store):
         _send(api, chat_id, "كلمني في الخاص وأنا أشرحلك 🙂 → https://t.me/MaroMedBot")
         return
 
+    if owner_is(cid) and text.startswith("/errors"):
+        errs = store.errors()[-10:] if hasattr(store, "errors") else []
+        if not errs:
+            _send(api, chat_id, "مفيش تقييمات سلبية لحد دلوقتي ✅")
+        else:
+            out = []
+            for e in errs[-10:]:
+                out.append("• %s %s — %s" % (e.get("at", "")[:16], e.get("name") or e.get("chat"), (e.get("snip") or "").split("\n")[0][:80]))
+            _send(api, chat_id, "👎 آخر التقييمات:\n" + "\n".join(out))
+        return
     if owner_is(cid) and text.startswith("/stats"):
         _send(api, chat_id, "📊 إحصائيات البوت\n• المشتركين: %d\n• أسئلة البنك: %d\n• ملفات الكتالوج: %d\n• مقاطع المصادر: %d" % (
             len(store.subs) if hasattr(store, "subs") else 0, len(QUESTIONS), len(CATALOG),
