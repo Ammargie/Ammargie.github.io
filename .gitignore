@@ -1,0 +1,18 @@
+# حالة التشغيل — مش بيانات محتوى، بتتحفظ في Actions cache مش في الريبو
+bot/users/
+bot/chats_log.json
+bot/updates_log.json
+bot/members.json
+bot/subscribers.json
+bot/recent.json
+bot/repeats.json
+bot/prefs.json
+bot/requests.json
+bot/errors.json
+bot/state.json
+bot/stats.json
+bot/admins.json
+bot/config.json
+bot/__pycache__/
+__pycache__/
+*.pyc
