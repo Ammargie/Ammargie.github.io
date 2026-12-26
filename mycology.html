@@ -103,7 +103,7 @@ body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#dbeaf8 0%,var
 </head>
 <body>
 <div class="top">
-  <div class="backrow"><a class="backbtn" href="index.html">← رجوع</a></div>
+  <div class="backrow"><a class="backbtn" href="index.html">← رجوع</a><a class="backbtn" href="my.html" style="margin-inline-start:8px">★ ملفي <b id="myN">0</b></a></div>
   <div class="k">GENERAL MICROBIOLOGY · MODULE 309</div>
   <h1>المايكولوجي — 17 سؤال MCQ</h1>
   <p>كل الأسئلة من ملف د. هشام عصمت — <b>Section 4 · General &amp; Systematic Mycology</b> (صفحة 51)، منقولة زي ما هي بالاختيارات والإجابة المطبوعة. مفيش سؤال متألّف ولا معدّل.</p>
@@ -418,6 +418,15 @@ window.addEventListener('scroll', function(){
 });
 var _chip=document.getElementById('flagChip'); if(_chip) _chip.onclick=jumpMyFlag;
 var _up=document.getElementById('upBtn'); if(_up) _up.onclick=function(){ window.scrollTo(0,0); };
+
+(function(){
+  var n=myFlagCount(); for(var k in wStars) if(wStars[k]) n++;
+  var el=document.getElementById('myN'); if(el) el.textContent=n;
+  var m=location.hash.match(/^#(qc|wcard)(\d+)$/);
+  if(!m) return;
+  if(m[1]==='wcard') showTab('written');
+  setTimeout(function(){ var el2=document.getElementById(m[1]+m[2]); if(el2) window.scrollTo(0, el2.offsetTop-80); }, 350);
+})();
 </script>
 </body>
 </html>

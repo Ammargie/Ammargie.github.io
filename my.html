@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f2f52">
+<title>ملفي — اللي علّمته وأخطائي | StudyDeck</title>
+<style>
+  :root{--navy:#0f2f52;--gold:#ffd479;--ink:#15263a;--dim:#5b6b7f;--line:#cfe1f2;--bg:#eef4fa;
+        --green:#0f9d6b;--red:#c8372d}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#dbeaf8 0%,var(--bg) 45%,#e9f1f8 100%);
+       font-family:'Noto Sans Arabic','Segoe UI',system-ui,sans-serif;color:var(--ink);padding-bottom:40px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 14px}
+  .top{background:linear-gradient(160deg,#0f2f52,#123a63 55%,#1b5488);color:#fff;border-radius:0 0 26px 26px;
+       padding:20px 16px 18px;box-shadow:0 12px 30px rgba(15,47,82,.2);text-align:center}
+  .backrow{text-align:right;margin:0 0 8px}
+  .backbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;
+           padding:5px 11px;font-size:12px;font-weight:800;text-decoration:none}
+  .top .k{font-size:11.5px;color:var(--gold);font-weight:800;letter-spacing:.4px}
+  .top h1{margin:6px 0 4px;font-size:24px}
+  .top p{margin:0;font-size:12.5px;color:#c9dcef;line-height:1.8}
+  .tabs{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .tab{background:rgba(255,255,255,.14);color:#dbe9f6;border:1px solid rgba(255,255,255,.18);
+       border-radius:12px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .tab.on{background:var(--gold);color:#12304d;border-color:var(--gold)}
+  .tab b{font-variant-numeric:tabular-nums}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:14px 0;
+        box-shadow:0 10px 26px rgba(18,58,99,.07)}
+  .src{margin:16px 0 8px;font-size:12.5px;font-weight:800;color:#12406e;background:#eaf3fb;
+       border:1px solid var(--line);border-radius:11px;padding:8px 12px;text-align:center}
+  .row{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--line);
+       border-radius:14px;padding:12px;margin:9px 0;text-decoration:none;color:inherit;
+       box-shadow:0 6px 16px rgba(18,58,99,.05)}
+  .row:active{opacity:.9}
+  .num{flex:0 0 auto;background:var(--navy);color:#fff;font-weight:800;border-radius:8px;padding:2px 8px;font-size:12px}
+  .txt{flex:1;min-width:0;direction:ltr;text-align:left;font-size:13.5px;font-weight:700;color:#12304d;line-height:1.5}
+  .go{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#1f6fb2}
+  .empty{text-align:center;color:var(--dim);font-size:13px;line-height:1.9;padding:14px 6px}
+  .empty a{color:#1f6fb2;font-weight:800;text-decoration:none}
+  .foot{text-align:center;font-size:11px;color:#8a9bb0;margin-top:18px;line-height:2}
+  .foot b{color:var(--navy)}
+  .note{font-size:11.5px;color:var(--dim);text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="backrow"><a class="backbtn" href="index.html">← رجوع</a></div>
+  <div class="k">STUDYDECK · MARO</div>
+  <h1>ملفي</h1>
+  <p>الأسئلة اللي علّمتها بنجمة، واللي جاوبتها غلط، والمراجعات — من كل صفحات الموقع في مكان واحد.</p>
+  <div class="tabs">
+    <button class="tab on" id="tabFlag">معلّمة <b id="cFlag">0</b></button>
+    <button class="tab" id="tabWrong">أخطائي <b id="cWrong">0</b></button>
+    <button class="tab" id="tabRev">المراجعات <b id="cRev">0</b></button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="host"><div class="card empty">بحمّل بياناتك…</div></div>
+  <div class="foot">StudyDeck · <b>MARO</b> · كل الأسئلة من ملفات د. هشام عصمت<br>ammargie.github.io</div>
+</div>
+
+<script>
+function jget(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return (v===null||v===undefined)?d:v; }catch(e){ return d; } }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* استخرج مصفوفة من نص الصفحة (بانتظار أول [ وآخر ] متوازنين) */
+function grabArray(text, marker){
+  var i=text.indexOf(marker); if(i<0) return null;
+  var s=text.indexOf('[', i); if(s<0) return null;
+  var depth=0, inStr=false, q='', esc2=false;
+  for(var k=s;k<text.length;k++){
+    var ch=text.charAt(k);
+    if(inStr){
+      if(esc2){ esc2=false; continue; }
+      if(ch==='\\'){ esc2=true; continue; }
+      if(ch===q){ inStr=false; }
+      continue;
+    }
+    if(ch==='"'||ch==="'"){ inStr=true; q=ch; continue; }
+    if(ch==='[') depth++;
+    else if(ch===']'){ depth--; if(depth===0){
+      var body=text.slice(s,k+1);
+      try{ return JSON.parse(body); }catch(e){ try{ return (new Function('return '+body))(); }catch(e2){ return null; } }
+    } }
+  }
+  return null;
+}
+function getText(url){
+  return fetch(url,{cache:'force-cache'}).then(function(r){ return r.ok? r.text():''; }).catch(function(){ return ''; });
+}
+
+var PAGES = {
+  bank:{name:'بنك الأسئلة', url:'bank.html', flags:'sdbank_bm_v1', prog:'sdbank_prog_v1'},
+  m59 :{name:'كويز المايكرو — 59 سؤال', url:'micro-quiz.html', flags:'sdquiz59_v1_stars', prog:'sdquiz59_v1'},
+  m133:{name:'كويز الـ133 سؤال', url:'micro-quiz-133.html', flags:'sdquiz133_v1_stars', prog:'sdquiz133_v1'},
+  myco:{name:'المايكولوجي — كويز', url:'mycology.html', flags:'sdmyco_v1_stars', prog:'sdmyco_v1'},
+  mycw:{name:'المايكولوجي — أسئلة مكتوبة', url:'mycology.html', flags:'sdmyco_w_stars', prog:'sdmyco_w_v1'}
+};
+
+var DATA={}, READY={};
+function loadPage(key){
+  if(READY[key]) return READY[key];
+  var p=PAGES[key], url=p.url;
+  READY[key]=getText(url).then(function(t){
+    var out={};
+    if(key==='bank'){ out.list=grabArray(t,'BANK = [')||grabArray(t,'BANK=[')||[]; }
+    else if(key==='myco'){ out.list=grabArray(t,'var QS=[')||[]; }
+    else if(key==='mycw'){ out.list=[]; var w=grabArray(t,'var WRITTEN=[')||[];
+      w.forEach(function(g){ (g.items||[]).forEach(function(it){ out.list.push({g:g.g,n:it.n,q:it.q,a:it.a}); }); }); }
+    else { out.list=grabArray(t,'var Q = [')||grabArray(t,'var Q=[')||[]; }
+    DATA[key]=out.list;
+    return out.list;
+  });
+  return READY[key];
+}
+
+function recsFor(key){
+  var p=PAGES[key], flags=jget(p.flags,{}), prog=jget(p.prog,{});
+  var out=[];
+  if(key==='bank'){
+    Object.keys(flags).forEach(function(id){ out.push({key:key, id:id, kind:'flag'}); });
+    Object.keys(prog).forEach(function(id){ if(prog[id] && prog[id].r==='no') out.push({key:key, id:id, kind:'wrong'}); });
+  } else if(key==='myco'){
+    Object.keys(flags).forEach(function(n){ out.push({key:key, n:+n, kind:'flag'}); });
+    var d=(prog&&prog.done)||{};
+    Object.keys(d).forEach(function(n){ out.push({key:key, n:+n, picked:d[n], kind:'wrong'}); });
+  } else if(key==='mycw'){
+    Object.keys(flags).forEach(function(k2){ out.push({key:key, wkey:k2, kind:'flag'}); });
+  } else {
+    Object.keys(flags).forEach(function(n){ out.push({key:key, n:+n, kind:'flag'}); });
+    var picked=(prog&&prog.picked)||[];
+    picked.forEach(function(v,i){ if(v!==null&&v!==undefined) out.push({key:key, i:i, picked:v, kind:'wrong'}); });
+  }
+  return out;
+}
+
+function resolve(key, rec){
+  var list=DATA[key]||[];
+  if(key==='bank'){
+    for(var i=0;i<list.length;i++){ if(list[i].id===rec.id){
+      return {num:list[i].id.split('-').pop(), text:list[i].q, href:'bank.html#q='+encodeURIComponent(rec.id)};
+    } }
+    return {num:'?', text:rec.id, href:'bank.html'};
+  }
+  if(key==='myco'){
+    for(var j=0;j<list.length;j++){ if(list[j].n===rec.n){
+      return {num:list[j].n, text:list[j].q, href:'mycology.html#qc'+list[j].n};
+    } }
+    return {num:rec.n, text:'سؤال '+rec.n, href:'mycology.html'};
+  }
+  if(key==='mycw'){
+    for(var k=0;k<list.length;k++){ var it=list[k];
+      if((it.g+'::'+it.n)===rec.wkey) return {num:it.n, text:it.q, href:'mycology.html#wcard'+k, written:true};
+    }
+    return {num:'?', text:rec.wkey, href:'mycology.html'};
+  }
+  /* micro quizzes: flags are keyed by q.n, wrongs by index */
+  for(var m=0;m<list.length;m++){
+    var q=list[m];
+    if(rec.kind==='flag' && q.n===rec.n) return {num:q.n, text:q.q, href:PAGES[key].url+'#qc'+m, wrong:(rec.picked!==undefined&&rec.picked!==q.a)};
+    if(rec.kind==='wrong' && m===rec.i) return {num:q.n, text:q.q, href:PAGES[key].url+'#qc'+m, wrong:(rec.picked!==q.a)};
+  }
+  return {num:rec.n||rec.i, text:'سؤال', href:PAGES[key].url};
+}
+
+var VIEW='flag';
+function counts(){
+  var f=0,w=0;
+  Object.keys(PAGES).forEach(function(k){
+    recsFor(k).forEach(function(r){ if(r.kind==='flag') f++; else if(r.kind==='wrong') w++; });
+  });
+  return {flag:f, wrong:w, rev:0};
+}
+
+function paint(){
+  var host=document.getElementById('host');
+  var c=counts();
+  document.getElementById('cFlag').textContent=c.flag;
+  document.getElementById('cWrong').textContent=c.wrong;
+  document.getElementById('cRev').textContent='0';
+  document.getElementById('tabFlag').classList.toggle('on', VIEW==='flag');
+  document.getElementById('tabWrong').classList.toggle('on', VIEW==='wrong');
+  document.getElementById('tabRev').classList.toggle('on', VIEW==='rev');
+
+  if(VIEW==='rev'){
+    host.innerHTML='<div class="card empty"><b>المراجعات لسه فاضية</b><br>'
+      +'هنا هتظهر الأسئلة اللي غلطت فيها ورجعت حلّتها صح بعدين. لسه مفيش أسئلة اتسجلت بالشكل ده.<br>'
+      +'<a href="micro-quiz.html">كويز المايكرو</a> · <a href="micro-quiz-133.html">كويز الـ133</a> · <a href="mycology.html">المايكولوجي</a> · <a href="bank.html">بنك الأسئلة</a></div>';
+    return;
+  }
+
+  var keys=Object.keys(PAGES);
+  var jobs=keys.map(function(k){ return loadPage(k); });
+  host.innerHTML='<div class="card empty">بحمّل بياناتك…</div>';
+  Promise.all(jobs).then(function(){
+    var html='', total=0;
+    keys.forEach(function(k){
+      var recs=recsFor(k).filter(function(r){ return r.kind===VIEW; });
+      if(!recs.length) return;
+      var rows='';
+      recs.forEach(function(r){
+        var o=resolve(k,r);
+        if(VIEW==='wrong' && o.wrong===false && k.indexOf('m')===0 && k!=='myco') return;
+        rows+='<a class="row" href="'+o.href+'"><span class="num">'+esc(o.num)+'</span>'
+            + '<span class="txt">'+esc(o.text)+'</span><span class="go">افتح ›</span></a>';
+        total++;
+      });
+      if(rows) html+='<div class="src">'+esc(PAGES[k].name)+'</div>'+rows;
+    });
+    if(!total){
+      html='<div class="card empty">'+(VIEW==='flag'
+        ? 'لسه مفيش أسئلة معلّمة. دوس على النجمة ☆ جنب أي سؤال في أي كويز وهيظهر هنا.'
+        : 'لسه مفيش أسئلة غلط. ')
+        + '<br><a href="micro-quiz.html">كويز المايكرو</a> · <a href="mycology.html">المايكولوجي</a> · <a href="bank.html">بنك الأسئلة</a></div>';
+    }
+    host.innerHTML=html;
+  });
+}
+
+document.getElementById('tabFlag').onclick=function(){ VIEW='flag'; paint(); };
+document.getElementById('tabWrong').onclick=function(){ VIEW='wrong'; paint(); };
+document.getElementById('tabRev').onclick=function(){ VIEW='rev'; paint(); };
+
+/* لو الصفحة اتفتحت بلينك سؤال (#qc5 / #wcard2 / #q=id) نروح للسؤال في صفحته */
+paint();
+</script>
+</body>
+</html>

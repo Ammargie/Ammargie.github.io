@@ -108,7 +108,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="backrow"><a class="backbtn" href="index.html">← رجوع</a></div>
+    <div class="backrow"><a class="backbtn" href="index.html">← رجوع</a><a class="backbtn" href="my.html" style="margin-inline-start:8px">★ ملفي <b id="myN">0</b></a></div>
     <div class="k">MODULE 309 MICRO · 8 فصول</div>
     <h1>كويز أسئلة متجمعة من سنين — 133 سؤال</h1>
     <p>133 سؤال متجمعة من سنين في 8 فصول · اختار الإجابة ويظهر صح/غلط + الشرح العربي فورًا</p>
@@ -360,6 +360,9 @@ window.addEventListener('scroll', function(){ if (_t) return; _t = setTimeout(fu
 if (chip) chip.onclick = jumpFlag;
 if (upBtn) upBtn.onclick = function(){ window.scrollTo(0, 0); };
 
+
+var _myN=document.getElementById('myN'); if(_myN) _myN.textContent=flagCount();
+(function(){ var m=location.hash.match(/^#qc(\d+)$/); if(!m) return; setTimeout(function(){ var el=document.getElementById('qc'+m[1]); if(el) window.scrollTo(0, el.offsetTop-80); },300); })();
 </script>
 </body>
 </html>
