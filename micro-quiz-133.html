@@ -84,11 +84,31 @@
   .item.tap{cursor:pointer}
   .item.tap:active{opacity:.85}
 .qtag.skiptag{color:#8a5a00;background:#fff2d6}
+
+  /* --- vertical scroll-through quiz: back link, flag, resume --- */
+  .backrow{text-align:right;margin:0 0 8px}
+  .backbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;
+           padding:5px 11px;font-size:12px;font-weight:800;text-decoration:none}
+  .qcard{margin:12px 0}
+  .qcard.flagmark{border-color:#f0c14b;box-shadow:0 10px 26px rgba(200,150,0,.18)}
+  .flagchip{position:fixed;bottom:14px;left:14px;z-index:40;background:#0f2f52;color:#ffd479;border:0;
+            border-radius:999px;padding:11px 15px;font-family:inherit;font-size:13px;font-weight:800;
+            box-shadow:0 10px 24px rgba(15,47,82,.32);cursor:pointer}
+  .upbtn{position:fixed;bottom:14px;right:14px;z-index:40;background:#fff;color:#12406e;border:1px solid #cfe1f2;
+         border-radius:999px;width:44px;height:44px;font-size:19px;font-weight:800;cursor:pointer;
+         box-shadow:0 10px 24px rgba(15,47,82,.18)}
+  .resumeNote{background:#fff8e6;border:1px solid #f3d79a;border-radius:14px;padding:10px 12px;margin:12px 0;
+              font-size:13px;color:#7a5a10;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .resumeNote button{background:#0f2f52;color:#fff;border:0;border-radius:9px;padding:7px 11px;
+              font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  .resumeNote button.gh{background:#fff;color:#12406e;border:1px solid #cfe1f2}
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
+    <div class="backrow"><a class="backbtn" href="index.html">← رجوع</a></div>
     <div class="k">MODULE 309 MICRO · 8 فصول</div>
     <h1>كويز أسئلة متجمعة من سنين — 133 سؤال</h1>
     <p>133 سؤال متجمعة من سنين في 8 فصول · اختار الإجابة ويظهر صح/غلط + الشرح العربي فورًا</p>
@@ -104,20 +124,18 @@
 
   <main id="main"></main>
 
+  <button id="flagChip" class="flagchip" hidden>★ <b id="flagCount">0</b> معلّمة</button>
+  <button id="upBtn" class="upbtn" hidden>↑</button>
+
   <div class="foot">StudyDeck · <b>MARO</b> · أسئلة متجمعة من سنين — Module 309 Micro<br>ammargie.github.io</div>
 </div>
 
 <script>
 var Q = [{"n":1,"ch":"Bacterial Structure","q":"Which bacterial structure is antigenic?","opts":["Peptidoglycan","Flagella","Cytoplasmic membrane","Ribosomes"],"a":1,"ar":"الفلاجيلا تركيب مستضدي يُعرف بـ H antigen ."},{"n":2,"ch":"Bacterial Structure","q":"As a microbiologist, you work in a research laboratory and discover a chemical that prevents capsule formation. Which property will the bacteria lose?","opts":["Selective transport","Protection against phagocytosis","Motility","Conjugation"],"a":1,"ar":"الكبسولة تحمي البكتيريا من البلعمة (Anti-phagocytic) ."},{"n":3,"ch":"Bacterial Structure","q":"Which of the following is a function of the bacterial cell membrane?","opts":["Biofilm formation","Maintenance of the characteristic shape","Respiration","Staining affinity of the organism"],"a":2,"ar":"الغشاء السيتوبلازمي يقوم بوظيفة التنفس كبديل للميتوكوندريا في حقيقيات النواة ."},{"n":4,"ch":"Bacterial Structure","q":"Which bacterial structure is responsible for motility of bacterial cells?","opts":["Capsule","Flagella","Pili","Ribosome"],"a":1,"ar":"الفلاجيلا مسؤولة عن الحركة (Motility) ."},{"n":5,"ch":"Bacterial Structure","q":"Which of the following components is a major surface antigen in the cell walls of Gram-positive bacteria but not present in Gram-negative bacteria?","opts":["Lipopolysaccharide","Outer membrane","Peptidoglycan","Teichoic acid"],"a":3,"ar":"حمض التيكويك هو الأنتيجين السطحي الرئيسي في موجبة الجرام ولا يوجد في سالبة الجرام ."},{"n":6,"ch":"Bacterial Structure","q":"Which of the following pairs is CORRECTLY matched?","opts":["Cell wall — Respiration","Cytoplasmic membrane — Adherence","Flagella — Motility","Sex pilus — reproduction"],"a":2,"ar":"الفلاجيلا للحركة، بينما التنفس للغشاء السيتوبلازمي، والـ Sex pilus للاقتران ."},{"n":7,"ch":"Bacterial Structure","q":"Which function is mediated by the bacterial cytoplasmic membrane?","opts":["It is responsible for selective transport.","It is responsible for the staining affinity of the organism.","It maintains the characteristic shape of the bacterium.","It allows bacteria to spread through subcutaneous tissues."],"a":0,"ar":"النقل الاختياري (Selective transport) من وظائف الغشاء السيتوبلازمي ."},{"n":8,"ch":"Bacterial Structure","q":"Which component is found in the cell wall of Gram-positive bacteria and not in Gram-negative bacteria?","opts":["Outer membrane","Peptidoglycan","Periplasmic space","Teichoic acid"],"a":3,"ar":"التيكويك أسيد يوجد في موجبة الجرام فقط ."},{"n":9,"ch":"Bacterial Structure","q":"Which structure is responsible for bacterial motility?","opts":["Fimbria","Flagellum","Glycocalyx","Mesosome"],"a":1,"ar":"الفلاجيلا (Flagellum) هي عضو الحركة في البكتيريا ."},{"n":10,"ch":"Bacterial Structure","q":"Bacteria adhere to host surfaces by means of:","opts":["Pili","Flagella","Cell wall","Cytoplasmic membrane"],"a":0,"ar":"الـ Pili (Fimbriae) مسؤولة عن الالتصاق بخلايا العائل لإحداث العدوى ."},{"n":11,"ch":"Bacterial Structure","q":"Which bacterial structure is antigenic?","opts":["Peptidoglycan","Flagella","Cytoplasmic membrane","Ribosomes"],"a":1,"ar":"الفلاجيلا تحمل مستضد H antigen ."},{"n":12,"ch":"Bacterial Structure","q":"As a microbiologist, you work in a research laboratory and discover a chemical that prevents capsule formation. Which property will the bacteria lose?","opts":["Selective transport","Protection against phagocytosis","Motility","Conjugation"],"a":1,"ar":"الكبسولة وظيفتها الأساسية الحماية من البلعمة ."},{"n":13,"ch":"Bacterial Structure","q":"Which microorganisms have DNA enclosed within a nucleus?","opts":["Viruses","Fungi","Prions","Bacteria"],"a":1,"ar":"الفطريات حقيقية النواة (Eukaryotes) ولها نواة حقيقية محاطة بغشاء نووي ."},{"n":14,"ch":"Bacterial Structure","q":"Viruses have all the following characteristics EXCEPT:","opts":["They have DNA or RNA.","They have no cell structure.","They are obligate intracellular parasites.","They are prokaryotic."],"a":3,"ar":"الفيروسات لا خلوية (Acellular) وليست بدائية النواة ."},{"n":15,"ch":"Bacterial Structure","q":"Prions:","opts":["Are single stranded circular RNA","Are devoid of proteins","Are infectious proteins lacking nucleic acids","Are prokaryotic cells"],"a":2,"ar":"البريونات بروتينات معدية خالية من الأحماض النووية ."},{"n":16,"ch":"Bacterial Structure","q":"The following are functions of the cytoplasmic membrane EXCEPT:","opts":["Respiration","Cell wall biosynthesis","Reproduction","Staining affinity"],"a":3,"ar":"تحديد القابلية للصبغة (Staining affinity) من وظائف الجدار الخلوي وليس الغشاء السيتوبلازمي ."},{"n":17,"ch":"Bacterial Structure","q":"Lipid A is a cell wall component of:","opts":["Gram positive bacteria","Gram negative bacteria","Fungi","Viruses"],"a":1,"ar":"Lipid A جزء من الـ LPS في الغشاء الخارجي لجدار البكتيريا سالبة الجرام ."},{"n":18,"ch":"Bacterial Structure","q":"The staining affinity of a bacterial cell is determined by which of the following structures?","opts":["Capsule","Cell wall","Nucleoid","Cell membrane"],"a":1,"ar":"الجدار الخلوي يحدد قابلية البكتيريا للصبغة ."},{"n":19,"ch":"Bacterial Structure","q":"One of the following is a function of the cell wall:","opts":["Maintaining the characteristic shape of the bacterial cell","Selective transport","Respiration","Protein synthesis"],"a":0,"ar":"الحفاظ على شكل البكتيريا المميز من وظائف الجدار الخلوي ."},{"n":20,"ch":"Bacterial Structure","q":"All the following are characters of L-forms of bacteria EXCEPT:","opts":["They are naturally occurring bacteria without cell wall.","They are resistant to antibiotics which inhibit cell wall synthesis.","They develop only in isotonic media.","They may resynthesize the cell wall."],"a":0,"ar":"البكتيريا الموجودة طبيعياً بدون جدار هي Mycoplasma، أما L-forms فتفقد جدارها صناعياً ."},{"n":21,"ch":"Bacterial Structure","q":"Which statement regarding Mycoplasma is CORRECT?","opts":["It naturally lacks cytoplasmic membrane.","It normally possesses cell wall but lost under certain circumstances.","It exhibits naturally without cell wall.","It is sensitive to cell wall inhibitors."],"a":2,"ar":"الميكوبلازما هي البكتيريا الوحيدة التي توجد طبيعياً بدون جدار خلوي ."},{"n":22,"ch":"Bacterial Structure","q":"Which statement BEST describe capsule?","opts":["It is Loosely attached to cell wall.","It is composed of Lipid.","It has antiphagocytic function.","It promotes biofilm formation."],"a":2,"ar":"الكبسولة سميكة وملتصقة بقوة وتعمل كعامل مضاد للبلعمة (Anti-phagocytic) ."},{"n":23,"ch":"Bacterial Structure","q":"Bacteria are protected from phagocytosis by:","opts":["The capsule","Lipoprotein","The outer membrane","Peptidoglycan"],"a":0,"ar":"الكبسولة تحمي البكتيريا من البلعمة ."},{"n":24,"ch":"Bacterial Structure","q":"Which statement regarding the bacterial flagella is CORRECT?","opts":["They mediate bacterial adherence.","They may be involved in bacterial conjugation.","Their antigen is called O antigen.","They are the organ of motility."],"a":3,"ar":"الفلاجيلا هي عضو الحركة (وأنتيجينها H antigen وليس O) ."},{"n":25,"ch":"Bacterial Structure","q":"All the following are true concerning pili EXCEPT:","opts":["They mediate bacterial adherence.","They may be involved in bacterial conjugation.","Their antigen is called H antigen.","They are protein in nature."],"a":2,"ar":"مستضد H antigen يخص الفلاجيلا، بينما الـ Pili مكونة من بروتين Pilin ."},{"n":26,"ch":"Bacterial Structure","q":"Which of the following pairs is CORRECTLY matched?","opts":["Cell wall — Respiration","Cytoplasmic membrane — Adherence","Flagella — Motility","Sex pilus — Reproduction"],"a":2,"ar":"الفلاجيلا مسؤولة عن الحركة (Motility) ."},{"n":27,"ch":"Bacterial Structure","q":"Which statement regarding bacterial spores is CORRECT?","opts":["They can be destroyed by moist heat for 10-20 minutes.","They return to vegetative state.","They can grow and reproduce.","They are formed under favorable conditions."],"a":0,"ar":"تُدمَّر الأبواغ بالحرارة الرطبة (121°م) لمدة 10–20 دقيقة ."},{"n":28,"ch":"Bacterial Growth","q":"Which bacteria have an anaerobic pattern of metabolism but can tolerate oxygen?","opts":["Aero-tolerant bacteria","Saprophytic bacteria","Micro-aerophilic bacteria","Strict anaerobes"],"a":0,"ar":"اللاهوائية المتحملة للأكسجين تمتلك أيض لا هوائي وتتحمل الأكسجين لوجود إنزيم SOD ."},{"n":29,"ch":"Bacterial Growth","q":"Which term best describes organisms that require oxygen for growth?","opts":["Aerotolerant anaerobes","Facultative anaerobes","Microaerophilic organisms","Obligate aerobes"],"a":3,"ar":"الهوائية الإجبارية (Obligate aerobes) تحتاج الأكسجين للنمو ."},{"n":30,"ch":"Bacterial Growth","q":"What types of bacteria synthesize organic compounds from inorganic compounds?","opts":["Autotrophs","Obligate anaerobes","Facultative anaerobes","Heterotrophs"],"a":0,"ar":"ذاتية التغذية (Autotrophs) تصنع المواد العضوية المعقدة من مواد غير عضوية بسيطة ."},{"n":31,"ch":"Bacterial Growth","q":"Which bacteria require complete absence of oxygen to grow?","opts":["Obligate anaerobe","Facultative anaerobe","Aerotolerant anaerobe","Microaerophilic"],"a":0,"ar":"اللاهوائية الإجبارية (Obligate anaerobes) تتطلب غياباً تاماً للأكسجين لأنها تفتقر لإنزيمي SOD و Catalase ."},{"n":32,"ch":"Bacterial Growth","q":"Which bacteria require low concentration of oxygen to grow?","opts":["Obligate aerobe","Facultative anaerobe","Aerotolerant anaerobe","Microaerophilic"],"a":3,"ar":"البكتيريا Microaerophilic تحتاج تركيزاً منخفضاً من الأكسجين للنمو ."},{"n":33,"ch":"Bacterial Growth","q":"Which statement BEST describes heterotrophic bacteria?","opts":["They can grow within temperature 20-42°C.","They require high concentration of CO2","They cannot synthesize complex organic compounds","They are of no or little medical importance"],"a":2,"ar":"غيرية التغذية (Heterotrophs) لا تستطيع تصنيع المواد العضوية المعقدة وتحتاج مصدراً عضوياً للكربون ."},{"n":34,"ch":"Bacterial Viruses (Bacteriophage)","q":"Which term refers to the ability of a prophage to transfer a specific piece of chromosomal DNA from one bacterial cell to another?","opts":["Conjugation","Specialized transduction","Sporulation","Transformation"],"a":1,"ar":"في الـ Specialized transduction ينقل الـ Prophage قطعة محددة من الـ DNA الكروموسومي المجاورة لموقع اندماجه ."},{"n":35,"ch":"Bacterial Viruses (Bacteriophage)","q":"Which statement regarding generalized transduction is CORRECT?","opts":["It depends on the ability of the recipient bacterial cell to take up DNA.","It is a result of the transfer of a DNA strand through a sex pilus.","It occurs during the lytic cycle of a bacteriophage.","It results in phenotypic variation of a bacterial character."],"a":2,"ar":"الـ Generalized transduction يحدث أثناء الدورة المُحلِّلة (Lytic cycle) لفاج ضار ."},{"n":36,"ch":"Bacterial Viruses (Bacteriophage)","q":"Which of the following is responsible for lysogenic conversion?","opts":["Lysosome","Plasmid","Prophage","Sex pilus"],"a":2,"ar":"الـ Prophage يكسب البكتيريا صفات جديدة مشفرة على جينومه ."},{"n":37,"ch":"Bacterial Viruses (Bacteriophage)","q":"Which event occurs SOLELY in a temperate bacteriophage cycle?","opts":["Generalized transduction","Intracellular synthesis of phage components","Lysis of the bacterial cell","Lysogenic conversion"],"a":3,"ar":"الـ Lysogenic conversion لا يحدث إلا في الدورة الكامنة (Temperate cycle) بوجود الـ Prophage ."},{"n":38,"ch":"Bacterial Viruses (Bacteriophage)","q":"Lysogenic bacterial cell is the cell that contains:","opts":["Prophage","Lysosomes","Endospore","Bacteriocin"],"a":0,"ar":"البكتيريا الحاملة للـ Prophage تُسمى Lysogenic bacteria ."},{"n":39,"ch":"Bacterial Viruses (Bacteriophage)","q":"The phage integrated in bacterial cell is called:","opts":["Prophage","Lysosomes","Endospore","Bacteriocin"],"a":0,"ar":"جينوم الفاج المندمج في كروموسوم البكتيريا يُسمى Prophage ."},{"n":40,"ch":"Bacterial Viruses (Bacteriophage)","q":"In the lytic cycle of bacteriophages all the following occur EXCEPT:","opts":["There is lysis of the bacterial host cell, with release of newly formed phages.","The tail sheath contracts, and nucleic acid is injected into the cell.","The phage attaches by its tail to a specific receptor.","The prophage is carried inside the bacterial cell, indefinitely passing to daughter cells."],"a":3,"ar":"حمل الـ Prophage وتوريثه للخلايا البنوية يحدث في الدورة الكامنة وليس الدورة المُحلِّلة ."},{"n":41,"ch":"Bacterial Viruses (Bacteriophage)","q":"Regarding bacterial viruses, which statement is CORRECT?","opts":["They attach by antiphagocytic capsule","They consist of both DNA and RNA.","They are essential for bacterial survival.","They may result in bacterial acquisition of new characters."],"a":3,"ar":"الفيروسات البكتيرية قد تكسب البكتيريا صفات جديدة (مثل إنتاج السموم) عبر Lysogenic conversion ."},{"n":42,"ch":"Bacterial Viruses (Bacteriophage)","q":"Which statement regarding phage lysogenic cycle is TRUE?","opts":["It results in killing of bacteria","Viral DNA replaces bacterial DNA.","Viral genes replicate independently of the bacterial genes.","Some lysogenic bacteriophages encode toxins that cause human diseases."],"a":3,"ar":"بعض الفاجات الكامنة تحمل جينات لسموم تسبب أمراضاً للإنسان (مثل سم الدفتيريا) ."},{"n":43,"ch":"Bacterial Genetics","q":"Your lab colleague has mixed a dead tryptophan+ bacterial strain with a live tryptophan- bacterial strain, and observes that her bacterial culture is now tryptophan+. What is the most likely explanation for this?","opts":["Transduction","Transformation","Conjugation","Mutation"],"a":1,"ar":"أخذ البكتيريا الحية للـ DNA الحر من بكتيريا ميتة يُعرف بـ Transformation ."},{"n":44,"ch":"Bacterial Genetics","q":"Which statement concerning plasmids is CORRECT?","opts":["They encode properties that are essential for bacterial survival.","They may carry genes for antibiotic resistance.","They cannot be transferred to other bacterial cells.","They are unable to replicate independently of the bacterial chromosome."],"a":1,"ar":"بلازميدات المقاومة (R plasmids) تحمل جينات مقاومة المضادات الحيوية ."},{"n":45,"ch":"Bacterial Genetics","q":"Which feature best characterizes L-forms of bacteria?","opts":["They belong to the genus Mycoplasma.","They are naturally deficient in the cell wall.","They can never resynthesize their cell wall.","They may survive antibiotic therapy."],"a":3,"ar":"الـ L-forms تنجو من العلاج بالمضادات الحيوية المثبطة للجدار الخلوي ."},{"n":46,"ch":"Bacterial Genetics","q":"Which best describes direct the transfer of plasmid between two living bacteria?","opts":["Transduction","Conjugation","Transformation","Mutation"],"a":1,"ar":"النقل المباشر للـ DNA بين خليتين حيتين بتلامس مباشر يتم عبر الاقتران (Conjugation) ."},{"n":47,"ch":"Bacterial Genetics","q":"Which best describes genotypic variation of bacteria?","opts":["It is not heritable.","It occurs because of environmental changes.","It is an irreversible variation.","L-forms of bacteria is an example."],"a":2,"ar":"التغير الجيني دائم غير قابل للانعكاس (Irreversible) وموروث ."},{"n":48,"ch":"Bacterial Genetics","q":"Which statement best describes L-forms?","opts":["They are bacteria that are lactose fermenters.","They are bacteria that exist naturally without cell wall.","They are bacteria that exist without cytoplasmic membrane.","They are bacteria that may survive antibiotic therapy."],"a":3,"ar":"الـ L-forms قد تنجو من العلاج بالمضادات الحيوية ."},{"n":49,"ch":"Bacterial Genetics","q":"During conjugation, which structure mediates the transfer of genetic material:","opts":["Capsule","Mesosome","Ribosome","Sex pilus"],"a":3,"ar":"الاقتران يتم عبر الـ Sex pilus ."},{"n":50,"ch":"Bacterial Genetics","q":"Regarding plasmids, which statement is True?","opts":["They are extrachromosomal, double stranded DNA molecules","They are much larger than the bacterial chromosome.","They are non-replicating transferable DNA segments.","They encode properties that are essential for bacterial growth"],"a":0,"ar":"البلازميدات جزيئات DNA صغيرة خارج الكروموسوم تتضاعف مستقلة عنه وغير أساسية للنمو ."},{"n":51,"ch":"Bacterial Genetics","q":"During conjugation, which structure mediates the transfer of genetic material:","opts":["Capsule","Mesosome","Ribosome","Sex pilus"],"a":3,"ar":"ينتقل الـ DNA في الاقتران عبر الـ Sex pilus ."},{"n":52,"ch":"Bacterial Genetics","q":"Which statement is TRUE concerning plasmids?","opts":["They are essential for bacterial survival","They are located on the bacterial chromosome","Non-conjugative plasmids are usually stringent","They may carry genes for antimicrobial resistance"],"a":3,"ar":"البلازميدات قد تحمل جينات مقاومة المضادات الحيوية (R plasmids) ."},{"n":53,"ch":"Bacterial Genetics","q":"Which event is considered a phenotypic bacterial variation?","opts":["Transformation","Use (Loss) of flagella on exposure to phenol","Single-base mutation","Generalized transduction"],"a":1,"ar":"فقدان الفلاجيلا عند التعرض للفينول مثال على التغير الظاهري (Phenotypic variation) ."},{"n":54,"ch":"Bacterial Genetics","q":"A dead tryptophan-positive bacterial strain is mixed with a live tryptophan-negative strain. The culture subsequently contains live tryptophan-positive bacteria. What is the most likely explanation?","opts":["Transduction","Transformation","Conjugation","Mutation"],"a":1,"ar":"التقاط خلية حية للـ DNA الحر من خلية ميتة هو Transformation ."},{"n":55,"ch":"Bacterial Genetics","q":"Bacterial genetic information is carried on the following EXCEPT:","opts":["Ribosomes","Chromosome","Prophage","Plasmids"],"a":0,"ar":"الجينوم البكتيري يشمل الكروموسوم والبلازميدات والـ Prophage و TGE، وليس الريبوسومات ."},{"n":56,"ch":"Bacterial Genetics","q":"Plasmids:","opts":["Are intrachromosomal DNA molecules","Carry dispensable genes","Carry genes essential for growth","Are always present as one copy/cell"],"a":1,"ar":"البلازميدات تحمل جينات إضافية غير أساسية (Dispensable) ."},{"n":57,"ch":"Bacterial Genetics","q":"Plasmids may code for any of the following EXCEPT:","opts":["Sex pilus formation","Cell wall formation","Antibiotic resistance","Virulence"],"a":1,"ar":"البلازميدات تشفر الـ Sex pilus والمقاومة والضراوة، ولا تشفر بناء الجدار الخلوي الأساسي ."},{"n":58,"ch":"Bacterial Genetics","q":"One of the following requires cell to cell contact:","opts":["Transformation","Conjugation","Transduction","Transposition"],"a":1,"ar":"الاقتران (Conjugation) يتطلب تلامساً مباشراً بين خليتين (Cell-to-cell contact) ."},{"n":59,"ch":"Bacterial Genetics","q":"Which process is mediated by a bacteriophage that carries host cell DNA?","opts":["Transformation","Conjugation","Transduction","Translation"],"a":2,"ar":"نقل DNA البكتيريا بواسطة البكتيريوفاج هو Transduction ."},{"n":60,"ch":"Bacterial Genetics","q":"Which of the following occurs when naked DNA taken by other bacteria?","opts":["Conjugation","Mutation","Transduction","Transformation"],"a":3,"ar":"أخذ الـ DNA العاري (Naked DNA) هو عملية Transformation ."},{"n":61,"ch":"Bacterial Genetics","q":"Which one of the following processes involves a sex pilus formation between donor and recipient bacteria?","opts":["Conjugation","Integration of a temperate bacteriophage","Mutation which leads to change in nucleotide sequence of DNA","Transduction of a chromosomal gene"],"a":0,"ar":"تكوين الـ Sex pilus بين الخلية المعطية والمستقبلة يميز عملية الاقتران ."},{"n":62,"ch":"Bacterial Genetics","q":"Which of the following is correct regarding phenotypic variation?","opts":["It is heritable.","It is due change in genetic constitution.","Transduction is an example.","It is reversible."],"a":3,"ar":"التغير الظاهري مؤقت وقابل للانعكاس (Reversible) وغير موروث ."},{"n":63,"ch":"Bacterial Genetics","q":"Which statement characterizes phenotypic variation?","opts":["It is a permanent variation","It is heritable","It occurs as a result of environmental changes","It occurs through mutation & conjugation"],"a":2,"ar":"يحدث التغير الظاهري نتيجة تغيرات في الظروف البيئية ."},{"n":64,"ch":"Bacterial Genetics","q":"Which term represent an example of phenotypic variation?","opts":["Mutation","Conjugation","L form","Transformation"],"a":2,"ar":"الـ L-forms مثال على التغير الظاهري ."},{"n":65,"ch":"Bacterial Genetics","q":"Which term describes a change in the DNA nucleotide sequence?","opts":["Phenotypic variation","Mutation","Transformation","Transduction"],"a":1,"ar":"التغير في تسلسل النيوكليوتيدات في الـ DNA هو الطفرة (Mutation) ."},{"n":66,"ch":"Bacterial Genetics","q":"All of the following are true about plasmid EXCEPT:","opts":["They are essential for bacterial survival","They may code for virulence","They may contain antibiotic resistance","They are small circular extra chromosomal DNA"],"a":0,"ar":"البلازميدات غير أساسية (Dispensable) لحياة البكتيريا ."},{"n":67,"ch":"Bacterial Genetics","q":"What is the mechanism of resistance to beta-lactam antibiotics in methicillin-resistant Staphylococcus aureus (MRSA)?","opts":["Alteration of penicillin-binding proteins","Beta-lactamase production","Decreased permeability of the cell membrane","Efflux pump"],"a":0,"ar":"تقاوم MRSA مضادات البيتالاكتام عن طريق تعديل بروتينات الارتباط بالبنسلين (Modification of PBPs) ."},{"n":68,"ch":"Antimicrobial agents","q":"Concerning antimicrobial therapy, which statement is TRUE?","opts":["Narrow spectrum antibiotics are faster to induce resistance.","Allergy to antibiotics is usually dose-dependent.","Empiric therapy should be started before collecting a specimen.","The ideal rule in antimicrobial therapy is mono-therapy."],"a":3,"ar":"القاعدة المثالية في العلاج بالمضادات الحيوية هي استخدام دواء واحد (Mono-therapy) ، بينما الحساسية للمضادات الحيوية غير معتمدة على الجرعة ، والعلاج المشترك يُقصر على حالات محددة مثل العدوى الشديدة أو المختلطة ."},{"n":69,"ch":"Antimicrobial agents","q":"Which of the following is NOT a common mechanism by which bacteria develop antibiotic resistance?","opts":["Producing enzymes that inactivate the antibiotic","Altering the target site of the antibiotic","Increasing the permeability of their cell membrane","Actively pumping out the antibiotic from their cells"],"a":2,"ar":"آليات المقاومة المكتسبة تشمل تقليل النفاذية (Decreased influx عبر فقدان أو تعديل الـ Porins) وليس زيادتها، بالإضافة إلى مضخات الطرد (Efflux pumps)، والتعطيل الإنزيمي، وتعديل الهدف ."},{"n":70,"ch":"Antimicrobial agents","q":"Nephrotoxicity is a common complication of which class of antibiotics?","opts":["Aminoglycosides","Macrolides","Penicillins","Tetracyclines"],"a":0,"ar":"السمية الكلوية (Nephrotoxicity) من المضاعفات الشائعة لمجموعة Aminoglycosides ."},{"n":71,"ch":"Antimicrobial agents","q":"Which mechanism is responsible for the β-lactam resistance to antibiotics in methicillin-resistant Staphylococcus aureus (MRSA)?","opts":["Decreased antibiotic influx","Efflux pumps","Enzymatic inactivation","Target modification"],"a":3,"ar":"تقاوم MRSA مضادات البيتالاكتام عن طريق تعديل موقع الهدف (Target modification بتغيير بروتينات الارتباط بالبنسلين PBPs) ."},{"n":72,"ch":"Antimicrobial agents","q":"Which antibiotic acts by inhibition of bacterial nucleic acid synthesis?","opts":["Penicillin","Rifampin","Tetracycline","Polymyxin"],"a":1,"ar":"Rifampin يثبط تصنيع الـ RNA (الأحماض النووية) في البكتيريا ."},{"n":73,"ch":"Antimicrobial agents","q":"Regarding the mechanism of action of different antibiotics; which of the following pairs is CORRECTLY matched?","opts":["Inhibition of bacterial cell wall synthesis — Penicillins","Inhibition of bacterial nucleic acid synthesis — Aminoglycosides","Inhibition of bacterial protein synthesis — Quinolones","Interference with the cell membrane function — Glycopeptides"],"a":0,"ar":"البنسلينات تثبط بناء الجدار الخلوي، بينما Aminoglycosides تثبط تصنيع البروتين (30S)، و Quinolones تثبط تصنيع الـ DNA ."},{"n":74,"ch":"Antimicrobial agents","q":"Which best describes selective toxicity?","opts":["It is the function of a specific receptor for the drug within the human body.","It is based on the inhibition of a biochemical event essential for the host.","It is the ability of the antibiotic to harm a pathogen without harming the host.","It is the range of microorganisms that are affected by a certain antibiotic."],"a":2,"ar":"السمية الانتقائية هي قدرة المضاد الحيوي على إيذاء الميكروب الممرض دون الإضرار بالعائل ."},{"n":75,"ch":"Antimicrobial agents","q":"Which statement regarding selective toxicity of antibiotics is TRUE?","opts":["It depends on the presence of a drug receptor in the host, but not in the organism.","It is one of the complications of antibiotic therapy.","It is the ability of the drug to harm the organism without harming the host.","It is the ability of the drug to inhibit the growth of a wide range of pathogens."],"a":2,"ar":"هي قدرة الدواء على إيذاء الكائن الممرض دون الإضرار بالعائل ."},{"n":76,"ch":"Antimicrobial agents","q":"What makes an organism intrinsically resistant to antimicrobial agents?","opts":["Alteration of 50S ribosomal subunit","Lacking the receptor for the antibiotic","Loss of cell membrane porins","Production of enzyme"],"a":1,"ar":"المقاومة الفطرية تنشأ من غياب المستقبل أو الهدف الخاص بالمضاد الحيوي في الميكروب ."},{"n":77,"ch":"Antimicrobial agents","q":"Which term describes rifampicin administration to close contacts of meningococcal meningitis patients?","opts":["Chemoprophylaxis","Combined therapy","Empiric therapy","Therapeutic application"],"a":0,"ar":"إعطاء المضاد للمخالطين للوقاية من العدوى يُسمى وقاية كيميائية (Chemoprophylaxis) ."},{"n":78,"ch":"Antimicrobial agents","q":"Cephalosporins are believed to exert their antibacterial effect by which of the following mechanisms?","opts":["Inhibition of bacterial cell wall synthesis","Inhibition of DNA gyrase","Irreversible binding to the 30S subunit of bacterial ribosomes","Interference with cell membrane function"],"a":0,"ar":"السيفالوسبورينات تثبط بناء الجدار الخلوي البكتيري ."},{"n":79,"ch":"Antimicrobial agents","q":"Which term describes rifampicin administration to close contacts of meningococcal meningitis patients?","opts":["Chemoprophylaxis","Combined therapy","Empiric therapy","Therapeutic application"],"a":0,"ar":"نفس فكرة الوقاية الكيميائية للمخالطين (Chemoprophylaxis) ."},{"n":80,"ch":"Antimicrobial agents","q":"Concerning antimicrobial therapy, which statement is TRUE?","opts":["Narrow spectrum antibiotics are faster to induce resistance.","Allergy to antibiotics is usually dose-dependent.","Empiric therapy should be started before collecting a specimen.","The ideal rule in antimicrobial therapy is mono-therapy."],"a":3,"ar":"القاعدة المثالية هي العلاج الأحادي (Mono-therapy) ، والحساسية لا تعتمد على الجرعة ."},{"n":81,"ch":"Antimicrobial agents","q":"Which of the following is NOT a common mechanism by which bacteria develop antibiotic resistance?","opts":["Producing enzymes that inactivate the antibiotic","Altering the target site of the antibiotic","Increasing the permeability of their cell membrane","Actively pumping out the antibiotic from their cells"],"a":2,"ar":"المقاومة تعتمد على تقليل دخول المضاد الحيوي وليس زيادة نفاذية الغشاء الخلوي ."},{"n":82,"ch":"Antimicrobial agents","q":"Which term describes the range of microorganisms that are affected by a certain antibiotic?","opts":["Antibiotic prophylaxis","Empiric therapy","Spectrum of activity","Selective toxicity"],"a":2,"ar":"طيف النشاط (Spectrum of activity) هو مدى الميكروبات التي تتأثر بمضاد حيوي معين ."},{"n":83,"ch":"Antimicrobial agents","q":"Which antibiotic is associated with tooth discoloration in children?","opts":["Penicillin","Tetracycline","Gentamicin","Vancomycin"],"a":1,"ar":"Tetracycline يسبب تصبغ الأسنان في الرضع والأطفال ."},{"n":84,"ch":"Bacterial Pathogenesis","q":"Which feature characterizes saprophytic bacteria?","opts":["They are part of the normal flora.","They are highly pathogenic.","They do not require a living host.","They commonly cause disease in immunosuppressed patients."],"a":2,"ar":"البكتيريا الرمية (Saprophytic) لا تحتاج إلى عائل حي للعيش ."},{"n":85,"ch":"Bacterial Pathogenesis","q":"Which virulence factor is responsible for bacterial adherence to host cells?","opts":["Hyaluronidase","Collagenase","Fimbriae","Endotoxin"],"a":2,"ar":"الـ Pili (Fimbriae) مسؤولة عن الالتصاق بخلايا العائل لتأسيس العدوى ."},{"n":86,"ch":"Bacterial Pathogenesis","q":"Which term refers to bacteria that can cause disease only in immunocompromised patients?","opts":["Commensal bacteria","Opportunistic bacteria","Pathogenic bacteria","Lysogenic bacteria"],"a":1,"ar":"البكتيريا الانتهازية (Opportunistic) تكون متعايشة طبيعياً ولا تسبب مرضاً إلا في حالات نقص المناعة ."},{"n":87,"ch":"Bacterial Pathogenesis","q":"Which feature best characterizes endotoxins?","opts":["They are proteins.","They are highly antigenic.","They can be converted into toxoid.","They can cause fever and shock."],"a":3,"ar":"السموم الداخلية تسبب الحمى والصدمة (Fever and shock) ."},{"n":88,"ch":"Bacterial Pathogenesis","q":"Which statement best describes endotoxins?","opts":["They are highly antigenic.","They are stable at temperature above 60°C.","They can be converted to toxoid.","They have specific actions."],"a":1,"ar":"السموم الداخلية ثابتة حرارياً فوق 60°م ."},{"n":89,"ch":"Bacterial Pathogenesis","q":"Which statement best describes opportunistic pathogens?","opts":["They never cause diseases.","They are highly pathogenic bacteria.","They are not a part of the normal flora.","They cause disease in immunocompromised individuals."],"a":3,"ar":"تسبب المرض عند ضعف مناعة العائل ."},{"n":90,"ch":"Bacterial Pathogenesis","q":"Which statement best describes the bacterial capsule?","opts":["It is involved in cell division and sporulation.","It contributes to antibiotic resistance by the bacteria.","It is formed both in-vivo and in-vitro.","It protects the bacterial cell from phagocytosis."],"a":3,"ar":"الكبسولة تحمي الخلية البكتيرية من البلعمة (Anti-phagocytic) ."},{"n":91,"ch":"Bacterial Pathogenesis","q":"Which virulence factor is anti-phagocytic?","opts":["Capsule","Collagenase","Exotoxins","Lecithinase"],"a":0,"ar":"الكبسولة هي عامل الضراوة المضاد للبلعمة ."},{"n":92,"ch":"Bacterial Pathogenesis","q":"Concerning endotoxins, which statement is True?","opts":["They are encoded by genes located on plasmids.","They are mainly found in Gram-positive organisms.","They are only liberated upon cell disintegration","They can be converted into toxoid."],"a":2,"ar":"السموم الداخلية لا تُفرز إلا عند تحلل الخلية البكتيرية ."},{"n":93,"ch":"Bacterial Pathogenesis","q":"Which virulence factor is the most important against phagocytosis?","opts":["Capsule","Glycocalyx","Lecithinase","Leukocidin"],"a":0,"ar":"الكبسولة هي أهم تركيب يحمي البكتيريا من البلعمة ."},{"n":94,"ch":"Bacterial Pathogenesis","q":"Concerning endotoxins, which statement is True?","opts":["They are encoded by genes located on plasmids.","They are mainly found in Gram-positive organisms.","They are only liberated upon cell disintegration","They can be converted into toxoid"],"a":2,"ar":"تتحرر عند تفكك وتحلل الخلية البكتيرية ."},{"n":95,"ch":"Bacterial Pathogenesis","q":"Which feature characterizes saprophytic bacteria?","opts":["They are part of the normal flora.","They are highly pathogenic.","They do not require a living host.","They commonly cause disease in immunosuppressed patients."],"a":2,"ar":"لا تتطلب عائلاً حياً ."},{"n":96,"ch":"Bacterial Pathogenesis","q":"Which virulence factor is responsible for bacterial adherence to host cells?","opts":["Hyaluronidase","Collagenase","Fimbriae","Endotoxin"],"a":2,"ar":"الـ Fimbriae (Pili) مسؤولة عن الالتصاق بخلايا العائل ."},{"n":97,"ch":"Bacterial Pathogenesis","q":"Which of the following is considered a virulence factor?","opts":["Ribosome","Capsule","Cytoplasm","Plasma membrane"],"a":1,"ar":"الكبسولة عامل ضراوة مهم لأنها تحمي من البلعمة ."},{"n":98,"ch":"General Mycology","q":"Regarding moulds, which statement is CORRECT?","opts":["They are obligate anaerobes.","They may form pseudohyphae.","They form mycelia on culture media.","They reproduce by budding."],"a":2,"ar":"الأعطان (Moulds) تنمو مكونةً خيوطاً متفرعة تُشكل Mycelia على الأوساط الغذائية ."},{"n":99,"ch":"General Mycology","q":"Which of the following statements about moulds is NOT true?","opts":["Moulds consist of long filaments called hyphae.","Moulds reproduce primarily through budding.","Moulds can be septate or non-septate.","Moulds grow by branching and tip elongation to form mycelium."],"a":1,"ar":"الأعطان تتكون من hyphae (مقسمة أو غير مقسمة) وتنمو بالتفرع واستطالة القمة لتكوين mycelium، لذا القول بأنها تتكاثر أساساً بالتبرعم غير صحيح ."},{"n":100,"ch":"General Mycology","q":"The cell wall of fungi contains which of the following components?","opts":["Chitin","Ergosterol","Peptidoglycan","Pilin"],"a":0,"ar":"الجدار الخلوي للفطريات يحتوي على مادة الكايتين (Chitin) ."},{"n":101,"ch":"General Mycology","q":"Which statement best describes dimorphic fungi?","opts":["They grow as moulds at room temperature and as yeasts at body temperature.","They switch between two morphologies depending on light exposure.","They reproduce by simple binary fission.","They produce spores under unfavorable environmental conditions."],"a":0,"ar":"الفطريات ثنائية الشكل (Dimorphic fungi) تنمو كأعطان في درجة حرارة الغرفة وكخمائر في درجة حرارة الجسم ."},{"n":102,"ch":"General Mycology","q":"Which statement regarding fungi is TRUE?","opts":["They are autotrophic.","They have chitin in the cell wall.","They have a prokaryotic nucleus.","They lack mitochondria."],"a":1,"ar":"الفطريات تمتلك Chitin في جدارها الخلوي (وهي حقيقية النواة وغيرية التغذية) ."},{"n":103,"ch":"General Mycology","q":"Which component is found in the cell membrane of most fungi?","opts":["Chitin","Ergosterol","Lipopolysaccharide","Peptidoglycan"],"a":1,"ar":"الغشاء الخلوي لمعظم الفطريات يحتوي على Ergosterol ."},{"n":104,"ch":"General Mycology","q":"All of the following statements are correct about fungi EXCEPT:","opts":["Their cell walls are composed of chitin","They are heterotrophic","Their cytoplasmic membrane contains cholesterol","They reproduce by means of spores"],"a":2,"ar":"الغشاء السيتوبلازمي للفطريات يحتوي على Ergosterol وليس Cholesterol ."},{"n":105,"ch":"General Mycology","q":"Regarding moulds, which statement is CORRECT?","opts":["They are obligate anaerobes.","They may form pseudohyphae.","They form mycelia on culture media.","They reproduce by budding."],"a":2,"ar":"الأعطان تكون Mycelia على الأوساط الغذائية ."},{"n":106,"ch":"General Mycology","q":"A key difference between fungi and bacteria is the composition of their cell walls. Which cell wall structure best characterizes fungi?","opts":["Peptidoglycan","Ergosterol","Chitin","Cholesterol"],"a":2,"ar":"يميز جدار الفطريات وجود Chitin (على عكس البكتيريا التي تحتوي على Peptidoglycan) ."},{"n":107,"ch":"General Mycology","q":"Which statement best describes a \"dimorphic\" fungus?","opts":["It reproduces only by budding.","It lacks mitochondria and is prokaryotic.","It produces aflatoxins in contaminated food.","It grows as a mould at room temperature and as a yeast at body temperature."],"a":3,"ar":"تنمو كـ Mould في حرارة الغرفة وكـ Yeast في حرارة الجسم ."},{"n":108,"ch":"General Mycology","q":"Most systemically used antifungal drugs, such as azoles, achieve selective toxicity by targeting which fungal component?","opts":["Chitin in the cell wall","Ergosterol in the cytoplasmic membrane","Mitochondria","80S Ribosomes"],"a":1,"ar":"مضادات الفطريات الجهازية مثل الـ Azoles تستهدف الـ Ergosterol في الغشاء السيتوبلازمي للفطر ."},{"n":109,"ch":"Systemic Mycology","q":"Superinfection by Candida albicans occurs as a result of which predisposing factor?","opts":["Broad-spectrum antibiotic treatment","Immunosuppressive drugs","Prolonged exposure to water","Steroid therapy"],"a":0,"ar":"العدوى الإضافية (Superinfection) بالكانديدا تحدث عند القضاء على الفلورا الحساسة أثناء العلاج بمضاد حيوي واسع المجال ."},{"n":110,"ch":"Systemic Mycology","q":"Which disease is caused by Candida albicans?","opts":["Athlete's foot","Fungus ball","Oral thrush","Mycetoma"],"a":2,"ar":"Oral thrush يسببه فرط نمو فطر Candida ."},{"n":111,"ch":"Systemic Mycology","q":"Which fungus may cause mycotoxicosis?","opts":["Aspergillus flavus","Candida albicans","Cryptococcus neoformans","Malassezia furfur"],"a":0,"ar":"Aspergillus flavus يفرز سم الـ Aflatoxin المسبب للتسمم الفطري (Mycotoxicosis) ."},{"n":112,"ch":"Systemic Mycology","q":"Which of the following statements concerning Cryptococcus neoformans is INCORRECT?","opts":["Its natural habitat is the soil contaminated with birds' excreta.","Budding yeast cells are found in India ink stained smear.","The initial site of infection is usually the lung.","Prolonged exposure to water is a predisposing factor."],"a":3,"ar":"العبارة الخاطئة هي أن التعرض الطويل للماء عامل مهيئ، بينما موطنه الطبيعي التربة الملوثة بفضلات الطيور، ويصيب الرئة أولاً، وتظهر خلايا الخميرة المتبرعمة بصبغة India ink ."},{"n":113,"ch":"Systemic Mycology","q":"Which of the following is INCORRECT regarding mycetoma?","opts":["It may be caused by bacteria or fungi.","It is transmitted by arthropod bite.","It consists of a granuloma form with multiple abscesses.","It is caused by trauma to the bare foot."],"a":1,"ar":"الـ Mycetoma تنتج عن جرح/رض في القدم الحافية ولا تنتقل بلدغة المفصليات ."},{"n":114,"ch":"Systemic Mycology","q":"Which best describes tinea?","opts":["It is the commonest fungal infection in humans.","It is caused by dimorphic fungi.","It is a circular lesion called ringworm.","It may result in pneumonia or meningitis."],"a":2,"ar":"الـ Tinea هي آفة دائرية تُعرف بالـ Ringworm ."},{"n":115,"ch":"Systemic Mycology","q":"A chest X-ray of a 50-year-old HIV patient showed bilateral interstitial pneumonia. Which organism is the most common cause of this condition?","opts":["Candida albicans","Pneumocystis jiroveci","Pseudomonas aeruginosa","Staphylococcus aureus"],"a":1,"ar":"Pneumocystis jiroveci هو السبب الأشهر للالتهاب الرئوي الخلالي ثنائي الجانب في مرضى HIV ."},{"n":116,"ch":"Systemic Mycology","q":"Which statement concerning Candida albicans is CORRECT?","opts":["Antibiotics are effective in the treatment of its infections","It commonly causes infections in diabetics.","It is not a member of the normal oral flora","Reproduction occurs by the production of hyphae."],"a":1,"ar":"تسبب الكانديدا عدوى شائعة لدى مرضى السكري ."},{"n":117,"ch":"Systemic Mycology","q":"Which disease is caused by Candida species?","opts":["Impetigo","Oral thrush","Mycetoma","Tinea capitis"],"a":1,"ar":"Oral thrush تسببه فطريات Candida ."},{"n":118,"ch":"Systemic Mycology","q":"Oval fungal cells that reproduce by budding are seen in infected tissue of which disease?","opts":["Oral thrush","Tinea capitis","Mycetoma","Cutaneous anthrax"],"a":0,"ar":"في Oral thrush (عدوى الكانديدا) تُرى خلايا فطرية بيضاوية تتكاثر بالتبرعم في الأنسجة المصابة ."},{"n":119,"ch":"Systemic Mycology","q":"Regarding ring worm (tinea), which statement is the most accurate?","opts":["It is caused by a fungus known as Malassezia furfur.","It occurs in patients who are on broad-spectrum antibiotics","It affects the scalp, foot, nail and groin.","It appears as scaly macules, either hyper- or hypo-pigmented."],"a":2,"ar":"الـ Tinea (Ringworm) تصيب فروة الرأس والقدم والأظافر ومنطقة الفخذ ."},{"n":120,"ch":"Systemic Mycology","q":"A 55-year-old farmer developed hepatocellular carcinoma and gave history of a long-term consumption of stored grains. What is the most likely cause of his illness?","opts":["Aspergillus flavus aflatoxin","Bacillus cereus enterotoxin","Clostridium botulinum neurotoxin","Salmonella Typhi endotoxin"],"a":0,"ar":"استهلاك الحبوب المخزنة الملوثة بسم Aflatoxin من فطر Aspergillus flavus يرتبط بسرطان الخلايا الكبدية ."},{"n":121,"ch":"Systemic Mycology","q":"Concerning aspergillosis, which statement is CORRECT?","opts":["It is caused mainly by Aspergillus niger.","It is transmitted by the feco-oral route","It may present as pneumonia","It causes invasive infections in immunocompetent persons"],"a":2,"ar":"داء الرشاشيات (Aspergillosis) قد يظهر في صورة التهاب رئوي (Pneumonia) ."},{"n":122,"ch":"Systemic Mycology","q":"Which organism causes pityriasis versicolor?","opts":["Candida albicans","Malassezia furfur","Microsporum","Nocardia"],"a":1,"ar":"المسبب لمرض Pityriasis versicolor هو فطر Malassezia furfur ."},{"n":123,"ch":"Systemic Mycology","q":"Mycotoxicosis is caused by which toxin?","opts":["Aflatoxin","Endotoxin","Enterotoxin","Neurotoxin"],"a":0,"ar":"التسمم الفطري (Mycotoxicosis) يسببه سم Aflatoxin ."},{"n":124,"ch":"Systemic Mycology","q":"Which of these conditions could predispose to systemic candidal infection?","opts":["Broad-spectrum antibiotic treatment","Prolonged exposure to water","Pregnancy","Steroid therapy"],"a":3,"ar":"العلاج بالستيرويدات (Steroid therapy) يهيئ لعدوى الكانديدا الجهازية ."},{"n":125,"ch":"Systemic Mycology","q":"Which of these conditions could predispose to systemic candidal infection?","opts":["Broad-spectrum antibiotic treatment","Prolonged exposure to water","Pregnancy","Steroid therapy"],"a":3,"ar":"سؤال مكرر؛ العلاج بالستيرويدات يهيئ لعدوى الكانديدا الجهازية ."},{"n":126,"ch":"Systemic Mycology","q":"An AIDS patient complains of persistent cough. Pneumonia was diagnosed by chest X-ray. What is the most likely organism?","opts":["Candida albicans","Cryptococcus neoformans","Histoplasma capsulatum","Pneumocystis jiroveci"],"a":3,"ar":"المسبب الأرجح للالتهاب الرئوي في مريض الإيدز هو Pneumocystis jiroveci ."},{"n":127,"ch":"Systemic Mycology","q":"Which statement regarding candidiasis is CORRECT?","opts":["Candida infections are restricted to skin and mucous membranes.","Candida superinfection may follow prolonged antibiotic treatment.","On Gram stain, Candida appears as long branching filaments","Candida skin infection appears as scaly hyper- or hypopigmented macules"],"a":1,"ar":"العدوى الإضافية بالكانديدا قد تعقب العلاج المطول بالمضادات الحيوية ."},{"n":128,"ch":"Systemic Mycology","q":"Which statement is TRUE regarding mycetoma?","opts":["It is a localized infection that affects only cutaneous tissue.","It is caused by fungi and viruses","The causative organisms are present in the air.","Actinomycotic mycetoma can be treated by antibiotics"],"a":3,"ar":"النوع البكتيري (Actinomycotic mycetoma) يمكن علاجه بالمضادات الحيوية ."},{"n":129,"ch":"Systemic Mycology","q":"Dermatophytes cause infections of which of the following sites?","opts":["Keratinized tissues","Mucous membranes","Internal organs","Reticuloendothelial system"],"a":0,"ar":"الفطريات الجلدية (Dermatophytes) تصيب الأنسجة المتقرنة (Keratinized tissues) ."},{"n":130,"ch":"Systemic Mycology","q":"Which organism is considered a member of the human normal flora?","opts":["Candida albicans","Cryptococcus neoformans","Histoplasma capsulatum","Pneumocystis jiroveci"],"a":0,"ar":"Candida albicans جزء من الفلورا الطبيعية للإنسان ."},{"n":131,"ch":"Systemic Mycology","q":"Superinfection by Candida albicans occurs as a result of which predisposing factor?","opts":["Broad-spectrum antibiotic treatment","Immunosuppressive drugs","Prolonged exposure to water","Steroid therapy"],"a":0,"ar":"استخدام المضادات الحيوية واسعة المجال يقضي على البكتيريا المتعايشة مما يسمح بنمو مفرط للكانديدا ."},{"n":132,"ch":"Systemic Mycology","q":"A patient presented with chronic, painless swelling of the foot with draining sinuses and visible granules. If the causative agent is Madurella mycetomatis. What is the appropriate classification for this disease?","opts":["Actinomycotic mycetoma","Eumycotic mycetoma","Superficial mycosis","Mycotoxicosis"],"a":1,"ar":"إصابة القدم المزمنة بـ Madurella mycetomatis تُصنف كـ Eumycotic mycetoma (فطرية المنشأ) ."},{"n":133,"ch":"Systemic Mycology","q":"A patient presents with \"pityriasis versicolor,\" characterized by hypopigmented scaly macules on the upper trunk. What is the most likely causative agent?","opts":["Microsporum species","Candida albicans","Malassezia furfur","Pneumocystis jirovecii"],"a":2,"ar":"البقع القشرية ناقصة التصبغ في Pityriasis versicolor يسببها فطر Malassezia furfur ."}];
 var N = Q.length;
-var idx = 0, score = 0, picked = [], done = false;
 var KEY = 'sdquiz133_v1';
-var REDO_KEY = KEY + '_redo';
 var STARS_KEY = KEY + '_stars';
-var stars = {};
-try { var _st = JSON.parse(localStorage.getItem(STARS_KEY) || '{}'); if (_st && typeof _st === 'object') stars = _st; } catch(e){ stars = {}; }
-function isStarred(q){ return !!stars[q.n]; }
-function toggleStar(q){ if (stars[q.n]) delete stars[q.n]; else stars[q.n] = 1; try { localStorage.setItem(STARS_KEY, JSON.stringify(stars)); } catch(e){} }
+var REDO_KEY = KEY + '_redo';
 var _isRedo = location.search.indexOf('redo=1') >= 0;
 if (_isRedo){
   var _idxs = null;
@@ -129,265 +147,219 @@ if (_isRedo){
   }
 }
 
-var SEQ = [];
-for (var _sq = 0; _sq < N; _sq++) SEQ.push(_sq);
-var skipped = {};
-function curQi(){ return SEQ[idx]; }
-function curQ(){ return Q[curQi()]; }
+var stars = {};
+try { var _st = JSON.parse(localStorage.getItem(STARS_KEY) || '{}'); if (_st && typeof _st === 'object') stars = _st; } catch(e){ stars = {}; }
+function isStarred(q){ return !!stars[q.n]; }
+function toggleStar(q){ if (stars[q.n]) delete stars[q.n]; else stars[q.n] = 1; try { localStorage.setItem(STARS_KEY, JSON.stringify(stars)); } catch(e){} }
+function flagCount(){ var n = 0; for (var i = 0; i < N; i++) if (isStarred(Q[i])) n++; return n; }
 
+var picked = [];
+for (var _i0 = 0; _i0 < N; _i0++) picked[_i0] = null;
+var score = 0, lastIdx = 0;
+
+var main = document.getElementById('main');
 var elScore = document.getElementById('scoreNow');
-var elPos   = document.getElementById('qpos');
-var elPct   = document.getElementById('pct');
-var elBar   = document.getElementById('barfill');
-var main    = document.getElementById('main');
+var elPos = document.getElementById('qpos');
+var elPct = document.getElementById('pct');
+var elBar = document.getElementById('barfill');
+var chip = document.getElementById('flagChip');
+var upBtn = document.getElementById('upBtn');
 
 function letter(i){ return 'ABCDE'[i]; }
 
-function paintScore(){
-  elScore.textContent = score;
-  var answered = picked.filter(function(p){ return p !== null; }).length;
-  var pct = Math.round(score * 100 / N);
-  elPct.textContent = pct + '%';
-  elBar.style.width = (answered * 100 / N) + '%';
-  elPos.textContent = done ? ('خلصت · ' + answered + ' من ' + N) : ('سؤال ' + (idx + 1) + ' من ' + N);
+function cardHtml(q, i){
+  var st = isStarred(q);
+  var h = '<section class="card qcard" id="qc' + i + '">' +
+    '<div class="qhead"><span class="qn">سؤال ' + q.n + '</span>' +
+    '<span class="qtag">' + (q.ch || 'MCQ') + '</span>' +
+    '<button class="star' + (st ? ' on' : '') + '" data-flag="' + i + '" title="علّم السؤال">' + (st ? '★' : '☆') + '</button></div>' +
+    '<div class="qtext">' + q.q + '</div><div class="opts" id="opts' + i + '">';
+  for (var k = 0; k < q.opts.length; k++){
+    h += '<button class="opt" data-q="' + i + '" data-i="' + k + '"><span class="l">' + letter(k) + '</span><span>' + q.opts[k] + '</span></button>';
+  }
+  h += '</div><div class="expl" id="expl' + i + '" hidden><div class="exh" id="exh' + i + '"></div><div class="exb" id="exb' + i + '"></div></div></section>';
+  return h;
 }
 
-function renderQuestion(){
-  done = false;
-  var q = curQ();
-  paintScore();
-  var html = '<section class="card">' +
-    '<div class="qhead"><span class="qn">سؤال ' + q.n + '</span>' +
-      '<button class="star' + (isStarred(q) ? ' on' : '') + '" id="star" title="علّم السؤال">' + (isStarred(q) ? '★' : '☆') + '</button>' +
-      '<span class="qtag">' + (q.ch || 'MCQ') + '</span>' +
-      (skipped[curQi()] ? '<span class="qtag skiptag">Skipped</span>' : '') + '</div>' +
-    '<div class="qtext">' + q.q + '</div><div class="opts" id="opts">';
-  for (var i = 0; i < q.opts.length; i++){
-    html += '<button class="opt" data-i="' + i + '"><span class="l">' + letter(i) + '</span><span>' + q.opts[i] + '</span></button>';
-  }
-  html += '</div><div class="expl" id="expl" hidden><div class="exh" id="exh"></div><div class="exb" id="exb"></div></div>' +
-          '<button class="next" id="next" hidden></button>' +
-          '<button class="next ghost" id="skip">تخطّي السؤال (Skip)</button>' +
-          '<button class="next ghost" id="finish" hidden>خلّصت — شوف النتيجة</button></section>';
-  main.innerHTML = html;
+function summaryHtml(){
+  return '<section class="big" id="sumCard"><div class="lbl">نتيجتك لحد دلوقتي</div>' +
+    '<div class="num"><span id="sumScore">0</span><small> / ' + N + '</small></div>' +
+    '<div class="pc" id="sumPct">0%</div>' +
+    '<div class="msg" id="sumMsg"></div>' +
+    '<div class="row2" style="flex-wrap:wrap"><button class="next" id="redoWrong" hidden>عيّد الأخطاء بس</button>' +
+    '<button class="next ghost" id="redoStar" hidden>عيّد المعلّمة بس</button>' +
+    '<button class="next ghost" id="again">أعد من الأول</button></div></section>';
+}
 
-  var btns = document.querySelectorAll('.opt');
-  for (var b = 0; b < btns.length; b++) btns[b].addEventListener('click', onPick);
-  var st = document.getElementById('star');
-  if (st) st.onclick = function(){ toggleStar(q); st.textContent = isStarred(q) ? '★' : '☆'; st.className = 'star' + (isStarred(q) ? ' on' : ''); };
-  var fin = document.getElementById('finish');
-  if (fin){
-    var ans = picked.filter(function(p){ return p !== null && p !== undefined; }).length;
-    fin.hidden = ans === 0;
-    fin.onclick = showResult;
-  }
-  var skp = document.getElementById('skip');
-  if (skp) skp.onclick = skipQ;
-  if (picked[curQi()] !== null && picked[curQi()] !== undefined) paintAnswered(picked[curQi()]);
+function build(){
+  var html = '';
+  for (var i = 0; i < N; i++) html += cardHtml(Q[i], i);
+  html += summaryHtml();
+  main.innerHTML = html;
+  var opts = main.querySelectorAll('.opt');
+  for (var o = 0; o < opts.length; o++) opts[o].addEventListener('click', onPick);
+  var fls = main.querySelectorAll('[data-flag]');
+  for (var f = 0; f < fls.length; f++) fls[f].addEventListener('click', onFlag);
+  document.getElementById('again').addEventListener('click', function(){
+    if (!confirm('هتبدأ من الأول وتمسح الإجابات المحفوظة؟')) return;
+    try { localStorage.removeItem(KEY); } catch(e){}
+    location.href = location.pathname;
+  });
+  document.getElementById('redoWrong').addEventListener('click', function(){
+    var ids = [];
+    for (var i = 0; i < N; i++){ if (picked[i] === null || picked[i] === undefined) continue; if (picked[i] !== Q[i].a) ids.push(i); }
+    try { localStorage.setItem(REDO_KEY, JSON.stringify(ids)); } catch(e){}
+    location.href = location.pathname + '?redo=1';
+  });
+  document.getElementById('redoStar').addEventListener('click', function(){
+    var ids = [];
+    for (var i = 0; i < N; i++) if (isStarred(Q[i])) ids.push(i);
+    try { localStorage.setItem(REDO_KEY, JSON.stringify(ids)); } catch(e){}
+    location.href = location.pathname + '?redo=1';
+  });
 }
 
 function paintAnswered(i){
-  var q = curQ();
-  var btns = document.querySelectorAll('.opt');
+  var q = Q[i], my = picked[i];
+  if (my === null || my === undefined) return;
+  var btns = document.getElementById('opts' + i).querySelectorAll('.opt');
   for (var b = 0; b < btns.length; b++){
     var bi = parseInt(btns[b].getAttribute('data-i'), 10);
     btns[b].disabled = true;
     if (bi === q.a) btns[b].classList.add('correct');
-    else if (bi === i) btns[b].classList.add('wrong');
+    else if (bi === my) btns[b].classList.add('wrong');
     else btns[b].classList.add('dim');
   }
-  var ok = (i === q.a);
-  var ex = document.getElementById('expl');
-  ex.hidden = false;
-  var h = document.getElementById('exh');
-  h.className = 'exh ' + (ok ? 'ok' : 'no');
-  h.textContent = ok ? '\u2714 صح — الإجابة الصح: ' + letter(q.a) + ' · ' + q.opts[q.a]
-                     : '\u2718 غلط — الإجابة الصح: ' + letter(q.a) + ' · ' + q.opts[q.a];
-  document.getElementById('exb').textContent = q.ar;
-  var nx = document.getElementById('next');
-  nx.hidden = false;
-  nx.textContent = (idx === N - 1) ? 'شوف النتيجة' : 'السؤال اللي بعده';
-  nx.onclick = nextQ;
+  var ok = (my === q.a);
+  var ex = document.getElementById('expl' + i);
+  if (ex) ex.hidden = false;
+  var h = document.getElementById('exh' + i);
+  if (h){
+    h.className = 'exh ' + (ok ? 'ok' : 'no');
+    h.textContent = ok ? ('\u2714 صح — الإجابة الصح: ' + letter(q.a) + ' · ' + q.opts[q.a])
+                       : ('\u2718 غلط — الإجابة الصح: ' + letter(q.a) + ' · ' + q.opts[q.a]);
+  }
+  var eb = document.getElementById('exb' + i);
+  if (eb) eb.textContent = q.ar || '';
+}
+
+function paintScore(){
+  var answered = 0;
+  for (var i = 0; i < N; i++) if (picked[i] !== null && picked[i] !== undefined) answered++;
+  if (elScore) elScore.textContent = score;
+  if (elPct) elPct.textContent = Math.round(score * 100 / N) + '%';
+  if (elBar) elBar.style.width = (answered * 100 / N) + '%';
+  if (elPos) elPos.textContent = 'جاوبت ' + answered + ' من ' + N;
+  var nf = flagCount();
+  if (chip){ chip.hidden = nf === 0; var fc = document.getElementById('flagCount'); if (fc) fc.textContent = nf; }
+  var ss = document.getElementById('sumScore');
+  if (ss){
+    ss.textContent = score;
+    document.getElementById('sumPct').textContent = Math.round(score * 100 / N) + '%';
+    var pct = Math.round(score * 100 / N);
+    var msg = answered === 0 ? 'لسه مابدأتش — انزل تحت وابدأ من أول سؤال.'
+      : (answered < N ? ('جاوبت ' + answered + ' من ' + N + ' — كمّل الباقي تحت.')
+      : (pct >= 85 ? 'ممتاز — إنت جاهز للامتحان.' : pct >= 70 ? 'كويس جدًا — راجع الأخطاء وهتوصل.' : pct >= 50 ? 'محتاج مراجعة تانية للصفحات اللي غلطت فيها.' : 'ابدأ من أول الكتاب ورجع للكويز تاني.'));
+    document.getElementById('sumMsg').textContent = msg;
+    var wrongN = 0;
+    for (var w = 0; w < N; w++){ if (picked[w] !== null && picked[w] !== undefined && picked[w] !== Q[w].a) wrongN++; }
+    var rw = document.getElementById('redoWrong'); if (rw) rw.hidden = wrongN === 0;
+    var rs = document.getElementById('redoStar'); if (rs) rs.hidden = nf === 0;
+  }
+}
+
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify({v:3, N:N, picked:picked, score:score, last:lastIdx, ts:Date.now()})); } catch(e){}
 }
 
 function onPick(e){
   var btn = e.currentTarget;
-  var i = parseInt(btn.getAttribute('data-i'), 10);
-  var _qi = curQi();
-  if (picked[_qi] !== null && picked[_qi] !== undefined) return;
-  picked[_qi] = i;
-  if (i === Q[_qi].a) score++;
-  paintAnswered(i);
-  paintScore();
-  save();
+  var i = parseInt(btn.getAttribute('data-q'), 10);
+  var k = parseInt(btn.getAttribute('data-i'), 10);
+  if (picked[i] !== null && picked[i] !== undefined) return;
+  picked[i] = k;
+  if (k === Q[i].a) score++;
+  paintAnswered(i); paintScore(); save();
 }
 
-function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify({v:2,N:N,idx:idx,score:score,picked:picked,done:done,seq:SEQ,sk:skipped})); }catch(e){}
+function onFlag(e){
+  var b = e.currentTarget;
+  var i = parseInt(b.getAttribute('data-flag'), 10);
+  toggleStar(Q[i]);
+  b.textContent = isStarred(Q[i]) ? '\u2605' : '\u2606';
+  b.className = 'star' + (isStarred(Q[i]) ? ' on' : '');
+  paintScore(); save();
 }
-function clearSaved(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+
+function jumpFlag(){
+  var cards = main.querySelectorAll('.qcard');
+  if (!cards.length) return;
+  var y = window.scrollY + 160, start = -1;
+  for (var i = 0; i < cards.length; i++) if (cards[i].offsetTop <= y) start = i;
+  for (var k = 1; k <= N; k++){
+    var j = (start + k) % N;
+    if (isStarred(Q[j])){ window.scrollTo(0, cards[j].offsetTop - 70); return; }
+  }
+}
+
+function trackScroll(){
+  var cards = main.querySelectorAll('.qcard');
+  if (!cards.length) return;
+  var y = window.scrollY + 140;
+  for (var i = 0; i < cards.length; i++) if (cards[i].offsetTop <= y) lastIdx = i;
+  save();
+  if (upBtn) upBtn.hidden = window.scrollY < 500;
+}
+
 function restore(){
   var s = null;
-  try{ s = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){ s = null; }
-  if (!s || (s.v !== 1 && s.v !== 2) || s.N !== N || !s.picked || s.picked.length !== N){ clearSaved(); return false; }
-  if (s.v === 2 && s.seq && s.seq.length === N){
-    var _ok = {}, _all = true;
-    for (var _k = 0; _k < N; _k++){ var _v = s.seq[_k]; if (typeof _v !== 'number' || _v < 0 || _v >= N || _ok[_v]) { _all = false; break; } _ok[_v] = 1; }
-    if (_all) SEQ = s.seq.slice();
-  }
-  if (s.v === 2 && s.sk && typeof s.sk === 'object'){ skipped = {}; for (var _kk in s.sk){ if (s.sk[_kk]) skipped[_kk] = 1; } }
+  try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ s = null; }
+  if (!s || s.N !== N || !s.picked || s.picked.length !== N) return null;
   var answered = 0;
-  for (var i = 0; i < N; i++){ var p = s.picked[i]; if (p !== null && p !== undefined && p !== -1) answered++; }
-  if (!answered && !s.done){ clearSaved(); return false; }
-  idx = Math.min(s.idx || 0, N - 1); score = s.score || 0;
-  for (var j = 0; j < N; j++){ var v = s.picked[j]; picked[j] = (v === undefined ? null : v); }
-  done = false;
-  if (s.done && answered === N){ showResult(); return true; }
-  var html = '<section class="card"><div class="qhead"><span class="qn">تقدّمك محفوظ</span><span class="qtag">' + answered + ' / ' + N + '</span></div>' +
-    '<div class="qtext">وقفت عند سؤال ' + (idx + 1) + ' من ' + N + ' — نتيجتك ' + score + ' صح لحد دلوقتي.</div>' +
-    '<div class="row2"><button class="next" id="resume">كمّل من حيث وقفت</button>' +
-    '<button class="next ghost" id="fresh">ابدأ من الأول</button></div></section>';
-  main.innerHTML = html;
+  for (var i = 0; i < N; i++){
+    var p = s.picked[i];
+    picked[i] = (p === null || p === undefined) ? null : p;
+    if (picked[i] !== null) answered++;
+  }
+  score = s.score || 0;
+  lastIdx = Math.min(s.last || 0, N - 1);
+  return answered > 0 ? s : null;
+}
+
+function showResumeNote(i){
+  var d = document.createElement('div');
+  d.className = 'resumeNote';
+  d.id = 'resumeNote';
+  d.innerHTML = '<span>رجعت تكمّل من سؤال ' + Q[i].n + ' — إجاباتك محفوظة.</span>' +
+    '<button id="goThere">روح للسؤال</button><button class="gh" id="startOver">ابدأ من الأول</button><button class="gh" id="closeNote">تمام</button>';
+  main.parentNode.insertBefore(d, main);
+  document.getElementById('goThere').onclick = function(){
+    var c = document.getElementById('qc' + i);
+    if (c) window.scrollTo(0, c.offsetTop - 70);
+  };
+  document.getElementById('startOver').onclick = function(){
+    if (!confirm('هتبدأ من الأول وتمسح الإجابات المحفوظة؟')) return;
+    try { localStorage.removeItem(KEY); } catch(e){}
+    location.reload();
+  };
+  document.getElementById('closeNote').onclick = function(){ if (d.parentNode) d.parentNode.removeChild(d); };
+}
+
+build();
+var _s = restore();
+if (_s){
+  for (var _i1 = 0; _i1 < N; _i1++) paintAnswered(_i1);
   paintScore();
-  document.getElementById('resume').onclick = function(){ renderQuestion(); };
-  document.getElementById('fresh').onclick = function(){ clearSaved(); restart(); };
-  return true;
-}
-
-function skipQ(){
-  var qi = curQi();
-  if (picked[qi] !== null && picked[qi] !== undefined) return;
-  skipped[qi] = 1;
-  var left = 0;
-  for (var i = 0; i < SEQ.length; i++){ var p = picked[SEQ[i]]; if (p === null || p === undefined) left++; }
-  if (left > 1){
-    SEQ.splice(idx, 1);
-    SEQ.push(qi);
-    if (idx >= SEQ.length) idx = SEQ.length - 1;
-  }
-  save();
-  renderQuestion();
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-function nextQ(){
-  if (idx === N - 1){ showResult(); return; }
-  idx++;
-  save();
-  renderQuestion();
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-function showResult(){
-  done = true;
-  save();
-  var pct = Math.round(score * 100 / N);
-  var msg = pct >= 85 ? 'ممتاز — إنت جاهز للامتحان.' :
-            pct >= 70 ? 'كويس جدًا — راجع الأخطاء وهتوصل.' :
-            pct >= 50 ? 'محتاج مراجعة تانية للصفحات اللي غلطت فيها.' :
-                        'ابدأ من أول الكتاب ورجع للكويز تاني.';
-  var right = 0, unans = 0, wrongAns = [], skipList = [];
-  for (var r = 0; r < N; r++){
-    if (picked[r] === Q[r].a) right++;
-    else if (picked[r] === null || picked[r] === undefined) unans++;
-    else wrongAns.push(r);
-    if (skipped[r]) skipList.push(r);
-  }
-  var wrong = wrongAns;
-  var html = '<section class="big"><div class="lbl">نتيجتك</div>' +
-    '<div class="num">' + score + '<small> / ' + N + '</small></div>' +
-    '<div class="pc">' + pct + '%</div>' +
-    '<div class="msg">صح ' + right + ' · غلط ' + wrong.length + (skipList.length ? (' · تخطّيت ' + skipList.length) : '') + (unans ? (' · سيبته ' + unans) : '') + '</div>' +
-    '<div class="msg">' + msg + '</div></section>';
-
-  if (wrong.length){
-    html += '<div class="rev"><h3>الأخطاء (' + wrong.length + ') — دوس على السؤال ترجع له</h3>';
-    for (var w = 0; w < wrong.length; w++){
-      var k = wrong[w], qq = Q[k], my = picked[k];
-      html += '<div class="item tap" data-k="' + k + '"><div class="iq">' + qq.n + '. ' + qq.q + '</div>' +
-        '<div class="ia">الصح: ' + letter(qq.a) + ' · ' + qq.opts[qq.a] + '</div>' +
-        (my === null || my === undefined ? '<div class="iy">سيبته فاضي</div>'
-          : '<div class="iy">إجابتك: ' + letter(my) + ' · ' + qq.opts[my] + '</div>') +
-        '<div class="ie">' + qq.ar + '</div></div>';
-    }
-    html += '</div>';
-  } else {
-    html += '<div class="rev"><h3>مفيش ولا غلطة — كل الإجابات صح</h3></div>';
-  }
-  if (skipList.length){
-    html += '<div class="rev"><h3>اللي عملت له Skip (' + skipList.length + ') — دوس على السؤال ترجع له</h3>';
-    for (var sx = 0; sx < skipList.length; sx++){
-      var skq = skipList[sx], sqq = Q[skq];
-      html += '<div class="item tap" data-k="' + skq + '"><div class="iq">' + sqq.n + '. ' + sqq.q + '</div>' +
-        '<div class="ia">الصح: ' + letter(sqq.a) + ' · ' + sqq.opts[sqq.a] + '</div>' +
-        '<div class="iy">تخطّيته</div>' +
-        '<div class="ie">' + sqq.ar + '</div></div>';
-    }
-    html += '</div>';
-  }
-  var starred = [];
-  for (var sq = 0; sq < N; sq++) if (isStarred(Q[sq])) starred.push(sq);
-  if (starred.length){
-    html += '<div class="rev"><h3>المعلّمة (' + starred.length + ') — دوس على السؤال ترجع له</h3>';
-    for (var sw = 0; sw < starred.length; sw++){
-      var sk = starred[sw], sq2 = Q[sk];
-      html += '<div class="item tap" data-k="' + sk + '"><div class="iq">' + sq2.n + '. ' + sq2.q + '</div>' +
-        '<div class="ia">الصح: ' + letter(sq2.a) + ' · ' + sq2.opts[sq2.a] + '</div>' +
-        '<div class="ie">' + sq2.ar + '</div></div>';
-    }
-    html += '</div>';
-  }
-  html += '<div class="row2">' + (wrong.length ? '<button class="next" id="redowrong">عيّد الأخطاء بس (' + wrong.length + ')</button>' : '') +
-          (skipList.length ? '<button class="next" id="redoskip">عيّد الـ Skipped بس (' + skipList.length + ')</button>' : '') +
-          (starred.length ? '<button class="next" id="redostar">عيّد المعلّمة بس (' + starred.length + ')</button>' : '') +
-          '<button class="next ghost" id="again">أعد من الأول</button>' +
-          '<button class="next ghost" id="top">أول الصفحة</button></div>';
-  main.innerHTML = html;
-  var items = document.querySelectorAll('.item.tap');
-  for (var t = 0; t < items.length; t++){
-    items[t].addEventListener('click', function(ev){
-      var kk = parseInt(ev.currentTarget.getAttribute('data-k'), 10);
-      var _p = SEQ.indexOf(kk); if (_p >= 0) idx = _p; done = false; save(); renderQuestion();
-      window.scrollTo({top:0, behavior:'smooth'});
-    });
-  }
-  var rs = document.getElementById('redostar');
-  if (rs) rs.addEventListener('click', function(){
-    var ids2 = [];
-    for (var i3 = 0; i3 < N; i3++) if (isStarred(Q[i3])) ids2.push(i3);
-    try { localStorage.setItem(REDO_KEY, JSON.stringify(ids2)); } catch(e){}
-    location.href = location.pathname + '?redo=1';
-  });
-  var rsk = document.getElementById('redoskip');
-  if (rsk) rsk.addEventListener('click', function(){
-    try { localStorage.setItem(REDO_KEY, JSON.stringify(skipList)); } catch(e){}
-    location.href = location.pathname + '?redo=1';
-  });
-  var rw = document.getElementById('redowrong');
-  if (rw) rw.addEventListener('click', function(){
-    var ids = [];
-    for (var i2 = 0; i2 < N; i2++){ var _p2 = picked[i2]; if (_p2 === null || _p2 === undefined) continue; if (skipped[i2]) continue; if (_p2 !== Q[i2].a) ids.push(i2); }
-    try { localStorage.setItem(REDO_KEY, JSON.stringify(ids)); } catch(e){}
-    location.href = location.pathname + '?redo=1';
-  });
-  document.getElementById('again').addEventListener('click', restart);
-  document.getElementById('top').addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
-  window.scrollTo({top:0, behavior:'smooth'});
+  showResumeNote(lastIdx);
+  setTimeout(function(){ var c = document.getElementById('qc' + lastIdx); if (c) window.scrollTo(0, c.offsetTop - 70); }, 150);
+} else {
   paintScore();
 }
+var _t = null;
+window.addEventListener('scroll', function(){ if (_t) return; _t = setTimeout(function(){ _t = null; trackScroll(); }, 350); });
+if (chip) chip.onclick = jumpFlag;
+if (upBtn) upBtn.onclick = function(){ window.scrollTo(0, 0); };
 
-function restart(){
-  clearSaved();
-  if (_isRedo){ location.href = location.pathname; return; }
-  idx = 0; score = 0; picked = []; done = false;
-  SEQ = []; skipped = {};
-  for (var i = 0; i < N; i++){ picked[i] = null; SEQ.push(i); }
-  renderQuestion();
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-for (var i = 0; i < N; i++) picked[i] = null;
-if (!restore()) renderQuestion();
 </script>
 </body>
 </html>

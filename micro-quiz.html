@@ -84,11 +84,31 @@
   .item.tap{cursor:pointer}
   .item.tap:active{opacity:.85}
 .qtag.skiptag{color:#8a5a00;background:#fff2d6}
+
+  /* --- vertical scroll-through quiz: back link, flag, resume --- */
+  .backrow{text-align:right;margin:0 0 8px}
+  .backbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;
+           padding:5px 11px;font-size:12px;font-weight:800;text-decoration:none}
+  .qcard{margin:12px 0}
+  .qcard.flagmark{border-color:#f0c14b;box-shadow:0 10px 26px rgba(200,150,0,.18)}
+  .flagchip{position:fixed;bottom:14px;left:14px;z-index:40;background:#0f2f52;color:#ffd479;border:0;
+            border-radius:999px;padding:11px 15px;font-family:inherit;font-size:13px;font-weight:800;
+            box-shadow:0 10px 24px rgba(15,47,82,.32);cursor:pointer}
+  .upbtn{position:fixed;bottom:14px;right:14px;z-index:40;background:#fff;color:#12406e;border:1px solid #cfe1f2;
+         border-radius:999px;width:44px;height:44px;font-size:19px;font-weight:800;cursor:pointer;
+         box-shadow:0 10px 24px rgba(15,47,82,.18)}
+  .resumeNote{background:#fff8e6;border:1px solid #f3d79a;border-radius:14px;padding:10px 12px;margin:12px 0;
+              font-size:13px;color:#7a5a10;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .resumeNote button{background:#0f2f52;color:#fff;border:0;border-radius:9px;padding:7px 11px;
+              font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  .resumeNote button.gh{background:#fff;color:#12406e;border:1px solid #cfe1f2}
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
+    <div class="backrow"><a class="backbtn" href="index.html">← رجوع</a></div>
     <div class="k">MODULE 309 MICRO · GENERAL BACTERIOLOGY</div>
     <h1>كويز المايكرو — 59 سؤال</h1>
     <p>أسئلة د. هشام عصمت — General MCQ · اختار الإجابة ويظهر صح/غلط + الشرح العربي فورًا</p>
@@ -104,20 +124,18 @@
 
   <main id="main"></main>
 
+  <button id="flagChip" class="flagchip" hidden>★ <b id="flagCount">0</b> معلّمة</button>
+  <button id="upBtn" class="upbtn" hidden>↑</button>
+
   <div class="foot">StudyDeck · <b>MARO</b> · كل الأسئلة والشرح من ملف د. هشام — Module 309 Micro<br>ammargie.github.io</div>
 </div>
 
 <script>
 var Q = [{"n":1,"q":"Which component is found in the cell wall of Gram-positive bacteria and not in Gram-negative bacteria?","opts":["Outer membrane","Peptidoglycan","Periplasmic space","Teichoic acid"],"a":3,"ar":"حمض التيكويك يوجد في جدار موجب الجرام فقط، وهو الأنتیجین السطحي الرئيسي، ولا يوجد في سالب الجرام."},{"n":2,"q":"Which function is mediated by the bacterial cytoplasmic membrane?","opts":["selective transport","staining affinity","maintaining characteristic shape","spreading through subcutaneous tissues"],"a":0,"ar":"الغشاء السيتوبلازمي يقوم بالنقل الاختياري وإفراز الإنزيمات والتنفس وبناء الجدار والتكاثر."},{"n":3,"q":"Which statement best describes L-forms?","opts":["lactose fermenters","exist naturally without a cell wall","exist without a cytoplasmic membrane","may survive antibiotic therapy"],"a":3,"ar":"L-forms فقدت جدارها بسبب محفز مثل البنسلين أو الليزوزيم، فقد تنجو من المضاد وتعيد بناء الجدار مسببة انتكاس."},{"n":4,"q":"Which statement best describes the bacterial capsule?","opts":["involved in cell division and sporulation","contributes to antibiotic resistance","formed both in vivo and in vitro","protects the cell from phagocytosis"],"a":3,"ar":"الكبسولة مضادة للبلعمة وعامل ضراوة مهم."},{"n":5,"q":"Which of the following pairs is CORRECTLY matched?","opts":["Cell wall - Respiration","Cytoplasmic membrane - Adherence","Flagella - Motility","Sex pilus - Reproduction"],"a":2,"ar":"flagella = motility، والالتصاق ونقل الجينات للـ pili."},{"n":6,"q":"Which best describes genotypic variation of bacteria?","opts":["not heritable","due to environmental changes","irreversible","L-forms are an example"],"a":2,"ar":"التغير الجيني ينتج عن تغير في التركيب الوراثي ويكون غير قابل للانعكاس وموروثًا."},{"n":7,"q":"Which best describes direct transfer of plasmid between 2 living bacteria?","opts":["Transduction","Conjugation","Transformation","Mutation"],"a":1,"ar":"الاقتران نقل الـ DNA بين خليتين عبر الـ sex pilus بتماس مباشر."},{"n":8,"q":"Which best describes selective toxicity?","opts":["function of a specific receptor in the human body","inhibition of a biochemical event essential for the host","ability to harm the pathogen without harming the host","range of organisms affected by the antibiotic"],"a":2,"ar":"السمية الانتقالية إيذاء الممرض دون إضرار العائل."},{"n":9,"q":"Regarding the mechanism of different antibiotics, which pair is CORRECTLY matched?","opts":["cell wall synthesis inhibition - Penicillin","nucleic acid synthesis inhibition - Sulfonamide","protein synthesis inhibition - Polymyxin","cell membrane function - Vancomycin"],"a":0,"ar":"البنسلين يثبط الجدار، Polymyxin يؤثر على الغشاء، والفانكومايسين يثبط الجدار."},{"n":10,"q":"Which of the following can't be killed by intermediate-level disinfection?","opts":["Enveloped viruses","Fungi","Spores","Tubercle bacilli"],"a":2,"ar":"التطهير المتوسط يقتل الخضرية والسل والفطريات والفيروسات لكنه لا يؤثر على الأبواغ."},{"n":11,"q":"Which statement best describes endotoxins?","opts":["highly antigenic","stable above 60C","can be converted to toxoid","have specific actions"],"a":1,"ar":"السموم الداخلية ثابتة حراريًا فوق 60، ضعيفة المستضدية، غير متخصصة، ولا تتحول إلى toxoid."},{"n":12,"q":"Which statement about bacteriophages is TRUE?","opts":["may be used to introduce foreign DNA into a host cell","all bacteria equally susceptible","nucleic acid core usually RNA","lytic cycle starts by adsorption of the phage head"],"a":0,"ar":"الفاج ينقل الـ DNA بالـ transduction، ويبدأ بالالتصاق بذيله برأسه، ونواته غالبًا DNA."},{"n":13,"q":"Minimal inhibitory concentration (MIC):","opts":["highest concentration preventing growth","concentration achieved in serum with optimal dose","lowest concentration preventing growth","lowest concentration allowing growth","determined by monoclonal antibodies"],"a":2,"ar":"MIC أقل تركيز من الدواء يمنع نمو الميكروب."},{"n":14,"q":"Regarding L-forms, all are correct EXCEPT:","opts":["wall-deficient","may resist antibiotic therapy","some may permanently lose the capacity to form a wall","they include Mycoplasma","some may resynthesize their walls"],"a":3,"ar":"Mycoplasma توجد طبيعيًا بلا جدار، أما L-forms فتنشأ من بكتيريا لها جدار وفقدته صناعيًا."},{"n":15,"q":"One of the following acts by inhibition of cell membrane function:","opts":["Penicillin","Cycloserine","Rifampin","Gentamycin","Polymyxin"],"a":4,"ar":"Polymyxin يتداخل مع وظيفة الغشاء وهو قاتل لكنه شديد السمية."},{"n":16,"q":"Lipid A is a cell wall component of:","opts":["Gram-positive","Gram-negative","Fungi","Algae","Viruses"],"a":1,"ar":"الجرام السالب يحتوي LPS الذي يضم Lipid A (السم الداخلي)."},{"n":17,"q":"Sporulation is triggered by all EXCEPT:","opts":["depletion of nutrients","accumulation of metabolites","change in oxygen tension","change in temperature","a target surface to establish infection"],"a":4,"ar":"العدوى ترتبط بالـ glycocalyx والـ pili."},{"n":18,"q":"Bacteria that synthesize organic compounds are:","opts":["Heterotrophic","Obligate anaerobic","Aerobic","Facultative anaerobic","Autotrophic"],"a":4,"ar":"ذاتية التغذية تصنع المواد العضوية من مواد غير عضوية بسيطة."},{"n":19,"q":"During lysogeny, the bacteriophage:","opts":["remains silent in the host cell","causes lysis","allows replication of other viruses","deletes all bacterial properties","expresses properties encoded by the prophage"],"a":4,"ar":"الـ prophage يكسب البكتيريا صفات جديدة (lysogenic conversion) ويجعلها منيعة ضد فاج آخر."},{"n":20,"q":"Plasmids:","opts":["single-stranded DNA","carry optional genes (dispensable)","carry genes essential for growth","always linear","always one copy per cell"],"a":1,"ar":"البلازميدات DNA دائري صغير خارج الكروموسوم يحمل جينات إضافية غير أساسية."},{"n":21,"q":"Regarding generalized transduction:","opts":["occurs during the lytic cycle","occurs during the lysogenic cycle of prophage","a specific piece of bacterial DNA is transferred","sex pilus is necessary","results in phenotypic variation"],"a":0,"ar":"Generalized transduction يحدث أثناء الدورة المحللة للفاج وينقل أي جزء من DNA البكتيريا."},{"n":22,"q":"Mechanisms of action of antimicrobial drugs include all EXCEPT:","opts":["interference with cell membrane function","blocking DNA gyrase","inhibition of RNA synthesis","inhibition of protein synthesis","inhibition of 60S ribosomal subunit"],"a":4,"ar":"ريبوسوم البكتيريا (30S و50S) 70S، والـ 60S جزء من ريبوسوم الإنسان 80S."},{"n":23,"q":"Cephalosporins exert their effect by:","opts":["competitive inhibition of PABA","inhibition of cell wall synthesis","inhibition of DNA gyrase","irreversible binding to 30S","irreversible binding to 50S"],"a":1,"ar":"السيفالوسبورينات من مضادات البيتالاكتام وتثبط الخطوات الأخيرة من بناء الجدار."},{"n":24,"q":"Which of the following is responsible for lysogenic conversion?","opts":["Lysosome","Plasmid","Prophage","Sex pilus"],"a":2,"ar":"الـ prophage المندمج في كروموسوم البكتيريا هو المسؤول عن اكتساب صفات جديدة."},{"n":25,"q":"Heat-sensitive surgical instruments are sterilized by:","opts":["Autoclave","Ultraviolet rays","Chlorine","Hydrogen peroxide gas plasma"],"a":3,"ar":"المواد الحساسة للحرارة تُعقّم بـ hydrogen peroxide gas plasma، والأوتوكلاف يقتلها."},{"n":26,"q":"What makes an organism intrinsically resistant to antimicrobial agents?","opts":["alteration of 50S","lacking the receptor for the antibiotic","loss of porins","production of beta-lactamase"],"a":1,"ar":"المقاومة الطبيعية تنشأ من غياب الهدف أو المستقبل للدواء."},{"n":27,"q":"Which microorganism has a nuclear membrane?","opts":["Viruses","Fungi","Prions","Bacteria","Viroids"],"a":1,"ar":"الفطريات حقيقية النواة وتمتلك نواة محاطة بغشاء نووي."},{"n":28,"q":"Regarding hot air oven:","opts":["used to sterilize powders and petroleum products","moist heat","corroding effect","doesn't necessitate prolonged exposure","rapid and even penetration"],"a":0,"ar":"فرن الهواء الساخن (تعقيم جاف) للبودرة والمنتجات البترولية."},{"n":29,"q":"One of the following is a function of the cell wall:","opts":["maintaining the characteristic shape","selective transport","respiration","protein synthesis","excretion of extracellular enzymes"],"a":0,"ar":"الجدار يحافظ على الشكل ويدعم الغشاء ضد الضغط الأسموزي ويحدد القابلية للصبغة ويساعد الانقسام."},{"n":30,"q":"All the following are characters of L-forms EXCEPT:","opts":["naturally occurring bacteria without a wall","resistant to cell-wall inhibitors","develop only in isotonic media","can produce relapses","may resynthesize the wall"],"a":0,"ar":"البكتيريا بلا جدار طبيعيًا هي Mycoplasma، أما L-forms فتفقد جدارها صناعيًا."},{"n":31,"q":"Bacteria are protected from phagocytosis by:","opts":["The capsule","Lipoprotein","The mesosome","The outer membrane","Peptidoglycan"],"a":0,"ar":"الكبسولة هي التركيب المسؤول عن الحماية من البلعمة."},{"n":32,"q":"All of the following are true concerning pili EXCEPT:","opts":["mediate adherence","involved in conjugation","their antigen is called H antigen","important virulence factors","protein in nature"],"a":2,"ar":"H antigen يخص الفلاجيلا (flagellin)، والـ pili من بروتين pilin وتشارك في الالتصاق والاقتران."},{"n":33,"q":"Which term best describes bacteria that lack catalase but not superoxide dismutase?","opts":["Obligate aerobe","Obligate anaerobe","Facultative anaerobe","Aerotolerant anaerobe","Microaerophilic"],"a":3,"ar":"البكتيريا المتحملة للأكسجين تمتلك superoxide dismutase فقط، فتتحمل الأكسجين."},{"n":34,"q":"Capnophilic bacteria require:","opts":["low O2","high O2","high CO2","alkaline pH","high temperature"],"a":2,"ar":"البكتيريا المحبة لـ CO2 تطلب 5-10% CO2 للنمو."},{"n":35,"q":"In the lytic cycle of bacteriophages, all occur EXCEPT:","opts":["lysis of host and release","tail sheath contracts and nucleic acid injected","phage attaches by its tail to a specific receptor","prophage carried inside the cell indefinitely passing to daughter cells","phage components aggregate into complete particles"],"a":3,"ar":"بقاء الـ prophage وثباته يحدث في الدورة الكامنة (temperate) لا المحللة."},{"n":36,"q":"The lysogenic bacterial cell is the cell containing:","opts":["Lysosomes","Lysozymes","Bacteriocins","Prophage","Endospores"],"a":3,"ar":"البكتيريا الحاملة للـ prophage تسمى lysogenic."},{"n":37,"q":"One of the following statements is CORRECT:","opts":["Sterilization is complete removal or inactivation of all forms of microbial life","Disinfection eliminates all pathogens including spores","Low level disinfection is effective against M. tuberculosis","Antiseptics are applied to surfaces and floors","High level disinfection is enough for surgical instruments and needles"],"a":0,"ar":"التعقيم يقضي على الأبواغ، والـ antiseptics للجلد والأغشية، والأدوات تحتاج تعقيمًا."},{"n":38,"q":"Pasteurization:","opts":["87C for 30 minutes","can destroy important pathogenic organisms","is a method of sterilization","done by hot water above 100C","cannot destroy Mycobacterium"],"a":1,"ar":"البسترة (63°C لمدة 30 دقيقة أو 72°C لمدة 20 ثانية) تدمر الممرضات المنقولة بالحليب، وهي ليست تعقيمًا."},{"n":39,"q":"Which is mediated by bacteriophage that carries host cell DNA:","opts":["Transformation","Conjugation","Transduction","Translation","Transcription"],"a":2,"ar":"Transduction نقل الـ DNA بواسطة البكتيريوفاج."},{"n":40,"q":"Disposable plastic syringes are sterilized by:","opts":["Steam","Incineration","Alcohol 70%","Hot air sterilizer","Ionizing radiation"],"a":4,"ar":"الأشعة المؤينة لتعقيم الأدوات البلاستيكية الحساسة للحرارة مثل السرنجات."},{"n":41,"q":"Which antimicrobial agent is most toxic to humans?","opts":["Bacitracin","Cephalosporin","Polymyxin","Penicillin","Vancomycin"],"a":2,"ar":"Polymyxin يستهدف الغشاء وهو عالي السمية (ضيق السمية الانتقالية)."},{"n":42,"q":"One drug is not among the group acting through inhibition of the bacterial cell wall:","opts":["Penicillin","Vancomycin","Cephalosporins","Bacitracin","Quinolones"],"a":4,"ar":"الكينولونات تثبط DNA gyrase، والباقي يثبط الجدار."},{"n":43,"q":"Combined antibiotic therapy is indicated in all EXCEPT:","opts":["Mixed infections","T.B.","Viral meningitis","Endocarditis","Febrile neutropenia"],"a":2,"ar":"العلاج المركب للعدوى البكتيرية الشديدة والمختلطة، وليس الفيروسية."},{"n":44,"q":"Which antibiotic inhibits protein synthesis by acting on the 30S subunit?","opts":["Vancomycin","Macrolides","Polymyxin","Aminoglycosides","Chloramphenicol"],"a":3,"ar":"aminoglycosides وtetracycline على 30S، أما chloramphenicol وmacrolides فعلى 50S."},{"n":45,"q":"Mechanisms of acquired resistance EXCEPT:","opts":["decreasing influx","modification of the target site","target elimination by new metabolic pathways","target overproduction","absence of cell wall"],"a":4,"ar":"غياب الجدار (كما في Mycoplasma) مقاومة فطرية لا مكتسبة."},{"n":46,"q":"Exotoxins have the following characters EXCEPT:","opts":["may be encoded on the chromosome","can be converted to toxoids","specific action","polypeptides","heat stable"],"a":4,"ar":"السموم الخارجية لا تتحمل فوق 60، لكنها تتحول إلى toxoid ولها فعل محدد."},{"n":47,"q":"Endotoxins:","opts":["secreted mainly by Gram-positive","highly antigenic","stable above 60C","can be converted to toxoid","have specific action"],"a":2,"ar":"السموم الداخلية تتحمل فوق 60، جزء من جدار سالب الجرام، ضعيفة المستضدية، ولا تتحول إلى toxoid."},{"n":48,"q":"Which statement best describes dry heat sterilizers?","opts":["used to sterilize powders and petroleum products","sterilizing agent is steam under pressure","corroding effect","cycle as short as 4 minutes"],"a":0,"ar":"التعقيم بالحرارة الجافة للبودرة والمنتجات البترولية."},{"n":49,"q":"What is the main disadvantage of the autoclave?","opts":["damage of heat-sensitive items","toxicity","time-consuming","inability to monitor"],"a":0,"ar":"العيب الرئيسي إتلاف المواد الحساسة للحرارة."},{"n":50,"q":"Which structure is responsible for motility?","opts":["Capsule","Flagella","Pili","Ribosome"],"a":1,"ar":"الفلاجيلا عضو الحركة."},{"n":51,"q":"Which is a function of the bacterial cell membrane?","opts":["Biofilm formation","maintenance of shape","Respiration","staining affinity"],"a":2,"ar":"الغشاء يقوم بالتنفس مثل الميتوكوندريا."},{"n":52,"q":"Which bacteria have an anaerobic pattern of metabolism but tolerate oxygen?","opts":["Aero-tolerant bacteria","Saprophytic","Micro-aerophilic","Strict anaerobes"],"a":0,"ar":"البكتيريا اللاهوائية المتحملة للأكسجين لامتلاكها superoxide dismutase."},{"n":53,"q":"Which term refers to the ability of a prophage to transfer a specific piece of chromosomal DNA from one cell to another?","opts":["Conjugation","Specialized transduction","Sporulation","Transformation"],"a":1,"ar":"في specialized transduction ينقل الفاج المعدل قطعة محددة مجاورة لموقع اندماج الـ prophage."},{"n":54,"q":"Which statement concerning plasmids is CORRECT?","opts":["encode properties essential for survival","may carry genes for antibiotic resistance","cannot be transferred to other cells","unable to replicate independently"],"a":1,"ar":"بلازميدات المقاومة تحمل جينات مقاومة، وتتنسخ مستقلة، وغير أساسية للحياة."},{"n":55,"q":"Which antibiotic acts by inhibition of bacterial nucleic acid synthesis?","opts":["Penicillin","Rifampin","Vancomycin","Polymyxin"],"a":1,"ar":"Rifampin يثبط RNA polymerase البكتيري."},{"n":56,"q":"Which mechanism is responsible for resistance to beta-lactam antibiotics in MRSA?","opts":["decreased influx","efflux pumps","enzymatic inactivation","target modification"],"a":3,"ar":"في MRSA المقاومة بتعديل الهدف (تغيير PBPs)."},{"n":57,"q":"Nephrotoxicity is a common complication of which class?","opts":["Aminoglycosides","Macrolides","Penicillins","Tetracyclines"],"a":0,"ar":"Nephrotoxicity من مضادات Aminoglycosides."},{"n":58,"q":"Which feature best characterizes endotoxins?","opts":["proteins","highly antigenic","can be converted into toxoid","can cause fever and shock"],"a":3,"ar":"السموم الداخلية غير متخصصة وتسبب الحمى والصدمة."},{"n":59,"q":"Which term refers to bacteria that cause disease only in immunocompromised patients?","opts":["Commensal","Opportunistic","Pathogenic","Lysogenic"],"a":1,"ar":"الانتهازية متعايشة أصلاً وتسبب المرض في نقص المناعة أو خارج موطنها الطبيعي."}];
 var N = Q.length;
-var idx = 0, score = 0, picked = [], done = false;
 var KEY = 'sdquiz59_v1';
-var REDO_KEY = KEY + '_redo';
 var STARS_KEY = KEY + '_stars';
-var stars = {};
-try { var _st = JSON.parse(localStorage.getItem(STARS_KEY) || '{}'); if (_st && typeof _st === 'object') stars = _st; } catch(e){ stars = {}; }
-function isStarred(q){ return !!stars[q.n]; }
-function toggleStar(q){ if (stars[q.n]) delete stars[q.n]; else stars[q.n] = 1; try { localStorage.setItem(STARS_KEY, JSON.stringify(stars)); } catch(e){} }
+var REDO_KEY = KEY + '_redo';
 var _isRedo = location.search.indexOf('redo=1') >= 0;
 if (_isRedo){
   var _idxs = null;
@@ -129,265 +147,219 @@ if (_isRedo){
   }
 }
 
-var SEQ = [];
-for (var _sq = 0; _sq < N; _sq++) SEQ.push(_sq);
-var skipped = {};
-function curQi(){ return SEQ[idx]; }
-function curQ(){ return Q[curQi()]; }
+var stars = {};
+try { var _st = JSON.parse(localStorage.getItem(STARS_KEY) || '{}'); if (_st && typeof _st === 'object') stars = _st; } catch(e){ stars = {}; }
+function isStarred(q){ return !!stars[q.n]; }
+function toggleStar(q){ if (stars[q.n]) delete stars[q.n]; else stars[q.n] = 1; try { localStorage.setItem(STARS_KEY, JSON.stringify(stars)); } catch(e){} }
+function flagCount(){ var n = 0; for (var i = 0; i < N; i++) if (isStarred(Q[i])) n++; return n; }
 
+var picked = [];
+for (var _i0 = 0; _i0 < N; _i0++) picked[_i0] = null;
+var score = 0, lastIdx = 0;
+
+var main = document.getElementById('main');
 var elScore = document.getElementById('scoreNow');
-var elPos   = document.getElementById('qpos');
-var elPct   = document.getElementById('pct');
-var elBar   = document.getElementById('barfill');
-var main    = document.getElementById('main');
+var elPos = document.getElementById('qpos');
+var elPct = document.getElementById('pct');
+var elBar = document.getElementById('barfill');
+var chip = document.getElementById('flagChip');
+var upBtn = document.getElementById('upBtn');
 
 function letter(i){ return 'ABCDE'[i]; }
 
-function paintScore(){
-  elScore.textContent = score;
-  var answered = picked.filter(function(p){ return p !== null; }).length;
-  var pct = Math.round(score * 100 / N);
-  elPct.textContent = pct + '%';
-  elBar.style.width = (answered * 100 / N) + '%';
-  elPos.textContent = ('سؤال ' + (idx + 1) + ' من ' + N);
+function cardHtml(q, i){
+  var st = isStarred(q);
+  var h = '<section class="card qcard" id="qc' + i + '">' +
+    '<div class="qhead"><span class="qn">سؤال ' + q.n + '</span>' +
+    '<span class="qtag">' + (q.ch || 'MCQ') + '</span>' +
+    '<button class="star' + (st ? ' on' : '') + '" data-flag="' + i + '" title="علّم السؤال">' + (st ? '★' : '☆') + '</button></div>' +
+    '<div class="qtext">' + q.q + '</div><div class="opts" id="opts' + i + '">';
+  for (var k = 0; k < q.opts.length; k++){
+    h += '<button class="opt" data-q="' + i + '" data-i="' + k + '"><span class="l">' + letter(k) + '</span><span>' + q.opts[k] + '</span></button>';
+  }
+  h += '</div><div class="expl" id="expl' + i + '" hidden><div class="exh" id="exh' + i + '"></div><div class="exb" id="exb' + i + '"></div></div></section>';
+  return h;
 }
 
-function renderQuestion(){
-  done = false;
-  var q = curQ();
-  paintScore();
-  var html = '<section class="card">' +
-    '<div class="qhead"><span class="qn">سؤال ' + q.n + '</span>' +
-      '<button class="star' + (isStarred(q) ? ' on' : '') + '" id="star" title="علّم السؤال">' + (isStarred(q) ? '★' : '☆') + '</button>' +
-      '<span class="qtag">MCQ</span>' +
-      (skipped[curQi()] ? '<span class="qtag skiptag">Skipped</span>' : '') + '</div>' +
-    '<div class="qtext">' + q.q + '</div><div class="opts" id="opts">';
-  for (var i = 0; i < q.opts.length; i++){
-    html += '<button class="opt" data-i="' + i + '"><span class="l">' + letter(i) + '</span><span>' + q.opts[i] + '</span></button>';
-  }
-  html += '</div><div class="expl" id="expl" hidden><div class="exh" id="exh"></div><div class="exb" id="exb"></div></div>' +
-          '<button class="next" id="next" hidden></button>' +
-          '<button class="next ghost" id="skip">تخطّي السؤال (Skip)</button>' +
-          '<button class="next ghost" id="finish" hidden>خلّصت — شوف النتيجة</button></section>';
-  main.innerHTML = html;
+function summaryHtml(){
+  return '<section class="big" id="sumCard"><div class="lbl">نتيجتك لحد دلوقتي</div>' +
+    '<div class="num"><span id="sumScore">0</span><small> / ' + N + '</small></div>' +
+    '<div class="pc" id="sumPct">0%</div>' +
+    '<div class="msg" id="sumMsg"></div>' +
+    '<div class="row2" style="flex-wrap:wrap"><button class="next" id="redoWrong" hidden>عيّد الأخطاء بس</button>' +
+    '<button class="next ghost" id="redoStar" hidden>عيّد المعلّمة بس</button>' +
+    '<button class="next ghost" id="again">أعد من الأول</button></div></section>';
+}
 
-  var btns = document.querySelectorAll('.opt');
-  for (var b = 0; b < btns.length; b++) btns[b].addEventListener('click', onPick);
-  var st = document.getElementById('star');
-  if (st) st.onclick = function(){ toggleStar(q); st.textContent = isStarred(q) ? '★' : '☆'; st.className = 'star' + (isStarred(q) ? ' on' : ''); };
-  var fin = document.getElementById('finish');
-  if (fin){
-    var ans = picked.filter(function(p){ return p !== null && p !== undefined; }).length;
-    fin.hidden = ans === 0;
-    fin.onclick = showResult;
-  }
-  var skp = document.getElementById('skip');
-  if (skp) skp.onclick = skipQ;
-  if (picked[curQi()] !== null && picked[curQi()] !== undefined) paintAnswered(picked[curQi()]);
+function build(){
+  var html = '';
+  for (var i = 0; i < N; i++) html += cardHtml(Q[i], i);
+  html += summaryHtml();
+  main.innerHTML = html;
+  var opts = main.querySelectorAll('.opt');
+  for (var o = 0; o < opts.length; o++) opts[o].addEventListener('click', onPick);
+  var fls = main.querySelectorAll('[data-flag]');
+  for (var f = 0; f < fls.length; f++) fls[f].addEventListener('click', onFlag);
+  document.getElementById('again').addEventListener('click', function(){
+    if (!confirm('هتبدأ من الأول وتمسح الإجابات المحفوظة؟')) return;
+    try { localStorage.removeItem(KEY); } catch(e){}
+    location.href = location.pathname;
+  });
+  document.getElementById('redoWrong').addEventListener('click', function(){
+    var ids = [];
+    for (var i = 0; i < N; i++){ if (picked[i] === null || picked[i] === undefined) continue; if (picked[i] !== Q[i].a) ids.push(i); }
+    try { localStorage.setItem(REDO_KEY, JSON.stringify(ids)); } catch(e){}
+    location.href = location.pathname + '?redo=1';
+  });
+  document.getElementById('redoStar').addEventListener('click', function(){
+    var ids = [];
+    for (var i = 0; i < N; i++) if (isStarred(Q[i])) ids.push(i);
+    try { localStorage.setItem(REDO_KEY, JSON.stringify(ids)); } catch(e){}
+    location.href = location.pathname + '?redo=1';
+  });
 }
 
 function paintAnswered(i){
-  var q = curQ();
-  var btns = document.querySelectorAll('.opt');
+  var q = Q[i], my = picked[i];
+  if (my === null || my === undefined) return;
+  var btns = document.getElementById('opts' + i).querySelectorAll('.opt');
   for (var b = 0; b < btns.length; b++){
     var bi = parseInt(btns[b].getAttribute('data-i'), 10);
     btns[b].disabled = true;
     if (bi === q.a) btns[b].classList.add('correct');
-    else if (bi === i) btns[b].classList.add('wrong');
+    else if (bi === my) btns[b].classList.add('wrong');
     else btns[b].classList.add('dim');
   }
-  var ok = (i === q.a);
-  var ex = document.getElementById('expl');
-  ex.hidden = false;
-  var h = document.getElementById('exh');
-  h.className = 'exh ' + (ok ? 'ok' : 'no');
-  h.textContent = ok ? '\u2714 صح — الإجابة الصح: ' + letter(q.a) + ' · ' + q.opts[q.a]
-                     : '\u2718 غلط — الإجابة الصح: ' + letter(q.a) + ' · ' + q.opts[q.a];
-  document.getElementById('exb').textContent = q.ar;
-  var nx = document.getElementById('next');
-  nx.hidden = false;
-  nx.textContent = (idx === N - 1) ? 'شوف النتيجة' : 'السؤال اللي بعده';
-  nx.onclick = nextQ;
+  var ok = (my === q.a);
+  var ex = document.getElementById('expl' + i);
+  if (ex) ex.hidden = false;
+  var h = document.getElementById('exh' + i);
+  if (h){
+    h.className = 'exh ' + (ok ? 'ok' : 'no');
+    h.textContent = ok ? ('\u2714 صح — الإجابة الصح: ' + letter(q.a) + ' · ' + q.opts[q.a])
+                       : ('\u2718 غلط — الإجابة الصح: ' + letter(q.a) + ' · ' + q.opts[q.a]);
+  }
+  var eb = document.getElementById('exb' + i);
+  if (eb) eb.textContent = q.ar || '';
+}
+
+function paintScore(){
+  var answered = 0;
+  for (var i = 0; i < N; i++) if (picked[i] !== null && picked[i] !== undefined) answered++;
+  if (elScore) elScore.textContent = score;
+  if (elPct) elPct.textContent = Math.round(score * 100 / N) + '%';
+  if (elBar) elBar.style.width = (answered * 100 / N) + '%';
+  if (elPos) elPos.textContent = 'جاوبت ' + answered + ' من ' + N;
+  var nf = flagCount();
+  if (chip){ chip.hidden = nf === 0; var fc = document.getElementById('flagCount'); if (fc) fc.textContent = nf; }
+  var ss = document.getElementById('sumScore');
+  if (ss){
+    ss.textContent = score;
+    document.getElementById('sumPct').textContent = Math.round(score * 100 / N) + '%';
+    var pct = Math.round(score * 100 / N);
+    var msg = answered === 0 ? 'لسه مابدأتش — انزل تحت وابدأ من أول سؤال.'
+      : (answered < N ? ('جاوبت ' + answered + ' من ' + N + ' — كمّل الباقي تحت.')
+      : (pct >= 85 ? 'ممتاز — إنت جاهز للامتحان.' : pct >= 70 ? 'كويس جدًا — راجع الأخطاء وهتوصل.' : pct >= 50 ? 'محتاج مراجعة تانية للصفحات اللي غلطت فيها.' : 'ابدأ من أول الكتاب ورجع للكويز تاني.'));
+    document.getElementById('sumMsg').textContent = msg;
+    var wrongN = 0;
+    for (var w = 0; w < N; w++){ if (picked[w] !== null && picked[w] !== undefined && picked[w] !== Q[w].a) wrongN++; }
+    var rw = document.getElementById('redoWrong'); if (rw) rw.hidden = wrongN === 0;
+    var rs = document.getElementById('redoStar'); if (rs) rs.hidden = nf === 0;
+  }
+}
+
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify({v:3, N:N, picked:picked, score:score, last:lastIdx, ts:Date.now()})); } catch(e){}
 }
 
 function onPick(e){
   var btn = e.currentTarget;
-  var i = parseInt(btn.getAttribute('data-i'), 10);
-  var _qi = curQi();
-  if (picked[_qi] !== null && picked[_qi] !== undefined) return;
-  picked[_qi] = i;
-  if (i === Q[_qi].a) score++;
-  paintAnswered(i);
-  paintScore();
-  save();
+  var i = parseInt(btn.getAttribute('data-q'), 10);
+  var k = parseInt(btn.getAttribute('data-i'), 10);
+  if (picked[i] !== null && picked[i] !== undefined) return;
+  picked[i] = k;
+  if (k === Q[i].a) score++;
+  paintAnswered(i); paintScore(); save();
 }
 
-function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify({v:2,N:N,idx:idx,score:score,picked:picked,done:done,seq:SEQ,sk:skipped})); }catch(e){}
+function onFlag(e){
+  var b = e.currentTarget;
+  var i = parseInt(b.getAttribute('data-flag'), 10);
+  toggleStar(Q[i]);
+  b.textContent = isStarred(Q[i]) ? '\u2605' : '\u2606';
+  b.className = 'star' + (isStarred(Q[i]) ? ' on' : '');
+  paintScore(); save();
 }
-function clearSaved(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+
+function jumpFlag(){
+  var cards = main.querySelectorAll('.qcard');
+  if (!cards.length) return;
+  var y = window.scrollY + 160, start = -1;
+  for (var i = 0; i < cards.length; i++) if (cards[i].offsetTop <= y) start = i;
+  for (var k = 1; k <= N; k++){
+    var j = (start + k) % N;
+    if (isStarred(Q[j])){ window.scrollTo(0, cards[j].offsetTop - 70); return; }
+  }
+}
+
+function trackScroll(){
+  var cards = main.querySelectorAll('.qcard');
+  if (!cards.length) return;
+  var y = window.scrollY + 140;
+  for (var i = 0; i < cards.length; i++) if (cards[i].offsetTop <= y) lastIdx = i;
+  save();
+  if (upBtn) upBtn.hidden = window.scrollY < 500;
+}
+
 function restore(){
   var s = null;
-  try{ s = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){ s = null; }
-  if (!s || (s.v !== 1 && s.v !== 2) || s.N !== N || !s.picked || s.picked.length !== N){ clearSaved(); return false; }
-  if (s.v === 2 && s.seq && s.seq.length === N){
-    var _ok = {}, _all = true;
-    for (var _k = 0; _k < N; _k++){ var _v = s.seq[_k]; if (typeof _v !== 'number' || _v < 0 || _v >= N || _ok[_v]) { _all = false; break; } _ok[_v] = 1; }
-    if (_all) SEQ = s.seq.slice();
-  }
-  if (s.v === 2 && s.sk && typeof s.sk === 'object'){ skipped = {}; for (var _kk in s.sk){ if (s.sk[_kk]) skipped[_kk] = 1; } }
+  try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ s = null; }
+  if (!s || s.N !== N || !s.picked || s.picked.length !== N) return null;
   var answered = 0;
-  for (var i = 0; i < N; i++){ var p = s.picked[i]; if (p !== null && p !== undefined && p !== -1) answered++; }
-  if (!answered && !s.done){ clearSaved(); return false; }
-  idx = Math.min(s.idx || 0, N - 1); score = s.score || 0;
-  for (var j = 0; j < N; j++){ var v = s.picked[j]; picked[j] = (v === undefined ? null : v); }
-  done = false;
-  if (s.done && answered === N){ showResult(); return true; }
-  var html = '<section class="card"><div class="qhead"><span class="qn">تقدّمك محفوظ</span><span class="qtag">' + answered + ' / ' + N + '</span></div>' +
-    '<div class="qtext">وقفت عند سؤال ' + (idx + 1) + ' من ' + N + ' — نتيجتك ' + score + ' صح لحد دلوقتي.</div>' +
-    '<div class="row2"><button class="next" id="resume">كمّل من حيث وقفت</button>' +
-    '<button class="next ghost" id="fresh">ابدأ من الأول</button></div></section>';
-  main.innerHTML = html;
+  for (var i = 0; i < N; i++){
+    var p = s.picked[i];
+    picked[i] = (p === null || p === undefined) ? null : p;
+    if (picked[i] !== null) answered++;
+  }
+  score = s.score || 0;
+  lastIdx = Math.min(s.last || 0, N - 1);
+  return answered > 0 ? s : null;
+}
+
+function showResumeNote(i){
+  var d = document.createElement('div');
+  d.className = 'resumeNote';
+  d.id = 'resumeNote';
+  d.innerHTML = '<span>رجعت تكمّل من سؤال ' + Q[i].n + ' — إجاباتك محفوظة.</span>' +
+    '<button id="goThere">روح للسؤال</button><button class="gh" id="startOver">ابدأ من الأول</button><button class="gh" id="closeNote">تمام</button>';
+  main.parentNode.insertBefore(d, main);
+  document.getElementById('goThere').onclick = function(){
+    var c = document.getElementById('qc' + i);
+    if (c) window.scrollTo(0, c.offsetTop - 70);
+  };
+  document.getElementById('startOver').onclick = function(){
+    if (!confirm('هتبدأ من الأول وتمسح الإجابات المحفوظة؟')) return;
+    try { localStorage.removeItem(KEY); } catch(e){}
+    location.reload();
+  };
+  document.getElementById('closeNote').onclick = function(){ if (d.parentNode) d.parentNode.removeChild(d); };
+}
+
+build();
+var _s = restore();
+if (_s){
+  for (var _i1 = 0; _i1 < N; _i1++) paintAnswered(_i1);
   paintScore();
-  document.getElementById('resume').onclick = function(){ renderQuestion(); };
-  document.getElementById('fresh').onclick = function(){ clearSaved(); restart(); };
-  return true;
-}
-
-function skipQ(){
-  var qi = curQi();
-  if (picked[qi] !== null && picked[qi] !== undefined) return;
-  skipped[qi] = 1;
-  var left = 0;
-  for (var i = 0; i < SEQ.length; i++){ var p = picked[SEQ[i]]; if (p === null || p === undefined) left++; }
-  if (left > 1){
-    SEQ.splice(idx, 1);
-    SEQ.push(qi);
-    if (idx >= SEQ.length) idx = SEQ.length - 1;
-  }
-  save();
-  renderQuestion();
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-function nextQ(){
-  if (idx === N - 1){ showResult(); return; }
-  idx++;
-  save();
-  renderQuestion();
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-function showResult(){
-  done = true;
-  save();
-  var pct = Math.round(score * 100 / N);
-  var msg = pct >= 85 ? 'ممتاز — إنت جاهز للامتحان.' :
-            pct >= 70 ? 'كويس جدًا — راجع الأخطاء وهتوصل.' :
-            pct >= 50 ? 'محتاج مراجعة تانية للصفحات اللي غلطت فيها.' :
-                        'ابدأ من أول الكتاب ورجع للكويز تاني.';
-  var right = 0, unans = 0, wrongAns = [], skipList = [];
-  for (var r = 0; r < N; r++){
-    if (picked[r] === Q[r].a) right++;
-    else if (picked[r] === null || picked[r] === undefined) unans++;
-    else wrongAns.push(r);
-    if (skipped[r]) skipList.push(r);
-  }
-  var wrong = wrongAns;
-  var html = '<section class="big"><div class="lbl">نتيجتك</div>' +
-    '<div class="num">' + score + '<small> / ' + N + '</small></div>' +
-    '<div class="pc">' + pct + '%</div>' +
-    '<div class="msg">صح ' + right + ' · غلط ' + wrong.length + (skipList.length ? (' · تخطّيت ' + skipList.length) : '') + (unans ? (' · سيبته ' + unans) : '') + '</div>' +
-    '<div class="msg">' + msg + '</div></section>';
-
-  if (wrong.length){
-    html += '<div class="rev"><h3>الأخطاء (' + wrong.length + ') — دوس على السؤال ترجع له</h3>';
-    for (var w = 0; w < wrong.length; w++){
-      var k = wrong[w], qq = Q[k], my = picked[k];
-      html += '<div class="item tap" data-k="' + k + '"><div class="iq">' + qq.n + '. ' + qq.q + '</div>' +
-        '<div class="ia">الصح: ' + letter(qq.a) + ' · ' + qq.opts[qq.a] + '</div>' +
-        (my === null || my === undefined ? '<div class="iy">سيبته فاضي</div>'
-          : '<div class="iy">إجابتك: ' + letter(my) + ' · ' + qq.opts[my] + '</div>') +
-        '<div class="ie">' + qq.ar + '</div></div>';
-    }
-    html += '</div>';
-  } else {
-    html += '<div class="rev"><h3>مفيش ولا غلطة — كل الإجابات صح</h3></div>';
-  }
-  if (skipList.length){
-    html += '<div class="rev"><h3>اللي عملت له Skip (' + skipList.length + ') — دوس على السؤال ترجع له</h3>';
-    for (var sx = 0; sx < skipList.length; sx++){
-      var skq = skipList[sx], sqq = Q[skq];
-      html += '<div class="item tap" data-k="' + skq + '"><div class="iq">' + sqq.n + '. ' + sqq.q + '</div>' +
-        '<div class="ia">الصح: ' + letter(sqq.a) + ' · ' + sqq.opts[sqq.a] + '</div>' +
-        '<div class="iy">تخطّيته</div>' +
-        '<div class="ie">' + sqq.ar + '</div></div>';
-    }
-    html += '</div>';
-  }
-  var starred = [];
-  for (var sq = 0; sq < N; sq++) if (isStarred(Q[sq])) starred.push(sq);
-  if (starred.length){
-    html += '<div class="rev"><h3>المعلّمة (' + starred.length + ') — دوس على السؤال ترجع له</h3>';
-    for (var sw = 0; sw < starred.length; sw++){
-      var sk = starred[sw], sq2 = Q[sk];
-      html += '<div class="item tap" data-k="' + sk + '"><div class="iq">' + sq2.n + '. ' + sq2.q + '</div>' +
-        '<div class="ia">الصح: ' + letter(sq2.a) + ' · ' + sq2.opts[sq2.a] + '</div>' +
-        '<div class="ie">' + sq2.ar + '</div></div>';
-    }
-    html += '</div>';
-  }
-  html += '<div class="row2">' + (wrong.length ? '<button class="next" id="redowrong">عيّد الأخطاء بس (' + wrong.length + ')</button>' : '') +
-          (skipList.length ? '<button class="next" id="redoskip">عيّد الـ Skipped بس (' + skipList.length + ')</button>' : '') +
-          (starred.length ? '<button class="next" id="redostar">عيّد المعلّمة بس (' + starred.length + ')</button>' : '') +
-          '<button class="next ghost" id="again">أعد من الأول</button>' +
-          '<button class="next ghost" id="top">أول الصفحة</button></div>';
-  main.innerHTML = html;
-  var items = document.querySelectorAll('.item.tap');
-  for (var t = 0; t < items.length; t++){
-    items[t].addEventListener('click', function(ev){
-      var kk = parseInt(ev.currentTarget.getAttribute('data-k'), 10);
-      var _p = SEQ.indexOf(kk); if (_p >= 0) idx = _p; done = false; save(); renderQuestion();
-      window.scrollTo({top:0, behavior:'smooth'});
-    });
-  }
-  var rs = document.getElementById('redostar');
-  if (rs) rs.addEventListener('click', function(){
-    var ids2 = [];
-    for (var i3 = 0; i3 < N; i3++) if (isStarred(Q[i3])) ids2.push(i3);
-    try { localStorage.setItem(REDO_KEY, JSON.stringify(ids2)); } catch(e){}
-    location.href = location.pathname + '?redo=1';
-  });
-  var rsk = document.getElementById('redoskip');
-  if (rsk) rsk.addEventListener('click', function(){
-    try { localStorage.setItem(REDO_KEY, JSON.stringify(skipList)); } catch(e){}
-    location.href = location.pathname + '?redo=1';
-  });
-  var rw = document.getElementById('redowrong');
-  if (rw) rw.addEventListener('click', function(){
-    var ids = [];
-    for (var i2 = 0; i2 < N; i2++){ var _p2 = picked[i2]; if (_p2 === null || _p2 === undefined) continue; if (skipped[i2]) continue; if (_p2 !== Q[i2].a) ids.push(i2); }
-    try { localStorage.setItem(REDO_KEY, JSON.stringify(ids)); } catch(e){}
-    location.href = location.pathname + '?redo=1';
-  });
-  document.getElementById('again').addEventListener('click', restart);
-  document.getElementById('top').addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
-  window.scrollTo({top:0, behavior:'smooth'});
+  showResumeNote(lastIdx);
+  setTimeout(function(){ var c = document.getElementById('qc' + lastIdx); if (c) window.scrollTo(0, c.offsetTop - 70); }, 150);
+} else {
   paintScore();
 }
+var _t = null;
+window.addEventListener('scroll', function(){ if (_t) return; _t = setTimeout(function(){ _t = null; trackScroll(); }, 350); });
+if (chip) chip.onclick = jumpFlag;
+if (upBtn) upBtn.onclick = function(){ window.scrollTo(0, 0); };
 
-function restart(){
-  clearSaved();
-  if (_isRedo){ location.href = location.pathname; return; }
-  idx = 0; score = 0; picked = []; done = false;
-  SEQ = []; skipped = {};
-  for (var i = 0; i < N; i++){ picked[i] = null; SEQ.push(i); }
-  renderQuestion();
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-for (var i = 0; i < N; i++) picked[i] = null;
-if (!restore()) renderQuestion();
 </script>
 </body>
 </html>

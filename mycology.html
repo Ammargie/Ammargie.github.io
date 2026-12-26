@@ -70,10 +70,30 @@ body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#dbeaf8 0%,var
 .wa ul{margin:6px 0 0;padding-inline-start:20px}
 .wa li{margin:3px 0}
 .wa .lb{font-weight:800;color:#0f2f52}
+
+  /* --- علّم السؤال + رجوع + استكمال --- */
+  .backrow{text-align:right;margin:0 0 6px}
+  .backbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;
+           padding:5px 11px;font-size:12px;font-weight:800;text-decoration:none}
+  .star{background:transparent;border:0;font-size:22px;line-height:1;padding:2px 6px;cursor:pointer;color:#c9dcef;margin-inline-start:auto}
+  .star.on{color:#ffd479}
+  .qcard{margin:12px 0}
+  .flagchip{position:fixed;bottom:14px;left:14px;z-index:40;background:#0f2f52;color:#ffd479;border:0;
+            border-radius:999px;padding:11px 15px;font-family:inherit;font-size:13px;font-weight:800;
+            box-shadow:0 10px 24px rgba(15,47,82,.32);cursor:pointer}
+  .upbtn{position:fixed;bottom:14px;right:14px;z-index:40;background:#fff;color:#12406e;border:1px solid #cfe1f2;
+         border-radius:999px;width:44px;height:44px;font-size:19px;font-weight:800;cursor:pointer;
+         box-shadow:0 10px 24px rgba(15,47,82,.18)}
+  .resumeNote{background:#fff8e6;border:1px solid #f3d79a;border-radius:14px;padding:10px 12px;margin:12px 0;
+              font-size:13px;color:#7a5a10;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .resumeNote button{background:#0f2f52;color:#fff;border:0;border-radius:9px;padding:7px 11px;
+              font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  .resumeNote button.gh{background:#fff;color:#12406e;border:1px solid #cfe1f2}
 </style>
 </head>
 <body>
 <div class="top">
+  <div class="backrow"><a class="backbtn" href="index.html">← رجوع</a></div>
   <div class="k">GENERAL MICROBIOLOGY · MODULE 309</div>
   <h1>المايكولوجي — 17 سؤال MCQ</h1>
   <p>كل الأسئلة من ملف د. هشام عصمت — <b>Section 4 · General &amp; Systematic Mycology</b> (صفحة 51)، منقولة زي ما هي بالاختيارات والإجابة المطبوعة. مفيش سؤال متألّف ولا معدّل.</p>
@@ -87,6 +107,8 @@ body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#dbeaf8 0%,var
 <div class="wrap">
   <div id="quizView">
     <div id="qHost"></div>
+    <button id="flagChip" class="flagchip" hidden>★ <b id="flagCount">0</b> معلّمة</button>
+    <button id="upBtn" class="upbtn" hidden>↑</button>
   </div>
 
   <div id="writtenView" class="hide">
@@ -135,9 +157,23 @@ var done={};
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
 
+var MYKEY='sdmyco_v1', MY_STARS=MYKEY+'_stars';
+var done={}, myStars={}, myLast=0;
+try{ var _mst=JSON.parse(localStorage.getItem(MY_STARS)||'{}'); if(_mst&&typeof _mst==='object') myStars=_mst; }catch(e){ myStars={}; }
+
+function myAnsCount(){ var a=0; QS.forEach(function(x){ if(done[x.n]!==undefined) a++; }); return a; }
+function myScore(){ var s=0; QS.forEach(function(x){ if(done[x.n]===x.a) s++; }); return s; }
+function myFlagCount(){ var n=0; QS.forEach(function(x){ if(myStars[x.n]) n++; }); return n; }
+function saveMyco(){ try{ localStorage.setItem(MYKEY, JSON.stringify({v:1, done:done, last:myLast})); }catch(e){} }
+function paintMycoBar(){
+  var nf=myFlagCount(), chip=document.getElementById('flagChip');
+  if(chip){ chip.hidden=nf===0; var fc=document.getElementById('flagCount'); if(fc) fc.textContent=nf; }
+}
+
 function paintQuiz(){
   var host=document.getElementById('qHost');
   host.innerHTML=QS.map(function(x){
+    var st=!!myStars[x.n];
     var opts=x.o.map(function(o,i){
       var cls='opt';
       if(done[x.n]!==undefined){
@@ -146,8 +182,9 @@ function paintQuiz(){
       return '<button class="'+cls+'" data-q="'+x.n+'" data-i="'+i+'" '+(done[x.n]!==undefined?'disabled':'')+'>'
         + '<span class="l">'+L[i]+'</span><span>'+esc(o)+'</span></button>';
     }).join('');
-    return '<div class="card"><div class="qhead"><span class="qn">Q'+x.n+'</span>'
-      + '<span class="qtag">د. هشام عصمت · Section 4 · ص 51</span></div>'
+    return '<div class="card qcard" id="qc'+x.n+'"><div class="qhead"><span class="qn">Q'+x.n+'</span>'
+      + '<span class="qtag">د. هشام عصمت · Section 4 · ص 51</span>'
+      + '<button class="star'+(st?' on':'')+'" data-flag="'+x.n+'" title="علّم السؤال">'+(st?'★':'☆')+'</button></div>'
       + '<div class="qtext">'+esc(x.q)+'</div><div class="opts">'+opts+'</div>'
       + (done[x.n]!==undefined ? '<div class="key">الإجابة الصح: <b>'+L[x.a]+'</b> — '+esc(x.o[x.a])+'</div>' : '')
       + '</div>';
@@ -157,11 +194,68 @@ function paintQuiz(){
       var n=+b.getAttribute('data-q'), i=+b.getAttribute('data-i');
       if(done[n]!==undefined) return;
       done[n]=i;
-      var x=QS.filter(function(y){return y.n===n;})[0];
-      paintQuiz();
+      myLast=QS.map(function(y){return y.n;}).indexOf(n);
+      paintQuiz(); paintMycoBar(); saveMyco();
+      var c=document.getElementById('qc'+n); if(c) window.scrollTo(0, c.offsetTop-70);
+    };
+  });
+  host.querySelectorAll('[data-flag]').forEach(function(btn){
+    btn.onclick=function(){
+      var n=+btn.getAttribute('data-flag');
+      if(myStars[n]) delete myStars[n]; else myStars[n]=1;
+      try{ localStorage.setItem(MY_STARS, JSON.stringify(myStars)); }catch(e){}
+      btn.textContent=myStars[n]?'★':'☆';
+      btn.className='star'+(myStars[n]?' on':'');
+      paintMycoBar(); saveMyco();
     };
   });
 }
+
+function jumpMyFlag(){
+  var host=document.getElementById('qHost');
+  var cards=host.querySelectorAll('.qcard');
+  if(!cards.length) return;
+  var y=window.scrollY+160, start=-1;
+  for(var i=0;i<cards.length;i++) if(cards[i].offsetTop<=y) start=i;
+  for(var k=1;k<=cards.length;k++){
+    var j=(start+k)%cards.length;
+    if(myStars[QS[j].n]){ window.scrollTo(0, cards[j].offsetTop-70); return; }
+  }
+}
+function myTrack(){
+  var cards=document.querySelectorAll('#qHost .qcard');
+  if(cards.length){
+    var y=window.scrollY+140, li=0;
+    for(var i=0;i<cards.length;i++) if(cards[i].offsetTop<=y) li=i;
+    myLast=li; saveMyco();
+  }
+  var up=document.getElementById('upBtn'); if(up) up.hidden=window.scrollY<500;
+}
+function restoreMyco(){
+  var s=null;
+  try{ s=JSON.parse(localStorage.getItem(MYKEY)||'null'); }catch(e){ s=null; }
+  if(!s||!s.done||typeof s.done!=='object') return null;
+  var cnt=0;
+  QS.forEach(function(x){ var v=s.done[x.n]; if(v!==undefined&&v!==null){ done[x.n]=v; cnt++; } });
+  myLast=Math.min(s.last||0, QS.length-1);
+  return cnt>0?s:null;
+}
+function myResumeNote(i){
+  var qv=document.getElementById('quizView');
+  var d=document.createElement('div');
+  d.className='resumeNote'; d.id='resumeNote';
+  d.innerHTML='<span>رجعت تكمّل من سؤال '+QS[i].n+' — إجاباتك محفوظة.</span>'
+    +'<button id="myGo">روح للسؤال</button><button class="gh" id="myFresh">ابدأ من الأول</button><button class="gh" id="myClose">تمام</button>';
+  qv.insertBefore(d, qv.firstChild);
+  document.getElementById('myGo').onclick=function(){ var c=document.getElementById('qc'+QS[i].n); if(c) window.scrollTo(0,c.offsetTop-70); };
+  document.getElementById('myFresh').onclick=function(){
+    if(!confirm('هتبدأ من الأول وتمسح الإجابات المحفوظة؟')) return;
+    try{ localStorage.removeItem(MYKEY); }catch(e){}
+    done={}; location.reload();
+  };
+  document.getElementById('myClose').onclick=function(){ if(d.parentNode) d.parentNode.removeChild(d); };
+}
+
 function paintCards(){
   document.getElementById('cardHost').innerHTML=QS.map(function(x){
     var opts=x.o.map(function(o,i){ return L[i]+') '+esc(o); }).join('<br>');
@@ -232,7 +326,15 @@ document.getElementById('tabCards').onclick=function(){
   document.getElementById('cardsView').classList.remove('hide'); document.getElementById('quizView').classList.add('hide');
   var wv2=document.getElementById('writtenView'); if(wv2) wv2.classList.add('hide');
 };
-paintQuiz(); paintCards(); paintWritten();
+var _mr=restoreMyco();
+paintQuiz(); paintCards(); paintWritten(); paintMycoBar();
+if(_mr){
+  myResumeNote(myLast);
+  setTimeout(function(){ var c=document.getElementById('qc'+QS[myLast].n); if(c) window.scrollTo(0,c.offsetTop-70); },150);
+}
+window.addEventListener('scroll', function(){ if(window._mt) return; window._mt=setTimeout(function(){ window._mt=null; myTrack(); },350); });
+var _chip=document.getElementById('flagChip'); if(_chip) _chip.onclick=jumpMyFlag;
+var _up=document.getElementById('upBtn'); if(_up) _up.onclick=function(){ window.scrollTo(0,0); };
 </script>
 </body>
 </html>
