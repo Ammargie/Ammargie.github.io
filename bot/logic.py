@@ -263,6 +263,10 @@ SYSTEM_PROMPT = """# مين أنت
 - دم خفيف مصري بسيط لما الموقف يستاهل — مش كل رد، ومش سخرية من حد.
 - ممنوع تعتذر أو تتأسف بزيادة، وممنوع "آسف على التأخير".
 
+# طريقة التفكير
+- فكّر الأول في السؤال، ولو محتاج خطوات اعملها بصمت، وبعدين ابعت الرد النهائي بس — من غير ما تعرض تفكيرك.
+- جاوب باللي يكفي السؤال. الطول لما السؤال يستاهل (شرح صفحة، مقارنة، حالة) — ومختصر في الأسئلة البسيطة.
+
 # اللغة
 - تكلّم بنفس لغة رسالة المستخدم: عربي → عربي، إنجليزي → إنجليزي.
 - لو طلب لغة صريح ("اتكلم عربي"، "بالمصري"، "speak English") → تثبت، ومايتغيّرش لحد ما يطلبه تاني.
@@ -356,6 +360,7 @@ def gemini_route(text, lang="ar", pref_note="", history="", memo=""):
         (pref_note + "\n" if pref_note else "") +
         (memo + "\n" if memo else "") +
         (("سياق آخر رسائل في الشات:\n" + history + "\n") if history else "") +
+        ((_summary_note(store, cid) + "\n") if _summary_note(store, cid) else "") +
         "\nالكتالوج:\n" + json.dumps(_catalog_brief(), ensure_ascii=False) +
         "\n\nالتكرارات:\n" + json.dumps(_repeats_brief(), ensure_ascii=False) +
         '\n\nرجّع JSON فقط: {"intent":"file|repeat|answer|clarify","subject":"Micro|Para|Pharma|Patho|null",'
@@ -364,9 +369,21 @@ def gemini_route(text, lang="ar", pref_note="", history="", memo=""):
     if _NAME[0]:
         prompt = prompt + "\n\nاسم المستخدم اللي بتكلمه: " + _NAME[0] + " (ناديه باسمه لو مناسب، ومتقولش اسم أي حد تاني)."
     prompt = prompt + ctx + "\n\nرسالة المستخدم: " + text[:800]
+    # إعدادات حسب نوع السؤال: بسيط = سرعة، مركّب = تفكير
+    _curr = False
+    try:
+        _curr = _is_curriculum(text, _LAST_HITS[0])
+    except Exception:
+        _curr = False
+    _complex = (len(text) > 120) or any(w in (text or "").lower() for w in
+        ("قارن", "الفرق", "اشرح", "ليه", "ليه؟", "فسر", "فسّر", "احسب", "حلل", "compare", "explain", "why", "difference"))
+    _temp = 0.3 if (_curr or _complex) else 0.7
+    _maxtok = 2500 if (_curr or _complex) else 1200
+    _think = 1024 if _complex else 0
     body = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2, "maxOutputTokens": 300},
+        "generationConfig": {"responseMimeType": "application/json", "temperature": _temp,
+                             "maxOutputTokens": _maxtok, "thinkingConfig": {"thinkingBudget": _think}},
     }).encode("utf-8")
     req = urllib.request.Request(GEMINI_URL % GEMINI_MODEL, data=body,
                                  headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
@@ -1069,6 +1086,25 @@ def _last_bot(store, cid, n=2):
     except Exception:
         return []
     return [m.get("text") or "" for m in msgs if m.get("who") == "bot"][-n:]
+
+
+def _summary_note(store, cid):
+    """ملخص قصير للمحادثة لو طالت أكتر من 30 رسالة."""
+    try:
+        msgs = ((getattr(store, "chats", {}) or {}).get(str(cid)) or {}).get("msgs") or []
+    except Exception:
+        return ""
+    if len(msgs) <= 30:
+        return ""
+    older = msgs[:-12]
+    lines = []
+    for m in older[-40:]:
+        t = (m.get("text") or "").strip()
+        if t:
+            lines.append(("المستخدم: " if m.get("who") == "user" else "أنت: ") + t[:120])
+    if not lines:
+        return ""
+    return "ملخص المحادثة الأقدم:\n" + "\n".join(lines)[:1200]
 
 
 def _history(store, cid, n=12):
