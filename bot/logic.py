@@ -379,11 +379,10 @@ def gemini_route(text, lang="ar", pref_note="", history="", memo=""):
     _temp = 0.3 if (_curr or _complex) else 0.7
     _maxtok = 2500 if (_curr or _complex) else 1200
     _think = 1024 if _complex else 0
-    body = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": _temp,
-                             "maxOutputTokens": _maxtok, "thinkingConfig": {"thinkingBudget": _think}},
-    }).encode("utf-8")
+    _gen = {"responseMimeType": "application/json", "temperature": _temp, "maxOutputTokens": _maxtok}
+    if _think:
+        _gen["thinkingConfig"] = {"thinkingBudget": _think}
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": _gen}).encode("utf-8")
     req = urllib.request.Request(GEMINI_URL % GEMINI_MODEL, data=body,
                                  headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
     try:
