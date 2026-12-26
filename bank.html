@@ -236,6 +236,75 @@ table.lb th{color:var(--dim);font-weight:700;font-size:12px;letter-spacing:.6px}
 #login .tag{background:none;border:0;padding:0}
 #login .box{background:none;border:0}
 
+/* ANSWER FEEDBACK: green / red only */
+.tag.new,.tag.first,.tag.bm,.tag.rep{color:var(--dim);border-color:var(--line)}
+.expl .src{color:var(--dim)}
+.rail button.cur{border-color:#3a465c;color:var(--text)}
+#nextBtn.btn,#nextBtn.btn.gold{background:var(--card);border-color:var(--line);color:var(--text)}
+#nextBtn.btn:not(:disabled),#nextBtn.btn.gold:not(:disabled){background:rgba(47,191,113,.14);border-color:rgba(47,191,113,.55);color:#7ff0b0}
+#selfOk{background:rgba(47,191,113,.14);border-color:rgba(47,191,113,.55);color:#7ff0b0}
+#selfNo{background:rgba(229,83,75,.14);border-color:rgba(229,83,75,.55);color:#ffb0aa}
+.opt.ok{border-color:rgba(47,191,113,.7);background:rgba(47,191,113,.1)}
+.opt.bad{border-color:rgba(229,83,75,.7);background:rgba(229,83,75,.1)}
+
+/* ===== Study setup panel (SIRIUS-style) ===== */
+#v-dash{padding-top:18px}
+.panel-heading h2{font-size:24px;letter-spacing:.3px}
+.set-lede{color:var(--dim);font-size:13px;margin:6px 0 18px}
+.set-step-label{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.mode-switch{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#101620;border:1px solid var(--line);border-radius:999px;padding:4px}
+.mode-switch-thumb{position:absolute;top:4px;left:4px;height:calc(100% - 8px);width:calc(25% - 6px);border-radius:999px;
+  background:linear-gradient(180deg,#f0c766,#d9a83c);transition:transform .28s cubic-bezier(.3,.8,.25,1),width .28s cubic-bezier(.3,.8,.25,1);z-index:0}
+.mode-switch-option{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 4px;border-radius:999px;
+  font-size:12.5px;font-weight:700;color:var(--dim);transition:color .2s cubic-bezier(.22,1,.36,1),transform .2s cubic-bezier(.22,1,.36,1)}
+.mode-switch-option i{font-style:normal;font-size:13px;opacity:.8}
+.mode-switch-option.on{color:#1a1408}
+.mode-switch-option:active{transform:scale(.97)}
+.mode-switch-hint{font-size:12px;color:var(--dim);margin:8px 2px 16px;min-height:18px;transition:opacity .2s}
+.switch-row{display:grid;gap:8px;margin-bottom:14px}
+.switch-line{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .18s ease-out,background-color .18s ease-out}
+.switch-line:hover{border-color:#33405a}
+.switch-copy{display:grid;gap:2px;flex:1}
+.switch-copy strong{font-size:13px}
+.switch-copy small{font-size:11.5px;color:var(--dim)}
+.switch-line input{position:absolute;opacity:0;width:0;height:0}
+.switch-track{position:relative;width:42px;height:24px;border-radius:999px;background:#1d2534;border:1px solid var(--line);transition:background-color .2s ease-out,border-color .2s ease-out;flex:0 0 auto}
+.switch-thumb{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#8b97a9;transition:transform .22s cubic-bezier(.3,.8,.25,1),background-color .2s}
+.switch-line input:checked + .switch-track{background:rgba(240,199,102,.22);border-color:rgba(240,199,102,.6)}
+.switch-line input:checked + .switch-track .switch-thumb{transform:translateX(18px);background:#f0c766}
+.filter-grid{display:grid;gap:12px;margin-bottom:14px}
+.field{display:grid;gap:6px}
+.field > span{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim)}
+.field select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#121826;color:var(--text);font-size:14px;
+  transition:border-color .18s ease-out,box-shadow .18s ease-out,background-color .18s ease-out}
+.field select:focus{outline:none;border-color:#33405a;box-shadow:0 0 0 3px rgba(240,199,102,.12)}
+.sheet-block{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.block-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.4px}
+.block-head em{font-style:normal;color:var(--dim);font-weight:500;font-size:11.5px;margin-inline-start:6px}
+.block-actions{display:flex;gap:4px}
+.text-button{font-size:11.5px;font-weight:700;color:var(--dim);padding:5px 8px;border-radius:8px;transition:color .16s,background-color .16s}
+.text-button:hover{color:var(--gold);background:#1a2130}
+.empty-inline{font-size:12px;color:var(--dim);margin-top:10px;transition:opacity .2s}
+.chip-grid{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+.chip-grid label{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:7px 9px;border-radius:9px;background:#111725;border:1px solid transparent;cursor:pointer;transition:background-color .16s,border-color .16s,transform .16s}
+.chip-grid label:hover{background:#161e2c}
+.chip-grid input{accent-color:var(--gold);width:15px;height:15px}
+.set-summary{background:linear-gradient(180deg,#151b26,#111722);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:14px}
+.set-summary-label{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.set-summary .counter{display:flex;align-items:baseline;gap:10px}
+.set-summary .counter b{font-size:34px;color:var(--gold);transition:color .2s}
+.set-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 0}
+.set-facts dt{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim)}
+.set-facts dd{margin:2px 0 0;font-size:12.5px;font-weight:700}
+.view.on{animation:viewIn .22s cubic-bezier(.22,1,.36,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:420px){.mode-switch-option span{font-size:11px}.mode-switch-option i{display:none}}
+.set-builder{display:grid;gap:14px}
+@media (min-width:900px){.set-builder{grid-template-columns:1fr 300px;align-items:start}.set-builder-side{position:sticky;top:78px;display:grid;gap:10px}}
+.set-builder-side .btn{width:100%}
+.set-builder-main{display:grid;gap:12px}
+.set-mode{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+
 </style>
 </head>
 <body>
@@ -289,48 +358,66 @@ table.lb th{color:var(--dim);font-weight:700;font-size:12px;letter-spacing:.6px}
 
   <!-- DASHBOARD -->
   <section class="view" id="v-dash">
-    <h1 style="margin-top:18px">Dashboard</h1>
-    <div class="muted small">Pick your orbit, then start.</div>
+    <div class="panel-heading">
+      <h2 id="practiceTitle">Shape the next set</h2>
+      <p class="set-lede">Choose how to practise, then the chapters. The count updates as you pick.</p>
+    </div>
 
-    <div class="grid" style="grid-template-columns:1fr;gap:14px;margin-top:16px">
-      <div class="card pad">
-        <div class="kicker">MODE</div>
-        <div class="seg" style="margin-top:8px" id="modeSeg">
-          <button data-mode="training" class="on">Training</button>
-          <button data-mode="shuffle">Shuffle</button>
-          <button data-mode="timed">Timed</button>
+    <div class="set-builder">
+    <div class="set-builder-main">
+    <div class="card set-mode">
+      <p class="set-step-label">How do you want to practise?</p>
+      <div class="mode-switch" id="modeSeg">
+        <span class="mode-switch-thumb" id="modeThumb" aria-hidden="true"></span>
+        <button class="mode-switch-option on" data-mode="training"><i>▤</i><span>Training</span></button>
+        <button class="mode-switch-option" data-mode="shuffle"><i>⤨</i><span>Shuffle</span></button>
+        <button class="mode-switch-option" data-mode="timed"><i>⏱</i><span>Timed</span></button>
+        <button class="mode-switch-option" data-mode="reveal"><i>◉</i><span>بصمجة</span></button>
+      </div>
+      <p class="mode-switch-hint" id="modeHint">Instant answer and explanation after every question.</p>
+    </div>
+
+      <div class="switch-row">
+        <label class="switch-line">
+          <span class="switch-copy"><strong>Skip duplicate questions</strong><small>Show only one copy of a repeated question.</small></span>
+          <input type="checkbox" id="optSkipDup"><span class="switch-track"><span class="switch-thumb"></span></span>
+        </label>
+        <label class="switch-line">
+          <span class="switch-copy"><strong>Spectate mode</strong><small>Show the questions with their answers, without scoring.</small></span>
+          <input type="checkbox" id="optSpectate"><span class="switch-track"><span class="switch-thumb"></span></span>
+        </label>
+      </div>
+
+      <div class="card filter-grid">
+        <label class="field">
+          <span>Module</span>
+          <select id="modSelect">
+            <option value="all">All modules</option>
+            <option value="Micro">Microbiology</option>
+            <option value="Para">Parasitology</option>
+          </select>
+        </label>
+        <div id="modSeg" style="display:none">
+          <button data-mod="all"></button><button data-mod="Micro"></button><button data-mod="Para"></button>
         </div>
       </div>
 
-      <div class="card pad">
-        <div class="kicker">MODULE</div>
-        <div class="seg" style="margin-top:8px" id="modSeg">
-          <button data-mod="all" class="on">All</button>
-          <button data-mod="Micro">Micro</button>
-          <button data-mod="Para">Para</button>
+      <div class="card sheet-block">
+        <div class="block-head">
+          <span>Chapters <em id="chCount"></em></span>
+          <span class="block-actions"><button class="text-button" id="chAll">Select all</button><button class="text-button" id="chNone">Clear all</button></span>
         </div>
+        <div id="chEmpty" class="empty-inline">Choose a module first to see its chapters.</div>
+        <div id="chList" class="chip-grid"></div>
       </div>
 
-      <div class="card pad">
-        <div class="row" style="justify-content:space-between">
-          <div class="kicker">CHAPTERS <span id="chCount" class="muted"></span></div>
-          <div class="row" style="gap:6px">
-            <button class="btn ghost small" id="chAll">Select all</button>
-            <button class="btn ghost small" id="chNone">Clear all</button>
-          </div>
+      <div class="card sheet-block">
+        <div class="block-head">
+          <span>Sources</span>
+          <span class="block-actions"><button class="text-button" id="srcAll">Select all</button><button class="text-button" id="srcNone">Clear all</button></span>
         </div>
-        <div id="chList" style="margin-top:10px;max-height:220px;overflow:auto"></div>
-      </div>
-
-      <div class="card pad">
-        <div class="row" style="justify-content:space-between">
-          <div class="kicker">SOURCES</div>
-          <div class="row" style="gap:6px">
-            <button class="btn ghost small" id="srcAll">Select all</button>
-            <button class="btn ghost small" id="srcNone">Clear all</button>
-          </div>
-        </div>
-        <div class="chips" id="srcChips" style="margin-top:10px"></div>
+        <div id="srcEmpty" class="empty-inline">Choose at least one chapter first.</div>
+        <div class="chips" id="srcChips"></div>
       </div>
 
       <details class="adv">
@@ -341,23 +428,29 @@ table.lb th{color:var(--dim);font-weight:700;font-size:12px;letter-spacing:.6px}
             <div><div class="kicker">CHAPTERS</div><div class="small" id="advCh">0 of 0</div></div>
             <div><div class="kicker">SOURCES</div><div class="small" id="advSrc">0 of 0</div></div>
           </div>
-          <label class="check"><input type="checkbox" id="optSkipDup"> Skip duplicate questions</label>
-          <label class="check"><input type="checkbox" id="optSpectate"> Spectate mode (answers revealed, not scored)</label>
         </div>
       </details>
 
-      <div class="counter"><b id="counterN">0</b><span class="muted">questions in this orbit</span></div>
-
-      <div class="row" style="gap:10px">
-        <button class="btn gold" id="btnStart" style="flex:1">Start practice</button>
-        <button class="btn" id="btnExport">Export PDF</button>
+    </div>
+    <aside class="set-builder-side">
+      <div class="card set-summary">
+        <p class="set-summary-label">Your set</p>
+        <div class="counter"><b id="counterN">0</b><span class="muted" id="setHint">questions ready</span></div>
+        <dl class="set-facts">
+          <div><dt>Mode</dt><dd id="setMode">Training</dd></div>
+          <div><dt>Module</dt><dd id="setModule">All</dd></div>
+          <div><dt>Chapters</dt><dd id="setChapters">All</dd></div>
+          <div><dt>Sources</dt><dd id="setSources">All</dd></div>
+        </dl>
       </div>
-      <div class="row" style="gap:10px">
-        <button class="btn" id="btnWrong" style="flex:1">Practice wrong answers (0)</button>
-        <button class="btn" id="btnBm" style="flex:1">Practice bookmarks (0)</button>
-      </div>
+      <button class="btn gold primary-button" id="btnStart">Start practice</button>
+      <button class="btn" id="btnExport">Export PDF</button>
+      <button class="btn" id="btnWrong">Practice wrong answers (0)</button>
+      <button class="btn" id="btnBm">Practice bookmarks (0)</button>
+    </aside>
     </div>
   </section>
+
 
   <!-- PRACTICE -->
   <section class="view" id="v-practice">
@@ -1589,5 +1682,89 @@ function renderVertical(list){
 })();
 
 document.addEventListener('DOMContentLoaded', function(){ addBasmaga(); addSkip(); });
+
+
+/* ===== v4: Study setup panel matching SIRIUS (mode switch, select, summary) ===== */
+var MODE_HINTS = {
+  training: 'Instant answer and explanation after every question.',
+  shuffle: 'Questions come in a random order across the chapters you picked.',
+  timed: 'A 30-minute countdown. Everything else works like Training.',
+  reveal: 'بصمجة: الأسئلة محلولة ومكشوفة قدامك، من غير احتساب درجات.'
+};
+var MODE_LABEL = {training:'Training', shuffle:'Shuffle', timed:'Timed', reveal:'بصمجة'};
+
+function moveThumb(){
+  var seg=document.getElementById('modeSeg'); if(!seg) return;
+  var thumb=document.getElementById('modeThumb'); if(!thumb) return;
+  var btns=[].slice.call(seg.querySelectorAll('button'));
+  var active=btns.filter(function(b){ return b.classList.contains('on'); })[0] || btns[0];
+  if(!active) return;
+  var idx=btns.indexOf(active);
+  var w=100/btns.length;
+  thumb.style.width='calc('+w+'% - 6px)';
+  thumb.style.transform='translateX(calc('+idx+' * (100% + 4px)))';
+}
+
+var _paintDash = paintDash;
+paintDash = function(){
+  _paintDash();
+  var seg=document.getElementById('modeSeg');
+  if(seg){
+    var target = F.spectate ? 'reveal' : F.mode;
+    seg.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode')===target); });
+  }
+  var hint=document.getElementById('modeHint');
+  if(hint) hint.textContent = MODE_HINTS[F.spectate?'reveal':F.mode] || MODE_HINTS.training;
+  moveThumb();
+
+  var sel=document.getElementById('modSelect');
+  if(sel && sel.value!==F.mod) sel.value=F.mod;
+
+  var chs=chapters(F.mod), srcs=sources(F.mod);
+  var chTotal=Object.keys(chs).length;
+  var chSel=selectedChapters().filter(function(k){ return chs[k]; }).length;
+  var sTotal=Object.keys(srcs).length;
+  var sSel=selectedSources().filter(function(k){ return srcs[k]; }).length;
+
+  var chEmpty=document.getElementById('chEmpty');
+  if(chEmpty) chEmpty.style.display = chTotal ? 'none' : 'block';
+  var srcEmpty=document.getElementById('srcEmpty');
+  if(srcEmpty) srcEmpty.style.display = (chTotal && sTotal) ? 'none' : 'block';
+
+  var setMode=document.getElementById('setMode'); if(setMode) setMode.textContent=MODE_LABEL[F.spectate?'reveal':F.mode]||'Training';
+  var setModule=document.getElementById('setModule'); if(setModule) setModule.textContent = F.mod==='all'?'All modules':(F.mod==='Micro'?'Microbiology':'Parasitology');
+  var setChapters=document.getElementById('setChapters'); if(setChapters) setChapters.textContent = chSel? (chSel+' of '+chTotal) : 'None';
+  var setSources=document.getElementById('setSources'); if(setSources) setSources.textContent = sSel===sTotal? 'All' : (sSel+' of '+sTotal);
+  var setHint=document.getElementById('setHint'); if(setHint) setHint.textContent = (parseInt(document.getElementById('counterN').textContent,10)>0)?'questions ready':'choose a chapter to begin';
+
+  var list=document.getElementById('chList');
+  if(list){
+    list.classList.add('chip-grid');
+    list.querySelectorAll('label').forEach(function(l){ l.classList.add('chip-line'); });
+  }
+};
+
+document.addEventListener('DOMContentLoaded', function(){
+  var sel=document.getElementById('modSelect');
+  if(sel){
+    sel.addEventListener('change', function(){
+      F.mod=sel.value; F.ch={}; F.src={}; saveFilters(); paintDash();
+    });
+  }
+  var seg=document.getElementById('modeSeg');
+  if(seg){
+    seg.addEventListener('click', function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      var m=b.getAttribute('data-mode');
+      if(m==='reveal'){ F.mode='training'; F.spectate=true; }
+      else { F.spectate=false; F.mode=m; }
+      saveFilters(); paintDash();
+    });
+  }
+  var s1=document.getElementById('optSkipDup');
+  var s2=document.getElementById('optSpectate');
+  if(s2) s2.addEventListener('change', function(){ if(s2.checked){F.mode='training';} paintDash(); });
+  paintDash();
+});
 
 </script>
