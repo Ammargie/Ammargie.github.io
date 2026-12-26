@@ -1164,6 +1164,7 @@ function pick(i){
   if(S.answered[q.id]) return;
   var ok = (i===q.a);
   S.answered[q.id]=true;
+  logHist('bank', q.id, ok);
   grade(ok, i);
   var opts=document.querySelectorAll('.opt');
   opts.forEach(function(b,idx){
@@ -2266,7 +2267,13 @@ function snapshot(){
   return {v:1, prog:(typeof prog!=='undefined'?prog:{}), sessions:(typeof SESS!=='undefined'?SESS:[]),
     lib:(typeof LIB!=='undefined'?LIB:[]), notifs:(typeof NOTIFS!=='undefined'?NOTIFS:[]),
     prefs:(typeof PREFS!=='undefined'?PREFS:null), profile:(typeof profile!=='undefined'?profile:null),
-    bm:(typeof bmset!=='undefined'?bmset:{}), saved:new Date().toISOString()};
+    bm:(typeof bmset!=='undefined'?bmset:{}), saved:new Date().toISOString(),
+    marks:(function(){ try{ return {hist:JSON.parse(localStorage.getItem('sd_hist_v1')||'{}'),
+      flags:{m59:JSON.parse(localStorage.getItem('sdquiz59_v1_stars')||'{}'),
+             m133:JSON.parse(localStorage.getItem('sdquiz133_v1_stars')||'{}'),
+             myco:JSON.parse(localStorage.getItem('sdmyco_v1_stars')||'{}'),
+             mycw:JSON.parse(localStorage.getItem('sdmyco_w_stars')||'{}'),
+             bank:(typeof bmset!=='undefined'?bmset:{})}}; }catch(e){ return null; } })()};
 }
 
 function pushState(){
@@ -2514,6 +2521,8 @@ finishSession = function(){ _finish(); pushState(); };
     if(!card || card.getAttribute('data-done')) return;
     var ok=(q.type==='mcq') ? (picked===q.a) : true;
     S.answered[q.id]=true; VPICK[q.id]=picked;
+    logHist('bank', q.id, ok);
+    setTimeout(function(){ try{ setWrongN('bank', countBankWrong()); }catch(e){} }, 60);
     if(!F.spectate){
       if(ok) VS.ok++; else VS.no++;
       var st=prog[q.id]||{n:0}; st.n=(st.n||0)+1; st.r=ok?'ok':'no'; prog[q.id]=st; jset(LS.prog,prog);
@@ -2721,5 +2730,10 @@ finishSession = function(){ _finish(); pushState(); };
     },350);
   });
 })();
+
+function logHist(page,id,ok){ try{ var H=JSON.parse(localStorage.getItem('sd_hist_v1')||'{}'); var k=page+'|'+id; H[k]=H[k]||[]; H[k].push(ok?'ok':'no'); if(H[k].length>30) H[k]=H[k].slice(-30); localStorage.setItem('sd_hist_v1',JSON.stringify(H)); }catch(e){} }
+
+function setWrongN(page,n){ try{ var o=JSON.parse(localStorage.getItem('sd_wrong_n_v1')||'{}'); o[page]=n; localStorage.setItem('sd_wrong_n_v1',JSON.stringify(o)); }catch(e){} }
+function countBankWrong(){ var n=0; for(var k in prog){ if(prog[k] && prog[k].r==='no') n++; } return n; }
 
 </script>
