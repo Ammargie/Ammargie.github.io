@@ -165,63 +165,56 @@ function resolve(key, rec){
   return {num:rec.n||rec.i, text:'سؤال', href:PAGES[key].url};
 }
 
-var VIEW='flag';
-function counts(){
-  var f=0,w=0;
-  Object.keys(PAGES).forEach(function(k){
-    recsFor(k).forEach(function(r){ if(r.kind==='flag') f++; else if(r.kind==='wrong') w++; });
+var VIEW='flag', RES=null;
+function buildAll(){
+  var keys=Object.keys(PAGES);
+  return Promise.all(keys.map(loadPage)).then(function(){
+    var res={flag:[], wrong:[]};
+    keys.forEach(function(k){
+      recsFor(k).forEach(function(r){
+        var o=resolve(k,r);
+        if(r.kind==='wrong' && o.wrong===false) return;
+        res[r.kind].push({src:PAGES[k].name, num:o.num, text:o.text, href:o.href});
+      });
+    });
+    RES=res; return res;
   });
-  return {flag:f, wrong:w, rev:0};
 }
-
-function paint(){
+function emptyHtml(){
+  if(VIEW==='rev'){
+    return '<div class="card empty"><b>المراجعات لسه فاضية</b><br>هنا هتظهر الأسئلة اللي غلطت فيها ورجعت حلّتها صح بعدين. لسه مفيش أسئلة اتسجلت بالشكل ده.<br>'
+      +'<a href="micro-quiz.html">كويز المايكرو</a> · <a href="micro-quiz-133.html">كويز الـ133</a> · <a href="mycology.html">المايكولوجي</a> · <a href="bank.html">بنك الأسئلة</a></div>';
+  }
+  return '<div class="card empty">'+(VIEW==='flag'
+    ? 'لسه مفيش أسئلة معلّمة. دوس على النجمة ☆ جنب أي سؤال في أي كويز وهيظهر هنا.'
+    : 'لسه مفيش أسئلة غلط.')
+    + '<br><a href="micro-quiz.html">كويز المايكرو</a> · <a href="mycology.html">المايكولوجي</a> · <a href="bank.html">بنك الأسئلة</a></div>';
+}
+function render(){
   var host=document.getElementById('host');
-  var c=counts();
-  document.getElementById('cFlag').textContent=c.flag;
-  document.getElementById('cWrong').textContent=c.wrong;
-  document.getElementById('cRev').textContent='0';
   document.getElementById('tabFlag').classList.toggle('on', VIEW==='flag');
   document.getElementById('tabWrong').classList.toggle('on', VIEW==='wrong');
   document.getElementById('tabRev').classList.toggle('on', VIEW==='rev');
-
-  if(VIEW==='rev'){
-    host.innerHTML='<div class="card empty"><b>المراجعات لسه فاضية</b><br>'
-      +'هنا هتظهر الأسئلة اللي غلطت فيها ورجعت حلّتها صح بعدين. لسه مفيش أسئلة اتسجلت بالشكل ده.<br>'
-      +'<a href="micro-quiz.html">كويز المايكرو</a> · <a href="micro-quiz-133.html">كويز الـ133</a> · <a href="mycology.html">المايكولوجي</a> · <a href="bank.html">بنك الأسئلة</a></div>';
-    return;
-  }
-
-  var keys=Object.keys(PAGES);
-  var jobs=keys.map(function(k){ return loadPage(k); });
-  host.innerHTML='<div class="card empty">بحمّل بياناتك…</div>';
-  Promise.all(jobs).then(function(){
-    var html='', total=0;
-    keys.forEach(function(k){
-      var recs=recsFor(k).filter(function(r){ return r.kind===VIEW; });
-      if(!recs.length) return;
-      var rows='';
-      recs.forEach(function(r){
-        var o=resolve(k,r);
-        if(VIEW==='wrong' && o.wrong===false && k.indexOf('m')===0 && k!=='myco') return;
-        rows+='<a class="row" href="'+o.href+'"><span class="num">'+esc(o.num)+'</span>'
-            + '<span class="txt">'+esc(o.text)+'</span><span class="go">افتح ›</span></a>';
-        total++;
-      });
-      if(rows) html+='<div class="src">'+esc(PAGES[k].name)+'</div>'+rows;
-    });
-    if(!total){
-      html='<div class="card empty">'+(VIEW==='flag'
-        ? 'لسه مفيش أسئلة معلّمة. دوس على النجمة ☆ جنب أي سؤال في أي كويز وهيظهر هنا.'
-        : 'لسه مفيش أسئلة غلط. ')
-        + '<br><a href="micro-quiz.html">كويز المايكرو</a> · <a href="mycology.html">المايكولوجي</a> · <a href="bank.html">بنك الأسئلة</a></div>';
-    }
-    host.innerHTML=html;
+  if(!RES){ host.innerHTML='<div class="card empty">بحمّل بياناتك…</div>'; return; }
+  document.getElementById('cFlag').textContent=RES.flag.length;
+  document.getElementById('cWrong').textContent=RES.wrong.length;
+  document.getElementById('cRev').textContent='0';
+  if(VIEW==='rev'){ host.innerHTML=emptyHtml(); return; }
+  var list=RES[VIEW]||[];
+  if(!list.length){ host.innerHTML=emptyHtml(); return; }
+  var html='', cur='';
+  list.forEach(function(r){
+    if(r.src!==cur){ html+='<div class="src">'+esc(r.src)+'</div>'; cur=r.src; }
+    html+='<a class="row" href="'+r.href+'"><span class="num">'+esc(r.num)+'</span>'
+        + '<span class="txt">'+esc(r.text)+'</span><span class="go">افتح ›</span></a>';
   });
+  host.innerHTML=html;
 }
+function paint(){ render(); if(!RES) buildAll().then(render); }
 
-document.getElementById('tabFlag').onclick=function(){ VIEW='flag'; paint(); };
-document.getElementById('tabWrong').onclick=function(){ VIEW='wrong'; paint(); };
-document.getElementById('tabRev').onclick=function(){ VIEW='rev'; paint(); };
+document.getElementById('tabFlag').onclick=function(){ VIEW='flag'; render(); };
+document.getElementById('tabWrong').onclick=function(){ VIEW='wrong'; render(); };
+document.getElementById('tabRev').onclick=function(){ VIEW='rev'; render(); };
 
 /* لو الصفحة اتفتحت بلينك سؤال (#qc5 / #wcard2 / #q=id) نروح للسؤال في صفحته */
 paint();
