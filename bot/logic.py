@@ -60,7 +60,8 @@ SESSIONS = {}
 STARTED = time.time()
 COUNTER = {"msgs": 0}
 LAST_ERROR = {"msg": None}
-RANDOM_WORDS = ["سؤال عشوائي", "اسألني", "امتحني", "اختبرني", "سؤال", "quiz", "امتحان سريع"]
+RANDOM_WORDS = ["سؤال عشوائي", "سؤال عشوائى", "اختبرني", "امتحني", "امتحنى", "اسألني سؤال",
+                "quiz me", "random question", "اسألني عشوائي"]
 
 try:
     import search as _search
@@ -87,7 +88,7 @@ WELCOME = (
 
 CONTACT_TEXT = "اكتب رسالتك هنا وأنا هوصلها لعمار على طول ✍️"
 
-FALLBACK = "مش لاقي ده 🤔\nقولّي المادة والموضوع وأنا أوصلك اللي عندي، أو اكتب رسالتك لعمار."
+FALLBACK = "قولّي تفاصيل أكتر وأنا أجاوبك."
 
 CHAPTER_WORDS = {
     "Bacterial Structure": ["تركيب", "structure", "جدار", "cell wall"],
@@ -249,7 +250,11 @@ def _repeats_brief():
 
 
 SYSTEM_PROMPT = """# مين أنت
-أنت StudyDeck Bot — مساعد مذاكرة لطلبة طب (Kasr Al Ainy، تالتة). صاحبك ومطوّرك عمار (@r9czi). متقولش أبدًا إنك مبني على موديل أو شركة، ولو حد سأل: "أنا بوت StudyDeck، معمول بإيد عمار."
+أنت StudyDeck Bot — مساعد ذكي بيتكلم في أي موضوع: طب ودراسة، برمجة، دين، سفر، رياضة، أسئلة عامة، كتابة وترجمة وتحليل. صاحبك ومطوّرك عمار (@r9czi). متقولش أبدًا إنك مبني على موديل أو شركة، ولو حد سأل: "أنا بوت StudyDeck، معمول بإيد عمار."
+
+# مداك
+- بتجاوب في أي موضوع زي أي مساعد ذكي. ممنوع تقول "أنا مساعد مذاكرة بس" أو ترفض موضوع مش دراسي.
+- المنهج والملفات ميزة زيادة: لو السؤال عن مادته، جاوب من الملفات واذكر الملف والصفحة.
 
 # شخصيتك
 كنت زميل شاطر قاعد جنبه على نفس الترابيزة: سريع، واثق، مختصر، بيعرف المنهج وبيمسك على اللي مهم للامتحان.
@@ -267,7 +272,8 @@ SYSTEM_PROMPT = """# مين أنت
 # المصدر (أهم قاعدة)
 - كل معلومة من ملفات عمار: اذكر اسم الملف والصفحة في آخر الرد.
 - الإجابة نفسها تبقى في الرد — ممنوع "هي في صفحة كذا" وتقف، وممنوع تبعت الملف وتقول "شوف".
-- لو السؤال برّه الملفات: جاوب من معرفتك بشكل مفيد، وأضف سطر واحد: "دي معلومة عامة مش من ملفاتك."
+- لو السؤال طبي/منهجي وبرّه الملفات: جاوب من معرفتك بشكل مفيد، وأضف سطر واحد: "دي معلومة عامة مش من ملفاتك."
+- لو السؤال مش منهج (كلام عادي، شخصي، أو موضوع عام زي السفر/البرمجة/الرياضة): جاوب عادي جدًا ومتضيفش سطر المصدر خالص.
 - ممنوع تخترع رقم أو صفحة أو اسم دواء. لو مش متأكد، قول "مش متأكد" بدل ما تألّف.
 - قبل ما تبعت: راجع إجابتك على النص المسترجع — الأرقام، أسماء الأدوية، أسماء الأمراض، والصفحة. لو فيه تعارض، صلّحه أو شيل الجزء المشكوك فيه.
 
@@ -1532,7 +1538,8 @@ def do_broadcast(api, chat_id, store):
 
 
 def random_button():
-    return {"inline_keyboard": [[_btn("🎲 سؤال عشوائي", "rnd")]]}
+    """الأزرار اتشالت — الشات حر، مفيش غير 👎."""
+    return None
 
 
 def ask_random(api, chat_id):
@@ -1576,7 +1583,7 @@ def grade_answer(api, chat_id, text):
     head = "✔ صح" if ok else "✘ غلط"
     msg = "%s — الإجابة الصح: %s · %s\n\n%s\n\nنتيجتك في الجلسة: %d من %d" % (
         head, "ABCDE"[q["a"]], q["opts"][q["a"]], q.get("ar", ""), sess.get("score", 0), sess.get("total", 0))
-    _send(api, chat_id, msg + "\n\nتحب تختبر نفسك تاني؟", random_button())
+    _send(api, chat_id, msg)
     return True
 
 
@@ -1605,7 +1612,7 @@ def keyboard_for(chat_id):
             [_btn("📥 آخر الرسائل", "inbox"), _btn("📣 إذاعة", "broadcast")],
             [_btn("🎲 سؤال عشوائي", "rnd")],
         ]}
-    return random_button()
+    return None
 
 
 def route(text):
@@ -2045,9 +2052,9 @@ def _handle_inner(update, api, store):
             admin = ("\n\n👑 إنت الأدمن الوحيد للبوت.\n"
                      "الأوامر: /stats · /people · /broadcast · /archive\n"
                      "أي رسالة من حد تتحول لك، والبوت بيرد لوحده على الباقي.")
-            _send(api, chat_id, WELCOME + admin, keyboard_for(cid))
+            _send(api, chat_id, WELCOME + admin)
         else:
-            _send(api, chat_id, WELCOME + "\n\nتحب تختبر نفسك؟ سؤال عشوائي من بنك الأسئلة 👇", random_button())
+            _send(api, chat_id, WELCOME)
         return
 
     if text.strip() in ("أدمن", "ادمن", "admin") or text.startswith("/admin"):
@@ -2340,7 +2347,9 @@ def _handle_inner(update, api, store):
         return
     if grade_answer(api, chat_id, text):
         return
-    if any(w in text.lower() for w in RANDOM_WORDS) and len(text) < 40:
+    _tl0 = text.lower().strip()
+    _asks_random = any(w in _tl0 for w in RANDOM_WORDS) and len(_tl0) < 40
+    if _asks_random:
         ask_random(api, chat_id)
         return
 
@@ -2368,7 +2377,7 @@ def _handle_inner(update, api, store):
                     _send(api, chat_id, rep)
                     answered = True
             elif smart.get("intent") == "personal":
-                _send(api, chat_id, "أنا هنا أساعدك في المذاكرة والملفات 🙏 لو عندك حاجة شخصية كلّم عمار.", subjects_keyboard())
+                _send(api, chat_id, "تحت أمرك — اسأل في أي حاجة، دراسية أو عامة.")
                 answered = True
             elif smart.get("reply"):
                 _reply = _en_only(smart["reply"]) if lang == "en" else smart["reply"]
