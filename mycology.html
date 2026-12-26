@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f2f52">
+<title>كويز المايكولوجي — 17 سؤال | StudyDeck</title>
+<style>
+:root{--navy:#0f2f52;--navy2:#123a63;--gold:#ffd479;--ink:#15263a;--dim:#5b6b7f;--line:#cfe1f2;--bg:#eef4fa;
+      --green:#0f9d6b;--greenbg:#e7f7ef;--red:#c8372d;--redbg:#fdecea}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#dbeaf8 0%,var(--bg) 45%,#e9f1f8 100%);
+     font-family:'Noto Sans Arabic','Segoe UI',system-ui,sans-serif;color:var(--ink);padding-bottom:40px}
+.wrap{max-width:820px;margin:0 auto;padding:0 12px}
+.top{background:linear-gradient(160deg,#0f2f52,#123a63 55%,#1b5488);color:#fff;border-radius:0 0 22px 22px;
+     padding:18px 14px 14px;box-shadow:0 12px 30px rgba(15,47,82,.2);text-align:center}
+.top .k{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.5px}
+.top h1{margin:6px 0 3px;font-size:21px}
+.top p{margin:0 0 10px;font-size:12px;color:#c9dcef;line-height:1.8}
+.tabs{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.tab{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-family:inherit;
+     font-size:13px;font-weight:800;padding:9px 16px;border-radius:99px;cursor:pointer}
+.tab.on{background:var(--gold);color:#3b2a00;border-color:var(--gold)}
+.scorepanel{position:sticky;top:0;z-index:20;background:rgba(15,47,82,.97);border-radius:16px;padding:10px 12px;
+            box-shadow:0 8px 22px rgba(15,47,82,.28);margin-top:10px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sbig{display:flex;align-items:baseline;gap:6px;color:#fff}
+.sbig b{font-size:26px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.sbig span{font-size:12px;color:#c9dcef}
+.spct{font-size:13px;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border-radius:9px;padding:5px 9px}
+.track{height:7px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:9px}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd479,#7ee2b8);transition:width .25s}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;
+      box-shadow:0 10px 26px rgba(18,58,99,.07)}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.qn{background:var(--navy);color:#fff;font-weight:800;border-radius:9px;padding:3px 10px;font-size:13px}
+.qtag{font-size:10px;font-weight:800;letter-spacing:.5px;color:#3f6c96;background:#eaf3fb;border-radius:7px;padding:3px 7px}
+.qtext{font-size:15.5px;line-height:1.6;font-weight:700;color:#12304d;direction:ltr;text-align:left;margin-bottom:12px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;direction:ltr;background:#f7fbff;
+     border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;font-family:inherit;
+     color:#1b3550;cursor:pointer;line-height:1.45}
+.opt{color:#1b3550}
+.opt .l{font-weight:800;color:#3f6c96;min-width:16px}
+.opt.ok{background:var(--greenbg);border-color:#9dd9be}
+.opt.ok .l{color:var(--green)}
+.opt.bad{background:var(--redbg);border-color:#f0b3ad}
+.opt.bad .l{color:var(--red)}
+.opt[disabled]{cursor:default;opacity:1}
+.note{margin-top:10px;font-size:12px;color:var(--dim);line-height:1.8}
+.key{font-size:12.5px;color:#12304d;background:#eef6ff;border:1px dashed #b9d4ec;border-radius:11px;padding:9px 11px;margin-top:10px}
+.flash{display:flex;flex-direction:column;gap:14px}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 26px rgba(18,58,99,.07);
+       cursor:pointer;min-height:150px;display:flex;flex-direction:column;justify-content:center;transition:.18s}
+.fcard:hover{border-color:#a9c9e6}
+.fnum{font-size:11px;font-weight:800;color:#3f6c96;background:#eaf3fb;border-radius:7px;padding:3px 8px;display:inline-block;margin-bottom:9px}
+.fq{font-size:15px;font-weight:700;color:#12304d;direction:ltr;text-align:left;line-height:1.55}
+.fa{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);direction:ltr;text-align:left}
+.fa b{color:var(--green)}
+.fcard.flip .fa{display:block}
+.fhint{font-size:11px;color:var(--dim);margin-top:10px;text-align:center}
+.foot{text-align:center;color:#8fa6bd;font-size:11.5px;margin:22px 0 6px;line-height:1.9}
+.foot a{color:#3f6c96}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="k">GENERAL MICROBIOLOGY · MODULE 309</div>
+  <h1>المايكولوجي — 17 سؤال MCQ</h1>
+  <p>كل الأسئلة من ملف د. هشام عصمت — <b>Section 4 · General &amp; Systematic Mycology</b> (صفحة 51)، منقولة زي ما هي بالاختيارات والإجابة المطبوعة. مفيش سؤال متألّف ولا معدّل.</p>
+  <div class="tabs">
+    <button class="tab on" id="tabQuiz">كويز</button>
+    <button class="tab" id="tabCards">فلاش كارد</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="quizView">
+    <div class="scorepanel">
+      <div class="srow">
+        <div class="sbig"><b id="sOk">0</b><span>/ 17 صح</span></div>
+        <div class="spct" id="sPct">0%</div>
+      </div>
+      <div class="track"><i id="sBar"></i></div>
+    </div>
+    <div id="qHost"></div>
+    <div class="card" style="text-align:center">
+      <button class="tab" id="bReset" style="background:var(--navy);color:#fff;border-color:var(--navy)">ابدأ من الأول</button>
+    </div>
+  </div>
+
+  <div id="cardsView" class="hide">
+    <div class="card" style="text-align:center;font-size:13px;color:var(--dim)">
+      دوس على أي كارت يقلب ويبان الإجابة الصح. رقم السؤال زي ما هو في الصفحة.
+    </div>
+    <div class="flash" id="cardHost"></div>
+  </div>
+
+  <div class="foot">
+    المصدر: د. هشام عصمت — Section 4 (Mycology) · Module 309 · صفحة 51<br>
+    مفتاح الإجابات المطبوع على الصفحة: 1b 2d 3b 4b 5c 6c 7b 8a 9d 10d 11c 12d 13a 14e 15a 16b 17a
+  </div>
+</div>
+
+<script>
+var QS=[
+ {n:1,q:"Which of the following is INCORRECT regarding mycetoma?",o:["It may be caused by bacteria or fungi.","It is transmitted by an arthropod bite.","It consists of a granuloma form with multiple abscesses.","It is caused by trauma to the bare foot."],a:1},
+ {n:2,q:"Which of the following statements concerning Cryptococcus neoformans is INCORRECT?",o:["Its natural habitat is the soil contaminated with bird's excreta.","It may spread to CNS causing meningitis","The initial site of infection is usually the lung.","Prolonged exposure to water is a predisposing factor."],a:3},
+ {n:3,q:"Concerning pityriasis versicolor, which statement is INCORRECT?",o:["It is caused by Malassezia furfur.","It affects subcutaneous tissue.","It affects the upper part of the trunk and the neck.","It appears as scaly macules either hypo- or hyper-pigmented."],a:1},
+ {n:4,q:"Regarding dermatophytes, which statement is TRUE?",o:["They are oval budding yeast cells.","They may be transmitted from animals to man.","Two genera only can infect man.","They can cause systemic mycosis."],a:1},
+ {n:5,q:"Which statement best describes eumycotic mycetoma?",o:["It responds to antibiotics.","It is caused by Actinomyces israelii.","It presents as hard swelling draining pus with sulfur granules.","The causative organisms are usually present in water."],a:2},
+ {n:6,q:"Which best describes tinea?",o:["It is the commonest fungal infection in humans.","It is caused by dimorphic fungi.","It is a circular lesion called ringworm.","It may result in pneumonia or meningitis."],a:2},
+ {n:7,q:"A 24-year-old HIV-positive worker presented with a whitish membrane covering parts of the tongue. Microscopic examination from the membrane showed numerous large Gram-positive oval budding cells & pseudohyphae. Which of the following is the most likely cause of this infection?",o:["Streptococcus pyogenes","Candida albicans","Corynebacterium diphtheriae","Fusiform bacilli and spiral bacteria"],a:1},
+ {n:8,q:"Which statement about Candida albicans is CORRECT?",o:["Candida albicans causes intertrigo.","It is cultured on MacConkey agar.","Systemic candida infections are common.","Candida infections are diagnosed mainly serologically."],a:0},
+ {n:9,q:"Which medium would be recommended for culturing a CSF specimen for fungi:",o:["Loeffler's serum medium","Blood agar","Modified Thayer-Martin medium","Sabouraud's dextrose agar","Lowenstein-Jensen medium"],a:3},
+ {n:10,q:"Cryptococcus neoformans has the following properties EXCEPT:",o:["The organism is present in the soil contaminated with excreta of birds.","Infection occurs by inhalation resulting in cryptococcal pneumonia.","In cases of meningitis, capsular antigen can be detected in CSF.","Secreted aflatoxin is hepatotoxic and carcinogenic."],a:3},
+ {n:11,q:"Disease caused by Candida albicans:",o:["Athlete's foot","Fungus ball","Oral thrush","Mycetoma"],a:2},
+ {n:12,q:"Which fungus is the causative agent of tinea capitis?",o:["Aspergillus fumigatus","Candida albicans","Malassezia furfur","Microsporum"],a:3},
+ {n:13,q:"Which statement best describes dimorphic fungi?",o:["They grow as molds at room temperature and as yeasts at body temperature.","They switch between two morphologies depending on light exposure.","They reproduce by simple binary fission.","They produce spores under unfavorable environmental conditions."],a:0},
+ {n:14,q:"Fungi have the following characters EXCEPT:",o:["They replicate sexually and asexually.","They are eukaryotic.","They have ergosterol in the cell membrane.","They are heterotrophic.","They are susceptible to antibacterial agents."],a:4},
+ {n:15,q:"The cell wall of fungi contains which of the following components?",o:["Chitin","Ergosterol","Peptidoglycan","Pilin"],a:0},
+ {n:16,q:"Which of the following statements about moulds is NOT true?",o:["Moulds consist of long filaments called hyphae.","Moulds reproduce primarily through budding.","Moulds can be septate or non-septate.","Moulds grow by branching and tip elongation to form mycelium."],a:1},
+ {n:17,q:"Superinfection by Candida albicans occurs as a result of which predisposing factor?",o:["Broad-spectrum antibiotic treatment","Immunosuppressive drugs","Prolonged exposure to water","Steroid therapy"],a:0}
+];
+var KEY="1b 2d 3b 4b 5c 6c 7b 8a 9d 10d 11c 12d 13a 14e 15a 16b 17a";
+var L="abcdefghij".split("");
+var ok=0, done={};
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
+
+function paintQuiz(){
+  var host=document.getElementById('qHost');
+  host.innerHTML=QS.map(function(x){
+    var opts=x.o.map(function(o,i){
+      var cls='opt';
+      if(done[x.n]!==undefined){
+        if(i===x.a) cls+=' ok'; else if(i===done[x.n]) cls+=' bad';
+      }
+      return '<button class="'+cls+'" data-q="'+x.n+'" data-i="'+i+'" '+(done[x.n]!==undefined?'disabled':'')+'>'
+        + '<span class="l">'+L[i]+'</span><span>'+esc(o)+'</span></button>';
+    }).join('');
+    return '<div class="card"><div class="qhead"><span class="qn">Q'+x.n+'</span>'
+      + '<span class="qtag">د. هشام عصمت · Section 4 · ص 51</span></div>'
+      + '<div class="qtext">'+esc(x.q)+'</div><div class="opts">'+opts+'</div>'
+      + (done[x.n]!==undefined ? '<div class="key">الإجابة الصح: <b>'+L[x.a]+'</b> — '+esc(x.o[x.a])+'</div>' : '')
+      + '</div>';
+  }).join('');
+  host.querySelectorAll('.opt').forEach(function(b){
+    b.onclick=function(){
+      var n=+b.getAttribute('data-q'), i=+b.getAttribute('data-i');
+      if(done[n]!==undefined) return;
+      done[n]=i;
+      var x=QS.filter(function(y){return y.n===n;})[0];
+      if(i===x.a) ok++;
+      paintQuiz(); paintScore();
+    };
+  });
+}
+function paintScore(){
+  var answered=Object.keys(done).length;
+  document.getElementById('sOk').textContent=ok;
+  var pct=answered? Math.round(ok*100/answered) : 0;
+  document.getElementById('sPct').textContent=pct+'%';
+  document.getElementById('sBar').style.width=(answered*100/QS.length)+'%';
+}
+function paintCards(){
+  document.getElementById('cardHost').innerHTML=QS.map(function(x){
+    var opts=x.o.map(function(o,i){ return L[i]+') '+esc(o); }).join('<br>');
+    return '<div class="fcard" data-n="'+x.n+'"><span class="fnum">سؤال '+x.n+' · ص 51</span>'
+      + '<div class="fq">'+esc(x.q)+'<div style="margin-top:8px;font-size:13px;font-weight:400;color:#3f6c96">'+opts+'</div></div>'
+      + '<div class="fa"><b>الإجابة: '+L[x.a].toUpperCase()+'</b> — '+esc(x.o[x.a])+'</div>'
+      + '<div class="fhint">دوس للتقليب</div></div>';
+  }).join('');
+  document.querySelectorAll('.fcard').forEach(function(c){
+    c.onclick=function(){ c.classList.toggle('flip'); };
+  });
+}
+document.getElementById('tabQuiz').onclick=function(){
+  this.classList.add('on'); document.getElementById('tabCards').classList.remove('on');
+  document.getElementById('quizView').classList.remove('hide'); document.getElementById('cardsView').classList.add('hide');
+};
+document.getElementById('tabCards').onclick=function(){
+  this.classList.add('on'); document.getElementById('tabQuiz').classList.remove('on');
+  document.getElementById('cardsView').classList.remove('hide'); document.getElementById('quizView').classList.add('hide');
+};
+document.getElementById('bReset').onclick=function(){ ok=0; done={}; paintQuiz(); paintScore(); };
+paintQuiz(); paintScore(); paintCards();
+</script>
+</body>
+</html>
