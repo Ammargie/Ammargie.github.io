@@ -1427,17 +1427,35 @@ def _convert(text):
     return (val * fa / fb), a, b
 
 
+QUESTIONS_ONLY_MSG = (
+    "الأسئلة عندي بتيجي **بس** من بنوك أسئلة الدكتور المحفوظة (بنك 59 وبنك 133 وأسئلة الموديولات)، "
+    "ومش بكتب ولا بألّف سؤال من عندي — لو الموضوع مش موجود في المحفوظ هقولك إنه مش موجود بدل ما أختلق سؤال.\n\n"
+    "تقدر تعمل امتحان من المحفوظ: ابعت «امتحان 10»\n"
+    "أو افتح الكويزات: " + FILES.get("quiz59", "") + "\n" + FILES.get("quiz133", "")
+)
+
+
+def _wants_questions(text):
+    t = (text or "").lower()
+    if not any(k in t for k in ["امتحان", "اختبار", "كويز", "quiz", "exam", "mcq", "اختبرني", "امتحني", "أسئلة", "اسئلة", "questions"]):
+        return False
+    ask = ["اعمل", "أعمل", "اعملي", "عايز", "عاوز", "هات", "جيب", "يلا", "ممكن", "بعتلي", "ابعته",
+           "اختبرني", "امتحني", "give", "make", "start", "generate", "create", "أسئلة", "اسئلة", "questions"]
+    return any(k in t for k in ask)
+
+
 def quick_exam(n=5):
     import random
     if not QUESTIONS:
-        return None
+        return QUESTIONS_ONLY_MSG
     n = max(1, min(int(n), 20))
     pick = random.sample(QUESTIONS, min(n, len(QUESTIONS)))
-    out = ["امتحان سريع — %d أسئلة:" % len(pick)]
+    out = ["امتحان سريع — %d أسئلة (كلها من بنوك الدكتور المحفوظة):" % len(pick)]
     for i, q in enumerate(pick, 1):
         out.append("%d) %s" % (i, q.get("q")))
         for j, o in enumerate(q.get("opts") or []):
             out.append("   %s. %s" % ("ABCDE"[j], o))
+        out.append("   └ المصدر: بنك %s · سؤال %s" % (q.get("bank") or "?", q.get("n") or "?"))
     out.append("\nاكتب إجاباتك (مثال: 1B 2A 3C) وأنا أصححها.")
     return "\n".join(out)
 
@@ -2348,9 +2366,8 @@ def _handle_inner(update, api, store):
         _ex = re.match(r"^(?:امتحان|اختبار|كويز)\s*(?:سريع)?\s*(\d+)?", _t)
         if _ex and ("امتحان" in _t or "كويز" in _t or "اختبار" in _t):
             _q = quick_exam(int(_ex.group(1) or 5))
-            if _q:
-                _send(api, chat_id, _q)
-                return
+            _send(api, chat_id, _q)
+            return
     _short = (text or "").strip().lower()
     if _short in ("تمام", "ماشي", "اوك", "أوك", "ok", "طيب", "حلو"):
         _send(api, chat_id, "تحب نكمل في إيه؟")
@@ -2485,6 +2502,13 @@ def _handle_inner(update, api, store):
             send_entry(api, chat_id, e)
             _bump(store, "files", e.get("id"))
             answered = True
+    if not answered and _wants_questions(text):
+        _n = 5
+        _m = re.search(r"(\d{1,2})", text)
+        if _m:
+            _n = int(_m.group(1))
+        _send(api, chat_id, quick_exam(_n))
+        return
     smart = None
     if not answered:
         smart = gemini_route(text, lang, _pref_note(store, cid), _history(store, cid), _memo_note(store, cid))
