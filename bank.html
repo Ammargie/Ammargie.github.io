@@ -2192,4 +2192,53 @@ showExpl = function(q){
   }
 };
 
+
+/* ===== v7: بصمجة reveals the answer immediately ===== */
+(function(){
+  function revealNow(q){
+    var opts=document.querySelectorAll('#qHost .opt');
+    if(!opts.length) return;
+    opts.forEach(function(b,idx){
+      b.disabled=true;
+      if(q && q.type==='mcq' && idx===q.a) b.classList.add('ok');
+    });
+    var nb=document.getElementById('nextBtn'); if(nb) nb.disabled=false;
+    var host=document.getElementById('explHost');
+    if(host && !host.innerHTML){ showExpl(q); }
+    var wans=document.getElementById('wans');
+    if(wans && q && q.type!=='mcq'){ wans.style.display='block'; }
+  }
+  var _renderQ = renderQ;
+  renderQ = function(){
+    _renderQ();
+    if(!F.spectate || !S) return;
+    var q=S.list[S.i];
+    if(!q) return;
+    revealNow(q);
+    var st=document.getElementById('pOk'), sn=document.getElementById('pNo');
+    if(st) st.textContent='—'; if(sn) sn.textContent='—';
+  };
+
+  var _renderVertical = renderVertical;
+  renderVertical = function(list){
+    _renderVertical(list);
+    if(!F.spectate) return;
+    document.querySelectorAll('#qHost .qcard').forEach(function(card, i){
+      var q=list[i]; if(!q) return;
+      card.setAttribute('data-done','1');
+      card.querySelectorAll('.opt').forEach(function(b,idx){
+        b.disabled=true;
+        if(q.type==='mcq' && idx===q.a) b.classList.add('ok');
+      });
+      var ex=card.querySelector('.vexpl');
+      if(ex){
+        ex.style.display='block';
+        ex.innerHTML='<div class="expl"><div class="src">SOURCE · '+esc(q.src)+' · '+esc(q.mod)+' / '+esc(q.ch)+'</div>'
+          + '<div class="en">'+esc(q.ex||'الإجابة غير متوفرة بعد.')+'</div></div>'
+          + communityHTML(q.id);
+      }
+    });
+  };
+})();
+
 </script>
