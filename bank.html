@@ -832,8 +832,8 @@ table.lb th{color:var(--dim);font-weight:700;font-size:12px;letter-spacing:.6px}
       <button id="tabCreate">Create account</button>
     </div>
     <form id="loginForm" autocomplete="off">
-      <label for="liEmail">Email</label>
-      <input id="liEmail" type="email" placeholder="you@example.com">
+      <label for="liEmail">Username</label>
+      <input id="liEmail" type="text" placeholder="اسم المستخدم — مثال: ammar" autocomplete="username">
       <label for="liPass">Password</label>
       <input id="liPass" type="password" placeholder="••••••••">
       <label class="consent" style="display:flex;text-transform:none;letter-spacing:0">
@@ -1453,7 +1453,8 @@ function wireLogin(){
     var em=document.getElementById('liEmail').value.trim();
     var pw=document.getElementById('liPass').value;
     var ok=document.getElementById('liAgree').checked;
-    if(!em || em.indexOf('@')<0){ toast('Enter your email'); return; }
+    if(!em || em.length<3){ toast('Enter a username (3+ characters)'); return; }
+    if(!/^[A-Za-z0-9_.\-]+$/.test(em) && em.indexOf('@')<0){ toast('Username: letters, numbers, _ . - only'); return; }
     if(pw.length<6){ toast('Password must be at least 6 characters'); return; }
     if(!ok){ toast('Confirm the 18+ and terms box'); return; }
     if(window.SB && window.SB.login){ window.SB.login(em, pw, mode); return; }
@@ -2321,8 +2322,8 @@ function ensureProfile(){
   if(!sbReady()) return;
   client.from('profiles').select('username,avatar').eq('id',sbUser.id).maybeSingle().then(function(r){
     if(r.error){ console.warn('profile', r.error.message); return; }
-    var uname=(r.data && r.data.username) || (profile.name||'').trim() || sbUser.email.split('@')[0];
-    if(!r.data || !r.data.username){
+    var uname=(window.SB && window.SB._uname) || (r.data && r.data.username) || (profile.name||'').trim() || sbUser.email.split('@')[0];
+    if(!r.data || !r.data.username || (window.SB && window.SB._uname && r.data.username !== window.SB._uname)){
       client.from('profiles').upsert({id:sbUser.id, username:uname},{onConflict:'id'}).then(function(){});
     }
     if(!profile.name){ profile.name=uname; jset(LS.profile, profile); }
@@ -2351,8 +2352,10 @@ function msgOf(err){
 
 window.SB = {
   ready: sbReady,
-  login: function(email, pass, mode){
+  login: function(user, pass, mode){
     if(!client){ toast('Backend still loading — try again in a second'); return; }
+    var email = (user.indexOf('@')>=0) ? user.trim() : (user.trim().toLowerCase()+'@ammarstudy.com');
+    window.SB._uname = (user.indexOf('@')>=0) ? user.split('@')[0] : user.trim();
     var p = (mode==='create') ? client.auth.signUp({email:email, password:pass}) : client.auth.signInWithPassword({email:email, password:pass});
     p.then(function(r){
       if(r.error){ toast(msgOf(r.error)); return; }
