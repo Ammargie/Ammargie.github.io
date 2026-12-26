@@ -457,6 +457,11 @@ def main():
         if time.time() - last_commit > COMMIT_EVERY:
             git_commit()
             last_commit = time.time()
+        # تحويل الرسايل للمالك (تجميع 4 ثواني)
+        try:
+            logic.forward_tick(api)
+        except Exception as e:
+            print("forward tick failed: %s" % e)
         # صور شات المستخدمين للمالك (كل ~10 دقايق لو فيه جديد)
         try:
             logic.flush_chat_snapshots(api, store)
@@ -481,6 +486,10 @@ def main():
 
     save(STATE_PATH, {"offset": offset})
     store.flush()
+    try:
+        logic._fwd_flush(api, force=True)
+    except Exception as e:
+        print("final forward failed: %s" % e)
     git_commit()
     print("updates: %d · subscribers: %d · offset: %d" % (total, len(store.subs), offset))
     return 0

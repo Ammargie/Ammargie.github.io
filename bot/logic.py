@@ -489,6 +489,89 @@ def _clean_reply(reply, is_voice=False):
     return out or ("مش سامعك كويس — ابعت تاني." if is_voice else "تحت أمرك — قولّي محتاج إيه.")
 
 
+
+# ===== تحويل كل رسالة للمالك (forward) =====
+_FWD = {}          # chat_id -> {"lines": [...], "last": ts}
+_OUT = {}          # chat_id -> [نصوص الردود اللي اتبعتت في نفس الدورة]
+_FWD_ON = [None]   # None = مش متحدد، True/False من الإعدادات
+FWD_GAP = 4.0      # ثواني تجميع
+
+
+def _fwd_enabled(store):
+    if _FWD_ON[0] is None:
+        try:
+            _FWD_ON[0] = (store.config.get("forward", "on") != "off") if store is not None else True
+        except Exception:
+            _FWD_ON[0] = True
+    return bool(_FWD_ON[0])
+
+
+def _fwd_set(store, on):
+    _FWD_ON[0] = bool(on)
+    try:
+        store.config["forward"] = "on" if on else "off"
+        store._config_changed = True
+    except Exception:
+        pass
+
+
+def _cut(t, n=300):
+    t = (t or "").replace("\n", " ").strip()
+    return t if len(t) <= n else t[:n] + "…"
+
+
+def _fwd_user_line(msg, text):
+    f = msg.get("from") or {}
+    name = ("%s %s" % (f.get("first_name") or "", f.get("last_name") or "")).strip() or "مستخدم"
+    un = f.get("username") or ""
+    uid = f.get("id") or (msg.get("chat") or {}).get("id")
+    kind = ""
+    if msg.get("voice") or msg.get("audio"):
+        kind = " [فويس]"
+    elif msg.get("photo"):
+        kind = " [صورة]"
+    elif msg.get("document"):
+        kind = " [ملف: %s]" % ((msg.get("document") or {}).get("file_name") or "?")
+    who = "👤 %s (@%s · %s)%s" % (name, un or "-", uid, kind)
+    return who + ": " + _cut(text)
+
+
+def _fwd_add(cid, line):
+    ent = _FWD.setdefault(str(cid), {"lines": [], "last": 0, "first": 0})
+    ent["lines"].append(line)
+    ent["last"] = time.time()
+    if not ent.get("first"):
+        ent["first"] = ent["last"]
+
+
+def _fwd_flush(api, force=False):
+    now = time.time()
+    for cid in list(_FWD.keys()):
+        ent = _FWD.get(cid) or {}
+        lines = ent.get("lines") or []
+        if not lines:
+            _FWD.pop(cid, None)
+            continue
+        quiet = (now - (ent.get("last") or 0)) >= FWD_GAP
+        too_old = (now - (ent.get("first") or now)) >= 10
+        if not force and not (quiet or too_old):
+            continue
+        body = "\n\n".join(lines)[:3800]
+        try:
+            api("sendMessage", {"chat_id": str(OWNER_CHAT_ID), "text": body,
+                                "disable_web_page_preview": "true"})
+        except Exception as e:
+            print("forward failed: %s" % e)
+        _FWD.pop(cid, None)
+
+
+def forward_tick(api):
+    try:
+        _fwd_flush(api)
+    except Exception as e:
+        print("forward tick failed: %s" % e)
+
+
 _LAST_HITS = [[]]
 
 
@@ -1126,6 +1209,10 @@ def _tts_ogg(text):
 
 
 def _send_voice(api, chat_id, text):
+    try:
+        _OUT.setdefault(str(chat_id), []).append("[فويس] " + (text or ""))
+    except Exception:
+        pass
     token = os.environ.get("BOT_TOKEN", "").strip()
     if not token:
         return False
@@ -1362,7 +1449,7 @@ def handle_voice(api, chat_id, msg):
         _log_in(store, chat_id, "🎤 " + transcript, msg)
     handle({"message": {"chat": msg.get("chat") or {}, "from": msg.get("from") or {},
                         "message_id": msg.get("message_id"), "text": transcript,
-                        "voice": v, "_no_log": True}}, api, store)
+                        "voice": v, "_transcript": transcript, "_no_log": True}}, api, store)
 
 
 def admin_panel():
@@ -1591,6 +1678,10 @@ def feedback_markup(chat_id):
 
 
 def _send(api, chat_id, text, markup=None):
+    try:
+        _OUT.setdefault(str(chat_id), []).append(text or "")
+    except Exception:
+        pass
     if _CUR_LANG[0] == "en" and text and any("\u0600" <= ch <= "\u06FF" for ch in text):
         text = _en_only(text)
     try:
@@ -1800,6 +1891,31 @@ def handle_member(update, api, store):
 
 
 def handle(update, api, store):
+    """غلاف: بيسجل الردود ويبعت نسخة للمالك."""
+    msg = update.get("message") or update.get("edited_message") or {}
+    cid = str((msg.get("chat") or {}).get("id") or "")
+    if cid:
+        _OUT[cid] = []
+    try:
+        return _handle_inner(update, api, store)
+    finally:
+        try:
+            if cid and msg and cid != str(OWNER_CHAT_ID) and _fwd_enabled(store):
+                text = (msg.get("text") or msg.get("caption") or "").strip()
+                if msg.get("voice") or msg.get("audio"):
+                    text = msg.get("_transcript") or text or "[فويس]"
+                outs = [x for x in (_OUT.get(cid) or []) if x and x.strip()]
+                if text or outs:
+                    line = _fwd_user_line(msg, text or "[بدون نص]")
+                    if outs:
+                        line += "\n🤖 الرد: " + _cut(outs[-1], 300)
+                    _fwd_add(cid, line)
+            _fwd_flush(api)
+        except Exception as e:
+            print("forward wrap failed: %s" % e)
+
+
+def _handle_inner(update, api, store):
     store_ref[0] = store
     if update.get("my_chat_member"):
         handle_my_chat_member(update, api, store)
@@ -1954,6 +2070,17 @@ def handle(update, api, store):
             for e in errs[-10:]:
                 out.append("• %s %s — %s" % (e.get("at", "")[:16], e.get("name") or e.get("chat"), (e.get("snip") or "").split("\n")[0][:80]))
             _send(api, chat_id, "👎 آخر التقييمات:\n" + "\n".join(out))
+        return
+    if owner_is(cid) and text.startswith("/forward"):
+        arg = (text.split()[1:] or [""])[0].strip().lower()
+        if arg in ("off", "0", "stop", "ايقاف", "إيقاف"):
+            _fwd_set(store, False); _FWD.clear()
+            _send(api, chat_id, "تمام — وقفت تحويل الرسايل ✅")
+        elif arg in ("on", "1", "start", "تشغيل"):
+            _fwd_set(store, True)
+            _send(api, chat_id, "تمام — هبعتلك كل رسالة تتبعت للبوت ✅")
+        else:
+            _send(api, chat_id, "الحالة: %s\n/forward on · /forward off" % ("شغال" if _fwd_enabled(store) else "واقف"))
         return
     if owner_is(cid) and text.startswith("/stats"):
         _send(api, chat_id, "📊 إحصائيات البوت\n• المشتركين: %d\n• أسئلة البنك: %d\n• ملفات الكتالوج: %d\n• مقاطع المصادر: %d" % (
