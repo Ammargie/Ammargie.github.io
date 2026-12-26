@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   check:
@@ -29,22 +29,22 @@ jobs:
           key: botstate-check-${{ github.run_id }}
           restore-keys: |
             botstate-
-      - name: Report
+      - name: Write report
         run: |
-          echo "CACHE_HIT=${{ steps.cache.outputs.cache-hit }}"
-          echo "CACHE_KEY=${{ steps.cache.outputs.cache-matched-key }}"
-          ls -la bot/state.json bot/users 2>/dev/null | head -5
-          python3 - <<'PY'
-          import os, json
-          for p in ['bot/state.json','bot/chats_log.json','bot/updates_log.json','bot/members.json','bot/prefs.json']:
-              if os.path.exists(p):
-                  print(p, os.path.getsize(p), 'bytes')
-              else:
-                  print(p, 'MISSING')
-          if os.path.exists('bot/state.json'):
-              try:
-                  d=json.load(open('bot/state.json',encoding='utf-8'))
-                  print('state keys:', list(d)[:12])
-              except Exception as e:
-                  print('state parse error', e)
-          PY
+          {
+            echo "cache-hit=${{ steps.cache.outputs.cache-hit }}"
+            echo "cache-key=${{ steps.cache.outputs.cache-matched-key }}"
+            for f in bot/state.json bot/chats_log.json bot/updates_log.json bot/members.json bot/prefs.json bot/recent.json bot/repeats.json bot/subscribers.json; do
+              if [ -f "$f" ]; then echo "$f $(stat -c%s "$f") bytes"; else echo "$f MISSING"; fi
+            done
+            if [ -d bot/users ]; then echo "bot/users $(ls bot/users | wc -l) files"; fi
+            if [ -f bot/state.json ]; then python3 -c "import json;d=json.load(open('bot/state.json'));print('state keys:',list(d)[:12])"; fi
+          } > .cachecheck.txt
+          cat .cachecheck.txt
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .cachecheck.txt
+          git commit -m "temp: cache check report" || echo "nothing to commit"
+          git push
