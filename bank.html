@@ -2651,6 +2651,28 @@ finishSession = function(){ _finish(); pushState(); };
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', addBack); else addBack();
 
+  /* زرار ملفي + اللينك المباشر لسؤال من صفحة ملفي */
+  function addMyBtn(){
+    var row=document.querySelector('#v-practice .pstats'); if(!row || document.getElementById('btnMy')) return;
+    var a=document.createElement('a');
+    a.className='btn'; a.id='btnMy'; a.href='my.html';
+    a.style.marginInlineStart='8px'; a.style.textDecoration='none';
+    a.innerHTML='\u2605 ملفي <b>'+Object.keys(bmset).length+'</b>';
+    var done=document.getElementById('btnDone');
+    if(done && done.parentNode){ done.parentNode.insertBefore(a, done); } else { row.appendChild(a); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', addMyBtn); else addMyBtn();
+
+  function jumpHash(){
+    var m=location.hash.match(/^#q=(.+)$/); if(!m) return;
+    var id=decodeURIComponent(m[1]);
+    var q=null;
+    for(var i=0;i<BANK.length;i++){ if(BANK[i].id===id){ q=BANK[i]; break; } }
+    if(!q) return;
+    setTimeout(function(){ try{ startSession([q]); }catch(e){} }, 900);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', jumpHash); else jumpHash();
+
   /* Skip + الكيبورد بيشتغلوا على السؤال اللي قدامه */
   document.addEventListener('click', function(e){
     var t=e.target.closest && e.target.closest('#btnSkip');
