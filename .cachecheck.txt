@@ -1,0 +1,10 @@
+cache-hit=
+cache-key=
+bot/state.json MISSING
+bot/chats_log.json MISSING
+bot/updates_log.json MISSING
+bot/members.json MISSING
+bot/prefs.json MISSING
+bot/recent.json MISSING
+bot/repeats.json MISSING
+bot/subscribers.json MISSING
