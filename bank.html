@@ -2669,7 +2669,11 @@ finishSession = function(){ _finish(); pushState(); };
     var q=null;
     for(var i=0;i<BANK.length;i++){ if(BANK[i].id===id){ q=BANK[i]; break; } }
     if(!q) return;
-    setTimeout(function(){ try{ startSession([q]); }catch(e){} }, 900);
+    try{ history.replaceState(null,'',location.pathname); }catch(e){}
+    function go(){ try{ startSession([q]); }catch(e){} }
+    setTimeout(go, 900);
+    setTimeout(function(){ if(!document.querySelector('.view.on')) go(); }, 2600);
+    setTimeout(function(){ if(!document.querySelector('.view.on')) go(); }, 4500);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', jumpHash); else jumpHash();
 
