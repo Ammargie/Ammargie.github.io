@@ -1456,6 +1456,7 @@ function wireLogin(){
     if(!em || em.indexOf('@')<0){ toast('Enter your email'); return; }
     if(pw.length<6){ toast('Password must be at least 6 characters'); return; }
     if(!ok){ toast('Confirm the 18+ and terms box'); return; }
+    if(window.SB && window.SB.login){ window.SB.login(em, pw, mode); return; }
     AUTH={email:em, mode:mode, ts:nowISO()};
     jset(LS2.auth, AUTH);
     if(!profile.name){ profile.name = em.split('@')[0]; jset(LS.profile, profile); }
@@ -2239,6 +2240,209 @@ showExpl = function(q){
       }
     });
   };
+})();
+
+
+/* ===== v8: Supabase backend — real accounts, synced progress, class stats, leaderboard ===== */
+(function(){
+var SB_URL='https://uuojpbkdsvyvspaublak.supabase.co';
+var SB_KEY='sb_publishable_4lHicdJjea7wbKH4CaLA5w_xa3BOiOd';
+var client=null, sbUser=null, booted=false, pushTimer=null, pulled=false;
+
+function sbReady(){ return !!(client && sbUser); }
+
+function loadLib(cb){
+  if(window.supabase && window.supabase.createClient) return cb();
+  var s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+  s.async=true;
+  s.onload=function(){ cb(); };
+  s.onerror=function(){ console.warn('supabase lib failed to load'); };
+  document.head.appendChild(s);
+}
+
+function snapshot(){
+  return {v:1, prog:(typeof prog!=='undefined'?prog:{}), sessions:(typeof SESS!=='undefined'?SESS:[]),
+    lib:(typeof LIB!=='undefined'?LIB:[]), notifs:(typeof NOTIFS!=='undefined'?NOTIFS:[]),
+    prefs:(typeof PREFS!=='undefined'?PREFS:null), profile:(typeof profile!=='undefined'?profile:null),
+    bm:(typeof bmset!=='undefined'?bmset:{}), saved:new Date().toISOString()};
+}
+
+function pushState(){
+  if(!sbReady()) return;
+  clearTimeout(pushTimer);
+  pushTimer=setTimeout(function(){
+    client.from('study_state').upsert({user_id:sbUser.id, data:snapshot(), updated_at:new Date().toISOString()},{onConflict:'user_id'})
+      .then(function(r){ if(r.error) console.warn('state push', r.error.message); });
+  }, 2500);
+}
+
+function pullState(){
+  if(!sbReady()) return;
+  client.from('study_state').select('data').eq('user_id', sbUser.id).maybeSingle().then(function(r){
+    if(r.error){ console.warn('state pull', r.error.message); return; }
+    var d = r.data && r.data.data;
+    if(!d){ pushState(); return; }
+    // merge: keep the larger attempt count per question
+    try{
+      var rp=d.prog||{};
+      Object.keys(rp).forEach(function(k){
+        var a=prog[k]||{n:0}, b=rp[k]||{n:0};
+        if((b.n||0) > (a.n||0)) prog[k]=b;
+      });
+      jset(LS.prog, prog);
+      if(Array.isArray(d.sessions) && d.sessions.length > (SESS||[]).length){ SESS=d.sessions; jset(LS2.sessions, SESS); }
+      if(Array.isArray(d.lib) && d.lib.length > (LIB||[]).length){ LIB=d.lib; jset(LS2.lib, LIB); }
+      if(d.prefs && !PREFS){ PREFS=d.prefs; jset(LS2.prefs, PREFS); }
+      if(d.bm){ Object.keys(d.bm).forEach(function(k){ bmset[k]=d.bm[k]; }); jset(LS.bm, bmset); }
+      if(d.profile && (!profile.name || !profile.streakDays)){ profile = Object.assign({}, d.profile, profile.name?{name:profile.name}:{}); jset(LS.profile, profile); }
+      pulled=true;
+      if(typeof paintHome==='function') paintHome();
+      if(typeof paintStats==='function') paintStats();
+    }catch(e){ console.warn('merge', e); }
+  });
+}
+
+function loadCommunity(){
+  if(!client) return;
+  client.from('mcq_stats').select('*').limit(5000).then(function(r){
+    if(r.error || !r.data) return;
+    var m={};
+    r.data.forEach(function(row){
+      var at=row.attempts||0, fr=row.first_right||0;
+      m[row.question_id]={solved:fr, wrong:Math.max(0,at-fr)};
+    });
+    COMMUNITY=m; jset(LS_COMM, m);
+    if(typeof S!=='undefined' && S){ if(typeof renderQ==='function') renderQ(); }
+  });
+}
+
+function ensureProfile(){
+  if(!sbReady()) return;
+  client.from('profiles').select('username,avatar').eq('id',sbUser.id).maybeSingle().then(function(r){
+    if(r.error){ console.warn('profile', r.error.message); return; }
+    var uname=(r.data && r.data.username) || (profile.name||'').trim() || sbUser.email.split('@')[0];
+    if(!r.data || !r.data.username){
+      client.from('profiles').upsert({id:sbUser.id, username:uname},{onConflict:'id'}).then(function(){});
+    }
+    if(!profile.name){ profile.name=uname; jset(LS.profile, profile); }
+  });
+}
+
+function afterLogin(){
+  AUTH={email:sbUser.email, id:sbUser.id, ts:nowISO()};
+  jset(LS2.auth, AUTH);
+  var l=document.getElementById('login'); if(l) l.classList.remove('on');
+  ensureProfile(); pullState(); loadCommunity();
+  if(typeof pushNotif==='function') pushNotif('Signed in');
+  if(typeof paintHome==='function') paintHome();
+  if(typeof paintLB==='function') paintLB();
+}
+
+function msgOf(err){
+  var m=(err && (err.message||err.error_description)) || 'Something went wrong';
+  if(/Invalid login credentials/i.test(m)) return 'Wrong email or password';
+  if(/already registered|already been registered/i.test(m)) return 'This email already has an account — sign in instead';
+  if(/Email not confirmed/i.test(m)) return 'Confirm your email first';
+  if(/Password should be/i.test(m)) return m;
+  if(/Failed to fetch|network/i.test(m)) return 'No connection to the server — try again';
+  return m;
+}
+
+window.SB = {
+  ready: sbReady,
+  login: function(email, pass, mode){
+    if(!client){ toast('Backend still loading — try again in a second'); return; }
+    var p = (mode==='create') ? client.auth.signUp({email:email, password:pass}) : client.auth.signInWithPassword({email:email, password:pass});
+    p.then(function(r){
+      if(r.error){ toast(msgOf(r.error)); return; }
+      var sess=r.data && r.data.session;
+      if(!sess){ toast('Check your email to confirm the account, then sign in'); return; }
+      sbUser=sess.user;
+      afterLogin();
+      if(!PREFS && typeof openOnb==='function') openOnb();
+    });
+  },
+  logout: function(){ if(client) client.auth.signOut(); sbUser=null; }
+};
+
+/* --- record every answer --- */
+var _grade = grade;
+grade = function(ok, picked){
+  _grade(ok, picked);
+  if(typeof F!=='undefined' && F.spectate) return;
+  if(!sbReady() || !S) return;
+  var q=S.list[S.i]; if(!q) return;
+  var st=prog[q.id]||{n:1};
+  client.from('mcq_attempts').upsert({
+    user_id:sbUser.id, question_id:q.id, picks:{picked:picked, ok:ok},
+    tries:(st.n||1), first_try:((st.n||1)===1 && !!ok), updated_at:new Date().toISOString()
+  },{onConflict:'user_id,question_id'}).then(function(r){ if(r.error) console.warn('attempt', r.error.message); });
+  pushState();
+};
+
+/* --- leaderboard from the server --- */
+var _paintLB = paintLB;
+paintLB = function(){
+  var body=document.getElementById('lbBody');
+  if(!body || !sbReady()) return _paintLB();
+  client.from('mcq_leaderboard').select('*').order('correct',{ascending:false}).order('accuracy',{ascending:false}).limit(20).then(function(r){
+    if(r.error || !r.data || !r.data.length) return _paintLB();
+    body.innerHTML=r.data.map(function(row,i){
+      var me = row.user_id===sbUser.id;
+      return '<tr'+(me?' class="me" style="font-weight:600"':'')+'><td>'+(i+1)+'</td><td>'+esc(row.username||'Anonymous')+(me?' (you)':'')+'</td><td>'+(row.correct||0)+'</td><td>'+(row.accuracy||0)+'%</td><td>'+esc((row.last_active||'').slice(0,10))+'</td></tr>';
+    }).join('');
+  });
+};
+
+/* --- real class stats card --- */
+var _paintStats2 = paintStats;
+paintStats = function(){
+  _paintStats2();
+  if(!sbReady()) return;
+  client.from('mcq_attempts').select('question_id,first_try',{count:'exact'}).eq('user_id',sbUser.id).limit(5000).then(function(r){
+    if(r.error || !r.data) return;
+    var n=r.data.length, ok=r.data.filter(function(x){return x.first_try;}).length;
+    var host=document.getElementById('statsHost') || document.getElementById('stats') || document.querySelector('#v-stats .wrap') || document.querySelector('#v-stats');
+    if(!host) return;
+    var old=document.getElementById('sbClass'); if(old) old.remove();
+    var d=document.createElement('div'); d.id='sbClass'; d.className='card';
+    d.style.cssText='margin-top:12px;padding:14px';
+    d.innerHTML='<div class="muted small" style="letter-spacing:.12em">SERVER</div><div style="margin-top:6px;font-size:15px">'
+      + 'Questions answered on your account: <b>'+n+'</b> · first-try correct: <b>'+ok+'</b>'
+      + (n? ' · accuracy <b>'+Math.round(ok*100/n)+'%</b>':'') + '</div>';
+    host.appendChild(d);
+  });
+};
+
+/* --- boot --- */
+function boot(){
+  if(booted) return; booted=true;
+  loadLib(function(){
+    if(!window.supabase || !window.supabase.createClient) return;
+    client=window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:true, autoRefreshToken:true}});
+    client.auth.getSession().then(function(r){
+      var sess=r.data && r.data.session;
+      if(sess && sess.user){ sbUser=sess.user; afterLogin(); }
+      else loadCommunity();
+    });
+    client.auth.onAuthStateChange(function(ev, sess){
+      if(sess && sess.user && (!sbUser || sbUser.id!==sess.user.id)){ sbUser=sess.user; afterLogin(); }
+      if(!sess && sbUser){ sbUser=null; }
+    });
+  });
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+/* logout hook */
+document.addEventListener('click', function(e){
+  var t=e.target.closest && e.target.closest('#pmenuOut, #liOut');
+  if(t) window.SB.logout();
+}, true);
+
+/* push progress when a session ends or a card is marked */
+var _finish = finishSession;
+finishSession = function(){ _finish(); pushState(); };
 })();
 
 </script>
