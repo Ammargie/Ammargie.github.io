@@ -2,7 +2,7 @@ name: Telegram bot poll
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "0 * * * *"   # كل ساعة: الـ run الجديد يستنى في الطابور ويبدأ فورًا لما اللي قبله يخلص
   workflow_dispatch:
     inputs:
       once:
