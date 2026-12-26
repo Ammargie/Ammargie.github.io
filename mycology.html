@@ -260,6 +260,32 @@ function myResumeNote(i){
   document.getElementById('myClose').onclick=function(){ if(d.parentNode) d.parentNode.removeChild(d); };
 }
 
+var WRITTEN=[
+ {g:'Give Reason', items:[
+   {n:1, q:'Actinomycotic mycetoma responds well to antibiotic treatment while Eumycotic mycetoma does not :',
+    a:['Actinomycotic mycetoma is caused by bacteria (Actinomyces), which are susceptible to antibiotics like penicillin while Eumycotic mycetoma is caused by fungi which does not respond to antibiotics.']}
+ ]},
+ {g:'Enumerate', items:[
+   {n:1, q:'Clinical presentations of aspergillosis :',
+    a:['Allergic disease (e.g. bronchial asthma)','Aspergilloma (Fungus ball) in a pre-existing lung cavity','Invasive infections in IC patients','Mycotoxicity due to aflatoxin of A. flavus']},
+   {n:2, q:'Predisposing factors for Candida infection :',
+    a:['Diabetes','Broad-spectrum antibiotic treatment (superinfection)','Steroid therapy','Immunosuppression','Old age & pregnancy','Prolonged exposure to water']},
+   {n:3, q:'Cutaneous Clinical features of candidiasis :',
+    a:['Oral thrush','Vulvovaginitis','Paronychia (nail infection)','Interdigital','Intertrigo (between skin folds) e.g. diaper rash','Chronic mucocutaneous candidiasis']}
+ ]},
+ {g:'Multiple Forms Of Questions', items:[
+   {n:1, q:'Mention the laboratory diagnosis of candidiasis :',
+    a:['<span class="lb">Specimens:</span><ul><li>According to the site of infection</li></ul>',
+       '<span class="lb">Microscopy:</span><ul><li>Gram-Positive, Oval, Budding Yeast Cells, with Presence of Pseudohyphae</li></ul>',
+       '<span class="lb">Culture:</span><ul><li>C. albicans grow on Sabouraud\'s Dextrose Agar (SDA)</li></ul>']},
+   {n:2, q:'Mention the causative organism and transmission of eumycotic mycetoma :',
+    a:['<span class="lb">Causative organism:</span><ul><li>Various fungi, including Madurella mycetomatis</li></ul>',
+       '<span class="lb">Transmission:</span><ul><li>Traumatic inoculation of fungal spores into the skin</li></ul>']},
+   {n:3, q:'"Culture of a nail sample shows Gram-positive budding oval yeast cells and pseudohyphae" (Interpret)',
+    a:['Suggests infection with Candida species, commonly associated with fungal nail infection']}
+ ]}
+];
+
 var WKEY='sdmyco_w_v1', WSTARS='sdmyco_w_stars';
 var wFlip={}, wStars={}, wLast=0;
 try{ var _ws=JSON.parse(localStorage.getItem(WSTARS)||'{}'); if(_ws&&typeof _ws==='object') wStars=_ws; }catch(e){ wStars={}; }
