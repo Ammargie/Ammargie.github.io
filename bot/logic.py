@@ -472,13 +472,16 @@ def _is_curriculum(text, hits):
         return False
     if any(w in t for w in _SICK_WORDS):
         return False
-    if hits:
-        return True
     if any(w in t for w in _CURRIC_WORDS):
         return True
-    vocab = _corpus_vocab()
-    for w in re.findall(r"[a-z]{4,}", t):
-        if w in vocab:
+    latin = [w for w in re.findall(r"[a-z]{5,}", t)]
+    if latin:
+        vocab = _corpus_vocab()
+        if any(w in vocab for w in latin):
+            return True
+        _med = ("itis", "osis", "emia", "aemia", "oma", "pathy", "genic", "mycin", "cillin", "statin",
+                "ectomy", "plasty", "cyte", "cytic", "bacter", "vir", "fung", "parasit", "immun")
+        if any(w.endswith(_med) for w in latin):
             return True
     return False
 
@@ -491,7 +494,8 @@ def _tag_source(reply, text, hits):
     curr = _is_curriculum(text, hits)
     if curr and not has_line:
         tail = reply.rstrip()
-        if not re.search(r"(https?://|مصدر:|المصدر)", tail):
+        cites = re.search(r"(https?://|مصدر:|المصدر|\[\s*[\w\-]+\s*\]|صفحة\s*\d|\.pdf)", tail)
+        if not cites:
             return tail + "\n\n" + GENERAL_LINE + "."
         return reply
     if not curr and has_line:
@@ -2058,6 +2062,7 @@ def _handle_inner(update, api, store):
     except Exception:
         _NAME[0] = ""
     _VOICE_IN[0] = bool(msg.get("voice") or msg.get("audio"))
+    _is_media = bool(msg.get("photo") or msg.get("document") or msg.get("voice") or msg.get("audio"))
     is_group = chat.get("type") in ("group", "supergroup")
     if is_group:
         mentioned = ("@" + BOT_USERNAME).lower() in (text or "").lower()
@@ -2139,6 +2144,11 @@ def _handle_inner(update, api, store):
                 return
             mode = "mnemonic" if any(w in (cap or "").lower() for w in ["بصمج", "mnemonic", "احفظني"]) else "explain"
             explain_media(api, chat_id, msg, mode=mode)
+        return
+
+
+    if not is_group and not _is_media and _looks_unclear(text):
+        _send(api, chat_id, UNCLEAR_REPLY)
         return
 
     if chat.get("type") == "private" and msg.get("message_id"):
@@ -2458,10 +2468,6 @@ def _handle_inner(update, api, store):
         broadcast_confirm(api, chat_id, text)
         return
     if grade_answer(api, chat_id, text):
-        return
-    _is_media = bool(msg.get("photo") or msg.get("document") or msg.get("voice") or msg.get("audio"))
-    if not _is_media and _looks_unclear(text):
-        _send(api, chat_id, UNCLEAR_REPLY)
         return
     _tl0 = text.lower().strip()
     _asks_random = any(w in _tl0 for w in RANDOM_WORDS) and len(_tl0) < 40
