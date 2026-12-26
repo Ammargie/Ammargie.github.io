@@ -66,6 +66,16 @@
 .redbtn .rb-i{font-size:10px;font-weight:900;background:rgba(255,255,255,.2);border-radius:7px;padding:4px 8px;letter-spacing:.5px}
 .redbtn .rb-t{flex:1;font-size:14px;font-weight:900;line-height:1.5}
 .redbtn .rb-a{font-size:12px;font-weight:800;color:#ffe0dc}
+
+  .mycard{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#0f2f52,#1b5488);color:#fff;
+          border-radius:18px;padding:14px 16px;margin:14px 0;text-decoration:none;box-shadow:0 12px 28px rgba(15,47,82,.22)}
+  .myc-i{font-size:26px;color:#ffd479;flex:0 0 auto}
+  .myc-t{flex:1;min-width:0;font-size:15px;font-weight:800;line-height:1.5}
+  .myc-t small{display:block;font-size:11.5px;font-weight:400;color:#c9dcef;margin-top:3px;line-height:1.7}
+  .myc-n{flex:0 0 auto;text-align:center;font-size:11.5px;color:#c9dcef;background:rgba(255,255,255,.14);
+         border-radius:12px;padding:7px 10px;line-height:1.6}
+  .myc-n b{color:#ffd479;font-size:15px}
+  .myc-a{display:block;font-weight:800;color:#fff;margin-top:2px}
 </style>
 </head>
 <body>
@@ -94,6 +104,11 @@
     <div class="qh-foot"><span>59 سؤال · اختيار من متعدد</span><span>نتيجتك فوق على طول</span></div>
     <div class="qh-prog" id="qhprog" hidden></div>
   </div>
+  <a class="mycard" href="my.html" dir="rtl">
+    <span class="myc-i">★</span>
+    <span class="myc-t">ملفي — اللي علّمته وأخطائي<small>الأسئلة اللي علّمتها بنجمة، واللي غلطت فيها، والمراجعات — من كل الكويزات في مكان واحد</small></span>
+    <span class="myc-n"><b id="myFN">0</b> معلّمة · <b id="myWN">0</b> أخطاء<span class="myc-a">افتح ›</span></span>
+  </a>
   <a class="redbtn" href="mcq-general.html">
     <span class="rb-i">A3</span>
     <span class="rb-t">ملخصات أهم نقاط الـ MCQ — A3</span>
@@ -188,6 +203,21 @@ var REQUEST_LINK = "https://wa.me/201118963260";
     var tt = document.getElementById('g133t'), ss = document.getElementById('g133s');
     if (tt && ss){ tt.textContent = 'كمّل كويز الـ133 — وقفت عند سؤال ' + Math.min((t.idx || 0) + 1, 133) + ' من 133'; ss.textContent = 'كمّل ›'; }
   }catch(e){}
+})();
+</script>
+
+<script>
+(function(){
+  function j(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return (v===null||v===undefined)?d:v; }catch(e){ return d; } }
+  var f=0;
+  ['sdquiz59_v1_stars','sdquiz133_v1_stars','sdmyco_v1_stars','sdmyco_w_stars','sdbank_bm_v1'].forEach(function(k){
+    var o=j(k,{}); Object.keys(o).forEach(function(x){ if(o[x]) f++; });
+  });
+  var w=j('sd_wrong_n_v1',{}), wn=0;
+  Object.keys(w).forEach(function(k){ if(typeof w[k]==='number') wn+=w[k]; });
+  var a=document.getElementById('myFN'), b=document.getElementById('myWN');
+  if(a) a.textContent=f;
+  if(b) b.textContent=wn;
 })();
 </script>
 </body>

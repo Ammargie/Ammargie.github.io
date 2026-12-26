@@ -279,7 +279,8 @@ function onPick(e){
   if (picked[i] !== null && picked[i] !== undefined) return;
   picked[i] = k;
   if (k === Q[i].a) score++;
-  paintAnswered(i); paintScore(); save();
+  logHist('m59', Q[i].n, k===Q[i].a);
+  paintAnswered(i); paintScore(); save(); setWrongN('m59', countWrongNow());
 }
 
 function onFlag(e){
@@ -345,7 +346,7 @@ function showResumeNote(i){
   document.getElementById('closeNote').onclick = function(){ if (d.parentNode) d.parentNode.removeChild(d); };
 }
 
-build();
+build(); setWrongN('m59', countWrongNow());
 var _s = restore();
 if (_s){
   for (var _i1 = 0; _i1 < N; _i1++) paintAnswered(_i1);
@@ -361,8 +362,13 @@ if (chip) chip.onclick = jumpFlag;
 if (upBtn) upBtn.onclick = function(){ window.scrollTo(0, 0); };
 
 
+
+function logHist(page,id,ok){ try{ var H=JSON.parse(localStorage.getItem('sd_hist_v1')||'{}'); var k=page+'|'+id; H[k]=H[k]||[]; H[k].push(ok?'ok':'no'); if(H[k].length>30) H[k]=H[k].slice(-30); localStorage.setItem('sd_hist_v1',JSON.stringify(H)); }catch(e){} }
 var _myN=document.getElementById('myN'); if(_myN) _myN.textContent=flagCount();
 (function(){ var m=location.hash.match(/^#qc(\d+)$/); if(!m) return; setTimeout(function(){ var el=document.getElementById('qc'+m[1]); if(el) window.scrollTo(0, el.offsetTop-80); },300); })();
+
+function setWrongN(page,n){ try{ var o=JSON.parse(localStorage.getItem('sd_wrong_n_v1')||'{}'); o[page]=n; localStorage.setItem('sd_wrong_n_v1',JSON.stringify(o)); }catch(e){} }
+function countWrongNow(){ var n=0; for(var i=0;i<N;i++){ var v=picked[i]; if(v!==null&&v!==undefined&&v!==Q[i].a) n++; } return n; }
 </script>
 </body>
 </html>

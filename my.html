@@ -40,7 +40,9 @@
   .empty a{color:#1f6fb2;font-weight:800;text-decoration:none}
   .foot{text-align:center;font-size:11px;color:#8a9bb0;margin-top:18px;line-height:2}
   .foot b{color:var(--navy)}
-  .note{font-size:11.5px;color:var(--dim);text-align:center;margin-top:6px}
+  .syncbar{font-size:11.5px;border-radius:11px;padding:8px 12px;margin:10px 0;text-align:center}
+  .syncbar.on{background:#e7f7ef;border:1px solid #9ad9bd;color:#0b6b4a}
+  .syncbar.off{background:#fff8e6;border:1px solid #f3d79a;color:#7a5a10}
 </style>
 </head>
 <body>
@@ -57,15 +59,31 @@
 </div>
 
 <div class="wrap">
+  <div id="syncbar" class="syncbar off">بحمّل…</div>
   <div id="host"><div class="card empty">بحمّل بياناتك…</div></div>
   <div class="foot">StudyDeck · <b>MARO</b> · كل الأسئلة من ملفات د. هشام عصمت<br>ammargie.github.io</div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 function jget(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return (v===null||v===undefined)?d:v; }catch(e){ return d; } }
+function jset(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-/* استخرج مصفوفة من نص الصفحة (بانتظار أول [ وآخر ] متوازنين) */
+var SB_URL='https://uuojpbkdsvyvspaublak.supabase.co';
+var SB_KEY='sb_publishable_4lHicdJjea7wbKH4CaLA5w_xa3BOiOd';
+var sb=null, sbUser=null, uname='', SYNC='off';
+
+var PAGES = {
+  bank:{name:'بنك الأسئلة', url:'bank.html'},
+  m59 :{name:'كويز المايكرو — 59 سؤال', url:'micro-quiz.html'},
+  m133:{name:'كويز الـ133 سؤال', url:'micro-quiz-133.html'},
+  myco:{name:'المايكولوجي — كويز', url:'mycology.html'},
+  mycw:{name:'المايكولوجي — أسئلة مكتوبة', url:'mycology.html'}
+};
+var FLAG_KEYS = {m59:'sdquiz59_v1_stars', m133:'sdquiz133_v1_stars', myco:'sdmyco_v1_stars', mycw:'sdmyco_w_stars', bank:'sdbank_bm_v1'};
+
+/* ---------- قراءة واستخراج أسئلة كل صفحة ---------- */
 function grabArray(text, marker){
   var i=text.indexOf(marker); if(i<0) return null;
   var s=text.indexOf('[', i); if(s<0) return null;
@@ -87,102 +105,177 @@ function grabArray(text, marker){
   }
   return null;
 }
-function getText(url){
-  return fetch(url,{cache:'force-cache'}).then(function(r){ return r.ok? r.text():''; }).catch(function(){ return ''; });
-}
-
-var PAGES = {
-  bank:{name:'بنك الأسئلة', url:'bank.html', flags:'sdbank_bm_v1', prog:'sdbank_prog_v1'},
-  m59 :{name:'كويز المايكرو — 59 سؤال', url:'micro-quiz.html', flags:'sdquiz59_v1_stars', prog:'sdquiz59_v1'},
-  m133:{name:'كويز الـ133 سؤال', url:'micro-quiz-133.html', flags:'sdquiz133_v1_stars', prog:'sdquiz133_v1'},
-  myco:{name:'المايكولوجي — كويز', url:'mycology.html', flags:'sdmyco_v1_stars', prog:'sdmyco_v1'},
-  mycw:{name:'المايكولوجي — أسئلة مكتوبة', url:'mycology.html', flags:'sdmyco_w_stars', prog:'sdmyco_w_v1'}
-};
-
 var DATA={}, READY={};
 function loadPage(key){
   if(READY[key]) return READY[key];
-  var p=PAGES[key], url=p.url;
-  READY[key]=getText(url).then(function(t){
-    var out={};
-    if(key==='bank'){ out.list=grabArray(t,'BANK = [')||grabArray(t,'BANK=[')||[]; }
-    else if(key==='myco'){ out.list=grabArray(t,'var QS=[')||[]; }
-    else if(key==='mycw'){ out.list=[]; var w=grabArray(t,'var WRITTEN=[')||[];
-      w.forEach(function(g){ (g.items||[]).forEach(function(it){ out.list.push({g:g.g,n:it.n,q:it.q,a:it.a}); }); }); }
-    else { out.list=grabArray(t,'var Q = [')||grabArray(t,'var Q=[')||[]; }
-    DATA[key]=out.list;
-    return out.list;
-  });
+  READY[key]=fetch(PAGES[key].url,{cache:'force-cache'}).then(function(r){ return r.ok?r.text():''; }).catch(function(){ return ''; })
+    .then(function(t){
+      var list=[];
+      if(key==='bank') list=grabArray(t,'BANK = [')||grabArray(t,'BANK=[')||[];
+      else if(key==='myco') list=grabArray(t,'var QS=[')||[];
+      else if(key==='mycw'){ var w=grabArray(t,'var WRITTEN=[')||[];
+        w.forEach(function(g){ (g.items||[]).forEach(function(it){ list.push({g:g.g,n:it.n,q:it.q}); }); }); }
+      else list=grabArray(t,'var Q = [')||grabArray(t,'var Q=[')||[];
+      DATA[key]=list; return list;
+    });
   return READY[key];
 }
 
-function recsFor(key){
-  var p=PAGES[key], flags=jget(p.flags,{}), prog=jget(p.prog,{});
-  var out=[];
-  if(key==='bank'){
-    Object.keys(flags).forEach(function(id){ out.push({key:key, id:id, kind:'flag'}); });
-    Object.keys(prog).forEach(function(id){ if(prog[id] && prog[id].r==='no') out.push({key:key, id:id, kind:'wrong'}); });
-  } else if(key==='myco'){
-    Object.keys(flags).forEach(function(n){ out.push({key:key, n:+n, kind:'flag'}); });
-    var d=(prog&&prog.done)||{};
-    Object.keys(d).forEach(function(n){ out.push({key:key, n:+n, picked:d[n], kind:'wrong'}); });
-  } else if(key==='mycw'){
-    Object.keys(flags).forEach(function(k2){ out.push({key:key, wkey:k2, kind:'flag'}); });
-  } else {
-    Object.keys(flags).forEach(function(n){ out.push({key:key, n:+n, kind:'flag'}); });
-    var picked=(prog&&prog.picked)||[];
-    picked.forEach(function(v,i){ if(v!==null&&v!==undefined) out.push({key:key, i:i, picked:v, kind:'wrong'}); });
-  }
-  return out;
+/* ---------- العلامات والأخطاء والسجل ---------- */
+function localFlags(){ var o={}; Object.keys(FLAG_KEYS).forEach(function(k){ o[k]=jget(FLAG_KEYS[k],{}); }); return o; }
+function localHist(){ return jget('sd_hist_v1',{}); }
+function localWrong(){
+  var w={};
+  var bankProg=jget('sdbank_prog_v1',{});
+  Object.keys(bankProg).forEach(function(id){ if(bankProg[id] && bankProg[id].r==='no') w['bank|'+id]=1; });
+  var d=jget('sdmyco_v1',{}).done||{};
+  Object.keys(d).forEach(function(n){ w['myco|'+n]=d[n]; });
+  ['m59','m133'].forEach(function(pg){
+    var key=(pg==='m59')?'sdquiz59_v1':'sdquiz133_v1';
+    var st=jget(key,null); if(!st||!st.picked) return;
+    st.picked.forEach(function(v,i){ if(v!==null&&v!==undefined) w[pg+'|'+i]=v; });
+  });
+  return w;
 }
 
+/* ---------- المزامنة مع الحساب ---------- */
+function mergeFlags(a,b){
+  var out={};
+  Object.keys(FLAG_KEYS).forEach(function(k){
+    out[k]=Object.assign({}, (a&&a[k])||{}, (b&&b[k])||{});
+  });
+  return out;
+}
+function mergeHist(a,b){
+  var out={};
+  var keys={};
+  Object.keys(a||{}).forEach(function(k){ keys[k]=1; });
+  Object.keys(b||{}).forEach(function(k){ keys[k]=1; });
+  Object.keys(keys).forEach(function(k){
+    var A=(a&&a[k])||[], B=(b&&b[k])||[];
+    var best = (B.length>A.length)?B:A;
+    out[k]=best.slice(-30);
+  });
+  return out;
+}
+function writeBack(flags){
+  Object.keys(FLAG_KEYS).forEach(function(k){ jset(FLAG_KEYS[k], flags[k]||{}); });
+}
+function pullServer(){
+  if(!sb||!sbUser) return Promise.resolve(null);
+  return sb.from('study_state').select('data').eq('user_id', sbUser.id).maybeSingle()
+    .then(function(r){ if(r.error||!r.data||!r.data.data) return null; return r.data.data.marks||null; })
+    .catch(function(){ return null; });
+}
+function pushServer(marks){
+  if(!sb||!sbUser) return Promise.resolve();
+  return sb.from('study_state').select('data').eq('user_id', sbUser.id).maybeSingle()
+    .then(function(r){
+      var data=(r.data&&r.data.data)?r.data.data:{};
+      data.marks=marks;
+      return sb.from('study_state').upsert({user_id:sbUser.id, data:data, updated_at:new Date().toISOString()},{onConflict:'user_id'});
+    }).catch(function(){});
+}
+function initSB(){
+  if(!window.supabase) return Promise.resolve();
+  try{ sb=window.supabase.createClient(SB_URL,SB_KEY); }catch(e){ return Promise.resolve(); }
+  return sb.auth.getSession().then(function(r){
+    var s=r&&r.data&&r.data.session;
+    if(s&&s.user){ sbUser=s.user; SYNC='on'; uname=(s.user.email||'').split('@')[0]; }
+  }).catch(function(){});
+}
+
+/* ---------- بناء القوائم ---------- */
 function resolve(key, rec){
   var list=DATA[key]||[];
   if(key==='bank'){
-    for(var i=0;i<list.length;i++){ if(list[i].id===rec.id){
-      return {num:list[i].id.split('-').pop(), text:list[i].q, href:'bank.html#q='+encodeURIComponent(rec.id)};
-    } }
+    for(var i=0;i<list.length;i++){ if(list[i].id===rec.id) return {num:String(list[i].id).split('-').pop(), text:list[i].q, href:'bank.html#q='+encodeURIComponent(rec.id)}; }
     return {num:'?', text:rec.id, href:'bank.html'};
   }
   if(key==='myco'){
-    for(var j=0;j<list.length;j++){ if(list[j].n===rec.n){
-      return {num:list[j].n, text:list[j].q, href:'mycology.html#qc'+list[j].n};
-    } }
+    for(var j=0;j<list.length;j++){ if(list[j].n===rec.n) return {num:list[j].n, text:list[j].q, href:'mycology.html#qc'+list[j].n}; }
     return {num:rec.n, text:'سؤال '+rec.n, href:'mycology.html'};
   }
   if(key==='mycw'){
-    for(var k=0;k<list.length;k++){ var it=list[k];
-      if((it.g+'::'+it.n)===rec.wkey) return {num:it.n, text:it.q, href:'mycology.html#wcard'+k, written:true};
-    }
+    for(var k=0;k<list.length;k++){ if((list[k].g+'::'+list[k].n)===rec.wkey) return {num:list[k].n, text:list[k].q, href:'mycology.html#wcard'+k}; }
     return {num:'?', text:rec.wkey, href:'mycology.html'};
   }
-  /* micro quizzes: flags are keyed by q.n, wrongs by index */
   for(var m=0;m<list.length;m++){
     var q=list[m];
-    if(rec.kind==='flag' && q.n===rec.n) return {num:q.n, text:q.q, href:PAGES[key].url+'#qc'+m, wrong:(rec.picked!==undefined&&rec.picked!==q.a)};
-    if(rec.kind==='wrong' && m===rec.i) return {num:q.n, text:q.q, href:PAGES[key].url+'#qc'+m, wrong:(rec.picked!==q.a)};
+    if(rec.n!==undefined && q.n===rec.n) return {num:q.n, text:q.q, href:PAGES[key].url+'#qc'+m, wrong:(rec.picked!==undefined && rec.picked!==q.a)};
+    if(rec.i!==undefined && m===rec.i) return {num:q.n, text:q.q, href:PAGES[key].url+'#qc'+m, wrong:(rec.picked!==undefined && rec.picked!==q.a)};
   }
-  return {num:rec.n||rec.i, text:'سؤال', href:PAGES[key].url};
+  return {num:rec.n||rec.i||'?', text:'سؤال', href:PAGES[key].url};
 }
 
 var VIEW='flag', RES=null;
 function buildAll(){
   var keys=Object.keys(PAGES);
   return Promise.all(keys.map(loadPage)).then(function(){
-    var res={flag:[], wrong:[]};
+    var flags=FLAGS, hist=HIST, wrongMap=WRONG;
+    var res={flag:[], wrong:[], rev:[]};
     keys.forEach(function(k){
-      recsFor(k).forEach(function(r){
-        var o=resolve(k,r);
-        if(r.kind==='wrong' && o.wrong===false) return;
-        res[r.kind].push({src:PAGES[k].name, num:o.num, text:o.text, href:o.href});
+      var f=flags[k]||{};
+      Object.keys(f).forEach(function(id){
+        if(!f[id]) return;
+        var rec = (k==='myco')?{n:+id} : (k==='mycw')?{wkey:id} : (k==='bank')?{id:id} : {n:+id};
+        var o=resolve(k,rec);
+        res.flag.push({src:PAGES[k].name, num:o.num, text:o.text, href:o.href});
       });
+    });
+    keys.forEach(function(k){
+      var list=DATA[k]||[];
+      if(k==='bank'){
+        Object.keys(wrongMap).forEach(function(kk){
+          if(kk.indexOf('bank|')!==0) return;
+          var id=kk.slice(5);
+          if(wrongMap[kk]===undefined) return;
+          var o=resolve('bank',{id:id});
+          res.wrong.push({src:PAGES.bank.name, num:o.num, text:o.text, href:o.href});
+        });
+        return;
+      }
+      if(k==='myco'){
+        Object.keys(wrongMap).forEach(function(kk){
+          if(kk.indexOf('myco|')!==0) return;
+          var n=+kk.slice(5), picked=wrongMap[kk];
+          var q=null; for(var i=0;i<list.length;i++) if(list[i].n===n) q=list[i];
+          if(!q) return;
+          if(picked!==q.a){ var o=resolve('myco',{n:n}); res.wrong.push({src:PAGES.myco.name, num:o.num, text:o.text, href:o.href}); }
+        });
+        return;
+      }
+      /* m59 / m133: wrongMap keyed by index */
+      Object.keys(wrongMap).forEach(function(kk){
+        if(kk.indexOf(k+'|')!==0) return;
+        var idx=+kk.slice(k.length+1), picked=wrongMap[kk];
+        var q=list[idx]; if(!q) return;
+        if(picked!==q.a){ var o=resolve(k,{i:idx,picked:picked}); res.wrong.push({src:PAGES[k].name, num:o.num, text:o.text, href:o.href}); }
+      });
+    });
+    /* المراجعات: غلط وبعدين اتعاد صح */
+    Object.keys(hist||{}).forEach(function(hk){
+      var arr=hist[hk]; if(!arr||!arr.length) return;
+      var firstNo=-1;
+      for(var i=0;i<arr.length;i++){ if(arr[i]==='no'){ firstNo=i; break; } }
+      if(firstNo<0) return;
+      var fixed=false;
+      for(var j=firstNo+1;j<arr.length;j++){ if(arr[j]==='ok'){ fixed=true; break; } }
+      if(!fixed) return;
+      var p=hk.split('|')[0], id=hk.slice(p.length+1);
+      var rec = (p==='myco')?{n:+id} : (p==='bank')?{id:id} : {n:+id, i:+id};
+      var o;
+      if(p==='m59'||p==='m133') o=resolve(p,{i:+id});
+      else o=resolve(p,rec);
+      res.rev.push({src:PAGES[p]?PAGES[p].name:p, num:o.num, text:o.text, href:o.href});
     });
     RES=res; return res;
   });
 }
+
 function emptyHtml(){
   if(VIEW==='rev'){
-    return '<div class="card empty"><b>المراجعات لسه فاضية</b><br>هنا هتظهر الأسئلة اللي غلطت فيها ورجعت حلّتها صح بعدين. لسه مفيش أسئلة اتسجلت بالشكل ده.<br>'
+    return '<div class="card empty"><b>المراجعات لسه فاضية</b><br>هنا بتظهر الأسئلة اللي غلطت فيها ورجعت حلّتها صح بعدين. أول ما يحصل ده في أي كويز هيظهر هنا.<br>'
       +'<a href="micro-quiz.html">كويز المايكرو</a> · <a href="micro-quiz-133.html">كويز الـ133</a> · <a href="mycology.html">المايكولوجي</a> · <a href="bank.html">بنك الأسئلة</a></div>';
   }
   return '<div class="card empty">'+(VIEW==='flag'
@@ -198,8 +291,7 @@ function render(){
   if(!RES){ host.innerHTML='<div class="card empty">بحمّل بياناتك…</div>'; return; }
   document.getElementById('cFlag').textContent=RES.flag.length;
   document.getElementById('cWrong').textContent=RES.wrong.length;
-  document.getElementById('cRev').textContent='0';
-  if(VIEW==='rev'){ host.innerHTML=emptyHtml(); return; }
+  document.getElementById('cRev').textContent=RES.rev.length;
   var list=RES[VIEW]||[];
   if(!list.length){ host.innerHTML=emptyHtml(); return; }
   var html='', cur='';
@@ -210,14 +302,40 @@ function render(){
   });
   host.innerHTML=html;
 }
-function paint(){ render(); if(!RES) buildAll().then(render); }
+function paintSync(){
+  var el=document.getElementById('syncbar');
+  if(!el) return;
+  if(SYNC==='on'){ el.className='syncbar on'; el.textContent='متزامن مع حسابك'+(uname?(' ('+uname+')'):'')+' — المعلّم والأخطاء محفوظين على الحساب، وتلاقيهم على أي جهاز.'; }
+  else { el.className='syncbar off'; el.textContent='محفوظ على المتصفح ده بس. سجّل دخول من بنك الأسئلة (bank.html) عشان يتزامن على حسابك.'; }
+}
+
+/* ---------- الإقلاع ---------- */
+var FLAGS={}, HIST={}, WRONG={};
+function boot(){
+  FLAGS=localFlags(); HIST=localHist(); WRONG=localWrong();
+  paintSync(); render();
+  initSB().then(function(){
+    paintSync();
+    return pullServer();
+  }).then(function(server){
+    if(server){
+      FLAGS=mergeFlags(FLAGS, server.flags||{});
+      HIST=mergeHist(HIST, server.hist||{});
+      writeBack(FLAGS);
+      WRONG=localWrong();
+    }
+    var marks={flags:FLAGS, hist:HIST};
+    if(SYNC==='on') pushServer(marks);
+    return buildAll();
+  }).then(function(){
+    render();
+  }).catch(function(){ buildAll().then(render); });
+}
 
 document.getElementById('tabFlag').onclick=function(){ VIEW='flag'; render(); };
 document.getElementById('tabWrong').onclick=function(){ VIEW='wrong'; render(); };
 document.getElementById('tabRev').onclick=function(){ VIEW='rev'; render(); };
-
-/* لو الصفحة اتفتحت بلينك سؤال (#qc5 / #wcard2 / #q=id) نروح للسؤال في صفحته */
-paint();
+boot();
 </script>
 </body>
 </html>

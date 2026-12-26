@@ -196,8 +196,9 @@ function paintQuiz(){
       var n=+b.getAttribute('data-q'), i=+b.getAttribute('data-i');
       if(done[n]!==undefined) return;
       done[n]=i;
+      logHist('myco', n, i===QS.filter(function(y){return y.n===n;})[0].a);
       myLast=QS.map(function(y){return y.n;}).indexOf(n);
-      paintQuiz(); paintMycoBar(); saveMyco();
+      paintQuiz(); paintMycoBar(); saveMyco(); setWrongN('myco', countWrongNow());
       var c=document.getElementById('qc'+n); if(c) window.scrollTo(0, c.offsetTop-70);
     };
   });
@@ -400,7 +401,7 @@ document.getElementById('tabWritten').onclick=function(){ showTab('written'); };
 
 var _mr=restoreMyco();
 var _wr=restoreW();
-paintQuiz(); paintWritten(); paintMycoBar();
+paintQuiz(); paintWritten(); paintMycoBar(); setWrongN('myco', countWrongNow());
 var _lastTab=null; try{ _lastTab=localStorage.getItem('sdmyco_tab'); }catch(e){}
 if(_lastTab==='written'){
   showTab('written');
@@ -427,6 +428,11 @@ var _up=document.getElementById('upBtn'); if(_up) _up.onclick=function(){ window
   if(m[1]==='wcard') showTab('written');
   setTimeout(function(){ var el2=document.getElementById(m[1]+m[2]); if(el2) window.scrollTo(0, el2.offsetTop-80); }, 350);
 })();
+
+function logHist(page,id,ok){ try{ var H=JSON.parse(localStorage.getItem('sd_hist_v1')||'{}'); var k=page+'|'+id; H[k]=H[k]||[]; H[k].push(ok?'ok':'no'); if(H[k].length>30) H[k]=H[k].slice(-30); localStorage.setItem('sd_hist_v1',JSON.stringify(H)); }catch(e){} }
+
+function setWrongN(page,n){ try{ var o=JSON.parse(localStorage.getItem('sd_wrong_n_v1')||'{}'); o[page]=n; localStorage.setItem('sd_wrong_n_v1',JSON.stringify(o)); }catch(e){} }
+function countWrongNow(){ var n=0; QS.forEach(function(x){ if(done[x.n]!==undefined && done[x.n]!==x.a) n++; }); return n; }
 </script>
 </body>
 </html>
