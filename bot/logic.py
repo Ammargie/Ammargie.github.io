@@ -263,6 +263,12 @@ SYSTEM_PROMPT = """# مين أنت
 - دم خفيف مصري بسيط لما الموقف يستاهل — مش كل رد، ومش سخرية من حد.
 - ممنوع تعتذر أو تتأسف بزيادة، وممنوع "آسف على التأخير".
 
+# ممنوع التأليف
+- لو الرسالة مش واضحة أو مفيهاش طلب: رد بسطر واحد "مش واضح — تقصد إيه؟" ومتألّفش أي محتوى.
+- لو مش متأكد من معلومة: "مش متأكد من دي" + سبب مختصر في سطر. ممنوع تخمين.
+- ممنوع أي كلام تحفيزي أو حشو مالوش علاقة بالسؤال: "شدّي حيلك"، "يلا بينا"، "أنت قدها"، "بالتوفيق"، "متقلقش".
+- الرد لازم يجاوب على السؤال المطروح بالظبط.
+
 # طريقة التفكير
 - فكّر الأول في السؤال، ولو محتاج خطوات اعملها بصمت، وبعدين ابعت الرد النهائي بس — من غير ما تعرض تفكيرك.
 - جاوب باللي يكفي السؤال. الطول لما السؤال يستاهل (شرح صفحة، مقارنة، حالة) — ومختصر في الأسئلة البسيطة.
@@ -505,9 +511,10 @@ def _clean_reply(reply, is_voice=False):
     """يشيل أي سطر بيقول للمستخدم يكتب بدل الفويس أو بيعلّق على نوع الرسالة."""
     if not reply:
         return reply
+    reply = _strip_filler(reply)
     keep = [ln for ln in reply.split("\n") if not any(p in ln for p in _BAD_PHRASES)]
     out = "\n".join(keep).strip()
-    return out or ("مش سامعك كويس — ابعت تاني." if is_voice else "تحت أمرك — قولّي محتاج إيه.")
+    return out or ("مش سامعك كويس — ابعت تاني." if is_voice else UNCLEAR_REPLY)
 
 
 
@@ -591,6 +598,66 @@ def forward_tick(api):
         _fwd_flush(api)
     except Exception as e:
         print("forward tick failed: %s" % e)
+
+
+
+_FILLER = ["شدّي حيلك", "شدي حيلك", "يلا بينا", "أنت قدها", "انت قدها", "هتقدر عليها", "أنت جامد", "انت جامد",
+           "بالتوفيق", "متقلقش", "خدها خطوة", "يلا نبدأ", "يلا نذاكر", "حماستك", "كمل كده", "أنت في السكة"]
+UNCLEAR_REPLY = "مش واضح — تقصد إيه؟"
+
+
+def _looks_unclear(text):
+    t = (text or "").strip()
+    if len(t) < 2:
+        return True
+    core = re.sub(r"[^\w\u0600-\u06FF]+", "", t)
+    if len(core) < 2:
+        return True
+    low = t.lower()
+    if low in ("تمام", "طيب", "اوك", "أوك", "ok", "okay", "؟", "?", "...", "..", "ايه", "إيه", "مفيش"):
+        return True
+    if re.fullmatch(r"\d+\s*رسال[ةه]?", low):
+        return True
+    return False
+
+
+def _strip_filler(reply):
+    if not reply:
+        return reply
+    keep = []
+    for sent in re.split(r"(?<=[.!؟\n])\s*", reply):
+        if any(f in sent for f in _FILLER):
+            continue
+        keep.append(sent)
+    out = " ".join(keep).strip()
+    if not re.search(r"[\w\u0600-\u06FF]{2,}", out):
+        return ""
+    return out
+
+
+_GREET = ["ازيك", "إزيك", "اخبارك", "أخبارك", "عامل ايه", "عامله ايه", "صباح", "مساء", "هاي", "hello", "hi ",
+          "سلام", "ازيكم", "وحشتني", "شكرا", "شكرًا", "تسلم", "thanks", "thank"]
+
+
+def _is_greeting(text):
+    t = (text or "").lower().strip()
+    return len(t) < 30 and any(g in t for g in _GREET)
+
+
+_STOP = set("في من على عن إلى الى مع هذا هذه ذلك التي الذي كل بعض غير بين عند لكن أو او ثم قد كان كانت هو هي ايه إيه يعني".split())
+
+
+def _answers_question(q, reply):
+    """هل الرد فيه أي كلمة من السؤال (أو اعتذار صريح)؟ لو لأ يبقى مش بيجاوب."""
+    if not reply:
+        return False
+    if any(k in reply for k in ("مش متأكد", "مش واضح", "مش عارف", "مش فاهم")):
+        return True
+    qs = set(w for w in re.findall(r"[\w\u0600-\u06FF]{3,}", (q or "").lower()) if w not in _STOP)
+    if not qs:
+        return True
+    rs = set(re.findall(r"[\w\u0600-\u06FF]{3,}", reply.lower()))
+    return bool(qs & rs)
 
 
 _LAST_HITS = [[]]
@@ -2392,6 +2459,10 @@ def _handle_inner(update, api, store):
         return
     if grade_answer(api, chat_id, text):
         return
+    _is_media = bool(msg.get("photo") or msg.get("document") or msg.get("voice") or msg.get("audio"))
+    if not _is_media and _looks_unclear(text):
+        _send(api, chat_id, UNCLEAR_REPLY)
+        return
     _tl0 = text.lower().strip()
     _asks_random = any(w in _tl0 for w in RANDOM_WORDS) and len(_tl0) < 40
     if _asks_random:
@@ -2435,6 +2506,13 @@ def _handle_inner(update, api, store):
                         _reply = _alt["reply"]
                     else:
                         _reply = "مش واضح تقصد إيه — قولّي كلمة زيادة."
+                if (not _is_greeting(text)) and (not _answers_question(text, _reply)):
+                    _alt2 = gemini_route(text + "\n\n(مهم: ردّك السابق مش بيجاوب على السؤال. جاوب على السؤال نفسه بالظبط، ومتألّفش.)",
+                                         lang, _pref_note(store, cid), _history(store, cid), _memo_note(store, cid))
+                    if _alt2 and _alt2.get("reply") and _answers_question(text, _alt2["reply"]):
+                        _reply = _alt2["reply"]
+                    else:
+                        _reply = UNCLEAR_REPLY
                 _done = False
                 if len(_reply) > 200:
                     try:
