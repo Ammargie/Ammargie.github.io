@@ -337,6 +337,35 @@ table.lb th{color:var(--dim);font-weight:700;font-size:12px;letter-spacing:.6px}
 .study-keys{display:flex;gap:14px;justify-content:flex-end;margin-top:10px;font-size:11px;color:var(--dim);flex-wrap:wrap}
 .study-keys kbd{background:#1b2333;border-radius:5px;padding:1px 5px;font-size:10.5px}
 
+/* chapter rows (SIRIUS fc-chapter) */
+.fc-row-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fc-label{font-size:12.5px;font-weight:700;margin:0}
+.fc-optional{color:var(--dim);font-weight:500;font-size:11.5px}
+.fc-links{display:flex;gap:4px}
+.fc-hint-text{font-size:12px;color:var(--dim);margin:8px 0 0}
+.fc-chapters{margin-top:10px;display:grid;gap:6px}
+.fc-chapter-group{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);margin:10px 0 2px}
+.fc-chapter{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;
+  background:#111725;border:1px solid transparent;border-radius:10px;padding:10px 12px;transition:background-color .16s,border-color .16s,transform .16s}
+.fc-chapter:hover{background:#161e2c;border-color:#26324a}
+.fc-chapter:active{transform:scale(.995)}
+.fc-chapter.on{border-color:rgba(240,199,102,.5);background:rgba(240,199,102,.08)}
+.fc-check{width:18px;height:18px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:transparent}
+.fc-chapter.on .fc-check{background:var(--gold);border-color:var(--gold);color:#1a1408}
+.fc-chapter-name{display:grid;gap:2px}
+.fc-chapter-name b{font-size:13px}
+.fc-chapter-name small{font-size:11px;color:var(--dim)}
+.fc-mastery{display:grid;gap:4px;justify-items:end;min-width:78px}
+.fc-mastery-bar{display:block;width:72px;height:5px;border-radius:4px;background:#1b2333;overflow:hidden;position:relative}
+.fc-mastery-bar i{position:absolute;inset:0;display:block;transform-origin:left center}
+.fc-mastery-bar i.k{background:#2fbf71}
+.fc-mastery small{font-size:10.5px;color:var(--dim)}
+.fc-play{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--gold)}
+.comm{margin-top:10px;font-size:11.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:8px}
+.comm b{color:var(--text)}
+.comm.none{font-style:italic}
+.comm-wrap .comm{border:0;padding-top:6px}
+
 </style>
 </head>
 <body>
@@ -569,12 +598,12 @@ table.lb th{color:var(--dim);font-weight:700;font-size:12px;letter-spacing:.6px}
           </div>
 
           <div class="card sheet-block">
-            <div class="block-head">
-              <span>Chapters <em>(optional)</em></span>
-              <span class="block-actions"><button class="text-button" id="cardChAll">Select all</button><button class="text-button" id="cardChNone">Clear all</button></span>
+            <div class="fc-row-head">
+              <p class="fc-label">Chapters <span class="fc-optional">(optional)</span></p>
+              <div class="fc-links"><button type="button" class="text-button" id="cardChAll">Select all</button><button type="button" class="text-button" id="cardChNone">Clear all</button></div>
             </div>
-            <div id="cardChEmpty" class="empty-inline">Nothing ticked: you get every card of the module.</div>
-            <div id="cardChList" class="chip-grid"></div>
+            <p class="fc-hint-text" id="cardChEmpty">Nothing ticked: you get every card of the module.</p>
+            <div class="fc-chapters" id="cardChList"></div>
           </div>
         </div>
 
@@ -907,7 +936,7 @@ var hls    = jget(LS.hl, {});          // id -> [ [start,end], ... ] on rendered
 var profile= jget(LS.profile, {name:'', streakDays:0, lastDay:''});
 var lb     = jget(LS.lb, []);
 var reports= jget(LS.reports, []);
-var F = jget(LS.filters, {mode:'training', mod:'all', ch:{}, src:{}, skipDup:false, spectate:false});
+var F = jget(LS.filters, {mode:'training', mod:'all', ch:{}, src:{}, skipDup:true, spectate:false});
 
 function saveFilters(){ jset(LS.filters, F); }
 function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('on');},1800); }
@@ -2077,5 +2106,90 @@ function wireCards(){
   });
 }
 document.addEventListener('DOMContentLoaded', function(){ wireCards(); paintDeck(); });
+
+
+/* ===== v6: chapter rows (SIRIUS-style) + community rating ===== */
+var LS_COMM = 'sd_community_v1';
+var COMMUNITY = jget(LS_COMM, {});   // id -> {wrong:n, solved:n}  (filled only when real data exists)
+
+function communityFor(id){
+  var c = COMMUNITY[id];
+  if(!c || (!c.solved && !c.wrong)) return null;
+  var tot = (c.solved||0) + (c.wrong||0);
+  if(!tot) return null;
+  return { pctWrong: Math.round((c.wrong||0)*100/tot), total: tot };
+}
+function communityHTML(id){
+  var c = communityFor(id);
+  if(!c) return '<div class="comm none">تقييم المجتمع: لسه مفيش تقييم</div>';
+  return '<div class="comm">تقييم المجتمع: <b>'+c.pctWrong+'%</b> غلطوا فيها · '+c.total+' محاولة</div>';
+}
+
+/* chapter rows */
+function renderChaptersS(){
+  var host = document.getElementById('cardChList');
+  if(!host) return;
+  var pool = cardPool();
+  var groups = {};
+  pool.forEach(function(q){ (groups[q.mod] = groups[q.mod] || {})[q.ch] = (groups[q.ch] = (groups[q.ch]||0), 0); });
+  groups = {};
+  pool.forEach(function(q){
+    groups[q.mod] = groups[q.mod] || {};
+    groups[q.mod][q.ch] = (groups[q.mod][q.ch]||0) + 1;
+  });
+  var html = '';
+  var mods = Object.keys(groups).sort();
+  mods.forEach(function(m){
+    html += '<p class="fc-chapter-group">'+esc(m==='Micro'?'Microbiology':'Parasitology')+'</p>';
+    Object.keys(groups[m]).sort(function(a,b){ return a.localeCompare(b); }).forEach(function(ch){
+      var ids = pool.filter(function(q){ return q.mod===m && q.ch===ch; });
+      var known = ids.filter(function(q){ return cardState(q.id)==='know'; }).length;
+      var pct = ids.length ? Math.round(known*100/ids.length) : 0;
+      var on = !!CARD_F.ch[ch];
+      html += '<button type="button" class="fc-chapter'+(on?' on':'')+'" data-chapter="'+esc(ch)+'" data-mod="'+esc(m)+'">'
+        + '<span class="fc-check">✓</span>'
+        + '<span class="fc-chapter-name"><b>'+esc(ch)+'</b><small>'+ids.length+' cards</small></span>'
+        + '<span class="fc-mastery"><span class="fc-mastery-bar"><i class="k" style="transform:scaleX('+(pct/100).toFixed(3)+')"></i></span><small>'+pct+'% known</small></span>'
+        + '</button>';
+    });
+  });
+  host.innerHTML = html || '<div class="muted small">No chapters</div>';
+  host.querySelectorAll('.fc-chapter').forEach(function(b){
+    b.addEventListener('click', function(e){
+      var ch = b.getAttribute('data-chapter');
+      CARD_F.ch[ch] = !CARD_F.ch[ch];
+      paintDeck();
+    });
+  });
+  var empty = document.getElementById('cardChEmpty');
+  var sel = Object.keys(CARD_F.ch).filter(function(k){ return CARD_F.ch[k]; });
+  if(empty) empty.style.display = sel.length ? 'none' : 'block';
+}
+
+var _paintDeck = paintDeck;
+paintDeck = function(){ _paintDeck(); renderChaptersS(); };
+paintCard = paintDeck;   /* show('cards') calls paintCard */
+
+/* community line inside the study card back */
+var _renderStudy = renderStudy;
+renderStudy = function(){
+  _renderStudy();
+  var q = STUDY && STUDY.list[STUDY.i];
+  var back = document.getElementById('faceBack');
+  if(q && back) back.innerHTML += communityHTML(q.id);
+};
+
+/* community line inside the practice explanation */
+var _showExpl = showExpl;
+showExpl = function(q){
+  _showExpl(q);
+  var host = document.getElementById('explHost');
+  if(host){
+    var div = document.createElement('div');
+    div.className = 'comm-wrap';
+    div.innerHTML = communityHTML(q.id);
+    host.appendChild(div);
+  }
+};
 
 </script>
