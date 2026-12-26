@@ -89,6 +89,16 @@ body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#dbeaf8 0%,var
   .resumeNote button{background:#0f2f52;color:#fff;border:0;border-radius:9px;padding:7px 11px;
               font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
   .resumeNote button.gh{background:#fff;color:#12406e;border:1px solid #cfe1f2}
+
+  .wcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;
+         box-shadow:0 6px 18px rgba(18,58,99,.06);cursor:pointer}
+  .wcard .wa{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
+             direction:ltr;text-align:left;font-size:13.5px;color:#2b4257;line-height:1.65}
+  .wcard.flip .wa{display:block}
+  .walb{font-size:11px;font-weight:800;letter-spacing:.5px;color:#3f6c96;margin-bottom:6px;direction:rtl;text-align:right}
+  .wflip{display:block;margin-top:10px;width:100%;background:#eef5fb;color:#12406e;border:1px solid var(--line);
+         border-radius:11px;padding:9px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  .wcard.flip .wflip{background:#fff8e6;color:#7a5a10;border-color:#f3d79a}
 </style>
 </head>
 <body>
@@ -99,7 +109,6 @@ body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#dbeaf8 0%,var
   <p>كل الأسئلة من ملف د. هشام عصمت — <b>Section 4 · General &amp; Systematic Mycology</b> (صفحة 51)، منقولة زي ما هي بالاختيارات والإجابة المطبوعة. مفيش سؤال متألّف ولا معدّل.</p>
   <div class="tabs">
     <button class="tab on" id="tabQuiz">كويز</button>
-    <button class="tab" id="tabCards">فلاش كارد</button>
     <button class="tab" id="tabWritten">أسئلة مكتوبة</button>
   </div>
 </div>
@@ -113,16 +122,9 @@ body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#dbeaf8 0%,var
 
   <div id="writtenView" class="hide">
     <div class="card" style="text-align:center;font-size:13px;color:var(--dim)">
-      أسئلة د. هشام المكتوبة في العمود اليمين من نفس الصفحة (ص 51) — كل سؤال برقمه والإجابة المطبوعة تحته.
+      أسئلة د. هشام المكتوبة في العمود اليمين من نفس الصفحة (ص 51). دوس على الكارت أو زرار «شوف الإجابة» تظهر إجابة الدكتور المطبوعة تحته.
     </div>
     <div id="writeHost"></div>
-  </div>
-
-  <div id="cardsView" class="hide">
-    <div class="card" style="text-align:center;font-size:13px;color:var(--dim)">
-      دوس على أي كارت يقلب ويبان الإجابة الصح. رقم السؤال زي ما هو في الصفحة.
-    </div>
-    <div class="flash" id="cardHost"></div>
   </div>
 
   <div class="foot">
@@ -223,6 +225,8 @@ function jumpMyFlag(){
   }
 }
 function myTrack(){
+  var qv=document.getElementById('quizView');
+  if(qv && qv.classList.contains('hide')) return;
   var cards=document.querySelectorAll('#qHost .qcard');
   if(cards.length){
     var y=window.scrollY+140, li=0;
@@ -256,83 +260,136 @@ function myResumeNote(i){
   document.getElementById('myClose').onclick=function(){ if(d.parentNode) d.parentNode.removeChild(d); };
 }
 
-function paintCards(){
-  document.getElementById('cardHost').innerHTML=QS.map(function(x){
-    var opts=x.o.map(function(o,i){ return L[i]+') '+esc(o); }).join('<br>');
-    return '<div class="fcard" data-n="'+x.n+'"><span class="fnum">سؤال '+x.n+' · ص 51</span>'
-      + '<div class="fq">'+esc(x.q)+'<div style="margin-top:8px;font-size:13px;font-weight:400;color:#3f6c96">'+opts+'</div></div>'
-      + '<div class="fa"><b>الإجابة: '+L[x.a].toUpperCase()+'</b> — '+esc(x.o[x.a])+'</div>'
-      + '<div class="fhint">دوس للتقليب</div></div>';
-  }).join('');
-  document.querySelectorAll('.fcard').forEach(function(c){
-    c.onclick=function(){ c.classList.toggle('flip'); };
-  });
+var WKEY='sdmyco_w_v1', WSTARS='sdmyco_w_stars';
+var wFlip={}, wStars={}, wLast=0;
+try{ var _ws=JSON.parse(localStorage.getItem(WSTARS)||'{}'); if(_ws&&typeof _ws==='object') wStars=_ws; }catch(e){ wStars={}; }
+var WFLAT=[];
+WRITTEN.forEach(function(g){ g.items.forEach(function(it){ WFLAT.push({g:g.g, n:it.n, q:it.q, a:it.a}); }); });
+function wKey(i){ return WFLAT[i].g+'::'+WFLAT[i].n; }
+function saveW(){ try{ localStorage.setItem(WKEY, JSON.stringify({flip:wFlip, last:wLast})); }catch(e){} }
+
+function wBody(it){
+  return it.a.length===1 && it.a[0].indexOf('<')<0
+    ? esc(it.a[0])
+    : '<ul>'+it.a.map(function(x){ return x.indexOf('<')>=0 ? '<li style="list-style:none;margin-inline-start:-14px">'+x+'</li>' : '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
 }
-var WRITTEN=[
- {g:'Give Reason', items:[
-   {n:1, q:'Actinomycotic mycetoma responds well to antibiotic treatment while Eumycotic mycetoma does not :',
-    a:['Actinomycotic mycetoma is caused by bacteria (Actinomyces), which are susceptible to antibiotics like penicillin while Eumycotic mycetoma is caused by fungi which does not respond to antibiotics.']}
- ]},
- {g:'Enumerate', items:[
-   {n:1, q:'Clinical presentations of aspergillosis :',
-    a:['Allergic disease (e.g. bronchial asthma)','Aspergilloma (Fungus ball) in a pre-existing lung cavity','Invasive infections in IC patients','Mycotoxicity due to aflatoxin of A. flavus']},
-   {n:2, q:'Predisposing factors for Candida infection :',
-    a:['Diabetes','Broad-spectrum antibiotic treatment (superinfection)','Steroid therapy','Immunosuppression','Old age & pregnancy','Prolonged exposure to water']},
-   {n:3, q:'Cutaneous Clinical features of candidiasis :',
-    a:['Oral thrush','Vulvovaginitis','Paronychia (nail infection)','Interdigital','Intertrigo (between skin folds) e.g. diaper rash','Chronic mucocutaneous candidiasis']}
- ]},
- {g:'Multiple Forms Of Questions', items:[
-   {n:1, q:'Mention the laboratory diagnosis of candidiasis :',
-    a:['<span class="lb">Specimens:</span><ul><li>According to the site of infection</li></ul>',
-       '<span class="lb">Microscopy:</span><ul><li>Gram-Positive, Oval, Budding Yeast Cells, with Presence of Pseudohyphae</li></ul>',
-       '<span class="lb">Culture:</span><ul><li>C. albicans grow on Sabouraud\'s Dextrose Agar (SDA)</li></ul>']},
-   {n:2, q:'Mention the causative organism and transmission of eumycotic mycetoma :',
-    a:['<span class="lb">Causative organism:</span><ul><li>Various fungi, including Madurella mycetomatis</li></ul>',
-       '<span class="lb">Transmission:</span><ul><li>Traumatic inoculation of fungal spores into the skin</li></ul>']},
-   {n:3, q:'"Culture of a nail sample shows Gram-positive budding oval yeast cells and pseudohyphae" (Interpret)',
-    a:['Suggests infection with Candida species, commonly associated with fungal nail infection']}
- ]}
-];
 
 function paintWritten(){
   var host=document.getElementById('writeHost');
   if(!host) return;
-  host.innerHTML=WRITTEN.map(function(g){
-    return '<div class="wgroup">'+g.g+'</div>'+g.items.map(function(it){
-      var body = it.a.length===1 && it.a[0].indexOf('<')<0
-        ? esc(it.a[0])
-        : '<ul>'+it.a.map(function(x){ return x.indexOf('<')>=0 ? '<li style="list-style:none;margin-inline-start:-14px">'+x+'</li>' : '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
-      return '<div class="witem"><div class="wq"><span class="wn">'+it.n+'</span><span>'+esc(it.q)+'</span></div>'
-        + '<div class="wa">'+body+'</div></div>';
-    }).join('');
-  }).join('');
+  var html='', lastG='';
+  WFLAT.forEach(function(it,i){
+    var k=wKey(i), fl=!!wFlip[k], st=!!wStars[k];
+    if(it.g!==lastG){ html+='<div class="wgroup">'+esc(it.g)+'</div>'; lastG=it.g; }
+    html+='<div class="wcard'+(fl?' flip':'')+'" id="wcard'+i+'" data-k="'+i+'">'
+      + '<div class="wq"><span class="wn">'+it.n+'</span><span>'+esc(it.q)+'</span>'
+      + '<button class="star'+(st?' on':'')+'" data-wstar="'+i+'" title="علّم السؤال">'+(st?'\u2605':'\u2606')+'</button></div>'
+      + '<div class="wa"><div class="walb">الإجابة</div>'+wBody(it)+'</div>'
+      + '<button class="wflip" data-wflip="'+i+'">'+(fl?'اقفل الإجابة':'شوف الإجابة')+'</button>'
+      + '</div>';
+  });
+  host.innerHTML=html;
+  host.querySelectorAll('.wcard').forEach(function(card){
+    card.addEventListener('click', function(e){
+      if(e.target.closest('[data-wstar]')||e.target.closest('[data-wflip]')) return;
+      toggleWFlip(parseInt(card.getAttribute('data-k'),10));
+    });
+  });
+  host.querySelectorAll('[data-wflip]').forEach(function(b){
+    b.addEventListener('click', function(e){ e.stopPropagation(); toggleWFlip(parseInt(b.getAttribute('data-wflip'),10)); });
+  });
+  host.querySelectorAll('[data-wstar]').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var i=parseInt(b.getAttribute('data-wstar'),10), k=wKey(i);
+      if(wStars[k]) delete wStars[k]; else wStars[k]=1;
+      try{ localStorage.setItem(WSTARS, JSON.stringify(wStars)); }catch(e2){}
+      b.textContent=wStars[k]?'\u2605':'\u2606';
+      b.className='star'+(wStars[k]?' on':'');
+      saveW();
+    });
+  });
 }
 
-document.getElementById('tabWritten').onclick=function(){
-  this.classList.add('on');
-  document.getElementById('tabQuiz').classList.remove('on');
-  document.getElementById('tabCards').classList.remove('on');
-  document.getElementById('writtenView').classList.remove('hide');
-  document.getElementById('quizView').classList.add('hide');
-  document.getElementById('cardsView').classList.add('hide');
-};
-document.getElementById('tabQuiz').onclick=function(){
-  this.classList.add('on'); document.getElementById('tabCards').classList.remove('on');
-  document.getElementById('quizView').classList.remove('hide'); document.getElementById('cardsView').classList.add('hide');
-  var wv=document.getElementById('writtenView'); if(wv) wv.classList.add('hide');
-};
-document.getElementById('tabCards').onclick=function(){
-  this.classList.add('on'); document.getElementById('tabQuiz').classList.remove('on');
-  document.getElementById('cardsView').classList.remove('hide'); document.getElementById('quizView').classList.add('hide');
-  var wv2=document.getElementById('writtenView'); if(wv2) wv2.classList.add('hide');
-};
+function toggleWFlip(i){
+  var k=wKey(i), card=document.getElementById('wcard'+i);
+  if(!card) return;
+  if(wFlip[k]) delete wFlip[k]; else wFlip[k]=1;
+  card.classList.toggle('flip', !!wFlip[k]);
+  var b=card.querySelector('[data-wflip]');
+  if(b) b.textContent = wFlip[k] ? 'اقفل الإجابة' : 'شوف الإجابة';
+  wLast=i; saveW();
+}
+
+function wTrack(){
+  var wv=document.getElementById('writtenView');
+  if(!wv || wv.classList.contains('hide')) return;
+  var cards=document.querySelectorAll('#writeHost .wcard');
+  if(!cards.length) return;
+  var y=window.scrollY+140, li=0;
+  for(var i=0;i<cards.length;i++) if(cards[i].offsetTop<=y) li=i;
+  if(li!==wLast){ wLast=li; saveW(); }
+}
+
+function restoreW(){
+  var s=null;
+  try{ s=JSON.parse(localStorage.getItem(WKEY)||'null'); }catch(e){ s=null; }
+  if(!s) return false;
+  if(s.flip && typeof s.flip==='object') wFlip=s.flip;
+  wLast=Math.min(s.last||0, WFLAT.length-1);
+  for(var k in wFlip){ return true; }
+  return false;
+}
+
+function wResumeNote(i){
+  var wv=document.getElementById('writtenView');
+  if(document.getElementById('wresume')) return;
+  var d=document.createElement('div');
+  d.className='resumeNote'; d.id='wresume';
+  d.innerHTML='<span>رجعت تكمّل من كارت '+(i+1)+' — الكروت اللي فتحتها محفوظة.</span>'
+    +'<button id="wGo">روح للكارت</button><button class="gh" id="wFresh">اقفل كل الإجابات</button><button class="gh" id="wClose">تمام</button>';
+  wv.insertBefore(d, wv.firstChild);
+  document.getElementById('wGo').onclick=function(){
+    var c=document.getElementById('wcard'+i); if(c) window.scrollTo(0,c.offsetTop-80);
+  };
+  document.getElementById('wFresh').onclick=function(){
+    if(!confirm('هتقفل كل الإجابات المفتوحة؟')) return;
+    wFlip={}; try{ localStorage.removeItem(WKEY); }catch(e){}
+    paintWritten(); if(d.parentNode) d.parentNode.removeChild(d);
+  };
+  document.getElementById('wClose').onclick=function(){ if(d.parentNode) d.parentNode.removeChild(d); };
+}
+
+function showTab(which){
+  var quiz=document.getElementById('quizView'), wv=document.getElementById('writtenView');
+  var tq=document.getElementById('tabQuiz'), tw=document.getElementById('tabWritten');
+  var isW=(which==='written');
+  tq.classList.toggle('on', !isW); tw.classList.toggle('on', isW);
+  quiz.classList.toggle('hide', isW); wv.classList.toggle('hide', !isW);
+  try{ localStorage.setItem('sdmyco_tab', which); }catch(e){}
+  if(isW){ window.scrollTo(0,0); }
+}
+document.getElementById('tabQuiz').onclick=function(){ showTab('quiz'); };
+document.getElementById('tabWritten').onclick=function(){ showTab('written'); };
+
 var _mr=restoreMyco();
-paintQuiz(); paintCards(); paintWritten(); paintMycoBar();
-if(_mr){
+var _wr=restoreW();
+paintQuiz(); paintWritten(); paintMycoBar();
+var _lastTab=null; try{ _lastTab=localStorage.getItem('sdmyco_tab'); }catch(e){}
+if(_lastTab==='written'){
+  showTab('written');
+  if(_wr){
+    wResumeNote(wLast);
+    setTimeout(function(){ var c=document.getElementById('wcard'+wLast); if(c) window.scrollTo(0,c.offsetTop-80); },180);
+  }
+} else if(_mr){
   myResumeNote(myLast);
   setTimeout(function(){ var c=document.getElementById('qc'+QS[myLast].n); if(c) window.scrollTo(0,c.offsetTop-70); },150);
 }
-window.addEventListener('scroll', function(){ if(window._mt) return; window._mt=setTimeout(function(){ window._mt=null; myTrack(); },350); });
+window.addEventListener('scroll', function(){
+  if(window._mt) return;
+  window._mt=setTimeout(function(){ window._mt=null; myTrack(); wTrack(); },350);
+});
 var _chip=document.getElementById('flagChip'); if(_chip) _chip.onclick=jumpMyFlag;
 var _up=document.getElementById('upBtn'); if(_up) _up.onclick=function(){ window.scrollTo(0,0); };
 </script>
