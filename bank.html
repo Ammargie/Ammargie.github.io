@@ -2369,8 +2369,8 @@ window.SB = {
 /* --- record every answer --- */
 var _grade = grade;
 grade = function(ok, picked){
-  _grade(ok, picked);
-  if(typeof F!=='undefined' && F.spectate) return;
+  if(typeof F!=='undefined' && F.spectate){ _grade(ok, picked); return; }
+  try{ _grade(ok, picked); }catch(e){ console.warn('grade', e); }
   if(!sbReady() || !S) return;
   var q=S.list[S.i]; if(!q) return;
   var st=prog[q.id]||{n:1};
