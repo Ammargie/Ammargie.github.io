@@ -1472,7 +1472,7 @@ function wireLogin(){
 /* ---------- onboarding ---------- */
 var onbSel = {};
 function openOnb(){
-  var src = PREFS || {layout:'horizontal', repeat:'yes', explain:'instant', timer:'on'};
+  var src = PREFS || {layout:'vertical', repeat:'yes', explain:'instant', timer:'on'};
   onbSel = {layout:src.layout, repeat:src.repeat, explain:src.explain, timer:src.timer};
   document.querySelectorAll('#onb .opts').forEach(function(g){
     var q=g.getAttribute('data-q');
@@ -1490,7 +1490,7 @@ function wireOnb(){
     pushNotif('Study setup saved'); toast('Saved'); paintProfile();
   });
   document.getElementById('onbSkip').addEventListener('click', function(){
-    if(!PREFS){ PREFS={layout:'horizontal', repeat:'yes', explain:'instant', timer:'on'}; jset(LS2.prefs, PREFS); }
+    if(!PREFS){ PREFS={layout:'vertical', repeat:'yes', explain:'instant', timer:'on'}; jset(LS2.prefs, PREFS); }
     document.getElementById('onb').classList.remove('on');
   });
 }
@@ -2446,6 +2446,254 @@ document.addEventListener('click', function(e){
 /* push progress when a session ends or a card is marked */
 var _finish = finishSession;
 finishSession = function(){ _finish(); pushState(); };
+})();
+
+
+/* ===== v9: كل الكويزات عمودية — علّم سؤال + استكمال + رجوع ===== */
+(function(){
+  var VKEY='sd_vsess_v1', VSIG=null, VLAST=0, VPICK={};
+  function vGet(){ try{ return JSON.parse(localStorage.getItem(VKEY)||'null'); }catch(e){ return null; } }
+  function vSet(o){ try{ localStorage.setItem(VKEY, JSON.stringify(o)); }catch(e){} }
+  function vSig(list){ return list.map(function(q){ return q.id; }).join('|'); }
+  function isV(){ return !!(PREFS && PREFS.layout==='vertical' && VS && S); }
+
+  function saveV(){
+    if(!isV()) return;
+    var answered={};
+    S.list.forEach(function(q){ if(S.answered[q.id]) answered[q.id]=(VPICK[q.id]===undefined?-1:VPICK[q.id]); });
+    vSet({sig:vSig(S.list), answered:answered, last:VLAST, ok:VS.ok, no:VS.no, ts:Date.now()});
+  }
+
+  function explHtml(q){
+    var srcTxt=q.src+' · '+q.mod+' / '+q.ch+' · Q'+(q.id.split('-').pop());
+    return '<div class="expl"><div class="src">SOURCE · '+esc(srcTxt)+'</div>'
+      + '<div class="en">'+esc(q.ex||'الإجابة غير متوفرة بعد.')+'</div>'
+      + (q.exAr?'<div class="ar">'+esc(q.exAr)+'</div>':'')
+      + '<div class="muted small" style="margin-top:8px">Highlight any text to save it · click a highlight to remove.</div></div>';
+  }
+
+  function buildCard(q, qi){
+    var bm=!!bmset[q.id];
+    var h='<div class="card qcard" id="vc'+qi+'" data-qi="'+qi+'" style="margin-bottom:12px">';
+    h+='<div class="tags" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
+      + '<span class="tag">'+esc(q.mod)+'</span><span class="tag">'+esc(q.ch)+'</span>'
+      + '<button class="vflag" data-qi="'+qi+'" title="علّم السؤال" style="margin-inline-start:auto;background:transparent;border:0;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px;color:'+(bm?'#ffd479':'#6b7f95')+'">'+(bm?'\u2605':'\u2606')+'</button>'
+      + '</div>';
+    h+='<div class="qtext">'+(qi+1)+'. '+esc(q.q)+'</div>';
+    if(q.type==='mcq'){
+      h+='<div class="opts">';
+      (q.opts||[]).forEach(function(o,i){
+        h+='<button class="opt" data-i="'+i+'"><span class="l">'+'ABCDE'[i]+'</span><span>'+esc(o)+'</span></button>';
+      });
+      h+='</div>';
+    } else {
+      h+='<button class="btn gold vrev" style="margin-top:10px">Reveal answer</button>'
+        + '<div class="wans" style="display:none;margin-top:12px"></div>';
+    }
+    h+='<div class="vexpl" style="display:none"></div></div>';
+    return h;
+  }
+
+  function markAnswered(card, q, picked){
+    card.setAttribute('data-done','1');
+    card.querySelectorAll('.opt').forEach(function(b,i){
+      b.disabled=true;
+      if(q.type==='mcq' && i===q.a) b.classList.add('ok');
+      else if(i===picked) b.classList.add('no');
+    });
+    var ex=card.querySelector('.vexpl');
+    if(ex){ ex.style.display='block'; ex.innerHTML=explHtml(q); }
+  }
+
+  function railMark(qi, cls){
+    var host=document.getElementById('rail'); if(!host) return;
+    var b=host.querySelector('button[data-i="'+qi+'"]'); if(b) b.className=cls;
+  }
+
+  function answerV(card, q, qi, picked){
+    if(!card || card.getAttribute('data-done')) return;
+    var ok=(q.type==='mcq') ? (picked===q.a) : true;
+    S.answered[q.id]=true; VPICK[q.id]=picked;
+    if(!F.spectate){
+      if(ok) VS.ok++; else VS.no++;
+      var st=prog[q.id]||{n:0}; st.n=(st.n||0)+1; st.r=ok?'ok':'no'; prog[q.id]=st; jset(LS.prog,prog);
+    }
+    markAnswered(card,q,picked);
+    var okEl=document.getElementById('pOk'), noEl=document.getElementById('pNo');
+    if(okEl) okEl.textContent=VS.ok; if(noEl) noEl.textContent=VS.no;
+    railMark(qi, ok?'ok':'bad');
+    saveV();
+  }
+
+  function renderV(list){
+    var host=document.getElementById('qHost'); if(!host) return;
+    VS={ok:0,no:0}; VLAST=0; VPICK={};
+    var html='<div class="card pad" style="margin-bottom:10px"><div class="kicker">كل الأسئلة في صفحة واحدة · '+list.length+' سؤال</div>'
+      + '<div class="muted small" style="margin-top:4px">جاوب براحتك وانزل، والإجابة الصح بتظهر فورًا. إجاباتك ومكانك محفوظين.</div></div>';
+    list.forEach(function(q,qi){ html+=buildCard(q,qi); });
+    host.innerHTML=html;
+    host.querySelectorAll('.qcard').forEach(function(card){
+      var qi=parseInt(card.getAttribute('data-qi'),10), q=list[qi];
+      card.querySelectorAll('.opt').forEach(function(btn){
+        btn.addEventListener('click', function(){ answerV(card, q, qi, parseInt(btn.getAttribute('data-i'),10)); });
+      });
+      var rev=card.querySelector('.vrev');
+      if(rev) rev.addEventListener('click', function(){
+        if(card.getAttribute('data-done')) return;
+        card.setAttribute('data-done','1');
+        var w=card.querySelector('.wans'); if(w){ w.style.display='block'; w.innerHTML=explHtml(q); }
+        rev.disabled=true;
+        S.answered[q.id]=true; VPICK[q.id]=-1; saveV();
+      });
+      var fl=card.querySelector('.vflag');
+      if(fl) fl.addEventListener('click', function(){
+        if(bmset[q.id]) delete bmset[q.id]; else bmset[q.id]=1;
+        jset(LS.bm, bmset);
+        fl.textContent=bmset[q.id]?'\u2605':'\u2606';
+        fl.style.color=bmset[q.id]?'#ffd479':'#6b7f95';
+        var b=document.getElementById('btnBm');
+        if(b) b.textContent='Practice bookmarks ('+Object.keys(bmset).length+')';
+      });
+    });
+    if(F.spectate){
+      list.forEach(function(q,qi){
+        var card=document.getElementById('vc'+qi); if(!card) return;
+        card.setAttribute('data-done','1');
+        card.querySelectorAll('.opt').forEach(function(b,i){ b.disabled=true; if(q.type==='mcq' && i===q.a) b.classList.add('ok'); });
+        var ex=card.querySelector('.vexpl'); if(ex){ ex.style.display='block'; ex.innerHTML=explHtml(q); }
+      });
+      var okEl=document.getElementById('pOk'), noEl=document.getElementById('pNo');
+      if(okEl) okEl.textContent='—'; if(noEl) noEl.textContent='—';
+    }
+    paintStats(); paintRail();
+  }
+
+  function restoreV(){
+    if(!isV()) return;
+    var s=vGet(); if(!s || s.sig!==vSig(S.list)) return;
+    var ids=Object.keys(s.answered||{});
+    if(!ids.length) return;
+    ids.forEach(function(id){
+      var qi=-1;
+      for(var i=0;i<S.list.length;i++){ if(S.list[i].id===id){ qi=i; break; } }
+      if(qi<0) return;
+      var card=document.getElementById('vc'+qi); if(!card) return;
+      var q=S.list[qi];
+      S.answered[q.id]=true;
+      var picked=s.answered[id];
+      VPICK[q.id]=picked;
+      markAnswered(card, q, picked);
+      railMark(qi, (picked===q.a)?'ok':'bad');
+    });
+    VS.ok=s.ok||0; VS.no=s.no||0;
+    var okEl=document.getElementById('pOk'), noEl=document.getElementById('pNo');
+    if(okEl) okEl.textContent=VS.ok; if(noEl) noEl.textContent=VS.no;
+    VLAST=Math.min(s.last||0, S.list.length-1);
+    var host=document.getElementById('qHost');
+    var n=document.createElement('div');
+    n.className='card pad'; n.id='vresume';
+    n.style.cssText='margin-bottom:10px;border:1px solid #f3d79a;background:#fff8e6;color:#7a5a10';
+    n.innerHTML='<b>رجعت تكمّل من سؤال '+(VLAST+1)+'</b> — إجاباتك محفوظة.'
+      + '<button class="btn" id="vGo" style="margin-inline-start:8px">روح للسؤال</button>'
+      + '<button class="btn" id="vFresh">ابدأ من الأول</button>';
+    host.insertBefore(n, host.firstChild);
+    document.getElementById('vGo').onclick=function(){ var c=document.getElementById('vc'+VLAST); if(c) window.scrollTo(0,c.offsetTop-80); };
+    document.getElementById('vFresh').onclick=function(){
+      if(!confirm('هتبدأ من الأول وتمسح الإجابات المحفوظة؟')) return;
+      try{ localStorage.removeItem(VKEY); }catch(e){}
+      location.reload();
+    };
+    setTimeout(function(){ var c=document.getElementById('vc'+VLAST); if(c) window.scrollTo(0,c.offsetTop-80); },150);
+  }
+
+  /* العمودي هو الافتراضي */
+  try{
+    var _p=jget(LS2.prefs, null);
+    if(!_p){ PREFS={layout:'vertical', repeat:'yes', explain:'instant', timer:'on'}; jset(LS2.prefs,PREFS); }
+    else if(_p.layout!=='vertical'){ _p.layout='vertical'; PREFS=_p; jset(LS2.prefs,_p); }
+  }catch(e){}
+
+  renderVertical = renderV;
+
+  var _paintRailOrig=paintRail;
+  paintRail = function(){
+    if(!isV()) return _paintRailOrig();
+    var host=document.getElementById('rail'); if(!host) return;
+    host.innerHTML=S.list.map(function(q,i){
+      var st=prog[q.id]||{};
+      var cls = st.r==='ok'?'ok':(st.r==='no'?'bad':'');
+      return '<button class="'+cls+'" data-i="'+i+'">'+(i+1)+'</button>';
+    }).join('');
+    host.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var i=parseInt(b.getAttribute('data-i'),10);
+        var c=document.getElementById('vc'+i); if(c) window.scrollTo(0,c.offsetTop-80);
+      });
+    });
+  };
+
+  var _start2=startSession;
+  startSession=function(list){
+    VPICK={};
+    _start2.apply(this, arguments);
+    if(isV()) restoreV();
+  };
+
+  /* زر رجوع في شاشة الحل */
+  function addBack(){
+    var row=document.querySelector('#v-practice .pstats'); if(!row || document.getElementById('btnBackV')) return;
+    var b=document.createElement('button');
+    b.className='btn'; b.id='btnBackV'; b.textContent='\u2190 رجوع';
+    b.style.marginInlineStart='8px';
+    b.addEventListener('click', function(){ saveV(); show('dash'); });
+    var done=document.getElementById('btnDone');
+    if(done && done.parentNode){ done.parentNode.insertBefore(b, done); } else { row.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', addBack); else addBack();
+
+  /* Skip + الكيبورد بيشتغلوا على السؤال اللي قدامه */
+  document.addEventListener('click', function(e){
+    var t=e.target.closest && e.target.closest('#btnSkip');
+    if(!t || !isV()) return;
+    e.stopPropagation(); e.preventDefault();
+    for(var k=VLAST+1;k<S.list.length;k++){
+      var q=S.list[k];
+      if(!S.answered[q.id]){ var c=document.getElementById('vc'+k); if(c){ window.scrollTo(0,c.offsetTop-80); VLAST=k; saveV(); } return; }
+    }
+    toast('مفيش أسئلة فاضلة');
+  }, true);
+
+  document.addEventListener('keydown', function(e){
+    if(!isV() || !document.getElementById('v-practice').classList.contains('on')) return;
+    var t=e.target;
+    if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)) return;
+    var q=S.list[VLAST]; if(!q) return;
+    if(e.key>='1' && e.key<='5'){
+      var i=parseInt(e.key,10)-1;
+      if(q.opts && q.opts[i]!==undefined){
+        e.stopImmediatePropagation(); e.preventDefault();
+        var c=document.getElementById('vc'+VLAST); if(c) answerV(c,q,VLAST,i);
+      }
+    } else if(e.shiftKey && (e.key==='B'||e.key==='b')){
+      e.stopImmediatePropagation(); e.preventDefault();
+      var f=document.querySelector('#vc'+VLAST+' .vflag'); if(f) f.click();
+    } else if(e.key==='Enter'){
+      e.stopImmediatePropagation();
+    }
+  }, true);
+
+  var _vt=null;
+  window.addEventListener('scroll', function(){
+    if(!isV()) return;
+    if(_vt) return;
+    _vt=setTimeout(function(){
+      _vt=null;
+      var cards=document.querySelectorAll('#qHost .qcard'); if(!cards.length) return;
+      var y=window.scrollY+140, li=0;
+      for(var i=0;i<cards.length;i++) if(cards[i].offsetTop<=y) li=i;
+      if(li!==VLAST){ VLAST=li; saveV(); }
+    },350);
+  });
 })();
 
 </script>
