@@ -1,0 +1,44 @@
+name: modeltest
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run three prompts through gemini_route
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+        run: |
+          python3 - <<'PY'
+          import sys, json, os
+          sys.path.insert(0, "bot")
+          import logic
+          class S:
+              chats = {}
+              def pref(self, *a, **k): return None
+          tests = [
+              ("بسيط", "ازيك عامل ايه"),
+              ("مركّب", "قارن بين البنسلين والسيفالوسبورين في مكان التأثير والمقاومة"),
+              ("منهج", "يعني ايه capsule"),
+          ]
+          for label, q in tests:
+              logic.SESSIONS.clear(); logic._LAST_HITS[0] = []
+              out = logic.gemini_route(q, "ar", "", "", "")
+              print("==== %s | %s" % (label, q))
+              print((out or {}).get("reply", "(فشل)")[:900])
+              print("----")
+          PY
+      - name: Remove this workflow
+        run: |
+          git config user.name "maro-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git rm -f --ignore-unmatch .github/workflows/modeltest.yml > /dev/null || true
+          git commit -m "chore: remove model test workflow" || true
+          git push
