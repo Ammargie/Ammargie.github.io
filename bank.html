@@ -556,6 +556,20 @@ function renderQ(){
       ng.querySelector('#selfNo').onclick=function(){ grade(false); };
     });
   }
+  // لو السؤال ده اتجاوب في الجلسة دي: رجّع حالته (اختيارات ملوّنة + شرح + Next شغال)
+  if(S.answered && S.answered[q.id]){
+    if(q.type==='mcq'){
+      host.querySelectorAll('.opt').forEach(function(b,idx){
+        b.disabled=true;
+        if(idx===q.a) b.classList.add('ok');
+        else if(S.picked && S.picked[q.id]===idx) b.classList.add('bad');
+      });
+    } else {
+      var wa=document.getElementById('wans'); if(wa) wa.style.display='block';
+    }
+    showExpl(q);
+    document.getElementById('nextBtn').disabled=false;
+  }
   document.getElementById('bmBtn').addEventListener('click', toggleBm);
   document.getElementById('repBtn').addEventListener('click', function(){
     if(reports.indexOf(q.id)<0) reports.push(q.id);
@@ -570,6 +584,7 @@ function pick(i){
   if(S.answered[q.id]) return;
   var ok = (i===q.a);
   S.answered[q.id]=true;
+  S.picked = S.picked || {}; S.picked[q.id]=i;
   grade(ok, i);
   var opts=document.querySelectorAll('.opt');
   opts.forEach(function(b,idx){
