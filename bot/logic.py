@@ -360,7 +360,6 @@ def gemini_route(text, lang="ar", pref_note="", history="", memo=""):
         (pref_note + "\n" if pref_note else "") +
         (memo + "\n" if memo else "") +
         (("سياق آخر رسائل في الشات:\n" + history + "\n") if history else "") +
-        ((_summary_note(store, cid) + "\n") if _summary_note(store, cid) else "") +
         "\nالكتالوج:\n" + json.dumps(_catalog_brief(), ensure_ascii=False) +
         "\n\nالتكرارات:\n" + json.dumps(_repeats_brief(), ensure_ascii=False) +
         '\n\nرجّع JSON فقط: {"intent":"file|repeat|answer|clarify","subject":"Micro|Para|Pharma|Patho|null",'
@@ -1113,16 +1112,27 @@ def _history(store, cid, n=12):
         msgs = ((getattr(store, "chats", {}) or {}).get(str(cid)) or {}).get("msgs") or []
     except Exception:
         return ""
+    _all = ((getattr(store, "chats", {}) or {}).get(str(cid)) or {}).get("msgs") or []
+    _sum = ""
+    if len(_all) > 30:
+        _older = _all[:-n]
+        _ls = []
+        for _m in _older[-40:]:
+            _t = (_m.get("text") or "").strip()
+            if _t:
+                _ls.append(("المستخدم: " if _m.get("who") == "user" else "أنت: ") + _t[:120])
+        if _ls:
+            _sum = "ملخص المحادثة الأقدم:\n" + "\n".join(_ls)[:1200] + "\n---\n"
     msgs = msgs[-n:]
     if not msgs:
-        return ""
+        return _sum
     lines = []
     for m in msgs:
         who = "المستخدم" if m.get("who") == "user" else "أنت"
         t = (m.get("text") or "").strip()
         if t:
             lines.append("%s: %s" % (who, t[:300]))
-    return "\n".join(lines)
+    return _sum + "\n".join(lines)
 
 
 def _uget(store, cid):
