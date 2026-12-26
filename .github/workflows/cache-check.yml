@@ -26,6 +26,11 @@ jobs:
             bot/recent.json
             bot/repeats.json
             bot/prefs.json
+            bot/requests.json
+            bot/errors.json
+            bot/stats.json
+            bot/admins.json
+            bot/config.json
           key: botstate-check-${{ github.run_id }}
           restore-keys: |
             botstate-
@@ -34,7 +39,7 @@ jobs:
           {
             echo "cache-hit=${{ steps.cache.outputs.cache-hit }}"
             echo "cache-key=${{ steps.cache.outputs.cache-matched-key }}"
-            for f in bot/state.json bot/chats_log.json bot/updates_log.json bot/members.json bot/prefs.json bot/recent.json bot/repeats.json bot/subscribers.json; do
+            for f in bot/state.json bot/chats_log.json bot/updates_log.json bot/members.json bot/prefs.json bot/recent.json bot/repeats.json bot/subscribers.json bot/requests.json bot/errors.json bot/stats.json bot/admins.json bot/config.json; do
               if [ -f "$f" ]; then echo "$f $(stat -c%s "$f") bytes"; else echo "$f MISSING"; fi
             done
             if [ -d bot/users ]; then echo "bot/users $(ls bot/users | wc -l) files"; fi
