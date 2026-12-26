@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0e14">
+<link rel="icon" href="icons/maro-512.png">
 <title>StudyDeck Bank — Year 3</title>
 <meta name="robots" content="noindex">
 <style>
@@ -13,7 +14,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+body{background:radial-gradient(1200px 600px at 50% -10%, #131a26 0%, #0b0e14 55%, #090b10 100%) fixed;color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   padding-top:62px;padding-bottom:40px;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -21,8 +22,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 header.top{position:fixed;top:0;left:0;right:0;height:62px;background:rgba(11,14,20,.92);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);z-index:50;display:flex;align-items:center}
 .top .wrap{display:flex;align-items:center;gap:18px;width:100%}
-.logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.4px}
-.logo .dot{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd77a,#e0b34c 45%,#8a6a1f);box-shadow:0 0 14px rgba(224,179,76,.45)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.logoimg{width:30px;height:30px;border-radius:9px;display:block}
+.heroLogo{display:grid;place-items:center;margin:26px 0 18px}
+.heroLogo img{width:104px;height:104px;border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 nav.main{display:flex;gap:4px;margin-inline-start:10px;overflow:auto}
 nav.main a{padding:8px 12px;border-radius:10px;color:var(--dim);font-weight:600;font-size:13.5px;white-space:nowrap}
 nav.main a.on,nav.main a:hover{color:var(--text);background:#1a2130}
@@ -45,14 +48,6 @@ h2{font-size:17px}
 .view{display:none}
 .view.on{display:block}
 /* HOME */
-.orbit{position:relative;height:250px;margin:18px 0 8px;display:grid;place-items:center;overflow:hidden}
-.planet{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffe6a8,#e0b34c 40%,#7a5a15 75%,#2a2416);
-  box-shadow:0 0 60px rgba(224,179,76,.35),inset -12px -12px 40px rgba(0,0,0,.55)}
-.ring{position:absolute;border:1px solid #2a3244;border-radius:50%}
-.ring.r1{width:200px;height:200px}
-.ring.r2{width:300px;height:300px}
-.ring.r3{width:400px;height:400px}
-.sat{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(224,179,76,.8)}
 .kicker{font-size:11.5px;letter-spacing:2px;color:var(--dim);font-weight:800}
 /* DASH */
 .seg{display:flex;background:#10151f;border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
@@ -142,7 +137,7 @@ table.lb th{color:var(--dim);font-weight:700;font-size:12px;letter-spacing:.6px}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="logo"><span class="dot"></span> STUDY<span style="color:var(--gold)">DECK</span></div>
+  <a class="logo" href="#home" aria-label="StudyDeck"><img src="icons/maro-512.png" alt="StudyDeck" class="logoimg"><span>StudyDeck</span></a>
   <nav class="main">
     <a href="#home" data-nav="home">Home</a>
     <a href="#dash" data-nav="dash">Dashboard</a>
@@ -161,20 +156,15 @@ table.lb th{color:var(--dim);font-weight:700;font-size:12px;letter-spacing:.6px}
   <section class="view on" id="v-home">
     <div class="kicker" style="margin-top:18px">HELLO AGAIN</div>
     <h1 id="homeName">Year 3</h1>
-    <div class="muted small">Year 3 · Your study orbit</div>
-    <div class="orbit">
-      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
-      <div class="planet"></div>
-      <div class="sat" style="transform:translate(100px,-10px)"></div>
-      <div class="sat" style="transform:translate(-150px,40px)"></div>
-      <div class="sat" style="transform:translate(10px,-100px)"></div>
+    <div class="muted small">Year 3 · Your study plan</div>
+    <div class="heroLogo"><img src="icons/maro-512.png" alt="StudyDeck"></div>
     </div>
     <div class="grid" style="grid-template-columns:1fr;gap:14px;margin-top:6px">
       <div class="card pad">
         <div class="row" style="justify-content:space-between">
           <div>
             <div class="kicker">START YOUR STREAK</div>
-            <h2 style="margin-top:6px">Keep the orbit going</h2>
+            <h2 style="margin-top:6px">Keep the streak going</h2>
             <div class="muted small" id="streakLine">0 days · 0 answered</div>
           </div>
           <button class="btn gold" id="startNow">Start practice</button>
@@ -192,7 +182,7 @@ table.lb th{color:var(--dim);font-weight:700;font-size:12px;letter-spacing:.6px}
   <!-- DASHBOARD -->
   <section class="view" id="v-dash">
     <h1 style="margin-top:18px">Dashboard</h1>
-    <div class="muted small">Pick your orbit, then start.</div>
+    <div class="muted small">Pick your filters, then start.</div>
 
     <div class="grid" style="grid-template-columns:1fr;gap:14px;margin-top:16px">
       <div class="card pad">
@@ -248,7 +238,7 @@ table.lb th{color:var(--dim);font-weight:700;font-size:12px;letter-spacing:.6px}
         </div>
       </details>
 
-      <div class="counter"><b id="counterN">0</b><span class="muted">questions in this orbit</span></div>
+      <div class="counter"><b id="counterN">0</b><span class="muted">questions selected</span></div>
 
       <div class="row" style="gap:10px">
         <button class="btn gold" id="btnStart" style="flex:1">Start practice</button>
