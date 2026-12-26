@@ -1,0 +1,50 @@
+name: Cache check (temp)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore bot state (read only)
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            bot/users
+            bot/state.json
+            bot/chats_log.json
+            bot/updates_log.json
+            bot/members.json
+            bot/subscribers.json
+            bot/recent.json
+            bot/repeats.json
+            bot/prefs.json
+          key: botstate-check-${{ github.run_id }}
+          restore-keys: |
+            botstate-
+      - name: Report
+        run: |
+          echo "CACHE_HIT=${{ steps.cache.outputs.cache-hit }}"
+          echo "CACHE_KEY=${{ steps.cache.outputs.cache-matched-key }}"
+          ls -la bot/state.json bot/users 2>/dev/null | head -5
+          python3 - <<'PY'
+          import os, json
+          for p in ['bot/state.json','bot/chats_log.json','bot/updates_log.json','bot/members.json','bot/prefs.json']:
+              if os.path.exists(p):
+                  print(p, os.path.getsize(p), 'bytes')
+              else:
+                  print(p, 'MISSING')
+          if os.path.exists('bot/state.json'):
+              try:
+                  d=json.load(open('bot/state.json',encoding='utf-8'))
+                  print('state keys:', list(d)[:12])
+              except Exception as e:
+                  print('state parse error', e)
+          PY
