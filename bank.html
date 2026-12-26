@@ -305,6 +305,38 @@ table.lb th{color:var(--dim);font-weight:700;font-size:12px;letter-spacing:.6px}
 .set-builder-main{display:grid;gap:12px}
 .set-mode{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
 
+/* ===== Flashcards (SIRIUS-style) ===== */
+.deck-bar{display:flex;height:8px;border-radius:6px;overflow:hidden;background:#182031;margin:12px 0 10px}
+.deck-bar i{display:block;height:100%;width:0;transition:width .3s cubic-bezier(.22,1,.36,1)}
+#deckBarKnow{background:#2fbf71}
+#deckBarLearn{background:#e0b34c}
+.deck-legend{display:flex;gap:12px;font-size:11.5px;color:var(--dim);flex-wrap:wrap}
+.deck-legend b{color:var(--text)}
+.deck-legend .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:4px}
+.dot.know{background:#2fbf71}.dot.learn{background:#e0b34c}.dot.new{background:#5d6a80}
+.study-top{display:flex;align-items:center;gap:10px;margin-top:14px}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:15px}
+.study-title{flex:1;display:grid;place-items:center;gap:2px;text-align:center}
+.study-title .kicker{font-size:10px;letter-spacing:1.6px;color:var(--gold)}
+.study-title b{font-size:14px}
+.study-progress{height:3px;background:#1b2333;border-radius:3px;margin:12px 0 16px;overflow:hidden}
+.study-progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s cubic-bezier(.22,1,.36,1)}
+.study-card{min-height:340px;margin-top:4px;transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s}
+.study-card:active{transform:scale(.995)}
+.study-card .face{padding:18px;display:flex;flex-direction:column}
+.study-card .face .kicker{font-size:11px;letter-spacing:1.2px}
+.study-card .qtext{font-size:19px;line-height:1.5;font-weight:700;text-align:center;margin:auto 0}
+.study-card .flip-hint{margin-top:auto;text-align:right;font-size:11.5px;color:var(--dim)}
+.study-row{display:flex;gap:6px;justify-content:center;margin:14px 0 10px;flex-wrap:wrap}
+.study-answer{width:100%;padding:15px;font-size:15px;font-weight:800;background:#f2f2f0;color:#111;border:0;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.study-answer kbd{background:#d9d9d6;color:#111;border-radius:6px;padding:2px 6px;font-size:11px}
+.study-sort{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sort-learn{background:rgba(229,83,75,.16);border-color:rgba(229,83,75,.55);color:#ffb0aa;padding:15px;font-weight:800}
+.sort-know{background:rgba(47,191,113,.16);border-color:rgba(47,191,113,.55);color:#7ff0b0;padding:15px;font-weight:800}
+.study-sort kbd{background:rgba(255,255,255,.12);border-radius:6px;padding:2px 6px;font-size:11px;margin-inline-start:6px}
+.study-keys{display:flex;gap:14px;justify-content:flex-end;margin-top:10px;font-size:11px;color:var(--dim);flex-wrap:wrap}
+.study-keys kbd{background:#1b2333;border-radius:5px;padding:1px 5px;font-size:10.5px}
+
 </style>
 </head>
 <body>
@@ -496,21 +528,118 @@ table.lb th{color:var(--dim);font-weight:700;font-size:12px;letter-spacing:.6px}
 
   <!-- FLASHCARDS -->
   <section class="view" id="v-cards">
-    <h1 style="margin-top:18px">Flashcards</h1>
-    <div class="muted small" id="cardCount"></div>
-    <div class="flip card" id="flip" style="margin-top:14px">
-      <div class="inner">
-        <div class="face" id="faceFront"></div>
-        <div class="face back" id="faceBack"></div>
+    <div id="cardsPick">
+      <div class="panel-heading">
+        <h1 id="deckTitle">Pick your deck</h1>
+        <p class="set-lede">Choose a module, then the chapters. Flip, recall, and sort what you know.</p>
+      </div>
+      <div class="set-builder">
+        <div class="set-builder-main">
+          <div class="card set-mode">
+            <p class="set-step-label">How do you want to go through them?</p>
+            <div class="mode-switch" id="cardModeSwitch">
+              <span class="mode-switch-thumb" id="cardThumb" aria-hidden="true"></span>
+              <button class="mode-switch-option on" data-cmode="study"><i>▤</i><span>Study</span></button>
+              <button class="mode-switch-option" data-cmode="test"><i>▦</i><span>Test</span></button>
+            </div>
+            <p class="mode-switch-hint" id="cardModeHint">Flip each card, then sort it into Know or Still learning.</p>
+          </div>
+
+          <div class="card filter-grid">
+            <label class="field"><span>Module</span>
+              <select id="cardModule">
+                <option value="all">All modules</option>
+                <option value="Micro">Microbiology</option>
+                <option value="Para">Parasitology</option>
+              </select>
+            </label>
+            <label class="field"><span>Subject</span>
+              <select id="cardSubject"><option value="any">Any</option></select>
+            </label>
+          </div>
+
+          <div class="card sheet-block">
+            <div class="block-head"><span>Show</span></div>
+            <div class="chips" id="cardShow" style="margin-top:10px">
+              <button class="chip on" data-show="all">All cards <span class="muted" id="cAllN">0</span></button>
+              <button class="chip" data-show="new">New <span class="muted" id="cNewN">0</span></button>
+              <button class="chip" data-show="learning">Still learning <span class="muted" id="cLearnN">0</span></button>
+              <button class="chip" data-show="bm">Bookmarked <span class="muted" id="cBmN">0</span></button>
+            </div>
+          </div>
+
+          <div class="card sheet-block">
+            <div class="block-head">
+              <span>Chapters <em>(optional)</em></span>
+              <span class="block-actions"><button class="text-button" id="cardChAll">Select all</button><button class="text-button" id="cardChNone">Clear all</button></span>
+            </div>
+            <div id="cardChEmpty" class="empty-inline">Nothing ticked: you get every card of the module.</div>
+            <div id="cardChList" class="chip-grid"></div>
+          </div>
+        </div>
+
+        <aside class="set-builder-side">
+          <div class="card set-summary">
+            <p class="set-summary-label">Your deck</p>
+            <div class="counter"><b id="deckN">0</b><span class="muted">cards</span></div>
+            <div class="deck-bar"><i id="deckBarKnow"></i><i id="deckBarLearn"></i></div>
+            <div class="deck-legend">
+              <span><i class="dot know"></i>Know <b id="deckKnow">0</b></span>
+              <span><i class="dot learn"></i>Learning <b id="deckLearn">0</b></span>
+              <span><i class="dot new"></i>New <b id="deckNew">0</b></span>
+            </div>
+            <dl class="set-facts">
+              <div><dt>Mode</dt><dd id="deckMode">Study</dd></div>
+              <div><dt>Module</dt><dd id="deckModule">All</dd></div>
+              <div><dt>Chapters</dt><dd id="deckChapters">Whole module</dd></div>
+            </dl>
+          </div>
+          <button class="btn gold primary-button" id="deckStart">Start studying</button>
+          <button class="btn" id="deckReview">Review still learning (0)</button>
+        </aside>
       </div>
     </div>
-    <div class="row no-print" style="margin-top:12px">
-      <button class="btn" id="cardPrev">← Prev</button>
-      <button class="btn gold" id="cardFlip">Flip</button>
-      <button class="btn" id="cardNext">Next →</button>
+
+    <div id="cardsStudy" style="display:none">
+      <div class="study-top">
+        <button class="icon-btn" id="studyExit" title="Exit">✕</button>
+        <div class="study-title"><span class="kicker">STUDY</span><b id="studyModule">Parasitology</b><span class="muted small" id="studyCounter">1 / 0</span></div>
+        <button class="icon-btn" id="studyOpts" title="Options">☰</button>
+      </div>
+      <div class="study-progress"><i id="studyProgress"></i></div>
+
+      <div class="flip card study-card" id="flip">
+        <div class="inner">
+          <div class="face" id="faceFront"></div>
+          <div class="face back" id="faceBack"></div>
+        </div>
+      </div>
+
+      <div class="study-row">
+        <button class="text-button" id="cardEasier">Easier</button>
+        <button class="text-button" id="cardHarder">Harder</button>
+        <button class="text-button" id="cardTopic">Change topic</button>
+        <button class="text-button" id="cardUndo">↻ Undo</button>
+      </div>
+
+      <button class="btn study-answer" id="cardShow">↻ Show answer <kbd>Space</kbd></button>
+      <div class="study-sort" id="cardSort" style="display:none">
+        <button class="btn sort-learn" id="cardLearn">STILL LEARNING <kbd>←</kbd></button>
+        <button class="btn sort-know" id="cardKnow">KNOW <kbd>→</kbd></button>
+      </div>
+      <div class="study-keys">
+        <span><kbd>Space</kbd> flip</span><span><kbd>←</kbd> still learning</span><span><kbd>→</kbd> know</span><span><kbd>H</kbd> hint</span>
+      </div>
+      <div class="row" style="display:none">
+        <button class="btn" id="cardFlip">flip</button>
+        <button class="btn" id="cardNext">next</button>
+        <button class="btn" id="cardPrev">prev</button>
+        <span id="cardCount"></span>
+      </div>
     </div>
   </section>
 
+  
   <!-- UNIVERSE -->
   <section class="view" id="v-universe">
     <h1 style="margin-top:18px">Universe</h1>
@@ -1766,5 +1895,187 @@ document.addEventListener('DOMContentLoaded', function(){
   if(s2) s2.addEventListener('change', function(){ if(s2.checked){F.mode='training';} paintDash(); });
   paintDash();
 });
+
+
+/* ===== v5: Flashcards deck + study view (SIRIUS-style) ===== */
+var CS = {sort:'sd_cards_v1', bm:'sd_cards_bm_v1', mode:'sd_cards_mode_v1'};
+var CARD_SORT = jget(CS.sort, {});
+var CARD_BM   = jget(CS.bm, {});
+var CARD_F = {mod:'all', show:'all', ch:{}, mode:'study'};
+var STUDY = null;
+
+function cardPool(){
+  return BANK.filter(function(q){
+    if(CARD_F.mod!=='all' && q.mod!==CARD_F.mod) return false;
+    var sel=Object.keys(CARD_F.ch).filter(function(k){ return CARD_F.ch[k]; });
+    if(sel.length && sel.indexOf(q.ch)<0) return false;
+    return true;
+  });
+}
+function cardState(id){ return CARD_SORT[id] || 'new'; }
+function cardDeck(){
+  var pool=cardPool();
+  if(CARD_F.show==='new') return pool.filter(function(q){ return cardState(q.id)==='new'; });
+  if(CARD_F.show==='learning') return pool.filter(function(q){ return cardState(q.id)==='learn'; });
+  if(CARD_F.show==='bm') return pool.filter(function(q){ return CARD_BM[q.id]; });
+  return pool;
+}
+function paintDeck(){
+  var pool=cardPool(), deck=cardDeck();
+  var know=pool.filter(function(q){ return cardState(q.id)==='know'; }).length;
+  var learn=pool.filter(function(q){ return cardState(q.id)==='learn'; }).length;
+  var fresh=pool.length-know-learn;
+  var bm=pool.filter(function(q){ return CARD_BM[q.id]; }).length;
+
+  var set=function(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; };
+  set('cAllN',pool.length); set('cNewN',fresh); set('cLearnN',learn); set('cBmN',bm);
+  set('deckN',deck.length); set('deckKnow',know); set('deckLearn',learn); set('deckNew',fresh);
+  set('deckMode', CARD_F.mode==='study'?'Study':'Test');
+  set('deckModule', CARD_F.mod==='all'?'All modules':(CARD_F.mod==='Micro'?'Microbiology':'Parasitology'));
+  var sel=Object.keys(CARD_F.ch).filter(function(k){ return CARD_F.ch[k]; });
+  set('deckChapters', sel.length? (sel.length+' chapter'+(sel.length>1?'s':'')) : 'Whole module');
+
+  var total=Math.max(1,pool.length);
+  var bk=document.getElementById('deckBarKnow'); if(bk) bk.style.width=(know*100/total)+'%';
+  var bl=document.getElementById('deckBarLearn'); if(bl) bl.style.width=(learn*100/total)+'%';
+
+  document.querySelectorAll('#cardShow .chip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-show')===CARD_F.show); });
+
+  var chs={}; pool.forEach(function(q){ chs[q.ch]=(chs[q.ch]||0)+1; });
+  var list=document.getElementById('cardChList');
+  if(list){
+    list.innerHTML=Object.keys(chs).sort().map(function(k){
+      return '<label><input type="checkbox" data-cch="'+esc(k)+'" '+(CARD_F.ch[k]?'checked':'')+'> <span>'+esc(k)+'</span> <span class="muted small" style="margin-left:auto">'+chs[k]+'</span></label>';
+    }).join('') || '<div class="muted small">No chapters</div>';
+    list.querySelectorAll('input[data-cch]').forEach(function(inp){
+      inp.addEventListener('change', function(){ CARD_F.ch[inp.getAttribute('data-cch')]=inp.checked; paintDeck(); });
+    });
+  }
+  var empty=document.getElementById('cardChEmpty'); if(empty) empty.style.display=sel.length?'none':'block';
+  var rev=document.getElementById('deckReview'); if(rev) rev.textContent='Review still learning ('+learn+')';
+  var startBtn=document.getElementById('deckStart'); if(startBtn) startBtn.disabled = deck.length===0;
+
+  document.getElementById('cardsPick').style.display='block';
+  document.getElementById('cardsStudy').style.display='none';
+}
+paintCard = paintDeck;
+
+function cardAnswer(q){
+  if(q.type==='mcq' && q.a>=0 && q.opts) return 'Correct: '+'ABCDE'[q.a]+'. '+q.opts[q.a]+(q.ex?'\n\n'+q.ex:'');
+  return q.ex || 'Not available yet — this card needs its source booklet.';
+}
+function renderStudy(){
+  var q=STUDY.list[STUDY.i];
+  if(!q){ exitStudy(); return; }
+  document.getElementById('cardsPick').style.display='none';
+  document.getElementById('cardsStudy').style.display='block';
+  document.getElementById('studyModule').textContent = CARD_F.mod==='all'?'All modules':(CARD_F.mod==='Micro'?'Microbiology':'Parasitology');
+  document.getElementById('studyCounter').textContent = (STUDY.i+1)+' / '+STUDY.list.length;
+  document.getElementById('studyProgress').style.width = ((STUDY.i)/Math.max(1,STUDY.list.length)*100)+'%';
+
+  document.getElementById('faceFront').innerHTML =
+    '<div class="kicker">'+esc(q.mod)+' · '+esc(q.ch)+'</div>'
+    + '<div class="muted small" style="margin-top:2px">Source: '+esc(q.src||'—')+'</div>'
+    + '<div class="kicker" style="margin-top:auto;text-align:center;color:var(--dim)">QUESTION</div>'
+    + '<div class="qtext">'+esc(q.q)+'</div>'
+    + '<div class="flip-hint">↻ Tap the card or press Space to flip</div>';
+
+  document.getElementById('faceBack').innerHTML =
+    '<div class="kicker">'+esc(q.mod)+' · '+esc(q.ch)+'</div>'
+    + '<div class="kicker" style="margin-top:auto;text-align:center;color:var(--dim)">ANSWER</div>'
+    + '<div class="en" style="white-space:pre-wrap;font-size:15px;line-height:1.6">'+esc(cardAnswer(q))+'</div>'
+    + '<div class="flip-hint">↻ Space to go back</div>';
+
+  var flip=document.getElementById('flip');
+  flip.classList.remove('on');
+  STUDY.flipped=false;
+  document.getElementById('cardShow').style.display='flex';
+  document.getElementById('cardSort').style.display='none';
+  document.getElementById('cardCount').textContent=(STUDY.i+1)+' / '+STUDY.list.length;
+}
+function startStudy(list){
+  if(!list || !list.length){ toast('مفيش كروت بالفلاتر دي'); return; }
+  STUDY={list:list.slice(), i:0, flipped:false, history:[]};
+  renderStudy();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function exitStudy(){
+  STUDY=null; paintDeck(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function flipCard(){
+  if(!STUDY) return;
+  var flip=document.getElementById('flip');
+  STUDY.flipped=!STUDY.flipped;
+  flip.classList.toggle('on', STUDY.flipped);
+  if(STUDY.flipped){
+    document.getElementById('cardShow').style.display='none';
+    document.getElementById('cardSort').style.display='grid';
+  }
+}
+function markCard(kind){
+  if(!STUDY) return;
+  var q=STUDY.list[STUDY.i];
+  STUDY.history.push({id:q.id, prev:cardState(q.id), i:STUDY.i});
+  CARD_SORT[q.id]=kind; jset(CS.sort, CARD_SORT);
+  if(STUDY.i < STUDY.list.length-1){ STUDY.i++; renderStudy(); }
+  else { toast('خلصت الديك'); exitStudy(); }
+}
+function undoCard(){
+  if(!STUDY || !STUDY.history.length){ toast('مفيش حاجة ترجعها'); return; }
+  var h=STUDY.history.pop();
+  if(h.prev==='new') delete CARD_SORT[h.id]; else CARD_SORT[h.id]=h.prev;
+  jset(CS.sort, CARD_SORT);
+  STUDY.i=h.i; renderStudy();
+}
+function wireCards(){
+  var seg=document.getElementById('cardModeSwitch');
+  if(seg){
+    seg.addEventListener('click', function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      CARD_F.mode=b.getAttribute('data-cmode');
+      seg.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); });
+      var w=100/2, idx=[].slice.call(seg.querySelectorAll('button')).indexOf(b);
+      var th=document.getElementById('cardThumb');
+      th.style.width='calc('+w+'% - 6px)'; th.style.transform='translateX(calc('+idx+' * (100% + 4px)))';
+      document.getElementById('cardModeHint').textContent = CARD_F.mode==='study'
+        ? 'Flip each card, then sort it into Know or Still learning.'
+        : 'Test yourself first: the answer stays hidden until you sort it.';
+    });
+    var th=document.getElementById('cardThumb'); if(th){ th.style.width='calc(50% - 6px)'; th.style.transform='translateX(0)'; }
+  }
+  var mod=document.getElementById('cardModule');
+  if(mod) mod.addEventListener('change', function(){ CARD_F.mod=mod.value; CARD_F.ch={}; paintDeck(); });
+  document.querySelectorAll('#cardShow .chip').forEach(function(b){
+    b.addEventListener('click', function(){ CARD_F.show=b.getAttribute('data-show'); paintDeck(); });
+  });
+  var all=document.getElementById('cardChAll'), none=document.getElementById('cardChNone');
+  if(all) all.addEventListener('click', function(){ cardPool().forEach(function(q){ CARD_F.ch[q.ch]=true; }); paintDeck(); });
+  if(none) none.addEventListener('click', function(){ CARD_F.ch={}; paintDeck(); });
+
+  document.getElementById('deckStart').addEventListener('click', function(){ startStudy(cardDeck()); });
+  document.getElementById('deckReview').addEventListener('click', function(){
+    CARD_F.show='learning'; paintDeck(); startStudy(cardDeck());
+  });
+  document.getElementById('studyExit').addEventListener('click', exitStudy);
+  document.getElementById('studyOpts').addEventListener('click', function(){ toast('Options: choose a deck from Pick your deck'); });
+  document.getElementById('flip').addEventListener('click', flipCard);
+  document.getElementById('cardShow').addEventListener('click', flipCard);
+  document.getElementById('cardKnow').addEventListener('click', function(){ markCard('know'); });
+  document.getElementById('cardLearn').addEventListener('click', function(){ markCard('learn'); });
+  document.getElementById('cardUndo').addEventListener('click', undoCard);
+  document.getElementById('cardTopic').addEventListener('click', exitStudy);
+  document.getElementById('cardEasier').addEventListener('click', function(){ markCard('know'); });
+  document.getElementById('cardHarder').addEventListener('click', function(){ markCard('learn'); });
+  document.getElementById('cardFlip').addEventListener('click', flipCard);
+
+  document.addEventListener('keydown', function(e){
+    if(!STUDY || !document.getElementById('v-cards').classList.contains('on')) return;
+    if(e.key===' '){ e.preventDefault(); flipCard(); }
+    else if(e.key==='ArrowRight'){ markCard('know'); }
+    else if(e.key==='ArrowLeft'){ markCard('learn'); }
+    else if(e.key==='h'||e.key==='H'){ toast('Hint: '+ (STUDY.list[STUDY.i].ch||'')); }
+  });
+}
+document.addEventListener('DOMContentLoaded', function(){ wireCards(); paintDeck(); });
 
 </script>
