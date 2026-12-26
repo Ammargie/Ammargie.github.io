@@ -149,7 +149,7 @@ function paintScore(){
   var pct = Math.round(score * 100 / N);
   elPct.textContent = pct + '%';
   elBar.style.width = (answered * 100 / N) + '%';
-  elPos.textContent = done ? ('خلصت · ' + answered + ' من ' + N) : ('سؤال ' + (idx + 1) + ' من ' + N);
+  elPos.textContent = ('سؤال ' + (idx + 1) + ' من ' + N);
 }
 
 function renderQuestion(){

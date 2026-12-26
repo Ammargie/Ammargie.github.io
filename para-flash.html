@@ -225,7 +225,7 @@ function onAct(e){
 function showResult(){
   var c=counts(), forgot=[], skip=[], star=[];
   for (var i=0;i<N;i++){ var d=DECK[i]; var v=state[d.n]; if (v==='forgot') forgot.push(d); else if (v==='skip') skip.push(d); if (isStarred(d.n)) star.push(d); }
-  var html='<section class="big"><div class="lbl">خلصت الديك</div>'+
+  var html='<section class="big"><div class="lbl">متعلمة</div>'+
     '<div class="num">'+c.done+'<small> / '+N+'</small></div>'+
     '<div class="msg">فاكر '+c.know+' · نسيت '+c.forgot+' · تخطّيت '+c.skip+'</div></section>';
   function block(title, arr, cls){

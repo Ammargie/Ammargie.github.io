@@ -77,17 +77,7 @@ body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#dbeaf8 0%,var
 
 <div class="wrap">
   <div id="quizView">
-    <div class="scorepanel">
-      <div class="srow">
-        <div class="sbig"><b id="sOk">0</b><span>/ 17 صح</span></div>
-        <div class="spct" id="sPct">0%</div>
-      </div>
-      <div class="track"><i id="sBar"></i></div>
-    </div>
     <div id="qHost"></div>
-    <div class="card" style="text-align:center">
-      <button class="tab" id="bReset" style="background:var(--navy);color:#fff;border-color:var(--navy)">ابدأ من الأول</button>
-    </div>
   </div>
 
   <div id="cardsView" class="hide">
@@ -125,7 +115,7 @@ var QS=[
 ];
 var KEY="1b 2d 3b 4b 5c 6c 7b 8a 9d 10d 11c 12d 13a 14e 15a 16b 17a";
 var L="abcdefghij".split("");
-var ok=0, done={};
+var done={};
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
 
@@ -152,17 +142,9 @@ function paintQuiz(){
       if(done[n]!==undefined) return;
       done[n]=i;
       var x=QS.filter(function(y){return y.n===n;})[0];
-      if(i===x.a) ok++;
-      paintQuiz(); paintScore();
+      paintQuiz();
     };
   });
-}
-function paintScore(){
-  var answered=Object.keys(done).length;
-  document.getElementById('sOk').textContent=ok;
-  var pct=answered? Math.round(ok*100/answered) : 0;
-  document.getElementById('sPct').textContent=pct+'%';
-  document.getElementById('sBar').style.width=(answered*100/QS.length)+'%';
 }
 function paintCards(){
   document.getElementById('cardHost').innerHTML=QS.map(function(x){
@@ -184,8 +166,7 @@ document.getElementById('tabCards').onclick=function(){
   this.classList.add('on'); document.getElementById('tabQuiz').classList.remove('on');
   document.getElementById('cardsView').classList.remove('hide'); document.getElementById('quizView').classList.add('hide');
 };
-document.getElementById('bReset').onclick=function(){ ok=0; done={}; paintQuiz(); paintScore(); };
-paintQuiz(); paintScore(); paintCards();
+paintQuiz(); paintCards();
 </script>
 </body>
 </html>
