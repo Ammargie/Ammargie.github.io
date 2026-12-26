@@ -261,26 +261,6 @@ window.DECK = {"meta": {"title": "فلاش كارد دكتور هشام — Immu
   function renderDash() {
     var h = '';
     h += counterBar();
-    h += '<div class="party" dir="rtl">' +
-      '<div class="pty1">انجزنا الامتحان</div>' +
-      '<div class="pty2">الحمد لله <span class="hrt">♥️</span></div>' +
-      '<div class="pty3">الحمد لله الذي بنعمته تتم الصالحات</div>' +
-      '<div class="ptyhrt">♥️ ♥️ ♥️</div>' +
-    '</div>';
-    h += '<div class="farewell" dir="rtl">' +
-      '<div class="fw1">وداع الموديول</div>' +
-      '<div class="fw2">موديول 311 خلص خلاص — الحمد لله.</div>' +
-      '<div class="fw3">كان فيه تعب ومذاكرة وسهر وملازم، ودلوقتي بيخلص. ربنا يكتبلنا النجاح كله، ويوفّق كل واحد ذاكر وشد في الرحلة دي <span class="hrt">♥️</span></div>' +
-      '<div class="fw4">وداعًا يا موديول 311 👋</div>' +
-    '</div>';
-    h += '<div class="adh" dir="rtl"><div class="adht">اذكار شكر</div><div class="adhl">' +
-      '<span>الحمد لله رب العالمين</span>' +
-      '<span>الحمد لله الذي بنعمته تتم الصالحات</span>' +
-      '<span>اللهم لك الحمد حتى ترضى، ولك الحمد إذا رضيت، ولك الحمد بعد الرضا</span>' +
-      '<span>سبحان الله وبحمده، سبحان الله العظيم</span>' +
-      '<span>أستغفر الله وأتوب إليه</span>' +
-      '<span>اللهم صلِّ وسلم على نبينا محمد</span>' +
-    '</div></div>';
     h += '<div class="nextcard" dir="rtl"><div class="nt1">ملفات <b>Micro</b> نزلت — و<b>Para</b> قريب <span class="hrt">♥️</span></div>' +
       '<div class="nt2">نزّل المايكرو من قسم التحميلات تحت 👇</div></div>';
     h += '<div class="chips" style="margin-top:14px">';
