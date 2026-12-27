@@ -41,6 +41,8 @@ jobs:
         with:
           python-version: "3.11"
 
+      # لازم نفس لستة المسارات بالحرف زي خطوة الحفظ في bot.yml
+      # (GitHub بيبني version hash من المسارات، أي اختلاف = مفيش restore)
       - name: Restore bot state
         uses: actions/cache/restore@v4
         with:
@@ -48,9 +50,17 @@ jobs:
             bot/users
             bot/state.json
             bot/chats_log.json
-            bot/subscribers.json
+            bot/updates_log.json
             bot/members.json
-            bot/broadcast_log.json
+            bot/subscribers.json
+            bot/recent.json
+            bot/repeats.json
+            bot/prefs.json
+            bot/requests.json
+            bot/errors.json
+            bot/stats.json
+            bot/admins.json
+            bot/config.json
           key: botstate-${{ github.run_id }}
           restore-keys: |
             botstate-
