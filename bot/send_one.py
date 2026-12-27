@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOKEN = os.environ.get("BOT_TOKEN", "").strip()
 OWNER = os.environ.get("OWNER_CHAT_ID", "5462972077").strip()
 TARGET = os.environ.get("TARGET_NAME", "").strip()
+FORCE_ID = os.environ.get("TARGET_CHAT_ID", "").strip()
 TEXT = os.environ.get("TARGET_TEXT", "")
 DO_SEND = os.environ.get("DO_SEND", "false").strip().lower() == "true"
 
@@ -154,7 +155,11 @@ def main():
     if not TOKEN:
         print("BOT_TOKEN missing")
         return 1
-    cands = candidates(TARGET)
+    if FORCE_ID:
+        cands = [{"chat_id": FORCE_ID, "name": "(بـchat id مباشر)", "username": "",
+                  "msgs": 0, "exact": True, "score": 1.0}]
+    else:
+        cands = candidates(TARGET)
     rep = {"query": TARGET, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "count": len(cands), "do_send": DO_SEND, "state": roster(),
            "candidates": [{"id": mask(c["chat_id"]), "initial": (c["name"] or "?")[:1],
