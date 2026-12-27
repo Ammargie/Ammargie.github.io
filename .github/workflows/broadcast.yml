@@ -63,19 +63,6 @@ jobs:
           CONFIRM: ${{ inputs.confirm }}
         run: python bot/broadcast.py
 
-      - name: Save bot state
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            bot/users
-            bot/state.json
-            bot/chats_log.json
-            bot/subscribers.json
-            bot/members.json
-            bot/broadcast_log.json
-          key: botstate-${{ github.run_id }}
-
       - name: Commit the counts report
         if: always()
         run: |
