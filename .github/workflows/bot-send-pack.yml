@@ -1,0 +1,49 @@
+name: Bot send pack
+run-name: "pack: ${{ inputs.chat_id }} (send=${{ inputs.send }})"
+
+on:
+  workflow_dispatch:
+    inputs:
+      chat_id:
+        description: "chat id المستلم"
+        required: true
+        type: string
+      header:
+        description: "السطر التمهيدي (اكتب \\n لسطر جديد)"
+        required: false
+        type: string
+      send:
+        description: "ابعت فعلاً؟"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-send
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Send pack
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          TARGET_CHAT_ID: ${{ inputs.chat_id }}
+          HEADER_TEXT: ${{ inputs.header }}
+          DO_SEND: ${{ inputs.send }}
+          GIT_PUSH: "1"
+        run: |
+          git config user.name "maro-bot"
+          git config user.email "bot@users.noreply.github.com"
+          python bot/send_pack.py
