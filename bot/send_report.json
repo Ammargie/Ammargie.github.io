@@ -1,6 +1,6 @@
 {
- "at": "2026-12-27T08:11:41Z",
- "chat": "829…230",
+ "at": "2026-12-27T08:20:36Z",
+ "chat": "546…077",
  "do_send": true,
  "header_ok": true,
  "items": [
@@ -8,65 +8,65 @@
    "file": "demo_2a_rabies.ogg",
    "ok": true,
    "method": "sendVoice",
-   "message_id": 411,
+   "message_id": 422,
    "error": null
   },
   {
    "file": "demo_2b_arbo.ogg",
    "ok": true,
    "method": "sendVoice",
-   "message_id": 412,
+   "message_id": 423,
    "error": null
   },
   {
    "file": "demo_2c_filo.ogg",
    "ok": true,
    "method": "sendVoice",
-   "message_id": 413,
+   "message_id": 424,
    "error": null
   },
   {
    "file": "demo_page2.pdf",
    "ok": true,
    "method": "sendDocument",
-   "message_id": 414,
+   "message_id": 425,
    "error": null
   },
   {
    "file": "demo_s6_01.jpg",
    "ok": true,
    "method": "sendPhoto",
-   "message_id": 415,
+   "message_id": 426,
    "error": null
   },
   {
    "file": "demo_s6_04.jpg",
    "ok": true,
    "method": "sendPhoto",
-   "message_id": 416,
+   "message_id": 427,
    "error": null
   },
   {
    "file": "demo_s6_05.jpg",
    "ok": true,
    "method": "sendPhoto",
-   "message_id": 417,
+   "message_id": 428,
    "error": null
   },
   {
    "file": "demo_s6_06.jpg",
    "ok": true,
    "method": "sendPhoto",
-   "message_id": 418,
+   "message_id": 429,
    "error": null
   },
   {
    "file": "demo_s6_07.jpg",
    "ok": true,
    "method": "sendPhoto",
-   "message_id": 419,
+   "message_id": 430,
    "error": null
   }
  ],
- "header_message_id": 410
+ "header_message_id": 421
 }
