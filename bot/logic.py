@@ -619,6 +619,17 @@ _FILLER = ["شدّي حيلك", "شدي حيلك", "يلا بينا", "أنت ق
            "بالتوفيق", "متقلقش", "خدها خطوة", "يلا نبدأ", "يلا نذاكر", "حماستك", "كمل كده", "أنت في السكة"]
 UNCLEAR_REPLY = "مش عارف أجاوب على دي بثقة، ومش هخترع. أقرب حاجة عندي: اسألني عن جزء محدد أو ابعت الصفحة وأنا أجاوبك منها."
 
+def _question_only(reply):
+    """الرد كله سؤال؟ (قصير وبينتهي بعلامة استفهام) — ممنوع يتبعت كده."""
+    r = (reply or "").strip()
+    if not r:
+        return False
+    if len(r) > 120:
+        return False
+    return r.endswith("؟") or r.endswith("?")
+
+
+
 
 def _looks_unclear(text):
     """«مش واضح» للرسايل الفاضية/الرموز بس — أي كلام مفهوم يترد عليه عادي."""
@@ -2552,6 +2563,16 @@ def _handle_inner(update, api, store):
                         _reply = _alt2["reply"]
                     # سيب أفضل رد معانا بدل ما نرد بسؤال
                     elif not _reply:
+                        _reply = UNCLEAR_REPLY
+                # شبكة أمان أخيرة: ممنوع يتبعت رد كله سؤال
+                if _question_only(_reply):
+                    _alt3 = gemini_route(
+                        text + "\n\n(ممنوع أي سؤال في الرد. جاوب على الرسالة مباشرة كأنها سؤال واضح، "
+                               "ولو مش عارف قول مش عارف + أقرب حاجة عندك. ممنوع تسأل المستخدم أي حاجة.)",
+                        lang, _pref_note(store, cid), _history(store, cid), _memo_note(store, cid))
+                    if _alt3 and _alt3.get("reply") and not _question_only(_alt3["reply"]):
+                        _reply = _alt3["reply"]
+                    else:
                         _reply = UNCLEAR_REPLY
                 _done = False
                 if len(_reply) > 200:
