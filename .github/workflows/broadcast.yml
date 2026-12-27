@@ -3,17 +3,37 @@ name: Telegram broadcast
 on:
   workflow_dispatch:
     inputs:
-      message:
-        description: "نص الرسالة اللي هتتبعت لكل المشتركين"
+      mode:
+        description: "dry-run (عدد بس) أو send (بعت فعلاً)"
         required: true
+        default: "dry-run"
+        type: choice
+        options:
+          - dry-run
+          - send
+      message:
+        description: "نص الرسالة (مطلوب في وضع send)"
+        required: false
+        default: ""
+        type: string
+      confirm:
+        description: "اكتب SEND عشان تسمح بالإرسال"
+        required: false
+        default: ""
         type: string
 
 permissions:
-  contents: read
+  contents: write
+
+# مجموعة مستقلة: البث يشتغل على طول من غير ما يستنى الـ poller
+concurrency:
+  group: broadcast
+  cancel-in-progress: false
 
 jobs:
   broadcast:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -21,8 +41,49 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Send message to all subscribers
+      - name: Restore bot state
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            bot/users
+            bot/state.json
+            bot/chats_log.json
+            bot/subscribers.json
+            bot/members.json
+            bot/broadcast_log.json
+          key: botstate-${{ github.run_id }}
+          restore-keys: |
+            botstate-
+
+      - name: Run broadcast
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           MESSAGE: ${{ inputs.message }}
+          MODE: ${{ inputs.mode }}
+          CONFIRM: ${{ inputs.confirm }}
         run: python bot/broadcast.py
+
+      - name: Save bot state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            bot/users
+            bot/state.json
+            bot/chats_log.json
+            bot/subscribers.json
+            bot/members.json
+            bot/broadcast_log.json
+          key: botstate-${{ github.run_id }}
+
+      - name: Commit the counts report
+        if: always()
+        run: |
+          git config user.name "maro-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if [ -f bot/broadcast_report.json ]; then
+            git add bot/broadcast_report.json
+            git commit -m "broadcast report (${{ inputs.mode }})" || true
+            git pull --rebase --autostash || true
+            git push || true
+          fi
