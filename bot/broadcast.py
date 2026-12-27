@@ -92,7 +92,26 @@ def main():
     _subs = load(SUBS, None)
     _users = len([f for f in os.listdir(USERS)]) if os.path.isdir(USERS) else 0
     _chats = load(CHATS, None)
+    _files = {}
+    try:
+        for fn in sorted(os.listdir(HERE)):
+            fp = os.path.join(HERE, fn)
+            if os.path.isfile(fp):
+                _files[fn] = os.path.getsize(fp)
+            elif os.path.isdir(fp):
+                _files[fn + "/"] = len(os.listdir(fp))
+    except Exception:
+        pass
+    _state = load(os.path.join(HERE, "state.json"), None)
+    _shape = {}
+    if isinstance(_state, dict):
+        for k, v in _state.items():
+            if isinstance(v, (list, dict)):
+                _shape[k] = len(v)
+            else:
+                _shape[k] = type(v).__name__
     rep = {"mode": mode, "started": now(), "total": len(ids),
+           "botdir": _files, "state_shape": _shape,
            "found": {"subscribers": (len(_subs) if isinstance(_subs, (list, dict)) else 0),
                      "users_files": _users,
                      "chats_log": (len(_chats) if isinstance(_chats, dict) else 0)},
