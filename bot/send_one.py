@@ -18,6 +18,7 @@ TOKEN = os.environ.get("BOT_TOKEN", "").strip()
 OWNER = os.environ.get("OWNER_CHAT_ID", "5462972077").strip()
 TARGET = os.environ.get("TARGET_NAME", "").strip()
 FORCE_ID = os.environ.get("TARGET_CHAT_ID", "").strip()
+TARGET_FILE = os.environ.get("TARGET_FILE", "").strip()
 TEXT = os.environ.get("TARGET_TEXT", "")
 # الأسطر: واجهة GitHub بتشيل النيولайن من حقول الإدخال، فبنبعت "\n" حرفي وبنحوّله هنا
 TEXT = TEXT.replace("\\n", "\n")
@@ -122,6 +123,32 @@ def candidates(query):
     return out
 
 
+def tg_file(method, fields, file_field, path, mime):
+    import uuid
+    boundary = "----" + uuid.uuid4().hex
+    out = []
+    for k, v in fields.items():
+        out.append(("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n" % (boundary, k, v)).encode())
+    out.append(("--%s\r\nContent-Disposition: form-data; name=\"%s\"; filename=\"%s\"\r\nContent-Type: %s\r\n\r\n"
+                % (boundary, file_field, os.path.basename(path), mime)).encode())
+    with open(path, "rb") as f:
+        out.append(f.read())
+    out.append(b"\r\n")
+    out.append(("--%s--\r\n" % boundary).encode())
+    req = urllib.request.Request("https://api.telegram.org/bot%s/%s" % (TOKEN, method), data=b"".join(out),
+                                 headers={"Content-Type": "multipart/form-data; boundary=%s" % boundary})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as he:
+        try:
+            return json.loads(he.read().decode())
+        except Exception:
+            return {"ok": False, "description": "HTTP %s" % he.code}
+    except Exception as e:
+        return {"ok": False, "description": str(e)}
+
+
 def tg(method, payload):
     body = json.dumps(payload).encode()
     req = urllib.request.Request("https://api.telegram.org/bot%s/%s" % (TOKEN, method), data=body,
@@ -177,6 +204,17 @@ def main():
     elif len(cands) != 1:
         rep["error"] = "matches=%d" % len(cands)
 
+    if DO_SEND and TARGET_FILE:
+        _p = os.path.join(HERE, TARGET_FILE)
+        if os.path.exists(_p):
+            _mime = "application/pdf" if _p.lower().endswith(".pdf") else "application/octet-stream"
+            _r = tg_file("sendDocument", {"chat_id": cands[0]["chat_id"]}, "document", _p, _mime)
+            rep["file"] = {"name": TARGET_FILE, "ok": bool(_r.get("ok")),
+                           "message_id": ((_r.get("result") or {}).get("message_id")),
+                           "error": None if _r.get("ok") else _r.get("description")}
+        else:
+            rep["file"] = {"name": TARGET_FILE, "ok": False, "error": "file not found in repo"}
+
     # التفاصيل الكاملة لعمار على البوت (مش في الريبو)
     lines = ["📤 طلب إرسال: %s" % TARGET, "عدد المطابقات: %d" % len(cands)]
     for c in cands[:8]:
@@ -193,6 +231,9 @@ def main():
         if rows:
             lines.append("\nكل الأسماء اللي عندي (%d):" % len(rows))
             lines.extend(rows[:30])
+    if rep.get("file"):
+        lines.append(("✅ الملف %s — id %s" % (rep["file"]["name"], rep["file"].get("message_id"))) if rep["file"]["ok"]
+                     else ("❌ الملف فشل: %s" % rep.get("error")))
     if rep["sent"]:
         lines.append("✅ اتبعتت لـ %s" % cands[0]["chat_id"])
         lines.append("النص: " + TEXT)
