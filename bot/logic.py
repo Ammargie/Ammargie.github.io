@@ -1324,9 +1324,86 @@ def _add_topic(store, cid, topic):
         pass
 
 
+def _summary(store, cid):
+    try:
+        return (_uget(store, cid).get("summary") or "").strip()
+    except Exception:
+        return ""
+
+
+def _update_summary(store, cid, every=8):
+    """ملخص محفوظ لكل مستخدم: بيتحدّث كل كام رسالة وبيفضل بعد أي restart."""
+    try:
+        u = _uget(store, cid)
+        msgs = ((getattr(store, "chats", {}) or {}).get(str(cid)) or {}).get("msgs") or []
+        n = len(msgs)
+        if n < 4:
+            return
+        if n - int(u.get("sum_at") or 0) < every:
+            return
+        lines = []
+        for m in msgs[-30:]:
+            _t = (m.get("text") or "").strip()
+            if _t:
+                lines.append(("المستخدم: " if m.get("who") == "user" else "أنت: ") + _t[:200])
+        if not lines:
+            return
+        old = (u.get("summary") or "").strip()
+        prompt = ("لخّص المحادثة دي في ٥ سطور كحد أقصى، بالعربي المصري، وركّز على: "
+                  "تفضيلات المستخدم، اللي خلصه، اللي واقف عنده، والملفات اللي اتكلموا عنها. "
+                  "ممنوع مقدمة أو كلام زيادة، سطور بس.\n\n"
+                  + (("ملخص قديم:\n" + old + "\n\n") if old else "")
+                  + "\n".join(lines))
+        body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
+                           "generationConfig": {"temperature": 0.2, "maxOutputTokens": 400}}).encode("utf-8")
+        for _model in _model_order():
+            req = urllib.request.Request(GEMINI_URL % _model, data=body,
+                                         headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+            try:
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    out = json.loads(r.read().decode("utf-8"))
+                cand = (out.get("candidates") or [{}])[0]
+                txt = "".join(pt.get("text", "") for pt in ((cand.get("content") or {}).get("parts") or [])).strip()
+                if txt:
+                    u["summary"] = txt[:1200]
+                    u["sum_at"] = n
+                    _usave(store, cid)
+                return
+            except Exception as e:
+                print("summary failed on %s: %s" % (_model, e))
+                continue
+    except Exception as e:
+        print("summary skipped: %s" % e)
+
+
+def _clear_memory(store, cid):
+    """يمسح كل ذاكرة المستخدم (ملخص + ملاحظات + تقدم) — من غير ما يمس أي إعدادات تانية."""
+    try:
+        u = _uget(store, cid)
+        for k in ("memos", "topics", "wrong", "files"):
+            u[k] = []
+        u["summary"] = ""
+        u["sum_at"] = 0
+        _usave(store, cid)
+        c = (getattr(store, "chats", {}) or {}).get(str(cid))
+        if isinstance(c, dict):
+            c["msgs"] = []
+            try:
+                store._chats_changed = True
+            except Exception:
+                pass
+        return True
+    except Exception as e:
+        print("clear memory failed: %s" % e)
+        return False
+
+
 def _memo_note(store, cid):
     mem = _memo(store, cid)
     parts = []
+    _sum = _summary(store, cid)
+    if _sum:
+        parts.append("MEMORY (ملخص المحادثة اللي فاتت):\n" + _sum)
     if mem:
         parts.append("MEMORY (حاجات المستخدم قالها قبل كده):\n- " + "\n- ".join(mem[-10:]))
     prog = _progress_note(store, cid)
@@ -2365,6 +2442,11 @@ def _handle_inner(update, api, store):
         _n = _del_memo(store, cid, _frag)
         _send(api, chat_id, ("شلتها من ذاكرتي ✅" if _n else "مفيش حاجة بالاسم ده في ذاكرتي."))
         return
+    if text and text.strip().lower() in ("امسح ذاكرتي", "امسح الذاكرة", "امسح كل ذاكرتي",
+                                         "امسح ذكرياتي", "clear memory", "امسح كل حاجة عني"):
+        _clear_memory(store, cid)
+        _send(api, chat_id, "مسحت ذاكرتي عنك. هنبدأ من الأول.")
+        return
     if text and text.strip() in ("أنا فين", "انا فين", "فين وصلت", "وصلت لفين"):
         u = _uget(store, cid)
         _t = "، ".join((u.get("topics") or [])[-5:]) or "لسه مفيش مواضيع متسجلة"
@@ -2618,6 +2700,10 @@ def _handle_inner(update, api, store):
                 if _want_voice:
                     _send_voice(api, chat_id, _reply)
                 _add_topic(store, cid, (text or "")[:60])
+                try:
+                    _update_summary(store, cid)
+                except Exception as _e:
+                    print("summary hook failed: %s" % _e)
                 answered = True
     personal = False
     if not answered:
