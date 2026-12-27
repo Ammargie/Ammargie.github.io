@@ -4,6 +4,7 @@
 - لو فيه أكتر من مطابقة أو مفيش مطابقة: مفيش إرسال.
 - التقرير اللي بيتكوميت في الريبو بيكون مخفي الأرقام (خصوصية)، والتفاصيل الكاملة بتتبعت لعمار على البوت.
 """
+import difflib
 import json
 import os
 import subprocess
@@ -18,6 +19,22 @@ OWNER = os.environ.get("OWNER_CHAT_ID", "5462972077").strip()
 TARGET = os.environ.get("TARGET_NAME", "").strip()
 TEXT = os.environ.get("TARGET_TEXT", "")
 DO_SEND = os.environ.get("DO_SEND", "false").strip().lower() == "true"
+
+
+AR2LAT = {"ا": "a", "ب": "b", "ت": "t", "ث": "th", "ج": "g", "ح": "h", "خ": "kh",
+          "د": "d", "ذ": "z", "ر": "r", "ز": "z", "س": "s", "ش": "sh", "ص": "s",
+          "ض": "d", "ط": "t", "ظ": "z", "ع": "a", "غ": "g", "ف": "f", "ق": "k",
+          "ك": "k", "ل": "l", "م": "m", "ن": "n", "ه": "h", "و": "o", "ي": "i",
+          "ء": "", "ة": "h", " ": " "}
+
+
+def latinize(s):
+    s = norm(s)
+    return "".join(AR2LAT.get(c, c) for c in s)
+
+
+def similar(a, b):
+    return difflib.SequenceMatcher(None, a, b).ratio()
 
 
 def norm(s):
@@ -56,21 +73,25 @@ def candidates(query):
                         users[fn[:-5]] = json.load(f)
                 except Exception:
                     pass
+    q_ar = norm(query)
+    q_lat = latinize(query)
     out = []
     for cid in set(list(chats.keys()) + list(users.keys())):
         c = chats.get(cid) or {}
         u = users.get(cid) or {}
         names = [c.get("name"), u.get("name"), u.get("first_name"), c.get("last_name"), u.get("last_name")]
-        blob = " ".join(norm(x) for x in names if x)
+        blob = " ".join(norm(x) for x in names if x).strip()
         if not blob or not toks:
             continue
-        exact = all(t in blob for t in toks)
-        partial = toks[0] in blob
-        if exact or partial:
+        score = max(similar(blob, q_ar), similar(latinize(blob), q_lat))
+        exact = all(t in blob for t in toks) or all(t in latinize(blob) for t in q_lat.split() if len(t) > 1)
+        partial = toks[0] in blob or (q_lat.split() or [""])[0] in latinize(blob)
+        if exact or partial or score >= 0.62:
             out.append({"chat_id": str(cid), "name": c.get("name") or u.get("name") or "",
                         "username": c.get("username") or u.get("username") or "",
-                        "msgs": len(c.get("msgs") or []), "exact": exact})
-    out.sort(key=lambda x: (not x["exact"], -x["msgs"]))
+                        "msgs": len(c.get("msgs") or []), "exact": bool(exact),
+                        "score": round(score, 2)})
+    out.sort(key=lambda x: (not x["exact"], -x["score"], -x["msgs"]))
     return out
 
 
@@ -112,8 +133,9 @@ def main():
     cands = candidates(TARGET)
     rep = {"query": TARGET, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "count": len(cands), "do_send": DO_SEND,
-           "candidates": [{"id": mask(c["chat_id"]), "name": c["name"],
-                           "username": c["username"], "msgs": c["msgs"], "exact": c["exact"]} for c in cands],
+           "candidates": [{"id": mask(c["chat_id"]), "initial": (c["name"] or "?")[:1],
+                           "username": c["username"], "msgs": c["msgs"], "exact": c["exact"],
+                           "score": c["score"]} for c in cands],
            "sent": False, "sent_to": None, "error": None}
 
     if len(cands) == 1 and DO_SEND:
