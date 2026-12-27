@@ -1,0 +1,11 @@
+{
+ "mode": "dry-run",
+ "started": "2026-12-27T01:42:02Z",
+ "total": 0,
+ "sent": 0,
+ "failed": 0,
+ "blocked": 0,
+ "retried": 0,
+ "finished": null,
+ "note": "dry-run: مفيش أي رسالة اتبعتت"
+}
