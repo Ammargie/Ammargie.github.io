@@ -1,13 +1,13 @@
 {
- "mode": "dry-run",
- "started": "2026-12-27T01:46:23Z",
+ "mode": "send",
+ "started": "2026-12-27T05:40:00Z",
  "total": 2,
  "botdir": {
   "README.md": 3728,
   "admins.json": 42,
   "archive.json": 2577,
   "broadcast.py": 6317,
-  "broadcast_report.json": 609,
+  "broadcast_report.json": 939,
   "catalog.json": 3376,
   "chats_log.json": 3187,
   "config.json": 70,
@@ -39,10 +39,10 @@
   "users_files": 2,
   "chats_log": 2
  },
- "sent": 0,
+ "sent": 2,
  "failed": 0,
  "blocked": 0,
  "retried": 0,
- "finished": null,
- "note": "dry-run: مفيش أي رسالة اتبعتت"
+ "finished": "2026-12-27T05:40:01Z",
+ "note": "تم البث"
 }
