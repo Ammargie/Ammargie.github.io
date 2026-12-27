@@ -1,27 +1,43 @@
 {
  "mode": "dry-run",
- "started": "2026-12-27T01:45:08Z",
- "total": 0,
+ "started": "2026-12-27T01:46:23Z",
+ "total": 2,
  "botdir": {
   "README.md": 3728,
+  "admins.json": 42,
   "archive.json": 2577,
   "broadcast.py": 6317,
-  "broadcast_report.json": 278,
+  "broadcast_report.json": 609,
   "catalog.json": 3376,
+  "chats_log.json": 3187,
+  "config.json": 70,
   "corpus/": 5,
+  "errors.json": 415,
   "fonts/": 2,
   "logic.py": 122862,
+  "members.json": 160,
   "poll.py": 18680,
+  "prefs.json": 75,
   "questions.json": 74490,
+  "recent.json": 3,
   "render.py": 3061,
+  "repeats.json": 8761,
+  "requests.json": 31,
   "search.py": 3603,
-  "snapshot_once.py": 2984
+  "snapshot_once.py": 2984,
+  "state.json": 24,
+  "stats.json": 121,
+  "subscribers.json": 68,
+  "updates_log.json": 8847,
+  "users/": 2
  },
- "state_shape": {},
+ "state_shape": {
+  "offset": "int"
+ },
  "found": {
-  "subscribers": 0,
-  "users_files": 0,
-  "chats_log": 0
+  "subscribers": 4,
+  "users_files": 2,
+  "chats_log": 2
  },
  "sent": 0,
  "failed": 0,
