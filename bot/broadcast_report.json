@@ -1,7 +1,12 @@
 {
  "mode": "dry-run",
- "started": "2026-12-27T01:42:02Z",
+ "started": "2026-12-27T01:43:39Z",
  "total": 0,
+ "found": {
+  "subscribers": 0,
+  "users_files": 0,
+  "chats_log": 0
+ },
  "sent": 0,
  "failed": 0,
  "blocked": 0,
