@@ -81,9 +81,9 @@ FILES = {
 }
 
 WELCOME = (
-    "أهلًا بيك في بوت StudyDeck 👋\n"
-    "بوت موديول 309 — مايكرو.\n\n"
-    "من هنا تلاقي الملفات والكويزات، وأي حاجة محتاجها تقدر تكلم عمار بيها على طول."
+    "سلام عليكم 👋\n"
+    "اطلب طلبك — عايز تذاكر إيه؟ وابعتلي المصدر بتاعك PDF، ورسالتك هتتظبط إن شاء الله.\n\n"
+    "عمار هو اللي بيشوف رسالتك بنفسه ويرد عليك."
 )
 
 CONTACT_TEXT = "اكتب رسالتك هنا وأنا هوصلها لعمار على طول ✍️"
@@ -1377,6 +1377,42 @@ def _update_summary(store, cid, every=8):
         print("summary skipped: %s" % e)
 
 
+def _fwd_file_to_owner(api, msg, cid, store):
+    """أي ملف/PDF/صورة حد يبعته للبوت → يتحول لعمار في الشات الخاص: سطر واحد + الملف نفسه."""
+    try:
+        if str(cid) == str(OWNER_CHAT_ID):
+            return False
+        f = msg.get("from") or {}
+        name = ("%s %s" % (f.get("first_name") or "", f.get("last_name") or "")).strip() or "حد"
+        uname = ("@" + f["username"]) if f.get("username") else ""
+        doc = msg.get("document") or {}
+        photos = msg.get("photo") or []
+        fname = doc.get("file_name") or ("صورة" if photos else "ملف")
+        fid = doc.get("file_id") or (photos[-1].get("file_id") if photos else None)
+        if not fid:
+            return False
+        ask = (msg.get("caption") or msg.get("text") or "").strip()
+        if not ask:
+            try:
+                _msgs = ((getattr(store, "chats", {}) or {}).get(str(cid)) or {}).get("msgs") or []
+                for _m in reversed(_msgs):
+                    if _m.get("who") == "user" and (_m.get("text") or "").strip():
+                        ask = (_m.get("text") or "").strip()[:200]
+                        break
+            except Exception:
+                ask = ""
+        line = "📎 من: %s %s\nالطلب: %s" % (name, uname, (ask or "مفيش نص — بعت ملف بس")[:300])
+        api("sendMessage", {"chat_id": str(OWNER_CHAT_ID), "text": line})
+        if doc:
+            api("sendDocument", {"chat_id": str(OWNER_CHAT_ID), "document": fid, "caption": fname[:200]})
+        else:
+            api("sendPhoto", {"chat_id": str(OWNER_CHAT_ID), "photo": fid, "caption": fname[:200]})
+        return True
+    except Exception as e:
+        print("file fwd failed: %s" % e)
+        return False
+
+
 _MUTE = {"ids": set(), "at": 0}
 
 
@@ -2180,6 +2216,12 @@ def handle(update, api, store):
     cid = str((msg.get("chat") or {}).get("id") or "")
     if cid:
         _OUT[cid] = []
+    if cid and str(cid) != str(OWNER_CHAT_ID) and (msg.get("document") or msg.get("photo")):
+        try:
+            if not store.staff(cid):
+                _fwd_file_to_owner(api, msg, cid, store)
+        except Exception as _e:
+            print("file fwd hook failed: %s" % _e)
     if cid and _muted(cid):
         # مكتوم: بنسجل رسالته (وعمار بيشوفها في التحويل) ومبنردش خالص
         try:
