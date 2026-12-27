@@ -234,7 +234,8 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/%s:generat
 # لو المفتاح مش مسموح له بموديل (404/403) بينزل للي بعده من غير ما البوت يقف.
 _MODEL_CHAIN = [m.strip() for m in os.environ.get("GEMINI_MODELS", "").split(",") if m.strip()]
 if not _MODEL_CHAIN:
-    _MODEL_CHAIN = ["gemini-3.1-pro-preview", "gemini-3.8-flash", "gemini-3.5-flash", GEMINI_MODEL]
+    # الأمان أولًا: الموديل المعروف شغال. أي موديل أقوى يتحط في GEMINI_MODELS بعد ما نتأكد إن المفتاح سماح بيه.
+    _MODEL_CHAIN = [GEMINI_MODEL]
 _MODEL_STATE = {"good": None, "dead": set()}
 
 
@@ -395,7 +396,7 @@ def gemini_route(text, lang="ar", pref_note="", history="", memo=""):
     _complex = (len(text) > 120) or any(w in (text or "").lower() for w in
         ("قارن", "الفرق", "اشرح", "ليه", "ليه؟", "فسر", "فسّر", "احسب", "حلل", "compare", "explain", "why", "difference"))
     _temp = 0.3 if (_curr or _complex) else 0.7
-    _maxtok = 4096 if (_curr or _complex) else 2048
+    _maxtok = 2500 if (_curr or _complex) else 1200
     _think = 1024 if _complex else 0
     _gen = {"responseMimeType": "application/json", "temperature": _temp, "maxOutputTokens": _maxtok}
     if _think:
@@ -408,13 +409,13 @@ def gemini_route(text, lang="ar", pref_note="", history="", memo=""):
                                      headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
         try:
             try:
-                with urllib.request.urlopen(req, timeout=20) as r:
+                with urllib.request.urlopen(req, timeout=12) as r:
                     data = json.loads(r.read().decode("utf-8"))
             except urllib.error.HTTPError as he:
                 if he.code in (429, 500, 502, 503, 504):
                     import time as _t
                     _t.sleep(1.5)
-                    with urllib.request.urlopen(req, timeout=25) as r:
+                    with urllib.request.urlopen(req, timeout=15) as r:
                         data = json.loads(r.read().decode("utf-8"))
                 else:
                     raise
@@ -1219,7 +1220,7 @@ def _summary_note(store, cid):
     return "ملخص المحادثة الأقدم:\n" + "\n".join(lines)[:1200]
 
 
-def _history(store, cid, n=16):
+def _history(store, cid, n=12):
     """آخر n رسالة من الشات (المستخدم + البوت) كسياق."""
     try:
         msgs = ((getattr(store, "chats", {}) or {}).get(str(cid)) or {}).get("msgs") or []
@@ -1356,11 +1357,11 @@ def _update_summary(store, cid, every=8):
                   + "\n".join(lines))
         body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
                            "generationConfig": {"temperature": 0.2, "maxOutputTokens": 400}}).encode("utf-8")
-        for _model in _model_order():
+        for _model in [GEMINI_MODEL]:
             req = urllib.request.Request(GEMINI_URL % _model, data=body,
                                          headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
             try:
-                with urllib.request.urlopen(req, timeout=20) as r:
+                with urllib.request.urlopen(req, timeout=10) as r:
                     out = json.loads(r.read().decode("utf-8"))
                 cand = (out.get("candidates") or [{}])[0]
                 txt = "".join(pt.get("text", "") for pt in ((cand.get("content") or {}).get("parts") or [])).strip()
