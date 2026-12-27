@@ -224,6 +224,8 @@
     var text=src.value.trim();
     if(text.length<40){ state.textContent='النص قصير — الصق صفحة كاملة'; return; }
     if(!window.speechSynthesis){ state.textContent='المتصفح مش بيدعم النطق'; return; }
+    var arv=(speechSynthesis.getVoices()||[]).filter(function(v){return /^ar/i.test(v.lang)});
+    info.textContent = arv.length ? '' : 'مفيش صوت عربي متثبّت على الجهاز ده — ثبّت Google TTS (أو أصوات عربية في إعدادات الجهاز) عشان تسمع، أو استخدم الحلقة الجاهزة فوق.';
     speechSynthesis.cancel();
     queue=buildDialogue(text);
     render(queue);
