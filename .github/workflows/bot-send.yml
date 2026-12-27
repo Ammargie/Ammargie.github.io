@@ -12,6 +12,10 @@ on:
         description: "نص الرسالة"
         required: true
         type: string
+      chat_id:
+        description: "chat id مباشر (اختياري — يتخطى البحث بالاسم)"
+        required: false
+        type: string
       do_send:
         description: "ابعت فعلاً؟ (false = تجربة)"
         required: true
@@ -64,6 +68,7 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           TARGET_NAME: ${{ inputs.name }}
+          TARGET_CHAT_ID: ${{ inputs.chat_id }}
           TARGET_TEXT: ${{ inputs.text }}
           DO_SEND: ${{ inputs.do_send }}
           GIT_PUSH: "1"
