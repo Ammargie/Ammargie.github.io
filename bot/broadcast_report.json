@@ -1,7 +1,23 @@
 {
  "mode": "dry-run",
- "started": "2026-12-27T01:43:39Z",
+ "started": "2026-12-27T01:45:08Z",
  "total": 0,
+ "botdir": {
+  "README.md": 3728,
+  "archive.json": 2577,
+  "broadcast.py": 6317,
+  "broadcast_report.json": 278,
+  "catalog.json": 3376,
+  "corpus/": 5,
+  "fonts/": 2,
+  "logic.py": 122862,
+  "poll.py": 18680,
+  "questions.json": 74490,
+  "render.py": 3061,
+  "search.py": 3603,
+  "snapshot_once.py": 2984
+ },
+ "state_shape": {},
  "found": {
   "subscribers": 0,
   "users_files": 0,
