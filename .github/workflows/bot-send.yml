@@ -1,0 +1,73 @@
+name: Bot send one
+run-name: "send: ${{ inputs.name }} (send=${{ inputs.do_send }})"
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "اسم المستخدم اللي هيتبعتله"
+        required: true
+        type: string
+      text:
+        description: "نص الرسالة"
+        required: true
+        type: string
+      do_send:
+        description: "ابعت فعلاً؟ (false = تجربة)"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-send
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Restore bot state
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            bot/users
+            bot/state.json
+            bot/chats_log.json
+            bot/updates_log.json
+            bot/members.json
+            bot/subscribers.json
+            bot/recent.json
+            bot/repeats.json
+            bot/prefs.json
+            bot/requests.json
+            bot/errors.json
+            bot/stats.json
+            bot/admins.json
+            bot/config.json
+          key: botstate-${{ github.run_id }}
+          restore-keys: |
+            botstate-
+
+      - name: Send
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          TARGET_NAME: ${{ inputs.name }}
+          TARGET_TEXT: ${{ inputs.text }}
+          DO_SEND: ${{ inputs.do_send }}
+          GIT_PUSH: "1"
+        run: |
+          git config user.name "maro-bot"
+          git config user.email "bot@users.noreply.github.com"
+          python bot/send_one.py
