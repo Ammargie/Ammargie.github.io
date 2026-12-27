@@ -60,6 +60,30 @@ def mask(cid):
     return cid[:3] + "…" + cid[-3:]
 
 
+def roster():
+    """ملخص إحصائي (بدون أسماء) يساعد نشوف حالة الذاكرة: عدد المستخدمين والأسماء."""
+    chats = load("chats_log.json", {}) or {}
+    users = {}
+    udir = os.path.join(HERE, "users")
+    if os.path.isdir(udir):
+        for fn in os.listdir(udir):
+            if fn.endswith(".json"):
+                users[fn[:-5]] = True
+    ids = set(list(chats.keys()) + list(users.keys()))
+    named = 0
+    sample = []
+    for cid in ids:
+        c = chats.get(cid) or {}
+        nm = (c.get("name") or "").strip()
+        if nm:
+            named += 1
+            if len(sample) < 12:
+                sample.append({"id": mask(cid), "n": len(nm), "w": len(nm.split()),
+                               "lat": bool(any(ch.isascii() and ch.isalpha() for ch in nm)),
+                               "msgs": len(c.get("msgs") or [])})
+    return {"chats": len(chats), "users": len(users), "ids": len(ids), "named": named, "sample": sample}
+
+
 def candidates(query):
     toks = [t for t in norm(query).split() if len(t) > 1]
     chats = load("chats_log.json", {}) or {}
@@ -132,7 +156,7 @@ def main():
         return 1
     cands = candidates(TARGET)
     rep = {"query": TARGET, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-           "count": len(cands), "do_send": DO_SEND,
+           "count": len(cands), "do_send": DO_SEND, "state": roster(),
            "candidates": [{"id": mask(c["chat_id"]), "initial": (c["name"] or "?")[:1],
                            "username": c["username"], "msgs": c["msgs"], "exact": c["exact"],
                            "score": c["score"]} for c in cands],
@@ -152,6 +176,16 @@ def main():
         lines.append("• %s — chat id %s — @%s — %d رسالة%s" % (
             c["name"] or "(بدون اسم)", c["chat_id"], c["username"] or "-", c["msgs"],
             "" if c["exact"] else " (تشابه جزئي)"))
+    if not cands:
+        chats = load("chats_log.json", {}) or {}
+        rows = []
+        for cid, c in chats.items():
+            nm = (c.get("name") or "").strip()
+            if nm:
+                rows.append("%s — %s — @%s — %d رسالة" % (nm, cid, c.get("username") or "-", len(c.get("msgs") or [])))
+        if rows:
+            lines.append("\nكل الأسماء اللي عندي (%d):" % len(rows))
+            lines.extend(rows[:30])
     if rep["sent"]:
         lines.append("✅ اتبعتت لـ %s" % cands[0]["chat_id"])
         lines.append("النص: " + TEXT)
