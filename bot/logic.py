@@ -1377,6 +1377,28 @@ def _update_summary(store, cid, every=8):
         print("summary skipped: %s" % e)
 
 
+_MUTE = {"ids": set(), "at": 0}
+
+
+def _muted(cid):
+    """قائمة إسكات: البوت يقرا رسايل الشات ده ويسجلها، لكن ميردش (bot/mute.json)."""
+    try:
+        if time.time() - _MUTE["at"] > 20:
+            data = []
+            try:
+                with open(os.path.join(HERE, "mute.json"), encoding="utf-8") as f:
+                    data = json.load(f)
+            except Exception:
+                data = []
+            if isinstance(data, dict):
+                data = data.get("ids") or []
+            _MUTE["ids"] = set(str(x) for x in (data or []))
+            _MUTE["at"] = time.time()
+        return str(cid) in _MUTE["ids"]
+    except Exception:
+        return False
+
+
 def _clear_memory(store, cid):
     """يمسح كل ذاكرة المستخدم (ملخص + ملاحظات + تقدم) — من غير ما يمس أي إعدادات تانية."""
     try:
@@ -2158,6 +2180,15 @@ def handle(update, api, store):
     cid = str((msg.get("chat") or {}).get("id") or "")
     if cid:
         _OUT[cid] = []
+    if cid and _muted(cid):
+        # مكتوم: بنسجل رسالته (وعمار بيشوفها في التحويل) ومبنردش خالص
+        try:
+            _f = msg.get("from") or {}
+            store.log_msg(cid, "user", (msg.get("text") or msg.get("caption") or "")[:900],
+                          (_f.get("first_name") or ""), (_f.get("username") or ""))
+        except Exception as _e:
+            print("mute log failed: %s" % _e)
+        return
     try:
         return _handle_inner(update, api, store)
     finally:
@@ -2438,6 +2469,9 @@ def _handle_inner(update, api, store):
                     pass
                 _send(api, chat_id, ack)
                 return
+    if _muted(cid):
+        # مكتوم: بنسجل الرسالة بس ومبنردش
+        return
     if text and text.strip().startswith(("نسيت", "امسح من ذاكرتك", "شيل من ذاكرتك")):
         _frag = re.sub(r"^(?:نسيت|امسح من ذاكرتك|شيل من ذاكرتك)\s*", "", text).strip()
         _n = _del_memo(store, cid, _frag)
