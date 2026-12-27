@@ -89,7 +89,13 @@ def main():
     text = (os.environ.get("MESSAGE") or "").strip()
 
     ids = recipients()
+    _subs = load(SUBS, None)
+    _users = len([f for f in os.listdir(USERS)]) if os.path.isdir(USERS) else 0
+    _chats = load(CHATS, None)
     rep = {"mode": mode, "started": now(), "total": len(ids),
+           "found": {"subscribers": (len(_subs) if isinstance(_subs, (list, dict)) else 0),
+                     "users_files": _users,
+                     "chats_log": (len(_chats) if isinstance(_chats, dict) else 0)},
            "sent": 0, "failed": 0, "blocked": 0, "retried": 0,
            "finished": None, "note": ""}
 
