@@ -1,8 +1,37 @@
 {
  "query": "عمر صبري",
- "at": "2026-12-27T07:45:55Z",
+ "at": "2026-12-27T07:48:03Z",
  "count": 0,
  "do_send": false,
+ "state": {
+  "chats": 3,
+  "users": 3,
+  "ids": 3,
+  "named": 3,
+  "sample": [
+   {
+    "id": "829…230",
+    "n": 4,
+    "w": 1,
+    "lat": true,
+    "msgs": 5
+   },
+   {
+    "id": "929…176",
+    "n": 1,
+    "w": 1,
+    "lat": false,
+    "msgs": 4
+   },
+   {
+    "id": "546…077",
+    "n": 1,
+    "w": 1,
+    "lat": true,
+    "msgs": 40
+   }
+  ]
+ },
  "candidates": [],
  "sent": false,
  "sent_to": null,
