@@ -19,6 +19,8 @@ OWNER = os.environ.get("OWNER_CHAT_ID", "5462972077").strip()
 TARGET = os.environ.get("TARGET_NAME", "").strip()
 FORCE_ID = os.environ.get("TARGET_CHAT_ID", "").strip()
 TEXT = os.environ.get("TARGET_TEXT", "")
+# الأسطر: واجهة GitHub بتشيل النيولайن من حقول الإدخال، فبنبعت "\n" حرفي وبنحوّله هنا
+TEXT = TEXT.replace("\\n", "\n")
 DO_SEND = os.environ.get("DO_SEND", "false").strip().lower() == "true"
 
 
