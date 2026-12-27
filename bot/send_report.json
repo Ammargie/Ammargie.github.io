@@ -1,48 +1,72 @@
 {
- "query": "عمر صبري",
- "at": "2026-12-27T07:57:14Z",
- "count": 1,
+ "at": "2026-12-27T08:11:41Z",
+ "chat": "829…230",
  "do_send": true,
- "state": {
-  "chats": 3,
-  "users": 3,
-  "ids": 3,
-  "named": 3,
-  "sample": [
-   {
-    "id": "829…230",
-    "n": 4,
-    "w": 1,
-    "lat": true,
-    "msgs": 5
-   },
-   {
-    "id": "546…077",
-    "n": 1,
-    "w": 1,
-    "lat": true,
-    "msgs": 40
-   },
-   {
-    "id": "929…176",
-    "n": 1,
-    "w": 1,
-    "lat": false,
-    "msgs": 4
-   }
-  ]
- },
- "candidates": [
+ "header_ok": true,
+ "items": [
   {
-   "id": "829…230",
-   "initial": "(",
-   "username": "",
-   "msgs": 0,
-   "exact": true,
-   "score": 1.0
+   "file": "demo_2a_rabies.ogg",
+   "ok": true,
+   "method": "sendVoice",
+   "message_id": 411,
+   "error": null
+  },
+  {
+   "file": "demo_2b_arbo.ogg",
+   "ok": true,
+   "method": "sendVoice",
+   "message_id": 412,
+   "error": null
+  },
+  {
+   "file": "demo_2c_filo.ogg",
+   "ok": true,
+   "method": "sendVoice",
+   "message_id": 413,
+   "error": null
+  },
+  {
+   "file": "demo_page2.pdf",
+   "ok": true,
+   "method": "sendDocument",
+   "message_id": 414,
+   "error": null
+  },
+  {
+   "file": "demo_s6_01.jpg",
+   "ok": true,
+   "method": "sendPhoto",
+   "message_id": 415,
+   "error": null
+  },
+  {
+   "file": "demo_s6_04.jpg",
+   "ok": true,
+   "method": "sendPhoto",
+   "message_id": 416,
+   "error": null
+  },
+  {
+   "file": "demo_s6_05.jpg",
+   "ok": true,
+   "method": "sendPhoto",
+   "message_id": 417,
+   "error": null
+  },
+  {
+   "file": "demo_s6_06.jpg",
+   "ok": true,
+   "method": "sendPhoto",
+   "message_id": 418,
+   "error": null
+  },
+  {
+   "file": "demo_s6_07.jpg",
+   "ok": true,
+   "method": "sendPhoto",
+   "message_id": 419,
+   "error": null
   }
  ],
- "sent": true,
- "sent_to": "829…230",
- "error": null
+ "header_message_id": 410
 }
