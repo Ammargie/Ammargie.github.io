@@ -230,6 +230,38 @@ GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
 
+# سلسلة الموديلات: الأقوى الأول، والـlite آخر خط دفاع.
+# لو المفتاح مش مسموح له بموديل (404/403) بينزل للي بعده من غير ما البوت يقف.
+_MODEL_CHAIN = [m.strip() for m in os.environ.get("GEMINI_MODELS", "").split(",") if m.strip()]
+if not _MODEL_CHAIN:
+    _MODEL_CHAIN = ["gemini-3.1-pro-preview", "gemini-3.8-flash", "gemini-3.5-flash", GEMINI_MODEL]
+_MODEL_STATE = {"good": None, "dead": set()}
+
+
+def _model_order():
+    order = []
+    if _MODEL_STATE.get("good"):
+        order.append(_MODEL_STATE["good"])
+    for m in _MODEL_CHAIN:
+        if m and m not in order and m not in _MODEL_STATE["dead"]:
+            order.append(m)
+    if GEMINI_MODEL and GEMINI_MODEL not in order and GEMINI_MODEL not in _MODEL_STATE["dead"]:
+        order.append(GEMINI_MODEL)
+    return order
+
+
+def _note_model(model, err=None):
+    """يسجّل الموديل الشغال في ملف جوه bot/ (بيتكوميت مع الحالة) عشان نتأكد منه من برّه."""
+    try:
+        data = {"model": model, "chain": _MODEL_CHAIN,
+                "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        if err:
+            data["last_error"] = str(err)[:300]
+        with open(os.path.join(HERE, "model_status.json"), "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False)
+    except Exception:
+        pass
+
 
 def _catalog_brief():
     rows = []
@@ -363,26 +395,48 @@ def gemini_route(text, lang="ar", pref_note="", history="", memo=""):
     _complex = (len(text) > 120) or any(w in (text or "").lower() for w in
         ("قارن", "الفرق", "اشرح", "ليه", "ليه؟", "فسر", "فسّر", "احسب", "حلل", "compare", "explain", "why", "difference"))
     _temp = 0.3 if (_curr or _complex) else 0.7
-    _maxtok = 2500 if (_curr or _complex) else 1200
+    _maxtok = 4096 if (_curr or _complex) else 2048
     _think = 1024 if _complex else 0
     _gen = {"responseMimeType": "application/json", "temperature": _temp, "maxOutputTokens": _maxtok}
     if _think:
         _gen["thinkingConfig"] = {"thinkingBudget": _think}
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": _gen}).encode("utf-8")
-    req = urllib.request.Request(GEMINI_URL % GEMINI_MODEL, data=body,
-                                 headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
-    try:
+    data = None
+    _last_err = None
+    for _model in _model_order():
+        req = urllib.request.Request(GEMINI_URL % _model, data=body,
+                                     headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
         try:
-            with urllib.request.urlopen(req, timeout=12) as r:
-                data = json.loads(r.read().decode("utf-8"))
-        except urllib.error.HTTPError as he:
-            if he.code in (429, 500, 502, 503, 504):
-                import time as _t
-                _t.sleep(1.5)
-                with urllib.request.urlopen(req, timeout=15) as r:
+            try:
+                with urllib.request.urlopen(req, timeout=20) as r:
                     data = json.loads(r.read().decode("utf-8"))
-            else:
-                raise
+            except urllib.error.HTTPError as he:
+                if he.code in (429, 500, 502, 503, 504):
+                    import time as _t
+                    _t.sleep(1.5)
+                    with urllib.request.urlopen(req, timeout=25) as r:
+                        data = json.loads(r.read().decode("utf-8"))
+                else:
+                    raise
+            _MODEL_STATE["good"] = _model
+            _note_model(_model, _last_err)
+            break
+        except urllib.error.HTTPError as he:
+            _last_err = "HTTP %s on %s" % (he.code, _model)
+            print("model %s failed: %s" % (_model, _last_err))
+            if he.code in (400, 403, 404):
+                _MODEL_STATE["dead"].add(_model)
+            data = None
+            continue
+        except Exception as e:
+            _last_err = "%s on %s" % (e, _model)
+            print("model %s failed: %s" % (_model, _last_err))
+            data = None
+            continue
+    if data is None:
+        print("gemini failed: %s" % (_last_err or "no model"))
+        return None
+    try:
         raw = data["candidates"][0]["content"]["parts"][0]["text"]
         out = json.loads(raw)
         if not isinstance(out, dict):
@@ -1165,7 +1219,7 @@ def _summary_note(store, cid):
     return "ملخص المحادثة الأقدم:\n" + "\n".join(lines)[:1200]
 
 
-def _history(store, cid, n=12):
+def _history(store, cid, n=16):
     """آخر n رسالة من الشات (المستخدم + البوت) كسياق."""
     try:
         msgs = ((getattr(store, "chats", {}) or {}).get(str(cid)) or {}).get("msgs") or []
@@ -1459,7 +1513,7 @@ def web_search_answer(query, lang="ar"):
         "tools": [{"google_search": {}}],
         "generationConfig": {"temperature": 0.2, "maxOutputTokens": 900},
     }).encode("utf-8")
-    for model in [GEMINI_MODEL, "gemini-3-flash-preview"]:
+    for model in _model_order():
         req = urllib.request.Request(GEMINI_URL % model, data=body,
                                      headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
         try:
@@ -1629,7 +1683,7 @@ def status_text(store):
     return ("⚙️ حالة البوت\n• شغال من: %d دقيقة\n• رسائل متعالجة: %d\n"
             "• آخر خطأ: %s\n• الموديل: %s\n• مقاطع المصادر: %d" % (
                 up // 60, COUNTER.get("msgs", 0), LAST_ERROR.get("msg") or "مفيش",
-                GEMINI_MODEL, _corpus_size()))
+                (_MODEL_STATE.get("good") or GEMINI_MODEL), _corpus_size()))
 
 
 def broadcast_start(api, chat_id):
